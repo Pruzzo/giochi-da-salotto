@@ -32,6 +32,11 @@ const ART = {
     dot(24, 28, 11), p('M10 17h28M15.5 17V8h17v9'), dot(19.5, 25.5, .9, 'art__ink-fill'), dot(28.5, 25.5, .9, 'art__ink-fill'),
     p('M16.5 33.5q3.8-4.2 7.5-.6 3.7-3.6 7.5.6', 'art__red'),
   ],
+  // due isolati, la strada in mezzo e la freccia che porta fuori
+  'esci-dalla-citta': () => [
+    p('M5 44V16h12v28M31 44V16h12v28M24 44v-4M24 34v-4M24 24v-4'),
+    p('M24 14V3M19 8l5-5 5 5', 'art__red'),
+  ],
   // i muri, l'ingresso e l'omino
   labirinto: () => [
     p('M14 6h28v36H6V6M14 14h20v20H14V22M22 22h4v4M34 24h8'),

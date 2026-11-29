@@ -9,6 +9,7 @@
   - [L'impiccato](Come-si-gioca.md#limpiccato)
   - [Anagrammi](Come-si-gioca.md#anagrammi)
   - [Piacere!](Come-si-gioca.md#piacere)
+  - [Esci dalla città](Come-si-gioca.md#esci-dalla-città)
 - [Giochi a squadre](Giochi-a-squadre.md)
   - [Labirinto al buio](Giochi-a-squadre.md#labirinto-al-buio)
   - [Disinnesca la bomba](Giochi-a-squadre.md#disinnesca-la-bomba)

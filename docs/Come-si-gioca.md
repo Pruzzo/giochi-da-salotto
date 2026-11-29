@@ -180,3 +180,31 @@ Ognuno per sé: una fila di persone si presenta sulla TV, poi tornano una alla v
    </p>
 
 Chi entra a turno iniziato aspetta il turno dopo. Chi perde la connessione nella seconda parte rientra dove era rimasto, ma il suo cronometro intanto non si è fermato. Se tutti gli altri hanno finito, il turno si chiude senza aspettarlo.
+
+## Esci dalla città
+
+Ognuno per sé: la TV mostra la mappa di una città per pochi secondi, poi ognuno si ritrova al volante, di notte, sul suo telefono. L'uscita è una sola e la strada va ricordata a memoria. Vince chi esce prima.
+
+1. In sala d'attesa il master sceglie:
+   - **la città**: *Piccola* (5 strade per lato), *Media* (6) o *Grande* (7);
+   - **il livello**:
+
+     | Livello | Mappa sulla TV | Volanti | Posti di blocco | Rivedere la mappa |
+     | --- | --- | --- | --- | --- |
+     | *Facile* | 20 secondi | 2 | nessuno | una volta |
+     | *Normale* | 12 secondi | 4 | 2 | no |
+     | *Difficile* | 7 secondi | 6, più veloci | 3 | no |
+
+2. Il master tocca **Mostra la città**. Sulla TV compare la mappa: le strade, i vicoli ciechi, le insegne al neon (MOTEL, BAR, PIZZA…), la **partenza** con la freccia che dice in che verso si parte, l'**uscita** sul bordo e le **volanti** nel punto da cui partono. I telefoni dicono solo **Guarda la TV!** e contano i secondi.
+3. La mappa sparisce, conto alla rovescia **3, 2, 1**, e si parte tutti insieme dalla stessa partenza.
+4. Sul telefono si guida in prima persona. Si tiene con due mani: a sinistra i tasti per **sterzare**, a destra **Gas** e **Freno**. Tenendo premuto Freno da fermi si va in retromarcia. Contro un palazzo l'auto rallenta, senza altre penalità.
+5. Per orientarsi ci sono le **insegne**: sono le stesse della mappa, con lo stesso colore, all'angolo degli stessi incroci. Durante la fuga la TV le elenca in fondo, senza la mappa.
+6. Le difficoltà:
+   - **le volanti** girano per la città con i lampeggianti accesi. Se ne tocchi una ti ferma: *Documenti, prego*. L'auto resta ferma 5 secondi, poi per qualche secondo le volanti non la fermano più;
+   - **i posti di blocco** chiudono strade che sulla mappa erano aperte. Uno sta sempre sulla strada più corta per l'uscita: bisogna trovare un altro giro. C'è sempre una strada libera;
+   - a *Facile* c'è il tasto **Rivedi la mappa**: si usa una volta sola, e per 5 secondi l'auto resta ferma. Sulla mappa si vede anche dove sono le volanti in quel momento.
+7. Sulla TV ogni giocatore ha la sua riga: una sirena per ogni fermata della polizia, e il tempo quando esce. Il tempo massimo è 3 minuti. Chi è uscito, se è il master, può **fermare il tempo per tutti**.
+8. **Punti**: conta solo il tempo per uscire. I punti vanno per posizione: 10, 8, 6, 5, 4, 3, 2, poi 1 a tutti gli altri. A pari tempo, pari punti. Chi resta in città prende 0.
+9. A fine turno la TV mostra la classifica e la città con i posti di blocco e la strada fatta da ognuno, ciascuno col suo colore. Sul telefono ognuno rivede la sua. Poi il master tocca **Un'altra città**, sempre nuova, oppure **Fine partita**.
+
+Chi entra a turno iniziato aspetta il turno dopo. Chi perde la connessione durante la fuga riparte dal punto in cui era, ma il tempo intanto non si è fermato. Se tutti gli altri sono usciti, il turno si chiude senza aspettarlo.

@@ -9,5 +9,6 @@ import nomiCoseCitta from './nomi-cose-citta/index.js';
 import labirinto from './labirinto/index.js';
 import bomba from './bomba/index.js';
 import piacere from './piacere/index.js';
+import esciDallaCitta from './esci-dalla-citta/index.js';
 
-export default [nomiCoseCitta, codiceSegreto, impiccato, anagrammi, piacere, labirinto, bomba];
+export default [nomiCoseCitta, codiceSegreto, impiccato, anagrammi, piacere, esciDallaCitta, labirinto, bomba];

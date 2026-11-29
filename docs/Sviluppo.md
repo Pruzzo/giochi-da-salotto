@@ -62,6 +62,14 @@ Le persone sono disegnate dal codice, non da immagini, e ogni turno ne escono di
 - `games/piacere/public/js/people.js` disegna una persona intera in SVG da tratti e vestiti, nel riquadro 200×420 con i piedi su y=404; l'altezza accorcia o allunga la figura dai piedi. Pelle, capelli e vestiti hanno colori fissi, uguali in tutti gli stili; il contorno usa `--fig-line`.
 - Il server non manda mai ai telefoni chi è chi: nella seconda parte ogni telefono riceve solo l'aspetto della persona che ha davanti e l'elenco dei nomi. Il nome di uno sconosciuto arriva nella risposta all'azione, dopo che si è risposto.
 
+## La città di Esci dalla città
+
+- `games/esci-dalla-citta/public/js/city.js` costruisce la città dal seme, senza DOM: la usano il server, i test, la mappa e la guida. Ogni telefono riceve solo il seme e si rifà la stessa città.
+  - Gli incroci stanno su una griglia; le strade sono larghe 2 caselle e gli isolati 3. Un albero casuale collega tutti gli incroci, poi metà delle altre strade restano aperte: vicoli ciechi e giri lunghi. Non c'è una strada che gira attorno alla città.
+  - L'uscita è l'incrocio del bordo più lontano dalla partenza, contando gli incroci. Il primo posto di blocco chiude la strada più corta, gli altri strade a caso, sempre lasciando una strada libera.
+  - Le volanti seguono un giro casuale, avanti e indietro: la posizione dipende solo dai secondi passati (`policeAt(t)`), così è uguale su tutti i telefoni.
+- `drive.js` è un raycaster su canvas a 240 colonne: palazzi con finestre, insegne e neon sui tetti, asfalto disegnato pixel per pixel, palme, volanti e cartello dell'uscita come sagome. Il movimento, gli urti, le volanti e l'uscita si calcolano sul telefono. Il server si fida: registra le fermate (`caught`), l'uscita (`escape`) e la strada fatta (`trace`, un punto al secondo), che serve a rivederla a fine turno e a ripartire da lì dopo una riconnessione.
+
 ## Lavori in corso: i 30 moduli di Disinnesca la bomba
 
 Tutti i 30 moduli descritti nella [guida](Giochi-a-squadre.md#disinnesca-la-bomba) sono scritti: in `games/bomba/modules.js` c'è la logica del server, e ogni modulo ha il suo pannello sul telefono dell'artificiere e la sua pagina nel manuale. Per ognuno, quello che vede l'artificiere e quello che legge l'esperto sono in [questa pagina di revisione](https://claude.ai/artifact/St1Fp2vAgn5Vb6Lgef4YpQ).

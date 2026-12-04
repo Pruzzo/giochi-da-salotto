@@ -43,6 +43,7 @@ export default {
   tagline: 'Una salita vera di Genova. Vince il tempo.',
   description: 'Ognuno guida dal suo telefono su una strada che esiste davvero, curva per curva. Si fanno quanti giri si vuole: conta il tempo migliore.',
   meta: [`1–${MAX_PLAYERS} giocatori`, 'Individuale'],
+  alpha: true, // ancora da provare a fondo: la console lo dice
   page: join(here, 'public', 'index.html'),
   publicDir: join(here, 'public'),
   start,

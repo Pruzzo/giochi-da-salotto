@@ -211,6 +211,8 @@ Chi entra a turno iniziato aspetta il turno dopo. Chi perde la connessione duran
 
 ## Cronoscalata
 
+È in **versione alpha**: si gioca dall'inizio alla fine, ma va ancora provato a fondo sui telefoni veri.
+
 Ognuno per sé, su una strada che esiste davvero: una salita di Genova ricostruita in 3D, con le sue curve, i tornanti, i palazzi, le gallerie e i ponti. Si guida dal telefono. Conta solo il tempo.
 
 1. In sala d'attesa il master sceglie **la strada**:

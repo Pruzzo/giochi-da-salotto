@@ -25,6 +25,7 @@ function lobby(state, { act, leave }) {
     status, claim,
     h('section', { class: 'block' }, h('h2', { class: 'heading' }, 'Giocatori'), list),
     settings, ready,
+    h('p', { class: 'note' }, 'Gioco in versione alpha: dicci cosa non va.'),
     switchGame(state, act),
     state.you.isAdmin && h('div', { class: 'dock' },
       h('button', { class: 'btn btn--red btn--wide', onClick: () => act('startRound') }, 'Fai partire il giro')));

@@ -73,7 +73,7 @@ function card(game) {
       onClick: () => pick(game.id === picked ? null : game.id),
     },
     art(game.id, 'game__art'),
-    h('span', { class: 'game__title' }, game.title),
+    h('span', { class: 'game__title' }, game.title, game.alpha && h('span', { class: 'game__alpha' }, 'Alpha')),
     h('span', { class: 'game__tagline' }, game.tagline),
     h('span', { class: 'game__more' }, h('span', { class: 'game__desc' }, game.description)),
     h('span', { class: 'game__meta' }, game.meta.map((m) => h('span', {}, m))),

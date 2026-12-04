@@ -90,6 +90,8 @@ button { font: inherit; }
 .game:active { transform: translateY(1px); }
 .game__art { grid-row: 1 / span 4; width: 56px; height: 56px; }
 .game__title { font-size: var(--t-title); font-weight: 700; line-height: 1.25; padding-right: var(--s2); }
+/* un gioco ancora da provare a fondo */
+.game__alpha { display: inline-block; margin-left: var(--s2); padding: 0 .4em; border: 1.5px solid currentColor; border-radius: 3px; color: var(--red); font-size: var(--t-label); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; vertical-align: .2em; line-height: 1.5; }
 .game__tagline { margin-top: var(--s1); line-height: 1.35; color: var(--pencil); text-wrap: pretty; }
 .game__more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--out); }
 .game__desc { overflow: hidden; min-height: 0; font-size: var(--t-small); line-height: 1.5; }

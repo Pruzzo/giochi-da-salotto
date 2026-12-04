@@ -15,7 +15,7 @@ const colorOf = (s) => new Map(s.players.map((p, i) => [p.id, COLORS[i % COLORS.
 function lobby() {
   return coverTv({
     title: 'Cronoscalata',
-    subject: { label: 'La strada', text: (s) => about(s.track) },
+    subject: { label: 'La strada', text: (s) => `${about(s.track)} Gioco in versione alpha.` },
     cta: (admin) => `${admin} fa partire il primo giro quando ci siete tutti.`,
   });
 }

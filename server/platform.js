@@ -65,9 +65,10 @@ export class Platform {
       activeId: this.activeId,
       style: this.style,
       styles: STYLES,
-      games: [...this.games.values()].map(({ id, title, tagline = '', description, meta = [] }) => ({
+      games: [...this.games.values()].map(({ id, title, tagline = '', description, meta = [], alpha = false }) => ({
         id,
         title,
+        alpha,
         tagline,
         description,
         meta,

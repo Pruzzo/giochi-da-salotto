@@ -70,6 +70,15 @@ Le persone sono disegnate dal codice, non da immagini, e ogni turno ne escono di
   - Le volanti seguono un giro casuale, avanti e indietro: la posizione dipende solo dai secondi passati (`policeAt(t)`), così è uguale su tutti i telefoni.
 - `drive.js` è un raycaster su canvas a 240 colonne: palazzi con finestre, insegne e neon sui tetti, asfalto disegnato pixel per pixel, palme, volanti e cartello dell'uscita come sagome. Il movimento, gli urti, le volanti e l'uscita si calcolano sul telefono. Il server si fida: registra le fermate (`caught`), l'uscita (`escape`) e la strada fatta (`trace`, un punto al secondo), che serve a rivederla a fine turno e a ripartire da lì dopo una riconnessione.
 
+## Le strade di Cronoscalata
+
+- Le strade si costruiscono fuori dall'app, con gli script in `tools/tracciati/` (vedi il suo [README](https://github.com/Pruzzo/giochi-da-salotto/blob/main/tools/tracciati/README.md)): da pochi punti GPS a un file JSON con terreno, strade, ponti, gallerie, palazzi, alberi e percorso. I dati sono di OpenStreetMap, le quote di EU-DEM 25 m. Il percorso rispetta i sensi unici.
+- `genera.py` scrive il tracciato in `games/cronoscalata/public/tracciati/<id>.json` e aggiorna `indice.json`: nome, lunghezza, dislivello e una traccia semplificata per la mappa sulla TV. Il server legge solo l'indice; ogni telefono scarica il tracciato intero, circa 2 MB.
+- `scena.js` costruisce la scena con Three.js 0.160, che sta in `public/vendor/` perché l'app funziona senza internet. Le texture sono disegnate su canvas. Il telefono costruisce solo quello che sta a 220-280 metri dal percorso; oltre c'è la nebbia.
+- `guida.js` è la fisica: una sala giochi, non una simulazione. L'auto resta nella carreggiata del percorso, la pendenza toglie o dà velocità, il passo di calcolo è di 20 ms anche se i fotogrammi sono pochi, così un telefono lento non va più piano.
+- La scena si prepara in sala d'attesa (`stage.js`) e resta viva tra un giro e l'altro: lo stesso canvas passa dalla pagina del conto alla rovescia a quella della guida. Anche i comandi sono comuni alle due pagine.
+- Il server si fida del telefono, come in *Esci dalla città*: riceve dove sei arrivato (`progress`, al massimo una volta al secondo) e l'arrivo (`finish`). Il tempo lo misura lui. Un giro sotto i 20 secondi non vale.
+
 ## Lavori in corso: i 30 moduli di Disinnesca la bomba
 
 Tutti i 30 moduli descritti nella [guida](Giochi-a-squadre.md#disinnesca-la-bomba) sono scritti: in `games/bomba/modules.js` c'è la logica del server, e ogni modulo ha il suo pannello sul telefono dell'artificiere e la sua pagina nel manuale. Per ognuno, quello che vede l'artificiere e quello che legge l'esperto sono in [questa pagina di revisione](https://claude.ai/artifact/St1Fp2vAgn5Vb6Lgef4YpQ).

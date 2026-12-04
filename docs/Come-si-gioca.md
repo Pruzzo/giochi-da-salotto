@@ -208,3 +208,28 @@ Ognuno per sé: la TV mostra la mappa di una città per pochi secondi, poi ognun
 9. A fine turno la TV mostra la classifica e la città con i posti di blocco e la strada fatta da ognuno, ciascuno col suo colore. Sul telefono ognuno rivede la sua. Poi il master tocca **Un'altra città**, sempre nuova, oppure **Fine partita**.
 
 Chi entra a turno iniziato aspetta il turno dopo. Chi perde la connessione durante la fuga riparte dal punto in cui era, ma il tempo intanto non si è fermato. Se tutti gli altri sono usciti, il turno si chiude senza aspettarlo.
+
+## Cronoscalata
+
+Ognuno per sé, su una strada che esiste davvero: una salita di Genova ricostruita in 3D, con le sue curve, i tornanti, i palazzi, le gallerie e i ponti. Si guida dal telefono. Conta solo il tempo.
+
+1. In sala d'attesa il master sceglie **la strada**:
+
+   | Strada | Lunghezza | Salita |
+   | --- | --- | --- |
+   | *Via Gramsci – Castelletto*: da Via Gramsci, sotto la Sopraelevata, su per Corso Carbonara fino alla Spianata | 1,9 km | 62 m |
+   | *Salita a Begato*: da Via Rivarolo su per Via Tofane e Via Negrotto Cambiaso | 2,5 km | 137 m |
+   | *Via Carli*: da Pontedecimo, sotto la ferrovia e su per i tornanti di Via Val d'Astico e Via Carli | 2,8 km | 148 m |
+
+   La strada vale per tutta la partita: per cambiarla si fa una partita nuova. Mentre si aspetta, ogni telefono prepara la strada: quando c'è scritto *Strada pronta*, è pronto anche lui.
+2. Il master tocca **Fai partire il giro**. Sulla TV compare la mappa della strada, sul telefono l'auto alla partenza, sotto il portale a scacchi. Conto alla rovescia **3, 2, 1**, e si parte tutti insieme.
+3. Si tiene il telefono con due mani: a sinistra i tasti per **sterzare**, a destra **Gas** e **Freno**. Tenendo premuto Freno da fermi si va in retromarcia. Chi tiene il gas durante il conto alla rovescia parte al via.
+4. L'auto resta sulla strada del percorso. Chi tocca il bordo striscia e rallenta. In salita si perde velocità, in discesa se ne prende, e nei tornanti bisogna frenare prima.
+5. Sulla TV la mappa mostra dove è ognuno, con un pallino del suo colore, e accanto quanta strada ha fatto. Chi passa sotto il portale d'arrivo ha il suo tempo. Il tempo massimo è 8 minuti. Chi è arrivato, se è il master, può **fermare il tempo per tutti**.
+6. A fine giro la TV mostra il tempo di ognuno e la classifica dei **tempi migliori**. Poi il master tocca **Un altro giro**, sulla stessa strada, oppure **Fine partita**. Si fanno quanti giri si vuole: in classifica conta il giro migliore di ognuno.
+7. Vince chi ha il tempo migliore. Per le vittorie della serata i posti valgono come punti: 10, 8, 6, 5, 4, 3, 2, poi 1. Chi non è mai arrivato in cima prende 0.
+
+Chi entra a giro iniziato aspetta il giro dopo. Chi perde la connessione durante la salita riparte dal punto in cui era, ma il tempo intanto non si è fermato.
+
+Le strade vengono da OpenStreetMap: forma e posizione dei palazzi sono quelle vere, i colori delle facciate e il numero di piani sono ancora stimati.
+

@@ -1,8 +1,8 @@
 """Genera la scena 3D di un tracciato da OpenStreetMap e dalle quote del terreno.
 
 Uso: python3 genera.py <cartella-tracciato>
-Legge tracciato.json, osm.xml, dem.json. Scrive scena.js (letto da scena.html).
-Scrive anche mondo.js, la vecchia versione a blocchi da 1 m, scartata e non più usata.
+Legge tracciato.json, osm.xml, dem.json. Scrive il tracciato del gioco in
+games/cronoscalata/public/tracciati/<cartella>.json e aggiorna indice.json lì accanto.
 """
 import base64, gzip, hashlib, json, math, os, sys
 from collections import defaultdict
@@ -59,15 +59,9 @@ dem0 = ground.copy()
 def img(mode='L', v=0): return Image.new(mode, (W, H), v)
 def arr(im): return np.array(im)
 
-# corridoio
-im = img(); dr = ImageDraw.Draw(im)
-dr.line([px(p) for p in route], fill=1, width=2 * CORR, joint='curve')
-for p in (route[0], route[-1]):
-    c = px(p); dr.ellipse((c[0]-CORR, c[1]-CORR, c[0]+CORR, c[1]+CORR), fill=1)
-corr = arr(im) > 0
-
 # ---------- materiali ----------
-M_VOID, M_GRASS, M_ASPH, M_WALK, M_LINE, M_WATER, M_WOOD, M_PAVED, M_DIRT, M_STEPS = range(10)
+# 1 prato, 2 asfalto, 3 marciapiede, 5 acqua, 6 bosco, 7 selciato, 8 terra, 9 scale, 10 città
+M_GRASS, M_ASPH, M_WALK, M_WATER, M_WOOD, M_PAVED, M_DIRT, M_STEPS = 1, 2, 3, 5, 6, 7, 8, 9
 mat = np.full((H, W), M_GRASS, np.uint8)
 
 def poly(refs): return [px(nodes[r]) for r in refs]
@@ -185,10 +179,6 @@ for k in range(BLEND, -1, -1):
     dist[m] = k; rh[m] = arr(hi)[m]
     if k == 0: rkind[m] = arr(mk)[m]
 
-near = dist <= BLEND
-t = np.clip(dist.astype(np.float32) / (BLEND + 1), 0, 1)
-ground = np.where(near, rh * (1 - t) + ground * t, ground)
-
 # marciapiedi: fascia di 1.5 m oltre il bordo delle strade che li hanno (o del percorso in zona edificata)
 im = img(); dr = ImageDraw.Draw(im)
 for r in roads:
@@ -204,25 +194,6 @@ mat[road & (rkind == 3)] = M_STEPS
 mat[walk] = M_WALK
 mat[water & ~road] = M_WATER
 
-# mezzeria tratteggiata sul percorso dove la strada è larga almeno 6 m
-im = img(); dr = ImageDraw.Draw(im)
-edge_w = {}
-for wid, t, refs in ways:
-    if t.get('highway') in DRIVABLE:
-        for e in zip(refs, refs[1:]): edge_w[frozenset(e)] = width_of(t)
-s = 0.0
-for (na, nb), a, b in zip(zip(route_nodes, route_nodes[1:]), route, route[1:]):
-    if edge_w.get(frozenset((na, nb)), 0) < 6:
-        s += math.dist(a, b); continue
-    n = max(1, int(math.dist(a, b)))
-    for k in range(n):
-        q = (a[0] + (b[0]-a[0]) * k / n, a[1] + (b[1]-a[1]) * k / n)
-        if int(s + k * math.dist(a, b) / n) % 6 < 3:
-            c = px(q); dr.point(c, fill=1)
-    s += math.dist(a, b)
-line = (arr(im) > 0) & road & (rkind == 4)
-mat[line] = M_LINE
-
 # ---------- palazzi ----------
 PALETTE = ['#d9a441', '#d98c7a', '#e8cf8a', '#e0a383', '#efe3c8', '#c9b68f', '#b5543c', '#ece8e0', '#e6b98a', '#c97f5f']
 NAMED = {'white': '#ece8e0', 'yellow': '#e8cf8a', 'orange': '#e0a050', 'red': '#b5543c', 'pink': '#e0a0a0',
@@ -230,9 +201,7 @@ NAMED = {'white': '#ece8e0', 'yellow': '#e8cf8a', 'orange': '#e0a050', 'red': '#
 ROOFS = ['#5d6066', '#6b6e74', '#a4553a', '#5d6066']
 def hval(s, n): return int(hashlib.md5(s.encode()).hexdigest(), 16) % n
 
-bid = np.zeros((H, W), np.uint16)
 blds = []
-im = Image.new('I', (W, H), 0); dr = ImageDraw.Draw(im)
 for wid, t, refs in ways:
     if 'building' not in t or refs[0] != refs[-1] or len(refs) < 4: continue
     if t.get('building') in ('roof', 'carport') or t.get('layer', '0').startswith('-'): continue
@@ -262,48 +231,6 @@ for wid, t, refs in ways:
     blds.append({'id': wid, 'h': int(round(hgt)), 'c': col, 'r': roof, 'poly': pl,
                  'st': hval(wid + 's', 4),
                  'name': t.get('name') or ' '.join(filter(None, [t.get('addr:street'), t.get('addr:housenumber')]))})
-    dr.polygon(pl, fill=len(blds))
-bid = arr(im).astype(np.uint16)
-bid[road & np.isin(rkind, (1, 4))] = 0   # la strada vince sempre
-bid[~corr] = 0
-
-gi = np.round(ground).astype(np.int32)
-top = gi.copy()
-for k, b in enumerate(blds, start=1):
-    m = bid == k
-    if not m.any(): continue
-    base = int(gi[m].min())
-    gi[m] = base
-    top[m] = base + b['h']
-    b['base'] = base
-
-# ---------- alberi ----------
-trees = []
-rng = np.random.default_rng(7)
-for nid, t in ntags.items():
-    if t.get('natural') == 'tree':
-        c, r_ = px(nodes[nid]); c, r_ = int(c), int(r_)
-        if 0 <= c < W and 0 <= r_ < H and corr[r_, c] and bid[r_, c] == 0 and dist[r_, c] > 0:
-            trees.append((c, r_))
-wood = (mat == M_WOOD) & corr & (dist > 1) & (bid == 0)
-cand = np.argwhere(wood)
-if len(cand):
-    pick = cand[rng.random(len(cand)) < 1 / 22]
-    trees += [(int(c), int(r_)) for r_, c in pick]
-# un po' di verde sparso sul prato lontano dalla strada
-grass = (mat == M_GRASS) & corr & (dist > 3) & (bid == 0)
-cand = np.argwhere(grass)
-if len(cand):
-    pick = cand[rng.random(len(cand)) < 1 / 160]
-    trees += [(int(c), int(r_)) for r_, c in pick]
-# niente alberi troppo vicini
-seen = set(); tt = []
-for c, r_ in trees:
-    k = (c // 3, r_ // 3)
-    if k in seen: continue
-    seen.add(k); tt.append([c, r_, int(gi[r_, c]), 4 + int(rng.integers(0, 3))])
-trees = tt
-
 # ---------- scena "realistica": dati vettoriali ----------
 # terreno: la strada è una striscia a parte, quindi il terreno sta un filo sotto la strada
 # e resta in piano per 2 m oltre il bordo, poi si raccorda.
@@ -385,12 +312,14 @@ for m_, dens in (((mat == M_WOOD) & free, 1 / 28), ((mat == M_GRASS) & free & (d
     stree += [[int(c) + round(float(rng2.random()), 2), int(r_) + round(float(rng2.random()), 2)] for r_, c in pick]
 
 # quota del percorso: dalla strada (anche in galleria), non dal terreno
-RP = np.concatenate([r['P'] for r in roads + tunnels + bridges if r['route']]); RZ = np.concatenate([r['z'] for r in roads + tunnels + bridges if r['route']])
+RR = [r for r in roads + tunnels + bridges if r['route']]
+RP = np.concatenate([r['P'] for r in RR]); RZ = np.concatenate([r['z'] for r in RR])
+RW = np.concatenate([np.full(len(r['P']), r['w']) for r in RR])
 sroute = []
 for p in route:
     c, r_ = px(p)
     k = int(np.argmin((RP[:, 0] - c) ** 2 + (RP[:, 1] - r_) ** 2))
-    sroute.append([round(c, 2), round(r_, 2), round(float(RZ[k]) - SB, 2)])
+    sroute.append([round(c, 2), round(r_, 2), round(float(RZ[k]) - SB, 2), float(RW[k])])
 
 def pack16(a): return base64.b64encode(gzip.compress(a.tobytes(), 9)).decode()
 scena = {
@@ -403,35 +332,30 @@ scena = {
     'dislivello': round(sroute[-1][2] - sroute[0][2]),
     'crediti': '© contributori OpenStreetMap (ODbL) · quote EU-DEM 25 m Copernicus',
 }
-with open(os.path.join(D, 'scena.js'), 'w') as f:
-    f.write('window.SCENA = ' + json.dumps(scena, separators=(',', ':')) + ';\n')
-print(f"scena: strade {len(sroads)}, palazzi {len(blds)}, alberi {len(stree)}, "
-      f"file {os.path.getsize(os.path.join(D, 'scena.js')) // 1024} KB", file=sys.stderr)
+# ---------- uscita: il tracciato per il gioco e l'indice dei tracciati ----------
+TID = os.path.basename(os.path.normpath(D))
+GAME = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'games', 'cronoscalata', 'public', 'tracciati')
+os.makedirs(GAME, exist_ok=True)
+out = os.path.join(GAME, TID + '.json')
+with open(out, 'w') as f: json.dump(scena, f, separators=(',', ':'))
 
-# ---------- uscita ----------
-gi[~corr] = 0
-mat[~corr] = M_VOID
-base = int(gi[corr].min()) - 2
-g8 = np.where(corr, gi - base, 0); t8 = np.where(corr, top - base, 0)
-assert t8.max() < 256, t8.max()
-g8 = g8.astype(np.uint8); t8 = t8.astype(np.uint8)
+def simplify(pts, tol):
+    """Douglas-Peucker: la traccia per la mappa sulla TV"""
+    if len(pts) < 3: return pts
+    a, b = np.array(pts[0]), np.array(pts[-1]); ab = b - a; L = np.hypot(*ab) or 1
+    d = [abs(ab[0] * (p[1] - a[1]) - ab[1] * (p[0] - a[0])) / L for p in pts]
+    k = int(np.argmax(d))
+    if d[k] <= tol: return [pts[0], pts[-1]]
+    return simplify(pts[:k + 1], tol)[:-1] + simplify(pts[k:], tol)
 
-rp = []
-for p in route:
-    c, r_ = px(p)
-    rp.append([round(c, 2), round(r_, 2), round(float(ground[min(H-1, int(r_)), min(W-1, int(c))]) - base, 2)])
-length = sum(math.dist(a, b) for a, b in zip(route, route[1:]))
+idx_path = os.path.join(GAME, 'indice.json')
+idx = json.load(open(idx_path)) if os.path.exists(idx_path) else []
+idx = [t for t in idx if t['id'] != TID]
+idx.append({'id': TID, 'nome': cfg['nome'], 'citta': cfg.get('citta', ''), 'lunghezza': scena['lunghezza'],
+            'dislivello': scena['dislivello'],
+            'traccia': [[round(x, 1), round(y, 1)] for x, y in simplify([p[:2] for p in sroute], 2.0)]})
+idx.sort(key=lambda t: t['lunghezza'])
+with open(idx_path, 'w') as f: json.dump(idx, f, ensure_ascii=False, indent=1)
+print(f"{TID}: {scena['lunghezza']} m, {scena['dislivello']} m di dislivello, strade {len(sroads)}, palazzi {len(blds)}, "
+      f"alberi {len(stree)}, file {os.path.getsize(out) // 1024} KB", file=sys.stderr)
 
-def pack(a): return base64.b64encode(gzip.compress(a.tobytes(), 9)).decode()
-out = {
-    'nome': cfg['nome'], 'citta': cfg.get('citta', ''), 'W': W, 'H': H, 'base': base,
-    'lunghezza': round(length), 'dislivello': round(float(rp[-1][2] - rp[0][2])),
-    'ground': pack(g8), 'top': pack(t8), 'mat': pack(mat), 'bid': pack(bid),
-    'buildings': [[b['c'], b['r']] for b in blds],
-    'trees': trees, 'route': rp,
-    'crediti': '© contributori OpenStreetMap (ODbL) · quote EU-DEM 25 m Copernicus',
-}
-with open(os.path.join(D, 'mondo.js'), 'w') as f:
-    f.write('window.MONDO = ' + json.dumps(out, separators=(',', ':')) + ';\n')
-print(f"percorso {length:.0f} m, dislivello {out['dislivello']} m, palazzi {int((np.unique(bid) > 0).sum())}, alberi {len(trees)}, "
-      f"celle {int(corr.sum())}, file {os.path.getsize(os.path.join(D, 'mondo.js')) // 1024} KB", file=sys.stderr)

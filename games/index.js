@@ -10,5 +10,6 @@ import labirinto from './labirinto/index.js';
 import bomba from './bomba/index.js';
 import piacere from './piacere/index.js';
 import esciDallaCitta from './esci-dalla-citta/index.js';
+import cronoscalata from './cronoscalata/index.js';
 
-export default [nomiCoseCitta, codiceSegreto, impiccato, anagrammi, piacere, esciDallaCitta, labirinto, bomba];
+export default [nomiCoseCitta, codiceSegreto, impiccato, anagrammi, piacere, esciDallaCitta, cronoscalata, labirinto, bomba];

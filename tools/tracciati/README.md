@@ -1,6 +1,6 @@
 # Tracciati
 
-Strumenti per ricostruire in 3D tratti di strade vere, per il gioco di guida ancora in sviluppo.
+Strumenti per ricostruire in 3D tratti di strade vere, per il gioco *Cronoscalata*.
 I dati vengono da OpenStreetMap (strade, palazzi, verde) e dal modello del terreno EU-DEM 25 m.
 Servono Python 3 con `numpy` e `Pillow`.
 
@@ -13,10 +13,11 @@ Servono Python 3 con `numpy` e `Pillow`.
 4. `python3 mappa.py <cartella> mappa.png` disegna il percorso calcolato, con i sensi unici, per controllarlo.
 5. `python3 copertura.py <cartella>` dice quanto Mapillary copre la strada e le facciate.
    Vuole la chiave in `~/.config/mapillary/token`.
-6. `python3 genera.py <cartella>` crea `scena.js`.
-7. Apri `scena.html?t=<cartella>` nel browser: un'auto percorre il tracciato.
+6. `python3 genera.py <cartella>` scrive il tracciato del gioco in
+   `games/cronoscalata/public/tracciati/<cartella>.json` e lo aggiunge a `indice.json`: da lì compare
+   nella sala d'attesa di Cronoscalata.
+7. Per vederlo senza giocare: `python3 -m http.server` dalla radice del repository, poi
+   `http://localhost:8000/tools/tracciati/scena.html?t=<cartella>`. Un'auto percorre il tracciato.
 
 Il percorso rispetta i sensi unici e sceglie da solo la carreggiata giusta (`percorso.py`).
 `osm.xml` e `report.json` non sono nel repository: si rigenerano con i passi 2 e 5.
-
-L'anteprima carica Three.js da internet: nel gioco andrà incluso nell'app, che funziona offline.

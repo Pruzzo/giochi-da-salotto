@@ -37,6 +37,11 @@ const ART = {
     p('M5 44V16h12v28M31 44V16h12v28M24 44v-4M24 34v-4M24 24v-4'),
     p('M24 14V3M19 8l5-5 5 5', 'art__red'),
   ],
+  // la strada che sale a tornanti e la bandiera in cima
+  cronoscalata: () => [
+    p('M6 43h22q6 0 2-5l-8-8q-4-4 2-4h12q6 0 2-5l-6-6'),
+    p('M30 15V4l9 3.5-9 3.5', 'art__red'),
+  ],
   // i muri, l'ingresso e l'omino
   labirinto: () => [
     p('M14 6h28v36H6V6M14 14h20v20H14V22M22 22h4v4M34 24h8'),

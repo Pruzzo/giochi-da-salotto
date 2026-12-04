@@ -27,6 +27,7 @@ Si può usare in **due modi**: con l'**app Android** oppure con un **server su P
 - **Anagrammi**: 8 lettere estratte, più parole possibile; quella trovata solo da te vale doppio.
 - **Piacere!**: una fila di persone si presenta sulla TV, poi tornano sul telefono con altri vestiti: chi è?
 - **Esci dalla città**: la TV mostra la mappa per pochi secondi, poi si guida in prima persona sul telefono e l'uscita si trova a memoria, tra volanti e posti di blocco.
+- **Cronoscalata**: una salita vera di Genova, rifatta in 3D da OpenStreetMap. Ognuno guida dal suo telefono e vince il tempo migliore.
 - **Labirinto al buio** (a squadre di due): uno muove l'omino al buio con la torcia sul telefono, l'altro ha la mappa, che ogni tanto si capovolge.
 - **Disinnesca la bomba** (a squadre di due): uno ha la bomba sul telefono, l'altro il manuale per smontarla.
 

@@ -2,3 +2,7 @@ node_modules/
 .impeccable/review/
 .impeccable/build/
 .impeccable/questions/
+tools/tracciati/**/osm.xml
+tools/tracciati/**/report.json
+tools/tracciati/**/mondo.js
+__pycache__/

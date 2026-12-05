@@ -1,1 +1,67 @@
-export {};
+// Il client Babylon dentro il gioco vero: stessa interfaccia della guida Three.js (games/cronoscalata/public/js/guida.js),
+// così la pagina del telefono non cambia. La carica stage.js con import() quando il motore di prova è acceso.
+// Manda al server le stesse cose di prima (progress con s, finish); in più l'ultimo portale passato (cp).
+import { setup } from './setup';
+import { Drive } from './drive';
+import { GateView, gatesFor } from './checkpoints';
+
+interface Hooks { onFinish?(): void; onBump?(): void; onProgress?(s: number, extra?: { cp: number }): void }
+interface Holder { hooks: Hooks }
+
+export async function mountStage(holder: HTMLElement, trackId: string, st: Holder) {
+  const canvas = document.createElement('canvas');
+  canvas.style.cssText = 'display:block;width:100%;height:100%;touch-action:none;outline:none';
+  canvas.setAttribute('aria-label', 'La strada davanti a te');
+  holder.append(canvas);
+  const lite = (navigator.hardwareConcurrency || 4) <= 4 || Math.min(screen.width, screen.height) < 400;
+  const S = await setup(canvas, trackId, { scaling: 1 / Math.min(devicePixelRatio, lite ? 1.25 : 1.75), antialias: !lite, reach: lite ? 220 : 280, aniso: lite ? 2 : 4 });
+  const drive = new Drive(S);
+  const gates = gatesFor(drive.route);
+  const view = new GateView(S.scene, gates);
+  let next = 0; let finished = false; let lastProgress = -1;
+  const input = { left: false, right: false, gas: false, brake: false };
+
+  const reset = () => {
+    drive.placeAt(next > 0 ? gates[next - 1].s + 3 : Math.max(4, drive.s));
+  };
+  // un pulsante piccolo per rimettersi in strada: la pagina del telefono non ne ha uno suo
+  const again = document.createElement('button');
+  again.type = 'button'; again.textContent = '↺'; again.setAttribute('aria-label', 'Rimetti in strada');
+  again.style.cssText = 'position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:10px;border:2px solid rgb(255 255 255 / .6);background:rgb(20 21 23 / .45);color:#fff;font-size:1.3rem;z-index:2';
+  again.addEventListener('click', reset);
+  holder.append(again);
+
+  drive.hooks.onLost = reset;
+  drive.hooks.onBump = () => st.hooks.onBump?.();
+  drive.hooks.onFrame = () => {
+    const c = drive.car.controls;
+    c.steer = (input.left ? 1 : 0) - (input.right ? 1 : 0);
+    c.throttle = input.gas ? 1 : 0;
+    c.brake = input.brake ? 1 : 0;
+    if (!drive.running || finished) return;
+    const gt = gates[next];
+    if (gt && drive.s >= gt.s && Math.abs(drive.d) <= gt.half + 1.5) { next++; view.show(next); }
+    if (!gt && drive.s >= drive.route.total - 3) { finished = true; st.hooks.onFinish?.(); }
+    if (Math.abs(drive.s - lastProgress) > 10) { lastProgress = drive.s; st.hooks.onProgress?.(drive.s, { cp: next }); }
+  };
+
+  // si disegna solo quando la pagina della guida è sullo schermo
+  S.engine.runRenderLoop(() => { if (canvas.isConnected && !document.hidden) S.scene.render(); });
+  const ro = new ResizeObserver(() => S.engine.resize());
+  ro.observe(canvas);
+
+  return {
+    input,
+    place(s: number) {
+      finished = false;
+      next = gates.findIndex((g) => g.s > s); if (next < 0) next = gates.length;
+      view.show(next);
+      drive.placeAt(s);
+    },
+    start() { drive.start(); },
+    hold() { drive.hold(); },
+    speedKmh() { return drive.speedKmh; },
+    progress() { return drive.s; },
+    destroy() { ro.disconnect(); S.engine.dispose(); canvas.remove(); again.remove(); },
+  };
+}

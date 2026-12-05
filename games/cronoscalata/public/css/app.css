@@ -97,3 +97,8 @@
 @media (prefers-reduced-motion: reduce) {
   .route-map__dot { transition: none; }
 }
+
+/* sala d'attesa: il motore di prova */
+.engine-toggle { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.engine-toggle input { width: 22px; height: 22px; flex: none; }
+.engine-toggle[hidden] { display: none; }

@@ -3,15 +3,46 @@
 import { buildWorld, loadTrack } from './scena.js';
 import { createGuida, quality } from './guida.js';
 
-let current = null; // { id, ready: Promise, world, guida, canvas, error }
+let current = null; // { id, motore, ready: Promise, world, guida, canvas, error }
+
+// Motore di prova: Babylon.js con fisica Havok (client-babylon/), per ora solo su Via Carli.
+// Si accende per telefono dalla sala d'attesa (o con ?motore=babylon) e resta ricordato.
+const KEY = 'cronoscalata.motore';
+export const BABYLON_TRACKS = ['via-carli'];
+try {
+  const m = new URLSearchParams(location.search).get('motore');
+  if (m) localStorage.setItem(KEY, m === 'babylon' ? 'babylon' : 'three');
+} catch { /* niente memoria: si usa Three.js */ }
+export function engineChoice() {
+  try { return localStorage.getItem(KEY) === 'babylon' ? 'babylon' : 'three'; } catch { return 'three'; }
+}
+export function setEngineChoice(m) {
+  try { localStorage.setItem(KEY, m); } catch { /* pazienza */ }
+}
+const engineFor = (trackId) => (engineChoice() === 'babylon' && BABYLON_TRACKS.includes(trackId) ? 'babylon' : 'three');
+
+function babylonStage(trackId) {
+  const canvas = document.createElement('div'); // dentro: il canvas di Babylon e il pulsante per rimettersi in strada
+  canvas.className = 'drive__view';
+  canvas.style.position = 'relative';
+  const st = { id: trackId, motore: 'babylon', canvas, world: null, guida: null, error: null, hooks: {} };
+  st.ready = import('/games/cronoscalata/babylon/stage.js')
+    .then((m) => m.mountStage(canvas, trackId, st))
+    .then((g) => { st.guida = g; return st; })
+    .catch((e) => { st.error = e; throw e; });
+  st.ready.catch(() => {});
+  return st;
+}
 
 export function stageFor(trackId) {
-  if (current?.id === trackId) return current;
+  const motore = engineFor(trackId);
+  if (current?.id === trackId && current.motore === motore) return current;
   current?.guida?.destroy();
+  if (motore === 'babylon') { current = babylonStage(trackId); return current; }
   const canvas = document.createElement('canvas');
   canvas.className = 'drive__view';
   canvas.setAttribute('aria-label', 'La strada davanti a te');
-  const st = { id: trackId, canvas, world: null, guida: null, error: null, hooks: {} };
+  const st = { id: trackId, motore: 'three', canvas, world: null, guida: null, error: null, hooks: {} };
   st.ready = (async () => {
     const S = await loadTrack(`/games/cronoscalata/tracciati/${trackId}.json`);
     // lascia respirare la pagina prima del lavoro pesante

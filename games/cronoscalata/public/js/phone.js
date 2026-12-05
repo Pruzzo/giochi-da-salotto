@@ -1,7 +1,7 @@
 import { h, fill } from '/js/kit/dom.js';
 import { page, rosterItems, switchGame, waitingNote } from '/js/kit/ui.js';
 import { stars, tally } from '/js/kit/stars.js';
-import { currentStage, stageFor } from './stage.js';
+import { BABYLON_TRACKS, currentStage, engineChoice, setEngineChoice, stageFor } from './stage.js';
 import { sounds } from './audio.js';
 import { about, clock, km } from './testo.js';
 
@@ -18,6 +18,9 @@ function lobby(state, { act, leave }) {
   const ready = h('p', { class: 'note' });
   const claim = h('button', { class: 'btn btn--ghost btn--wide', onClick: () => act('claimAdmin') }, 'Diventa master');
   const settings = h('section', { class: 'block' });
+  // il motore di prova, per confrontare i due client sullo stesso telefono
+  const engineBox = h('input', { type: 'checkbox', checked: engineChoice() === 'babylon', onChange: (e) => { setEngineChoice(e.target.checked ? 'babylon' : 'three'); if (loading) prepare(loading); } });
+  const engineToggle = h('label', { class: 'note engine-toggle' }, engineBox, ' Motore di prova (Babylon con fisica vera, solo Via Carli)');
   const el = page('lobby',
     h('header', { class: 'phone-head' },
       h('h1', { class: 'hello' }, `Ciao ${state.you.name}!`),
@@ -26,11 +29,19 @@ function lobby(state, { act, leave }) {
     h('section', { class: 'block' }, h('h2', { class: 'heading' }, 'Giocatori'), list),
     settings, ready,
     h('p', { class: 'note' }, 'Gioco in versione alpha: dicci cosa non va.'),
+    engineToggle,
     switchGame(state, act),
     state.you.isAdmin && h('div', { class: 'dock' },
       h('button', { class: 'btn btn--red btn--wide', onClick: () => act('startRound') }, 'Fai partire il giro')));
 
   let loading = null;
+  function prepare(trackId) {
+    loading = trackId;
+    ready.textContent = 'Preparo la strada sul telefono…';
+    const st = stageFor(trackId);
+    st.ready.then(() => { if (loading === st.id && currentStage() === st) ready.textContent = st.motore === 'babylon' ? 'Strada pronta (motore di prova).' : 'Strada pronta.'; })
+      .catch(() => { if (loading === st.id && currentStage() === st) ready.textContent = 'Questo telefono non riesce a disegnare la strada in 3D.'; });
+  }
   return {
     el,
     update(s) {
@@ -45,14 +56,9 @@ function lobby(state, { act, leave }) {
             class: 'track', 'aria-pressed': String(t.id === s.track?.id), onClick: () => act('setTrack', { trackId: t.id }),
           }, h('span', { class: 'track__name' }, t.nome), h('span', { class: 'track__meta' }, `${t.citta} · ${km(t.lunghezza)} · ${t.dislivello} m di salita`))))
           : h('p', {}, about(s.track)));
+      engineToggle.hidden = !BABYLON_TRACKS.includes(s.track?.id);
       // la strada si prepara mentre si aspetta: al via è già pronta
-      if (s.track && loading !== s.track.id) {
-        loading = s.track.id;
-        ready.textContent = 'Preparo la strada sul telefono…';
-        const st = stageFor(s.track.id);
-        st.ready.then(() => { if (loading === st.id) ready.textContent = 'Strada pronta.'; })
-          .catch(() => { if (loading === st.id) ready.textContent = 'Questo telefono non riesce a disegnare la strada in 3D.'; });
-      }
+      if (s.track && loading !== s.track.id) prepare(s.track.id);
     },
   };
 }
@@ -122,11 +128,11 @@ function drive(state, { act }) {
       act('finish', {}, (res) => { if (!res?.ok) sentFinish = false; });
     },
     onBump() { sounds.bump(); navigator.vibrate?.(30); },
-    onProgress(s) {
+    onProgress(s, extra = {}) {
       const now = performance.now();
       if (latest.phase !== 'drive' || now - lastSent < 900) return;
       lastSent = now;
-      act('progress', { s });
+      act('progress', { s, ...extra }); // il motore di prova manda anche l'ultimo portale (cp): il server per ora lo ignora
     },
   };
   st.hooks = hooks;

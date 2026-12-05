@@ -1,0 +1,142 @@
+// Una sessione di guida: mondo, auto, telecamera e dove si è arrivati lungo il percorso.
+// La usano sia la pagina del prototipo sia il gioco vero (stage.ts). Non sa niente di modalità e server.
+import { Vector3 } from '@babylonjs/core/Maths/math.vector';
+import type { IBasePhysicsCollisionEvent } from '@babylonjs/core/Physics/v2/IPhysicsEnginePlugin';
+import { carConfig } from './carConfig';
+import { ChaseCamera } from './camera';
+import { Vehicle } from './vehicle';
+import type { Setup } from './setup';
+
+export interface DriveHooks {
+  onFrame?(dt: number): void;
+  onBump?(strength: number): void;
+  /** L'auto è finita fuori dal mondo (caduta, troppo lontana, ribaltata da un po'). */
+  onLost?(why: string): void;
+}
+
+export class Drive {
+  readonly car: Vehicle;
+  readonly chase: ChaseCamera;
+  /** Metri percorsi lungo il percorso e tratto del percorso più vicino. */
+  s = 0;
+  idx = 0;
+  /** Scostamento laterale dal centro del percorso, positivo a destra. */
+  d = 0;
+  running = false;
+  hooks: DriveHooks = {};
+  autopilot = false;
+  private last = 0;
+  private lastBump = 0;
+
+  constructor(readonly setup: Setup) {
+    const { scene, world } = setup;
+    this.car = new Vehicle(scene, carConfig);
+    this.chase = new ChaseCamera(scene, this.car, world);
+    scene.activeCamera = this.chase.camera;
+    this.car.body.setCollisionCallbackEnabled(true);
+    this.car.body.getCollisionObservable().add((ev: IBasePhysicsCollisionEvent & { impulse?: number }) => {
+      const now = performance.now();
+      const strength = Math.abs(ev.impulse ?? 0) / carConfig.mass; // variazione di velocità, m/s
+      if (strength > 1.2 && now - this.lastBump > 500) { this.lastBump = now; this.hooks.onBump?.(strength); }
+    });
+    scene.onBeforeRenderObservable.add(() => this.frame());
+  }
+
+  get route() { return this.setup.world.route; }
+
+  /** Ferma l'auto al metro s, sulla destra della carreggiata, rivolta verso dove va la strada. */
+  placeAt(s: number, lane = 1) {
+    const route = this.route;
+    s = Math.max(3, Math.min(route.total - 5, s));
+    const p = route.at(s);
+    const q = route.at(s + 8);
+    const L = Math.hypot(q.x - p.x, q.z - p.z) || 1;
+    const dx = (q.x - p.x) / L; const dz = (q.z - p.z) / L;
+    // destra rispetto alla marcia: (-dz, dx)
+    const side = lane * Math.max(0, Math.min(1.3, p.w / 2 - carConfig.width / 2 - 0.3));
+    // la pendenza lungo l'auto: in salita il muso sta più in alto
+    const a = route.at(s - 2); const b = route.at(s + 2);
+    this.car.place(p.x - dz * side, p.y, p.z + dx * side, new Vector3(dx, (b.y - a.y) / 4, dz));
+    this.s = s; this.idx = p.i; this.d = side;
+    this.chase.snap();
+  }
+
+  private frame() {
+    const now = performance.now();
+    const dt = this.last ? Math.min(0.1, (now - this.last) / 1000) : 1 / 60;
+    this.last = now;
+    this.logic();
+    this.car.updateVisuals();
+    this.chase.update(dt);
+    this.hooks.onFrame?.(dt);
+  }
+
+  /** Comandi, posizione lungo il percorso, auto persa. Senza disegnare: la usa anche il simulatore dei test. */
+  logic() {
+    if (this.autopilot) this.pilot();
+    const ctl = this.car.controls;
+    ctl.handbrake = !this.running;
+    if (!this.running) { ctl.throttle = 0; ctl.brake = 0; ctl.steer = 0; }
+    const p = this.car.position;
+    const loc = this.route.locate(p.x, p.z, this.idx, 40, this.s);
+    this.idx = loc.i; this.s = loc.s; this.d = loc.d;
+    const w = this.setup.world;
+    if (Math.abs(loc.d) > 45) this.hooks.onLost?.('lontano');
+    else if (p.y < Math.min(loc.y, w.terrain(p.x, p.z)) - 8) this.hooks.onLost?.('caduta');
+    else if (this.car.upsideDownFor > 1.8 && carConfig.autoRight) this.hooks.onLost?.('ribaltata');
+  }
+
+  /**
+   * Per i test: fa avanzare la fisica di `seconds` a passi fissi senza disegnare.
+   * `probe` viene chiamata ogni `every` secondi simulati; se restituisce true ci si ferma.
+   */
+  simulate(seconds: number, every: number, probe: (t: number) => boolean | void) {
+    const scene = this.setup.scene; const pe = scene.getPhysicsEngine()!;
+    const h = 1 / 60; const n = Math.round(seconds / h); const k = Math.max(1, Math.round(every / h));
+    for (let i = 1; i <= n; i++) {
+      this.logic();
+      scene.onBeforePhysicsObservable.notifyObservers(scene);
+      (pe as any)._step(h);
+      scene.onAfterPhysicsObservable.notifyObservers(scene);
+      if (i % k === 0 && probe(i * h)) return i * h;
+    }
+    return seconds;
+  }
+
+  /** Pilota automatico per i test: insegue un punto sulla corsia destra (pure pursuit), rallenta prima delle curve. */
+  private pilot() {
+    const r = this.route; const car = this.car; const c = carConfig;
+    const v = Math.max(2, car.speed);
+    const look = Math.max(5, Math.min(16, 3 + v * 0.55));
+    const ahead = r.at(this.s + look);
+    const dir = r.dir(this.s + look, 2);
+    const lane = Math.max(0, Math.min(1.0, ahead.w / 2 - c.width / 2 - 0.5));
+    const tx = ahead.x - dir.z * lane; const tz = ahead.z + dir.x * lane;
+    const p = car.position; const f = car.forward();
+    const want = Math.atan2(tx - p.x, tz - p.z); const have = Math.atan2(f.x, f.z);
+    const alpha = Math.atan2(Math.sin(want - have), Math.cos(want - have));
+    const Ld = Math.hypot(tx - p.x, tz - p.z) || 1;
+    const angle = Math.atan(2 * c.wheelbase * Math.sin(alpha) / Ld);
+    const maxNow = c.maxSteer / (1 + Math.abs(car.speed) / c.steerFade);
+    car.controls.steer = Math.max(-1, Math.min(1, angle / maxNow));
+    // velocità: la più bassa richiesta dalle curve dei prossimi metri (a_lat ~ 5,5 m/s²), e lo spazio per frenare
+    let target = c.topSpeed;
+    for (let k = 4; k <= 70; k += 4) {
+      const a = r.dir(this.s + k - 3, 3); const b = r.dir(this.s + k + 3, 3);
+      const turn = Math.abs(Math.atan2(a.x * b.z - a.z * b.x, a.x * b.x + a.z * b.z)) / 6; // rad/m
+      const vCurve = Math.sqrt(5.5 / Math.max(1e-4, turn));
+      const vHere = Math.sqrt(vCurve * vCurve + 2 * 5 * Math.max(0, k - 6));
+      target = Math.min(target, vHere);
+    }
+    target = Math.max(4, target);
+    car.controls.throttle = car.speed < target - 0.5 ? 1 : 0;
+    car.controls.brake = car.speed > target + 1.5 ? 1 : 0;
+  }
+
+  /** Metri da percorrere per arrivare, utile ai test. */
+  get left() { return this.route.total - this.s; }
+  get speedKmh() { return Math.round(Math.abs(this.car.speed) * 3.6); }
+  start() { this.running = true; }
+  hold() { this.running = false; }
+  worldPos() { return new Vector3(this.car.position.x, this.car.position.y, this.car.position.z); }
+}

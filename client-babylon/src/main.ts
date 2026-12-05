@@ -1,29 +1,44 @@
-// Vista provvisoria per M1: la telecamera percorre la strada. ?s=metri, ?alto=1 vista dall'alto.
-import { FreeCamera } from '@babylonjs/core/Cameras/freeCamera';
-import { Vector3 } from '@babylonjs/core/Maths/math.vector';
+// Pagina del prototipo (provvisoria per M2): guida con la tastiera, ?autopilota=1 per i test.
 import { SceneInstrumentation } from '@babylonjs/core/Instrumentation/sceneInstrumentation';
 import { setup } from './setup';
+import { Drive } from './drive';
 
 const q = new URLSearchParams(location.search);
 const canvas = document.createElement('canvas');
-canvas.style.cssText = 'width:100%;height:100%;display:block';
-document.body.style.cssText = 'margin:0;height:100vh';
+canvas.style.cssText = 'width:100%;height:100%;display:block;touch-action:none';
+document.body.style.cssText = 'margin:0;height:100vh;overflow:hidden';
 document.body.append(canvas);
 
-const { engine, scene, world, times } = await setup(canvas, q.get('strada') ?? 'via-carli');
-const cam = new FreeCamera('cam', new Vector3(0, 0, 0), scene);
-cam.minZ = 0.3; cam.maxZ = 1500; cam.fov = 1.08;
-const place = (s: number) => {
-  const p = world.route.at(s); const d = world.route.dir(s + 8, 6);
-  if (q.get('alto')) { cam.position.set(p.x - d.x * 60, p.y + 70, p.z - d.z * 60); }
-  else cam.position.set(p.x - d.x * 9, p.y + 3.4, p.z - d.z * 9);
-  const t = world.route.at(s + 12);
-  cam.setTarget(new Vector3(t.x, t.y + 1.2, t.z));
+const st = await setup(canvas, q.get('strada') ?? 'via-carli', { scaling: q.get('scala') ? Number(q.get('scala')) : undefined });
+const drive = new Drive(st);
+drive.placeAt(Number(q.get('s') ?? 4));
+drive.autopilot = !!q.get('autopilota');
+drive.hooks.onLost = (why) => { console.log('persa', why, Math.round(drive.s)); drive.placeAt(drive.s); };
+const keys = new Set<string>();
+addEventListener('keydown', (e) => keys.add(e.key));
+addEventListener('keyup', (e) => keys.delete(e.key));
+st.scene.onBeforeRenderObservable.add(() => {
+  if (drive.autopilot) return;
+  const c = drive.car.controls;
+  c.steer = (keys.has('ArrowLeft') || keys.has('a') ? 1 : 0) - (keys.has('ArrowRight') || keys.has('d') ? 1 : 0);
+  c.throttle = keys.has('ArrowUp') || keys.has('w') ? 1 : 0;
+  c.brake = keys.has('ArrowDown') || keys.has('s') ? 1 : 0;
+});
+drive.start();
+const inst = new SceneInstrumentation(st.scene);
+st.engine.runRenderLoop(() => st.scene.render());
+addEventListener('resize', () => st.engine.resize());
+(window as any).__drive = {
+  drive, st, draws: () => inst.drawCallsCounter.current,
+  /** Un tratto simulato: restituisce lo stato ogni `every` secondi. */
+  sim(seconds: number, every = 1) {
+    const out: any[] = [];
+    drive.simulate(seconds, every, (t) => {
+      const c = drive.car; const u = c.up(); const p = c.position;
+      out.push({ t: +t.toFixed(1), s: Math.round(drive.s), kmh: drive.speedKmh, d: +drive.d.toFixed(1), up: +u.y.toFixed(2), gr: c.grounded, slip: +c.slip().toFixed(2), x: +p.x.toFixed(1), y: +p.y.toFixed(1), z: +p.z.toFixed(1), thr: c.controls.throttle, br: c.controls.brake, st: +c.controls.steer.toFixed(2) });
+      return drive.left < 4;
+    });
+    return out;
+  },
 };
-place(Number(q.get('s') ?? 20));
-const inst = new SceneInstrumentation(scene);
-inst.captureFrameTime = true;
-engine.runRenderLoop(() => scene.render());
-addEventListener('resize', () => engine.resize());
-(window as any).__vista = { scene, place, times, stats: world.stats, draws: () => inst.drawCallsCounter.current, tris: () => scene.getActiveIndices() / 3, meshes: () => scene.getActiveMeshes().length };
 document.body.dataset.pronto = '1';

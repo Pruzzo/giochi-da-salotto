@@ -153,3 +153,83 @@ export function nearOf(S: TrackData, route: Route, reach: number, cell = 10) {
     return i >= 0 && j >= 0 && i < CW && j < CH && grid[j * CW + i] === 1;
   };
 }
+
+/**
+ * Le quote del file strada vengono da un modello del terreno a 25 m: lungo il percorso salgono e
+ * scendono del 20–30 % ogni poche decine di metri, cosa che una strada vera non fa. Con una fisica vera
+ * diventano trampolini. Qui il profilo del percorso si leviga (gaussiana lungo la strada) e la differenza
+ * si porta al terreno, alle altre strade e quindi alle basi dei palazzi nei dintorni, sfumando a zero
+ * entro `reach` metri: tutto resta raccordato. Il file sul disco non cambia.
+ */
+export function smoothTrack(S: TrackData, sigma = 25, reach = 28) {
+  const route = new Route(S.route);
+  const n = S.route.length;
+  // profilo levigato, ricampionato ogni 2 m
+  const STEP = 2; const m = Math.ceil(route.total / STEP) + 1;
+  const ys = Array.from({ length: m }, (_, k) => route.at(k * STEP).y);
+  const half = Math.ceil(3 * sigma / STEP);
+  const wts = Array.from({ length: 2 * half + 1 }, (_, k) => Math.exp(-(((k - half) * STEP) ** 2) / (2 * sigma * sigma)));
+  const smooth = ys.map((_, k) => {
+    let a = 0; let w = 0;
+    for (let j = -half; j <= half; j++) {
+      // agli estremi il profilo si prolunga con la sua pendenza media, così partenza e arrivo non si abbassano
+      const kk = k + j;
+      const y = kk < 0 ? ys[0] - (ys[Math.min(m - 1, -kk)] - ys[0]) : kk >= m ? ys[m - 1] + (ys[m - 1] - ys[Math.max(0, 2 * (m - 1) - kk)]) : ys[kk];
+      a += y * wts[j + half]; w += wts[j + half];
+    }
+    return a / w;
+  });
+  const smoothAt = (s: number) => {
+    const f = Math.max(0, Math.min(m - 1.001, s / STEP)); const k = Math.floor(f); const t = f - k;
+    return smooth[k] * (1 - t) + smooth[k + 1] * t;
+  };
+  const deltaAt = (s: number) => smoothAt(s) - route.at(s).y;
+
+  // il punto del percorso più vicino, con una griglia di tratti da 20 m
+  const C = 20; const GW = Math.ceil(S.W / C) + 2; const GH = Math.ceil(S.H / C) + 2;
+  const cells: number[][] = Array.from({ length: GW * GH }, () => []);
+  const R = Math.ceil(reach / C) + 1;
+  for (let i = 0; i < n - 1; i++) {
+    const a = route.p[i]; const b = route.p[i + 1];
+    const x0 = Math.min(a.x, b.x); const x1 = Math.max(a.x, b.x); const z0 = Math.min(a.z, b.z); const z1 = Math.max(a.z, b.z);
+    for (let cj = Math.floor(z0 / C) - R; cj <= Math.floor(z1 / C) + R; cj++) for (let ci = Math.floor(x0 / C) - R; ci <= Math.floor(x1 / C) + R; ci++) {
+      if (ci >= 0 && cj >= 0 && ci < GW && cj < GH) cells[cj * GW + ci].push(i);
+    }
+  }
+  /** Quanto alzare (o abbassare) il punto: tutto vicino al percorso, niente oltre `reach`. */
+  const lift = (x: number, z: number): number => {
+    const ci = Math.floor(x / C); const cj = Math.floor(z / C);
+    if (ci < 0 || cj < 0 || ci >= GW || cj >= GH) return 0;
+    let best = Infinity; let bs = 0; let bw = 6;
+    for (const i of cells[cj * GW + ci]) {
+      const a = route.p[i]; const b = route.p[i + 1];
+      const dx = b.x - a.x; const dz = b.z - a.z; const L2 = dx * dx + dz * dz || 1;
+      const t = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / L2));
+      const d2 = (x - a.x - dx * t) ** 2 + (z - a.z - dz * t) ** 2;
+      if (d2 < best) { best = d2; bs = route.cum[i] + t * Math.sqrt(L2); bw = Math.min(a.w, b.w); }
+    }
+    if (best === Infinity) return 0;
+    const d = Math.sqrt(best); const inner = bw / 2 + 4;
+    const f = d <= inner ? 1 : Math.max(0, 1 - (d - inner) / (reach - inner));
+    const k = f * f * (3 - 2 * f); // raccordo morbido
+    return k ? deltaAt(bs) * k : 0;
+  };
+
+  // terreno
+  for (let j = 0; j < S.ny; j++) for (let i = 0; i < S.nx; i++) {
+    const dy = lift(i * S.step + 0.5, j * S.step + 0.5);
+    if (dy) S.HG[j * S.nx + i] = Math.round(S.HG[j * S.nx + i] + dy * 10);
+  }
+  // strade
+  for (const r of S.roads) {
+    const onRoute = r.k === 'route';
+    for (const p of r.p) {
+      if (onRoute) { const loc = route.locate(p[0], p[1], 0, n); p[2] += deltaAt(loc.s); } else p[2] += lift(p[0], p[1]);
+    }
+  }
+  // percorso
+  for (let i = 0; i < n; i++) S.route[i][2] = smoothAt(route.cum[i]);
+  let maxSlope = 0;
+  for (let k = 5; k < m - 5; k += 5) maxSlope = Math.max(maxSlope, Math.abs(smooth[k + 5] - smooth[k - 5]) / (10 * STEP));
+  return { maxSlope, maxRaw: Math.max(...ys.slice(10).map((y, k) => Math.abs(y - ys[k + 5]) / (5 * STEP))) };
+}

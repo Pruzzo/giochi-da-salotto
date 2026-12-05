@@ -107,7 +107,12 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
 
   // ---------- collisori ----------
   const col = { pos: [] as number[] }; // triangoli del suolo per Havok
-  const tri = (a: V3, b: V3, c: V3) => col.pos.push(...a, ...b, ...c);
+  // tutti i triangoli del suolo con la faccia verso l'alto: Havok li tratta da un lato solo
+  const tri = (a: V3, b: V3, c: V3) => {
+    const ux = b[0] - a[0]; const uz = b[2] - a[2]; const vx = c[0] - a[0]; const vz = c[2] - a[2];
+    const ny = uz * vx - ux * vz; // componente verticale di (b - a) × (c - a)
+    if (ny < 0) col.pos.push(...a, ...c, ...b); else col.pos.push(...a, ...b, ...c);
+  };
   const cquad = (a: V3, b: V3, c: V3, d: V3) => { tri(a, b, c); tri(a, c, d); };
   const boxes: { c: Vector3; q: Quaternion; e: Vector3 }[] = [];
   /** Un muro tra due punti a terra, spesso `thick`, da y0 a y1; `side` sposta lo spessore da una parte. */
@@ -120,26 +125,66 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
     boxes.push({ c: new Vector3(cx, (y0 + y1) / 2, cz), q: Quaternion.RotationAxis(Vector3.Up(), yaw), e: new Vector3(thick, y1 - y0, L + thick * 0.5) });
   };
 
+  // ---------- incroci: il percorso ha la precedenza ----------
+  // Dove una strada laterale si sovrappone alla carreggiata del percorso, resta un filo sotto:
+  // con le quote del modello del terreno sarebbe un gradino (anche di un metro) in mezzo alla strada.
+  // Vicino al percorso la laterale si infittisce ogni 2 m, così il raccordo segue la carreggiata.
+  const nRoute = route.p.length;
+  for (const r of S.roads) {
+    if (r.k === 'route') continue;
+    const reachSide = r.w / 2;
+    const dense: [number, number, number][] = []; const denseSw: [number, number][] = [];
+    for (let i = 0; i < r.p.length; i++) {
+      const a = r.p[i];
+      dense.push([a[0], a[1], a[2]]); if (r.sw) denseSw.push(r.sw[i]);
+      if (i === r.p.length - 1) break;
+      const b = r.p[i + 1]; const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const nearRoute = route.locate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0, nRoute).dd < (L / 2 + 12) ** 2;
+      const n = nearRoute ? Math.floor(L / 2) : 0;
+      for (let k = 1; k <= n; k++) {
+        const t = k / (n + 1);
+        dense.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]);
+        if (r.sw) denseSw.push([r.sw[i][0] && r.sw[i + 1][0] ? 1 : 0, r.sw[i][1] && r.sw[i + 1][1] ? 1 : 0]);
+      }
+    }
+    for (let i = 0; i < dense.length; i++) {
+      const p = dense[i];
+      const loc = route.locate(p[0], p[1], 0, nRoute);
+      const overlap = loc.w / 2 + reachSide + 0.3;
+      if (loc.dd < overlap * overlap && !r.tn && !r.br) {
+        p[2] = Math.min(p[2], loc.y - 0.03);
+        if (r.sw) denseSw[i] = [0, 0]; // niente marciapiedi della laterale in mezzo al percorso
+      }
+    }
+    r.p = dense; if (r.sw) r.sw = denseSw;
+  }
+
   // ---------- terreno ----------
   let minH = Infinity;
   for (let k = 0; k < S.HG.length; k++) minH = Math.min(minH, S.HG[k] / 10);
-  // celle sotto le strade carrabili: per la fisica il suolo lì è la strada, non il terreno
+  // celle sotto le strade: per la fisica il suolo lì è la strada, non il terreno.
+  // `roadTop` è la quota più bassa delle carreggiate entro 1 m dal bordo: il terreno lì deve stare sotto.
   const underRoad = new Uint8Array(NX * NY);
+  const roadTop = new Float32Array(NX * NY).fill(Infinity);
   for (const r of S.roads) {
+    const carRoad = r.k === 'route' || r.k === 'car';
     const half = r.w / 2 - 0.2;
     if (half <= 0.3) continue;
-    const mark = r.k === 'route' || r.k === 'car' ? 2 : 1; // 2: sopra c'è un collisore della strada
+    const mark = carRoad ? 2 : 1; // 2: sopra c'è un collisore della strada
+    const edge = carRoad ? r.w / 2 + 1.0 : half;
     for (let i = 0; i < r.p.length - 1; i++) {
-      const [x0, z0] = r.p[i]; const [x1, z1] = r.p[i + 1];
+      const [x0, z0, y0] = r.p[i]; const [x1, z1, y1] = r.p[i + 1];
       const L = Math.hypot(x1 - x0, z1 - z0); const n = Math.ceil(L / 1);
       for (let k = 0; k <= n; k++) {
-        const x = x0 + (x1 - x0) * k / n; const z = z0 + (z1 - z0) * k / n;
-        const R = Math.ceil(half / ST);
+        const x = x0 + (x1 - x0) * k / n; const z = z0 + (z1 - z0) * k / n; const y = y0 + (y1 - y0) * k / n;
+        const R = Math.ceil(edge / ST);
         const ci = Math.round((x - 0.5) / ST); const cj = Math.round((z - 0.5) / ST);
         for (let dj = -R; dj <= R; dj++) for (let di = -R; di <= R; di++) {
           const i2 = ci + di; const j2 = cj + dj;
           if (i2 < 0 || j2 < 0 || i2 >= NX || j2 >= NY) continue;
-          if ((i2 * ST + 0.5 - x) ** 2 + (j2 * ST + 0.5 - z) ** 2 <= half * half) underRoad[j2 * NX + i2] = Math.max(underRoad[j2 * NX + i2], mark);
+          const d2 = (i2 * ST + 0.5 - x) ** 2 + (j2 * ST + 0.5 - z) ** 2; const kk = j2 * NX + i2;
+          if (d2 <= half * half) underRoad[kk] = Math.max(underRoad[kk], mark);
+          if (carRoad && !r.tn && !r.br && d2 <= edge * edge) roadTop[kk] = Math.min(roadTop[kk], y);
         }
       }
     }
@@ -160,8 +205,12 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
         colr[k * 4] = c[0] * n; colr[k * 4 + 1] = c[1] * n; colr[k * 4 + 2] = c[2] * n; colr[k * 4 + 3] = 1;
       }
     }
-    // sotto le carreggiate il terreno disegnato scende un poco: non buca l'asfalto nei tratti in pendenza
-    for (let k = 0; k < NX * NY; k++) if (underRoad[k]) pos[k * 3 + 1] -= 0.3;
+    // sotto le carreggiate il terreno scende un poco: non buca l'asfalto nei tratti in pendenza,
+    // e fino a 1 m oltre il bordo resta sotto la strada (niente gradini nascosti per la fisica)
+    for (let k = 0; k < NX * NY; k++) {
+      if (underRoad[k]) pos[k * 3 + 1] -= 0.3;
+      if (roadTop[k] !== Infinity) pos[k * 3 + 1] = Math.min(pos[k * 3 + 1], roadTop[k] - 0.15);
+    }
     // dettaglio pieno (2 m) vicino alla strada, una maglia da 6 m più in là
     const fine = nearOf(S, route, 60, 5);
     const idx: number[] = [];
@@ -174,15 +223,20 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
         idx.push(a, b, c, b, d, c); // con gli assi destrorsi la faccia davanti guarda in su così
       }
     }
-    // per la fisica: una maglia da 4 m entro physicsReach, dove non c'è asfalto sopra
+    // per la fisica: maglia da 2 m entro 20 m dal percorso, da 4 m fino a physicsReach; niente sotto l'asfalto
+    const physFine = nearOf(S, route, 20, 5);
+    const physCell = (i: number, j: number, K: number) => {
+      const a = j * NX + i; const b = a + K; const c = a + K * NX; const d = c + K;
+      let holed = false; let road = 0;
+      for (let dj = 0; dj <= K; dj++) for (let di = 0; di <= K; di++) { const k = a + dj * NX + di; if (S.HOLE[k]) holed = true; road += underRoad[k] === 2 ? 1 : 0; }
+      if (holed || road === (K + 1) * (K + 1)) return;
+      tri(P(a), P(c), P(b)); tri(P(b), P(c), P(d)); groundTris += 2;
+    };
     for (let j = 0; j < NY - 2; j += 2) {
       for (let i = 0; i < NX - 2; i += 2) {
         if (!nearPhys(i * ST, j * ST)) continue;
-        const a = j * NX + i; const b = a + 2; const c = a + 2 * NX; const d = c + 2;
-        let holed = false; let road = 0;
-        for (let dj = 0; dj <= 2; dj++) for (let di = 0; di <= 2; di++) { const k = a + dj * NX + di; if (S.HOLE[k]) holed = true; road += underRoad[k] === 2 ? 1 : 0; }
-        if (holed || road === 9) continue;
-        tri(P(a), P(c), P(b)); tri(P(b), P(c), P(d)); groundTris += 2;
+        if (physFine(i * ST, j * ST) || physFine((i + 2) * ST, (j + 2) * ST)) { physCell(i, j, 1); physCell(i + 1, j, 1); physCell(i, j + 1, 1); physCell(i + 1, j + 1, 1); }
+        else physCell(i, j, 2);
       }
     }
     const normals: number[] = [];
@@ -602,19 +656,35 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
   }
 
   // ---------- fisica: suolo e muri fermi ----------
+  // Il suolo è diviso in riquadri da 50 m, ognuno con i vertici relativi al suo centro:
+  // una mesh unica da centinaia di metri, in Havok, perde precisione (il suolo "sale" di decine di cm).
   {
-    const groundMesh = new Mesh('suolo-fisica', scene);
-    const vd = new VertexData();
-    vd.positions = col.pos;
-    vd.indices = Array.from({ length: col.pos.length / 3 }, (_, i) => i);
-    vd.applyToMesh(groundMesh);
-    groundMesh.isVisible = false; groundMesh.isPickable = false; groundMesh.freezeWorldMatrix();
-    const body = new PhysicsBody(groundMesh, PhysicsMotionType.STATIC, false, scene);
-    const shape = new PhysicsShapeMesh(groundMesh, scene);
-    shape.material = { friction: 0.9, restitution: 0 };
-    shape.filterMembershipMask = MASK.static;
-    body.shape = shape;
-
+    const TILE = 50;
+    const tiles = new Map<string, number[]>();
+    for (let k = 0; k < col.pos.length; k += 9) {
+      const cx = (col.pos[k] + col.pos[k + 3] + col.pos[k + 6]) / 3; const cz = (col.pos[k + 2] + col.pos[k + 5] + col.pos[k + 8]) / 3;
+      const key = `${Math.floor(cx / TILE)},${Math.floor(cz / TILE)}`;
+      let t = tiles.get(key); if (!t) tiles.set(key, (t = []));
+      for (let q = 0; q < 9; q++) t.push(col.pos[k + q]);
+    }
+    for (const [key, pos] of tiles) {
+      const [ti, tj] = key.split(',').map(Number);
+      const ox = (ti + 0.5) * TILE; const oz = (tj + 0.5) * TILE;
+      let oy = 0; for (let k = 1; k < pos.length; k += 3) oy += pos[k]; oy /= pos.length / 3;
+      for (let k = 0; k < pos.length; k += 3) { pos[k] -= ox; pos[k + 1] -= oy; pos[k + 2] -= oz; }
+      const m = new Mesh(`suolo-fisica`, scene);
+      const vd = new VertexData();
+      vd.positions = pos;
+      vd.indices = Array.from({ length: pos.length / 3 }, (_, i) => i);
+      vd.applyToMesh(m);
+      m.position.set(ox, oy, oz);
+      m.isVisible = false; m.isPickable = false; m.freezeWorldMatrix();
+      const body = new PhysicsBody(m, PhysicsMotionType.STATIC, false, scene);
+      const shape = new PhysicsShapeMesh(m, scene);
+      shape.material = { friction: 0.9, restitution: 0 };
+      shape.filterMembershipMask = MASK.static;
+      body.shape = shape;
+    }
     const node = new TransformNode('muri-fisica', scene);
     const wbody = new PhysicsBody(node, PhysicsMotionType.STATIC, false, scene);
     const container = new PhysicsShapeContainer(scene);

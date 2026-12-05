@@ -6,7 +6,7 @@ import { HavokPlugin } from '@babylonjs/core/Physics/v2/Plugins/havokPlugin';
 import '@babylonjs/core/Physics/joinedPhysicsEngineComponent';
 import '@babylonjs/core/Physics/v2/physicsEngineComponent';
 import { loadHavok } from './havok';
-import { loadTrack } from './track';
+import { loadTrack, smoothTrack } from './track';
 import { buildWorld, type World, type WorldOptions } from './world';
 
 export const TRACKS = '/games/cronoscalata/tracciati/';
@@ -32,6 +32,7 @@ export async function setup(canvas: HTMLCanvasElement, trackId: string, opt: Wor
   scene.getPhysicsEngine()!.setSubTimeStep(1000 / PHYSICS_HZ);
   Scene.MaxDeltaTime = 100;
   const t1 = performance.now();
+  times.pendenze = smoothTrack(S) as any;
   const world = buildWorld(scene, S, opt);
   times.mondo = performance.now() - t1;
   await scene.whenReadyAsync();

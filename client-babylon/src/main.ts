@@ -17,11 +17,11 @@ canvas.setAttribute('aria-label', 'La strada davanti a te');
 app.append(canvas);
 const loading = document.getElementById('carico')!;
 
-const lite = (navigator.hardwareConcurrency || 4) <= 4 || Math.min(screen.width, screen.height) < 400;
-const baseScaling = 1 / Math.min(devicePixelRatio, lite ? 1.25 : 1.75);
+// qualità piena su ogni telefono; se gli fps crollano, la qualità automatica scende da sola
+const baseScaling = 1 / Math.min(devicePixelRatio, 1.75);
 
 try {
-  const st = await setup(canvas, trackId, { scaling: q.get('scala') ? Number(q.get('scala')) : baseScaling, antialias: !lite, reach: lite ? 220 : 280, aniso: lite ? 2 : 4 });
+  const st = await setup(canvas, trackId, { scaling: q.get('scala') ? Number(q.get('scala')) : baseScaling, antialias: true, reach: 280, aniso: 4, carShadow: 2048 });
   const drive = new Drive(st);
   drive.placeAt(4);
   drive.autopilot = !!q.get('autopilota');
@@ -30,7 +30,7 @@ try {
   const dbg = new Debug(st.engine, st.scene, st.times, !!(q.get('debug') || q.get('info')));
   app.append(dbg.el);
   if (q.get('debug')) app.append(tuningPanel(drive.car));
-  const quality = new AutoQuality(st.engine, st.scene, st.world, drive.chase, q.get('scala') ? Number(q.get('scala')) : baseScaling);
+  const quality = new AutoQuality(st.engine, st.scene, st.world, drive.chase, q.get('scala') ? Number(q.get('scala')) : baseScaling, (on) => drive.setRealShadow(on));
   quality.onChange = (l) => { dbg.stats.quality = l; };
   if (drive.autopilot) game.start((q.get('modo') as any) ?? 'tempo');
   loading.remove();

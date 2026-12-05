@@ -13,8 +13,7 @@ export async function mountStage(holder: HTMLElement, trackId: string, st: Holde
   canvas.style.cssText = 'display:block;width:100%;height:100%;touch-action:none;outline:none';
   canvas.setAttribute('aria-label', 'La strada davanti a te');
   holder.append(canvas);
-  const lite = (navigator.hardwareConcurrency || 4) <= 4 || Math.min(screen.width, screen.height) < 400;
-  const S = await setup(canvas, trackId, { scaling: 1 / Math.min(devicePixelRatio, lite ? 1.25 : 1.75), antialias: !lite, reach: lite ? 220 : 280, aniso: lite ? 2 : 4 });
+  const S = await setup(canvas, trackId, { scaling: 1 / Math.min(devicePixelRatio, 1.75), antialias: true, reach: 280, aniso: 4, carShadow: 2048 });
   const drive = new Drive(S);
   const gates = gatesFor(drive.route);
   const view = new GateView(S.scene, gates);

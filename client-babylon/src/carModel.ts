@@ -10,6 +10,8 @@ import { CreateCylinderVertexData } from '@babylonjs/core/Meshes/Builders/cylind
 import { CreateGround } from '@babylonjs/core/Meshes/Builders/groundBuilder';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTexture';
+import { Texture } from '@babylonjs/core/Materials/Textures/texture';
+import { FresnelParameters } from '@babylonjs/core/Materials/fresnelParameters';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { Matrix, Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { triangulate } from './earcut';
@@ -73,6 +75,7 @@ function finish(vd: VertexData) {
 export interface CarModel {
   root: TransformNode; // a terra, al centro dell'auto, z in avanti
   body: Mesh;
+  trim: Mesh;
   brake: StandardMaterial;
   wheels: Mesh; // una mesh, quattro thin instance
   shadow: Mesh;
@@ -200,13 +203,61 @@ export function buildCarModel(scene: Scene, cfg: CarConfig): CarModel {
   parts.push(box(-0.26, 0.26, 0.47, 0.57, L + 0.012, L + 0.022, C.plate));
   parts.push(box(-0.26, 0.26, 0.5, 0.61, -L - 0.02, -L - 0.008, C.plate));
   parts.push(box(-0.6, 0.6, 1.34, 1.38, -L + 0.17, -L + 0.33, C.white)); // spoiler sopra il lunotto
+  // linee delle portiere: sottili fessure scure appena fuori dalla fiancata
+  for (const sg of [-1, 1]) {
+    for (const z of [0.8, -0.57, -1.36]) {
+      const w = halfW(z) + 0.006; const y0 = yBot(z) + 0.05; const y1 = yBelt(z) - 0.01;
+      parts.push(box(sg * w - 0.004, sg * w + 0.004, y0, y1, z - 0.006, z + 0.006, C.black));
+    }
+    // il tappo del serbatoio, a destra
+    if (sg > 0) parts.push(box(W + 0.003, W + 0.008, 0.78, 0.9, -1.62, -1.5, C.white));
+  }
   const all = parts[0];
   for (const p of parts.slice(1)) all.merge(p, true);
   const vd = finish(all);
   vd.merge(loft, true);
-  vd.applyToMesh(body);
+  // due mesh: vernice e vetri (riflettono) e plastiche scure (opache)
+  const split = (keep: (r: number, g: number, b: number) => boolean) => {
+    const P = vd.positions!; const Nn = vd.normals!; const Cc = vd.colors!; const I = vd.indices!;
+    const pos2: number[] = []; const nor2: number[] = []; const col2: number[] = []; const idx2: number[] = [];
+    for (let t = 0; t < I.length; t += 3) {
+      const a = I[t];
+      if (!keep(Cc[a * 4], Cc[a * 4 + 1], Cc[a * 4 + 2])) continue;
+      for (let q = 0; q < 3; q++) {
+        const v = I[t + q];
+        pos2.push(P[v * 3], P[v * 3 + 1], P[v * 3 + 2]); nor2.push(Nn[v * 3], Nn[v * 3 + 1], Nn[v * 3 + 2]); col2.push(Cc[v * 4], Cc[v * 4 + 1], Cc[v * 4 + 2], 1);
+        idx2.push(idx2.length);
+      }
+    }
+    const out = new VertexData(); out.positions = pos2; out.normals = nor2; out.colors = col2; out.indices = idx2; return out;
+  };
+  const shiny = (r: number, g: number, b: number) => r > 0.85 || (b > r + 0.04 && r < 0.2); // bianco o vetro
+  split(shiny).applyToMesh(body);
+  const trim = new Mesh('plastiche', scene);
+  split((r, g, b) => !shiny(r, g, b)).applyToMesh(trim);
+  const matte = new StandardMaterial('plastiche', scene);
+  matte.diffuseColor = Color3.White(); matte.specularColor = new Color3(0.08, 0.08, 0.08);
+  matte.backFaceCulling = false;
+  trim.material = matte; trim.parent = root; trim.isPickable = false;
   const paint = new StandardMaterial('vernice', scene);
-  paint.diffuseColor = Color3.White(); paint.specularColor = new Color3(0.45, 0.45, 0.45); paint.specularPower = 64;
+  paint.diffuseColor = Color3.White(); paint.specularColor = new Color3(0.55, 0.55, 0.55); paint.specularPower = 80;
+  // vernice lucida: riflette un cielo finto (sopra azzurro, all'orizzonte case color ocra, sotto l'asfalto),
+  // poco se si guarda di fronte, di più di taglio (fresnel), come una carrozzeria vera
+  {
+    const env = new DynamicTexture('riflesso', { width: 256, height: 128 }, scene, false);
+    const g = env.getContext() as unknown as CanvasRenderingContext2D;
+    const sky = g.createLinearGradient(0, 0, 0, 64); sky.addColorStop(0, '#8fbbe0'); sky.addColorStop(1, '#eef4f8');
+    g.fillStyle = sky; g.fillRect(0, 0, 256, 64);
+    const cols = ['#d9a441', '#e0a383', '#efe3c8', '#b5543c', '#e8cf8a', '#c9b68f'];
+    for (let x = 0, k = 0; x < 256; k++) { const w = 14 + ((k * 37) % 22); const h = 10 + ((k * 53) % 16); g.fillStyle = cols[k % cols.length]; g.fillRect(x, 64 - h, w - 2, h); x += w; }
+    const ground = g.createLinearGradient(0, 64, 0, 128); ground.addColorStop(0, '#6b6c6f'); ground.addColorStop(1, '#3a3b3e');
+    g.fillStyle = ground; g.fillRect(0, 64, 256, 64);
+    env.update(false);
+    env.coordinatesMode = Texture.EQUIRECTANGULAR_MODE;
+    paint.reflectionTexture = env;
+    env.level = 0.75;
+    paint.reflectionFresnelParameters = new FresnelParameters({ bias: 0.1, power: 2.5, leftColor: new Color3(0.8, 0.8, 0.8), rightColor: new Color3(0.06, 0.06, 0.06) });
+  }
   // le normali della carrozzeria sono già verso l'esterno: niente luce "a due facce", che le ribalterebbe
   paint.backFaceCulling = false; paint.twoSidedLighting = false;
   body.material = paint; body.parent = root;
@@ -237,13 +288,21 @@ export function buildCarModel(scene: Scene, cfg: CarConfig): CarModel {
   brake.diffuseColor = new Color3(0.55, 0.08, 0.06); brake.specularColor = Color3.Black();
   stops.material = brake; stops.parent = root;
 
-  // ---------- ruote: copertone nero e cerchio grigio ----------
-  const r = cfg.wheelRadius;
-  const tyre = colorize(CreateCylinderVertexData({ height: 0.205, diameter: 2 * r, tessellation: 14 }), C.tyre);
-  const rim = colorize(CreateCylinderVertexData({ height: 0.215, diameter: 2 * r * 0.62, tessellation: 10 }), C.silver);
-  const spoke = box(-0.108, 0.108, -0.03, 0.03, -r * 0.55, r * 0.55, C.silver); // si vede girare
-  spoke.transform(Matrix.RotationZ(Math.PI / 2));
-  tyre.merge(rim, true); tyre.merge(spoke, true);
+  // ---------- ruote: copertone con la spalla, cerchio a cinque razze, disco del freno ----------
+  const r = cfg.wheelRadius; const tw = 0.205;
+  const tyre = colorize(CreateCylinderVertexData({ height: tw, diameter: 2 * r, tessellation: 20 }), C.tyre);
+  const wheelParts: VertexData[] = [];
+  wheelParts.push(colorize(CreateCylinderVertexData({ height: tw + 0.004, diameter: 2 * r * 0.84, tessellation: 20 }), hexToRgb('#232425'))); // spalla
+  wheelParts.push(colorize(CreateCylinderVertexData({ height: tw + 0.008, diameter: 2 * r * 0.64, tessellation: 20 }), hexToRgb('#2a2b2d'))); // canale del cerchio
+  wheelParts.push(colorize(CreateCylinderVertexData({ height: tw * 0.4, diameter: 2 * r * 0.5, tessellation: 16 }), hexToRgb('#6f7378'))); // disco del freno
+  wheelParts.push(colorize(CreateCylinderVertexData({ height: tw + 0.016, diameter: 0.11, tessellation: 10 }), C.silver)); // mozzo
+  for (let k = 0; k < 5; k++) {
+    // il cilindro di Babylon ha l'asse lungo y: le razze stanno nel piano xz, girate attorno all'asse
+    const sp = box(-0.022, 0.022, -(tw + 0.012) / 2, (tw + 0.012) / 2, 0.03, r * 0.62, C.silver); // razza, lungo il raggio
+    sp.transform(Matrix.RotationY((k / 5) * Math.PI * 2));
+    wheelParts.push(sp);
+  }
+  for (const p of wheelParts) tyre.merge(p, true);
   tyre.transform(Matrix.RotationZ(Math.PI / 2)); // asse lungo x
   const wheels = new Mesh('ruote', scene);
   finish(tyre).applyToMesh(wheels);
@@ -266,9 +325,9 @@ export function buildCarModel(scene: Scene, cfg: CarConfig): CarModel {
   sm.zOffset = -6; sm.backFaceCulling = false;
   shadow.material = sm; shadow.isPickable = false;
 
-  for (const m of [body, stops, wheels, shadow]) m.isPickable = false;
+  for (const m of [body, trim, stops, wheels, shadow]) m.isPickable = false;
   return {
-    root, body, brake, wheels, shadow,
+    root, body, trim, brake, wheels, shadow,
     setBrake(on) { brake.emissiveColor = on ? new Color3(1, 0.12, 0.08) : Color3.Black(); },
   };
 }
@@ -283,6 +342,6 @@ export async function loadCarGlb(scene: Scene, model: CarModel, url: string) {
   const res = await ImportMeshAsync(url, scene);
   const top = res.meshes[0];
   top.parent = model.root;
-  model.body.setEnabled(false);
+  model.body.setEnabled(false); model.trim.setEnabled(false);
   return res;
 }

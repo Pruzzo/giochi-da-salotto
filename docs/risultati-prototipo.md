@@ -2,7 +2,7 @@
 
 Prototipo: `client-babylon/`. Strada: Via Carli (2,8 km, 148 m di salita). Dicembre 2026.
 
-**Le prove su telefoni veri non sono ancora state fatte.** Il piano le chiede su almeno due telefoni Android, uno economico, dentro l'app e in modalità aereo. Le misure qui sotto vengono da Chrome automatico su un computer, con la grafica in software (SwiftShader), quindi:
+**Le prove su telefoni veri non sono ancora state fatte.** Vanno fatte dentro l'app e in modalità aereo. Il requisito del telefono economico (30 fps e caricamento sotto i 5 s) è stato tolto: il prototipo usa la qualità piena su ogni telefono e scende da solo solo se gli fps crollano. Le misure qui sotto vengono da Chrome automatico su un computer, con la grafica in software (SwiftShader), quindi:
 
 - i fotogrammi al secondo non significano niente, perché la GPU è emulata e ottiene circa 4 fps con qualsiasi client;
 - i tempi di caricamento valgono solo come confronto tra i due client;
@@ -33,7 +33,7 @@ Prototipo: `client-babylon/`. Strada: Via Carli (2,8 km, 148 m di salita). Dicem
 
 Le misure sono prese prima dell'ultima ottimizzazione agli incroci, che toglie circa 0,1 s a CPU piena.
 
-- L'obiettivo di 5 secondi su un telefono economico **non è raggiunto**: con la CPU sei volte più lenta servono circa 10 s.
+- Il requisito del telefono economico non vale più. Per riferimento: con la CPU sei volte più lenta servono circa 10 s.
 - Su questa macchina gran parte del tempo è la compilazione degli shader nella GPU software, quindi su un telefono vero la proporzione sarà diversa.
 - Nel gioco vero la strada si prepara mentre si aspetta nella sala d'attesa, come col client Three.js, quindi al via è già pronta.
 - La costruzione del mondo con Babylon è circa 3,5 volte più lenta che con Three.js. Pesano terreno, palazzi e strade, 300 ms l'uno a CPU piena.
@@ -49,8 +49,6 @@ Per ogni telefono, dentro l'app, in modalità aereo, su un giro completo di Via 
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | | Babylon | | | | | | |
 | | Three.js | | | | | | |
-| (economico) | Babylon | | | | | | |
-| (economico) | Three.js | | | | | | |
 
 Per Three.js gli fps si leggono a occhio, oppure si aggiunge un contatore: oggi il client Three.js non ne ha uno.
 

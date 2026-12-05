@@ -53,6 +53,15 @@ Nel gioco vero il motore si sceglie per telefono, dalla casella nella sala d'att
 | `src/debug.ts`, `src/quality.ts` | diagnostica, pannello dei numeri, qualità automatica |
 | `src/stage.ts` | l'ingresso usato dal gioco vero (`stage.js`), stessa interfaccia della guida Three.js |
 
+## L'aspetto dell'auto
+
+Il riferimento è l'auto del demo [DiStraction](https://www.babylonjs.com/Demos/Distraction/), da cui sono presi l'idea e non i file. Quel modello è una Citroën DS3 da 148 mila triangoli e 11,5 MB, con texture di origine incerta e senza licenza dichiarata.
+
+- **Carrozzeria:** superficie continua costruita per sezioni.
+- **Vernice:** lucida, riflette un cielo finto con un effetto fresnel; le plastiche nere sono una mesh a parte, opaca.
+- **Ruote:** cerchi a cinque razze.
+- **Ombra:** vera, solo per l'auto, su una mappa da 2048 che segue l'auto. Col primo gradino della qualità automatica diventa la macchia finta.
+
 ## La fisica dell'auto, in breve
 
 Il telaio è un box dinamico da 1150 kg con il baricentro basso e spostato in avanti. A ogni passo fisico (60 al secondo, a passo fisso) ogni ruota lancia un raggio verso il basso. Dove tocca:

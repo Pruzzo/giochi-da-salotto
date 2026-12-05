@@ -1,6 +1,6 @@
 // Qualità automatica: se la media resta sotto i 28 fps per 3 secondi si scende di un gradino.
 // 1: meno pixel. 2: si vede meno lontano, nebbia più vicina. 3: ancora meno pixel e vista più corta.
-// Le ombre sono già finte (una macchia sotto l'auto): non c'è niente da spegnere.
+// Dal primo gradino l'ombra vera dell'auto diventa una macchia finta.
 import type { Engine } from '@babylonjs/core/Engines/engine';
 import type { Scene } from '@babylonjs/core/scene';
 import type { World } from './world';
@@ -12,7 +12,7 @@ export class AutoQuality {
   private since = 0;
   onChange: (level: number) => void = () => {};
 
-  constructor(private engine: Engine, scene: Scene, private world: World, private chase: ChaseCamera, private baseScaling: number) {
+  constructor(private engine: Engine, scene: Scene, private world: World, private chase: ChaseCamera, private baseScaling: number, private realShadow: (on: boolean) => void = () => {}) {
     scene.onAfterRenderObservable.add(() => this.tick());
   }
 
@@ -32,6 +32,7 @@ export class AutoQuality {
     const far = [520, 520, 300, 220][level];
     this.world.setViewDistance(far);
     this.chase.camera.maxZ = far + 50;
+    this.realShadow(level === 0);
     this.onChange(level);
   }
 }

@@ -42,9 +42,25 @@ export class Drive {
       if (strength > 1.2 && now - this.lastBump > 500) { this.lastBump = now; this.hooks.onBump?.(strength); }
     });
     scene.onBeforeRenderObservable.add(() => this.frame());
+    // ombra vera dell'auto, se il mondo ce l'ha; la macchia finta resta per la qualità ridotta
+    const sh = setup.world.shadow;
+    if (sh) {
+      for (const m of [this.car.model.body, this.car.model.trim, this.car.model.wheels]) sh.addShadowCaster(m, false);
+      this.car.model.shadow.setEnabled(false);
+    }
   }
 
   get route() { return this.setup.world.route; }
+
+  /** Ombra vera o macchia finta (per i telefoni lenti). */
+  setRealShadow(on: boolean) {
+    const sh = this.setup.world.shadow;
+    if (!sh) return;
+    const map = sh.getShadowMap()!;
+    map.renderList = on ? [this.car.model.body, this.car.model.trim, this.car.model.wheels] : [];
+    map.refreshRate = on ? 1 : 0;
+    this.car.model.shadow.setEnabled(!on);
+  }
 
   /** Ferma l'auto al metro s, sulla destra della carreggiata, rivolta verso dove va la strada. */
   placeAt(s: number, lane = 1) {
@@ -71,6 +87,9 @@ export class Drive {
     this.now += dt * 1000;
     this.logic();
     this.car.updateVisuals();
+    // il sole segue l'auto: la mappa dell'ombra resta piccola e nitida
+    const w = this.setup.world;
+    if (w.shadow) w.sun.position.copyFrom(this.car.position).addInPlace(w.sun.direction.scale(-40));
     this.chase.update(dt);
     this.hooks.onFrame?.(dt);
   }

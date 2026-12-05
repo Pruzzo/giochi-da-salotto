@@ -9,6 +9,8 @@ import { Color3, Color4 } from '@babylonjs/core/Maths/math.color';
 import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight';
 import { DirectionalLight } from '@babylonjs/core/Lights/directionalLight';
+import { ShadowGenerator } from '@babylonjs/core/Lights/Shadows/shadowGenerator';
+import '@babylonjs/core/Lights/Shadows/shadowGeneratorSceneComponent';
 import { CreateBox } from '@babylonjs/core/Meshes/Builders/boxBuilder';
 import { CreateCylinder } from '@babylonjs/core/Meshes/Builders/cylinderBuilder';
 import { CreateIcoSphere } from '@babylonjs/core/Meshes/Builders/icoSphereBuilder';
@@ -25,7 +27,7 @@ import { triangulate } from './earcut';
 /** Maschere di collisione: le cose ferme e l'auto. */
 export const MASK = { static: 1, car: 2 } as const;
 
-export interface WorldOptions { reach?: number; aniso?: number; fogFar?: number; physicsReach?: number; filler?: boolean }
+export interface WorldOptions { reach?: number; aniso?: number; fogFar?: number; physicsReach?: number; filler?: boolean; carShadow?: number }
 
 export interface World {
   scene: Scene; route: Route; S: TrackData;
@@ -37,6 +39,8 @@ export interface World {
   /** Costruisce subito i collisori attorno al punto (gli altri arrivano un po' alla volta). */
   ensurePhysics(x: number, z: number, r?: number): void;
   buildAllPhysics(): void;
+  /** L'ombra dell'auto, se c'è: l'auto aggiunge le sue mesh. */
+  shadow: ShadowGenerator | null;
 }
 
 const SKY = new Color3(0.725, 0.839, 0.933);
@@ -46,7 +50,7 @@ type V3 = [number, number, number];
 type Bucket = { pos: number[]; uv: number[] };
 
 export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): World {
-  const { reach = 260, aniso = 4, fogFar = 520, physicsReach = 45, filler = true } = opt;
+  const { reach = 260, aniso = 4, fogFar = 520, physicsReach = 45, filler = true, carShadow = 1024 } = opt;
   const route = new Route(S.route);
   const terrain = terrainOf(S);
   const inHole = holeOf(S);
@@ -71,7 +75,22 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
   hemi.specular = Color3.Black();
   const SUN = new Vector3(-0.55, 0.85, 0.35).normalize();
   const sun = new DirectionalLight('sole', SUN.scale(-1), scene);
-  sun.diffuse = new Color3(1, 0.95, 0.86); sun.intensity = 0.75; sun.specular = Color3.Black();
+  sun.diffuse = new Color3(1, 0.95, 0.86); sun.intensity = 0.75; sun.specular = new Color3(1, 0.97, 0.9);
+  // Ombra vera solo per l'auto (come in DiStraction): una mappa piccola che segue l'auto.
+  // Va creata prima di compilare i materiali, che poi si congelano. 0 = solo la macchia finta.
+  let shadow: ShadowGenerator | null = null;
+  if (carShadow > 0) {
+    sun.position = new Vector3(0, 50, 0);
+    shadow = new ShadowGenerator(carShadow, sun);
+    shadow.usePercentageCloserFiltering = true;
+    shadow.filteringQuality = ShadowGenerator.QUALITY_LOW;
+    shadow.bias = 0.002; shadow.normalBias = 0.01;
+    shadow.darkness = 0.15;
+    // il sole sta a 40 m dall'auto (Drive lo sposta): profondità fissa, la stima automatica la perdeva
+    sun.autoUpdateExtends = true; sun.autoCalcShadowZBounds = false;
+    sun.shadowMinZ = 1; sun.shadowMaxZ = 120;
+  }
+  const RECEIVERS = new Set(['asfalto', 'linee', 'cordolo', 'marciapiedi', 'pedonale', 'terreno']);
 
   // ---------- materiali e mesh unite per materiale ----------
   const mats: StandardMaterial[] = [];
@@ -102,6 +121,7 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
     vd.applyToMesh(m);
     m.material = mat;
     m.isPickable = false;
+    if (shadow && RECEIVERS.has(name)) m.receiveShadows = true;
     m.freezeWorldMatrix();
     m.doNotSyncBoundingInfo = true;
     return m;
@@ -269,6 +289,7 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
       const m = new Mesh(name, scene);
       vd.applyToMesh(m);
       m.material = tm; m.isPickable = false; m.freezeWorldMatrix();
+      if (shadow && RECEIVERS.has(name)) m.receiveShadows = true;
     };
     // la maglia vicina usa solo i vertici che le servono
     {
@@ -750,7 +771,7 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
   lap('fisica');
   for (const m of mats) m.freeze();
   return {
-    scene, route, S, terrain, inHole, sun, T, setViewDistance, ensurePhysics, buildAllPhysics,
+    scene, route, S, terrain, inHole, sun, T, setViewDistance, ensurePhysics, buildAllPhysics, shadow,
     stats: { buildings: shownBuildings, fillers: fillers.length, groundTris, boxes: boxes.length, prof },
   };
 }

@@ -1,6 +1,6 @@
 # Cronoscalata, prototipo Babylon.js
 
-Il client 3D di Cronoscalata rifatto con Babylon.js 9.36 e la fisica Havok 1.3.14, su una sola strada (Via Carli) e una sola auto.
+Il client 3D di Cronoscalata rifatto con Babylon.js 9.36 e la fisica Havok 1.3.14. È nato su una sola strada (Via Carli) e ora vale per tutte e tre.
 Serve a decidere se portare tutto il gioco su Babylon. Il piano è in `docs/stato-attuale.md` (com'era prima) e `docs/risultati-prototipo.md` (cosa si è misurato).
 
 Gli script Python, i file strada e il server Node non sono stati toccati.
@@ -23,12 +23,13 @@ Dopo ogni modifica al client va rifatto `npm run build` e committata la cartella
 
 | Indirizzo | Cosa |
 | --- | --- |
-| `/games/cronoscalata/babylon/index.html` | il prototipo: gara a tempo coi portali e guida libera |
+| `/games/cronoscalata/babylon/index.html` | il prototipo: gara a tempo coi portali e guida libera, su una delle tre strade |
 | `/games/cronoscalata/babylon/havok.html` | M0: un cubo che cade, per vedere se Havok si carica |
-| nel gioco vero, sala d'attesa su Via Carli | casella "Motore di prova": quel telefono guida con Babylon |
+| nel gioco vero, sala d'attesa | casella "Motore di prova": quel telefono guida con Babylon |
 
 Parametri della pagina del prototipo:
 
+- `?strada=gramsci-castelletto` (o `salita-begato`, `via-carli`): la strada; si sceglie anche dal menu;
 - `?info=1`: fps, draw call, triangoli, memoria, tempi di caricamento;
 - `?debug=1`: come sopra, più i cursori per i numeri dell'auto (`carConfig.ts`), con il pulsante per copiarli;
 - `?autopilota=1`: l'auto guida da sola (per i test);
@@ -95,7 +96,7 @@ Il telaio è un box dinamico da 1150 kg con il baricentro basso e spostato in av
 - motore sulle ruote davanti, freni su tutte;
 - lo sterzo cala con la velocità.
 
-Gli aiuti (controllo di trazione, stabilità, antirollio) sono attivi e si regolano in `carConfig.ts`.
+Gli aiuti (controllo di trazione, stabilità, antirollio) sono attivi e si regolano in `carConfig.ts`. Il differenziale fa da autobloccante: la spinta va alle ruote davanti in proporzione al carico, così nei tornanti svergolati una ruota sollevata non ferma l'auto.
 
 Cose imparate su Havok in Babylon 9:
 
@@ -110,8 +111,9 @@ Il file sul disco non cambia: tutto si fa al caricamento.
 
 - **Pendenze**: le quote vengono dal modello del terreno a 25 m e lungo il percorso salgono e scendono del 25 % ogni poche decine di metri. Con la fisica vera diventano trampolini, così il profilo del percorso si leviga e la differenza si porta a terreno, strade e palazzi vicini.
 - **Incroci**: dove una strada laterale si sovrappone alla carreggiata resta un filo sotto il percorso. Senza questo, in un incrocio c'era un gradino di un metro.
-- **Terreno**: fino a 1 m oltre il bordo della carreggiata sta sempre sotto l'asfalto.
+- **Terreno**: fino a 1 m oltre il bordo della carreggiata sta sempre sotto l'asfalto. Lo stesso vale per la linea del percorso, che in qualche incrocio taglia l'angolo dove sotto non c'è asfalto.
+- **Niente sopra il percorso**: dentro la carreggiata del percorso nessun'altra superficie sta più in alto di lui, e appena fuori sale al massimo come una rampa del 40 %. Lo stesso per le banchine. Così una laterale che si innesta su un tratto in pendenza, un ponte che arriva all'incrocio o una strada che prosegue oltre il bivio non fanno da scalino. Dentro la carreggiata non ci sono marciapiedi, parapetti e guardrail delle altre strade.
 
 ## Test
 
-Senza telefono si prova col simulatore: `Drive.simulate(secondi, ogni, sonda)` fa avanzare Havok a passi fissi senza disegnare, e `window.__drive.sim(...)` lo espone nella pagina. Col pilota automatico un giro di Via Carli (4 minuti simulati) richiede circa 3 secondi.
+Senza telefono si prova col simulatore: `Drive.simulate(secondi, ogni, sonda)` fa avanzare Havok a passi fissi senza disegnare, e `window.__drive.sim(...)` lo espone nella pagina. Col pilota automatico un giro di Via Carli (4 minuti simulati) richiede circa 3 secondi. Il pilota fa Via Carli in 3:57, Gramsci – Castelletto in 2:28 e Salita a Begato in 3:34, senza mai fermarsi; nei tornanti stretti rallenta quanto serve allo sterzo.

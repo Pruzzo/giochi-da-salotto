@@ -1,6 +1,6 @@
 # Risultati del prototipo Babylon.js
 
-Prototipo: `client-babylon/`. Strada: Via Carli (2,8 km, 148 m di salita). Dicembre 2026.
+Prototipo: `client-babylon/`. Nato su Via Carli (2,8 km, 148 m di salita), poi esteso alle altre due strade. Dicembre 2026.
 
 **Le prove su telefoni veri non sono ancora state fatte.** Vanno fatte dentro l'app e in modalità aereo. Il requisito del telefono economico (30 fps e caricamento sotto i 5 s) è stato tolto: il prototipo usa la qualità piena su ogni telefono e scende da solo solo se gli fps crollano. Le misure qui sotto vengono da Chrome automatico su un computer, con la grafica in software (SwiftShader), quindi:
 
@@ -59,6 +59,19 @@ L'auto predefinita è un'utilitaria presa da un modello libero (tevy.dev, CC0) e
 Si può scegliere anche la "Car Concept" dei modelli d'esempio Khronos (CC BY 4.0), in tre colori: 11,8 MB, circa 5 s. Anche la Concept ha fatto il giro e una partita intera. Rimane anche l'auto disegnata dal gioco, la più leggera.
 
 Nel browser automatico la grafica software è lentissima con i modelli veri: sui telefoni veri vanno controllati per primi.
+
+## Le altre due strade
+
+Gramsci – Castelletto e Salita a Begato funzionano col motore di prova da subito, senza toccare i file strada. Col pilota automatico Begato si fermava in quattro punti, e il client ora li corregge al caricamento:
+
+- un ponte laterale che arriva all'incrocio più alto del percorso;
+- una strada del percorso che prosegue oltre il bivio;
+- una banchina accanto a una carreggiata larga 3 m;
+- un tornante svergolato, dove la ruota motrice sollevata girava a vuoto.
+
+Ora i giri col pilota automatico durano 3:57 (Via Carli), 2:28 (Gramsci) e 3:34 (Begato), senza soste. In tutte e tre si è giocata una partita intera nel gioco vero. Medaglie: Gramsci 2:30, 2:55 e 3:30; Begato 3:38, 4:15 e 5:05.
+
+Begato ha tornanti con raggio di circa 4 m: si passano solo a passo d'uomo.
 
 ## Cose da decidere guardando il prototipo
 

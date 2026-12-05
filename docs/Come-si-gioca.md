@@ -233,13 +233,13 @@ Ognuno per sé, su una strada che esiste davvero: una salita di Genova ricostrui
 
 Chi entra a giro iniziato aspetta il giro dopo. Chi perde la connessione durante la salita riparte dal punto in cui era, ma il tempo intanto non si è fermato.
 
-### Il motore di prova (solo Via Carli)
+### Il motore di prova
 
-Su *Via Carli* ognuno può provare, dal suo telefono, un motore grafico nuovo, con la fisica vera: in sala d'attesa spunta la casella **Motore di prova**. La scelta vale per quel telefono e resta ricordata.
+Su ogni strada ognuno può provare, dal suo telefono, un motore grafico nuovo, con la fisica vera: in sala d'attesa spunta la casella **Motore di prova**. La scelta vale per quel telefono e resta ricordata.
 
 - L'auto non è più chiusa sulla strada: i limiti sono palazzi, guardrail, marciapiedi e cordoli bianchi e rossi. Chi finisce fuori tocca **↺** in alto a destra e torna in strada.
-- Il traguardo si passa sotto i portali a strisce lungo la salita.
-- L'auto è un'utilitaria rossa. Per sceglierne un'altra si apre dal browser del telefono l'indirizzo del gioco con `/games/cronoscalata/babylon/` in fondo (per esempio `http://192.168.1.20:3000/games/cronoscalata/babylon/`): c'è l'utilitaria in tre colori, la Concept in tre colori e l'auto disegnata, la più leggera. La scelta vale anche in partita.
+- Lungo la salita i portali a strisce segnano la strada.
+- L'auto è un'utilitaria rossa. Per sceglierne un'altra si apre dal browser del telefono l'indirizzo del gioco con `/games/cronoscalata/babylon/` in fondo (per esempio `http://192.168.1.20:3000/games/cronoscalata/babylon/`). Lì si guida anche da soli, su una delle tre strade, con le medaglie. C'è l'utilitaria in tre colori, la Concept in tre colori e l'auto disegnata, la più leggera. La scelta vale anche in partita.
 
 Il motore di prova è più pesante: su un telefono lento la grafica si abbassa da sola.
 

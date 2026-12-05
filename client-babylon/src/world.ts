@@ -181,7 +181,8 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
       if (!nearRoute30(p[0], p[1])) continue;
       const loc = route.locate(p[0], p[1], 0, nRoute);
       const overlap = loc.w / 2 + reachSide + 0.3;
-      if (loc.dd < overlap * overlap && !r.tn && !r.br) {
+      // ponti e gallerie restano dove sono se passano sopra o sotto; se toccano il percorso alla sua quota si raccordano
+      if (loc.dd < overlap * overlap && ((!r.tn && !r.br) || Math.abs(p[2] - loc.y) < 2.5)) {
         p[2] = Math.min(p[2], loc.y - 0.03);
         if (r.sw) denseSw[i] = [0, 0]; // niente marciapiedi della laterale in mezzo al percorso
       }
@@ -197,7 +198,18 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
   // `roadTop` è la quota più bassa delle carreggiate entro 1 m dal bordo: il terreno lì deve stare sotto.
   const underRoad = new Uint8Array(NX * NY);
   const roadTop = new Float32Array(NX * NY).fill(Infinity);
-  for (const r of S.roads) {
+  // anche la linea del percorso conta come una carreggiata: dove taglia l'angolo di un incrocio,
+  // sotto non c'è asfalto ma il terreno deve stare sotto di lei (fuori da gallerie e ponti)
+  const pathRuns: { k: string; w: number; p: [number, number, number][]; tn: number; br: number; path: true }[] = [];
+  {
+    let run: [number, number, number][] = [];
+    const flush = () => { if (run.length > 1) pathRuns.push({ k: 'route', w: Math.min(...S.route.map((q) => q[3])), p: run, tn: 0, br: 0, path: true }); run = []; };
+    for (const [x, z, y] of S.route) {
+      if (inHole(x, z) || Math.abs(y - terrain(x, z)) > 3) flush(); else run.push([x, z, y]);
+    }
+    flush();
+  }
+  for (const r of [...S.roads, ...pathRuns] as (typeof S.roads[number] & { path?: true })[]) {
     const carRoad = r.k === 'route' || r.k === 'car';
     const half = r.w / 2 - 0.2;
     if (half <= 0.3) continue;
@@ -214,7 +226,7 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
           const i2 = ci + di; const j2 = cj + dj;
           if (i2 < 0 || j2 < 0 || i2 >= NX || j2 >= NY) continue;
           const d2 = (i2 * ST + 0.5 - x) ** 2 + (j2 * ST + 0.5 - z) ** 2; const kk = j2 * NX + i2;
-          if (d2 <= half * half) underRoad[kk] = Math.max(underRoad[kk], mark);
+          if (d2 <= half * half && !r.path) underRoad[kk] = Math.max(underRoad[kk], mark);
           if (carRoad && !r.tn && !r.br && d2 <= edge * edge) roadTop[kk] = Math.min(roadTop[kk], y);
         }
       }
@@ -349,6 +361,25 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
   type F = ReturnType<typeof frames>[number];
   const off = (f: F, d: number, dy = 0): V3 => [f.x + f.nx * d, f.y + dy, f.z + f.nz * d];
 
+  // dentro la carreggiata del percorso (alla sua quota) non si mettono ostacoli delle altre strade:
+  // marciapiedi che attraversano un incrocio, parapetti di un ponte che tocca il percorso
+  const inRoute = (p: V3, margin = -0.2) => {
+    if (!nearRoute30(p[0], p[2])) return false;
+    const L = route.locate(p[0], p[2], 0, nRoute);
+    return L.dd < (L.w / 2 + margin) ** 2 && Math.abs(p[1] - L.y) < 2.5;
+  };
+  // nessuna carreggiata sporge sopra il percorso, dentro la sua carreggiata: dove una laterale si innesta
+  // su un tratto in pendenza, o una strada del percorso prosegue oltre il bivio, sarebbe uno scalino
+  const underRoute = (p: V3, own: boolean): V3 => {
+    if (!nearRoute30(p[0], p[2])) return p;
+    const L = route.locate(p[0], p[2], 0, nRoute);
+    if (L.dd > (L.w / 2 + 4) ** 2 || Math.abs(p[1] - L.y) > 2.5) return p;
+    // dentro la carreggiata un filo sotto; fuori può salire, ma come una rampa (40 %), non come un gradino
+    const top = L.y + (own ? 0.02 : -0.03) + Math.max(0, Math.sqrt(L.dd) - L.w / 2 - 0.3) * 0.4;
+    return p[1] > top ? [p[0], top, p[2]] : p;
+  };
+  const crossesRoute = (a: V3, b: V3) => inRoute(a) || inRoute(b) || inRoute([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]);
+
   for (const r of S.roads) {
     if (!r.p.some(([x, z]) => near(x, z))) continue;
     const F = frames(r.p); const half = r.w / 2;
@@ -359,13 +390,19 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
       const A = F[i]; const Bf = F[i + 1]; const ds = Math.hypot(Bf.x - A.x, Bf.z - A.z);
       if (!near(A.x, A.z) && !near(Bf.x, Bf.z)) { s += ds; continue; }
       const lift = r.k === 'route' ? 0.04 : foot ? 0.02 : 0.03;
-      quad(foot ? rib.foot : rib.asph, off(A, -half, lift), off(A, half, lift), off(Bf, half, lift), off(Bf, -half, lift),
+      // le strade del percorso si abbassano solo dove se ne staccano (il pezzo oltre un bivio)
+      const branch = (f: F) => r.k === 'route' && !inRoute([f.x, f.y, f.z], 0);
+      const U = (v: V3, f: F) => ((r.k === 'route' && !branch(f)) || r.tn || (r.br && !inRoute(v, 2)) ? v : underRoute(v, false));
+      const oU = (f: F, d: number, dy = 0): V3 => { const v = U(off(f, d), f); return [v[0], v[1] + dy, v[2]]; };
+      quad(foot ? rib.foot : rib.asph, oU(A, -half, lift), oU(A, half, lift), oU(Bf, half, lift), oU(Bf, -half, lift),
         [0, s / 4], [r.w / 4, s / 4], [r.w / 4, (s + ds) / 4], [0, (s + ds) / 4]);
       const phys = nearPhys(A.x, A.z) || nearPhys(Bf.x, Bf.z);
       // il suolo per la fisica: la carreggiata più una banchina che scende sotto il terreno
       if (carRoad && phys) {
-        cquad(off(A, -half, 0), off(A, half, 0), off(Bf, half, 0), off(Bf, -half, 0));
-        if (!r.br && !r.tn) for (const sg of [-1, 1]) cquad(off(A, sg * half, 0), off(A, sg * (half + 1.6), -0.35), off(Bf, sg * (half + 1.6), -0.35), off(Bf, sg * half, 0));
+        cquad(oU(A, -half), oU(A, half), oU(Bf, half), oU(Bf, -half));
+        // la banchina non sporge mai sopra il percorso, neanche quella delle strade del percorso
+        const oB = (f: F, d: number): V3 => { const v = underRoute(off(f, d, -0.35), false); return v; };
+        if (!r.br && !r.tn) for (const sg of [-1, 1]) cquad(oU(A, sg * half), oB(A, sg * (half + 1.6)), oB(Bf, sg * (half + 1.6)), oU(Bf, sg * half));
       }
       if (r.k === 'route' || (r.k === 'car' && r.w >= 5)) {
         for (const sg of [-1, 1]) {
@@ -386,6 +423,7 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
         for (const [k, sg] of [[0, 1], [1, -1]]) {
           if (!(r.sw[i][k] && r.sw[i + 1][k])) continue;
           const h = 0.16; const w0 = half; const w1 = half + 1.7;
+          if (crossesRoute(off(A, sg * (w0 + w1) / 2), off(Bf, sg * (w0 + w1) / 2))) continue;
           quad(rib.walk, off(A, sg * w0, h), off(A, sg * w1, h), off(Bf, sg * w1, h), off(Bf, sg * w0, h), [0, s / 2], [0.85, s / 2], [0.85, (s + ds) / 2], [0, (s + ds) / 2]);
           quad(rib.curb, off(A, sg * w0, 0), off(A, sg * w0, h), off(Bf, sg * w0, h), off(Bf, sg * w0, 0));
           quad(rib.curb, off(A, sg * w1, -0.4), off(A, sg * w1, h), off(Bf, sg * w1, h), off(Bf, sg * w1, -0.4));
@@ -401,7 +439,7 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
           const pa = off(A, sg * (half + 2.5)); const pb = off(Bf, sg * (half + 2.5));
           const drop = Math.min(A.y - terrain(pa[0], pa[2]), Bf.y - terrain(pb[0], pb[2]));
           const hasWalk = r.sw && r.sw[i][sg > 0 ? 0 : 1];
-          if (drop > 1.6 && !hasWalk) {
+          if (drop > 1.6 && !hasWalk && !(r.k !== 'route' && crossesRoute(off(A, sg * (half + 0.45)), off(Bf, sg * (half + 0.45))))) {
             const e = half + 0.45;
             quad(rib.rail, off(A, sg * e, 0.45), off(A, sg * e, 0.78), off(Bf, sg * e, 0.78), off(Bf, sg * e, 0.45));
             if (Math.floor(s / 4) !== Math.floor((s + ds) / 4)) posts.push(off(Bf, sg * (e + 0.08), 0));
@@ -413,6 +451,7 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
       if (r.br) {
         const e = half + 0.35;
         for (const sg of [-1, 1]) {
+          if (r.k !== 'route' && (inRoute(off(A, sg * e), 0.6) || inRoute(off(Bf, sg * e), 0.6))) continue;
           quad(rib.bridge, off(A, sg * e, -0.9), off(Bf, sg * e, -0.9), off(Bf, sg * e, 1.0), off(A, sg * e, 1.0));
           quad(rib.bridge, off(A, sg * e, 1.0), off(Bf, sg * e, 1.0), off(Bf, sg * (e - 0.25), 1.0), off(A, sg * (e - 0.25), 1.0));
           quad(rib.bridge, off(A, sg * (e - 0.25), 0), off(Bf, sg * (e - 0.25), 0), off(Bf, sg * (e - 0.25), 1.0), off(A, sg * (e - 0.25), 1.0));

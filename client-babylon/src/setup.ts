@@ -12,7 +12,7 @@ import { buildWorld, type World, type WorldOptions } from './world';
 export const TRACKS = '/games/cronoscalata/tracciati/';
 export const PHYSICS_HZ = 60;
 
-export interface Setup { engine: Engine; scene: Scene; world: World; times: Record<string, number> }
+export interface Setup { track: { nome: string; citta: string }; engine: Engine; scene: Scene; world: World; times: Record<string, number> }
 
 export async function setup(canvas: HTMLCanvasElement, trackId: string, opt: WorldOptions & { antialias?: boolean; scaling?: number } = {}): Promise<Setup> {
   const t0 = performance.now();
@@ -37,5 +37,5 @@ export async function setup(canvas: HTMLCanvasElement, trackId: string, opt: Wor
   times.mondo = performance.now() - t1;
   await scene.whenReadyAsync();
   times.totale = performance.now() - t0;
-  return { engine, scene, world, times };
+  return { engine, scene, world, times, track: { nome: S.nome, citta: S.citta } };
 }

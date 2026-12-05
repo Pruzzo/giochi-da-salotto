@@ -9,7 +9,8 @@ export type Mode = 'libera' | 'tempo';
 type Phase = 'menu' | 'via' | 'gara' | 'arrivo';
 
 /** Soglie delle medaglie in secondi (oro, argento, bronzo). Prese da un giro del pilota automatico (≈ 4:00). */
-const MEDALS: Record<string, [number, number, number]> = { 'via-carli': [235, 275, 330] };
+// secondi per oro, argento e bronzo; il pilota automatico fa 3:57, 2:28 e 3:34
+const MEDALS: Record<string, [number, number, number]> = { 'via-carli': [235, 275, 330], 'gramsci-castelletto': [150, 175, 210], 'salita-begato': [218, 255, 305] };
 const MEDAL_NAMES = ['oro', 'argento', 'bronzo'];
 const MEDAL_TEXT: Record<string, string> = { oro: 'Medaglia d\'oro', argento: 'Medaglia d\'argento', bronzo: 'Medaglia di bronzo' };
 
@@ -46,7 +47,7 @@ export class Proto {
   private els: Record<string, HTMLElement> = {};
   private toastTimer = 0;
 
-  constructor(private drive: Drive, private controls: TouchControls, private trackId: string, private root: HTMLElement, private cars: CarChooser) {
+  constructor(private drive: Drive, private controls: TouchControls, private trackId: string, private root: HTMLElement, private cars: CarChooser, private track: { nome: string; citta: string }, private strade: { id: string; nome: string }[]) {
     this.gates = gatesFor(drive.route);
     this.view = new GateView(drive.setup.scene, this.gates);
     this.record = loadRecord(trackId);
@@ -105,8 +106,8 @@ export class Proto {
     this.controls.release();
     this.view.show(-1);
     const best = this.record ? `Il tuo migliore: ${clock(this.record.best)}${this.medalOf(this.record.best) ? ` (${this.medalOf(this.record.best)})` : ''}.` : 'Nessun tempo ancora.';
-    const title = h('h1', 'panel__title', 'Via Carli');
-    const sub = h('p', 'panel__note', `Pontedecimo, ${km(this.drive.route.total)} in salita. Prototipo Babylon.js con fisica Havok.`);
+    const title = h('h1', 'panel__title', this.track.nome);
+    const sub = h('p', 'panel__note', `${this.track.citta}, ${km(this.drive.route.total)} in salita. Prototipo Babylon.js con fisica Havok.`);
     const go = h('button', 'panel__btn panel__btn--main', 'Gara a tempo');
     go.addEventListener('click', () => this.start('tempo'));
     const free = h('button', 'panel__btn', 'Guida libera');
@@ -119,6 +120,16 @@ export class Proto {
     });
     tiltLabel.append(tilt, document.createTextNode(' Sterzo inclinando il telefono'));
     const help = h('p', 'panel__note', 'Tastiera: frecce o WASD, R per rimetterti in strada.');
+    // la strada: si ricarica la pagina con l'altra
+    const roadRow = h('div', 'cars'); roadRow.setAttribute('role', 'group'); roadRow.setAttribute('aria-label', 'La strada');
+    for (const t of this.strade) {
+      const b = h('button', 'cars__btn', t.nome); b.setAttribute('aria-pressed', String(t.id === this.trackId));
+      b.addEventListener('click', () => {
+        if (t.id === this.trackId) return;
+        const u = new URL(location.href); u.searchParams.set('strada', t.id); location.href = u.toString();
+      });
+      roadRow.append(b);
+    }
     // la scelta dell'auto: cambia solo l'aspetto, la guida è la stessa
     const carRow = h('div', 'cars'); carRow.setAttribute('role', 'group'); carRow.setAttribute('aria-label', 'L\'auto');
     const credit = h('p', 'panel__credit', creditOf(this.cars.current));
@@ -139,7 +150,7 @@ export class Proto {
       carRow.append(b);
     }
     paint();
-    this.panel(title, sub, h('p', 'panel__note', best), carRow, credit, go, free, tiltLabel, help);
+    this.panel(title, sub, h('p', 'panel__note', best), roadRow, carRow, credit, go, free, tiltLabel, help);
   }
 
   start(mode: Mode) {

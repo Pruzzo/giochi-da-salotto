@@ -151,11 +151,14 @@ export class Drive {
     for (let k = 4; k <= 70; k += 4) {
       const a = r.dir(this.s + k - 3, 3); const b = r.dir(this.s + k + 3, 3);
       const turn = Math.abs(Math.atan2(a.x * b.z - a.z * b.x, a.x * b.x + a.z * b.z)) / 6; // rad/m
-      const vCurve = Math.sqrt(5.5 / Math.max(1e-4, turn));
+      // e lo sterzo, che cala con la velocità: nei tornanti stretti si va a passo d'uomo
+      const need = Math.atan(turn * 1.15 * c.wheelbase);
+      const vSteer = need > 1e-3 ? Math.max(1.5, c.steerFade * (c.maxSteer / need - 1)) : 99;
+      const vCurve = Math.min(vSteer, Math.sqrt(5.5 / Math.max(1e-4, turn)));
       const vHere = Math.sqrt(vCurve * vCurve + 2 * 5 * Math.max(0, k - 6));
       target = Math.min(target, vHere);
     }
-    target = Math.max(4, target);
+    target = Math.max(1.5, target);
     car.controls.throttle = car.speed < target - 0.5 ? 1 : 0;
     car.controls.brake = car.speed > target + 1.5 ? 1 : 0;
   }

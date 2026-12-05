@@ -1,4 +1,4 @@
-// La pagina del prototipo: Via Carli guidabile da telefono, offline, servita dal server Node.
+// La pagina del prototipo: le strade di Cronoscalata guidabili da telefono, offline, servita dal server Node.
 // ?debug=1 numeri dell'auto e diagnostica; ?info=1 solo diagnostica; ?autopilota=1 guida da sola (test).
 import './proto.css';
 import { setup } from './setup';
@@ -10,13 +10,20 @@ import { AutoQuality } from './quality';
 import { CarChooser, DISEGNATA, savedCar } from './carChoice';
 
 const q = new URLSearchParams(location.search);
-const trackId = 'via-carli';
+// la strada: ?strada=<id> (le tre del gioco), se no Via Carli
+const STRADE = [
+  { id: 'via-carli', nome: 'Via Carli' },
+  { id: 'gramsci-castelletto', nome: 'Gramsci – Castelletto' },
+  { id: 'salita-begato', nome: 'Salita a Begato' },
+];
+const trackId = STRADE.find((t) => t.id === q.get('strada'))?.id ?? 'via-carli';
 const app = document.getElementById('app')!;
 const canvas = document.createElement('canvas');
 canvas.className = 'view';
 canvas.setAttribute('aria-label', 'La strada davanti a te');
 app.append(canvas);
 const loading = document.getElementById('carico')!;
+loading.textContent = `Preparo ${STRADE.find((t) => t.id === trackId)!.nome}…`;
 
 // qualità piena su ogni telefono; se gli fps crollano, la qualità automatica scende da sola
 const baseScaling = 1 / Math.min(devicePixelRatio, 1.75);
@@ -29,7 +36,7 @@ try {
   const cars = new CarChooser(st.scene, drive.car);
   if (savedCar() !== DISEGNATA) { loading.textContent = 'Carico l\'auto…'; await cars.use(savedCar()); drive.placeAt(4); }
   const controls = new TouchControls();
-  const game = new Proto(drive, controls, trackId, app, cars);
+  const game = new Proto(drive, controls, trackId, app, cars, st.track, STRADE);
   const dbg = new Debug(st.engine, st.scene, st.times, !!(q.get('debug') || q.get('info')));
   app.append(dbg.el);
   if (q.get('debug')) app.append(tuningPanel(drive.car));

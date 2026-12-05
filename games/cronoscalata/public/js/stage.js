@@ -5,10 +5,10 @@ import { createGuida, quality } from './guida.js';
 
 let current = null; // { id, motore, ready: Promise, world, guida, canvas, error }
 
-// Motore di prova: Babylon.js con fisica Havok (client-babylon/), per ora solo su Via Carli.
+// Motore di prova: Babylon.js con fisica Havok (client-babylon/), su tutte e tre le strade.
 // Si accende per telefono dalla sala d'attesa (o con ?motore=babylon) e resta ricordato.
 const KEY = 'cronoscalata.motore';
-export const BABYLON_TRACKS = ['via-carli'];
+export const BABYLON_TRACKS = ['via-carli', 'gramsci-castelletto', 'salita-begato'];
 try {
   const m = new URLSearchParams(location.search).get('motore');
   if (m) localStorage.setItem(KEY, m === 'babylon' ? 'babylon' : 'three');

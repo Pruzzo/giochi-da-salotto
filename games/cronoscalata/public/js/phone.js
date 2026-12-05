@@ -20,7 +20,7 @@ function lobby(state, { act, leave }) {
   const settings = h('section', { class: 'block' });
   // il motore di prova, per confrontare i due client sullo stesso telefono
   const engineBox = h('input', { type: 'checkbox', checked: engineChoice() === 'babylon', onChange: (e) => { setEngineChoice(e.target.checked ? 'babylon' : 'three'); if (loading) prepare(loading); } });
-  const engineToggle = h('label', { class: 'note engine-toggle' }, engineBox, ' Motore di prova (Babylon con fisica vera, solo Via Carli)');
+  const engineToggle = h('label', { class: 'note engine-toggle' }, engineBox, ' Motore di prova (Babylon con fisica vera)');
   const el = page('lobby',
     h('header', { class: 'phone-head' },
       h('h1', { class: 'hello' }, `Ciao ${state.you.name}!`),

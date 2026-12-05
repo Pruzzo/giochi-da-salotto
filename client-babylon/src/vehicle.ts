@@ -176,8 +176,12 @@ export class Vehicle {
     if (input.handbrake) { drive = 0; brake = c.brakeForce; } // fermi al via, anche in salita
 
     const massPerWheel = c.mass / 4;
+    // differenziale autobloccante: la spinta va alle ruote davanti in proporzione al carico del passo prima,
+    // così una ruota sollevata (tornanti svergolati, cordoli) non si mangia metà della potenza
+    const frontLoad = this.wheels.reduce((a, wh) => a + (wh.front ? wh.load : 0), 0);
+    const shares = this.wheels.map((wh) => (frontLoad > 200 ? 0.25 + 0.5 * wh.load / frontLoad : 0.5));
     let grounded = 0; let groundSum = 0;
-    for (const wh of this.wheels) {
+    for (const [wi, wh] of this.wheels.entries()) {
       const A = Vector3.TransformCoordinates(wh.local, M);
       const reach = c.restLength + c.wheelRadius;
       // il raggio parte un po' sopra l'attacco: anche se il muso tocca una salita, la ruota la trova
@@ -214,7 +218,7 @@ export class Vehicle {
       const vLong = Vector3.Dot(vC, wf);
       let fLat = -vLat * c.lateralStiffness;
       const grip = (wh.front ? c.gripFront : c.gripRear) * fs;
-      let fLong = wh.front ? drive / 2 : 0;
+      let fLong = wh.front ? drive * shares[wi] : 0;
       // controllo di trazione: la spinta prende solo l'aderenza che la curva lascia libera
       if (c.traction && fLong !== 0) fLong = Math.sign(fLong) * Math.min(Math.abs(fLong), 0.92 * Math.sqrt(Math.max(0, grip * grip - fLat * fLat)));
       if (brake > 0) {

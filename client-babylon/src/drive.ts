@@ -43,21 +43,21 @@ export class Drive {
     });
     scene.onBeforeRenderObservable.add(() => this.frame());
     // ombra vera dell'auto, se il mondo ce l'ha; la macchia finta resta per la qualità ridotta
-    const sh = setup.world.shadow;
-    if (sh) {
-      for (const m of [this.car.model.body, this.car.model.trim, this.car.model.wheels]) sh.addShadowCaster(m, false);
-      this.car.model.shadow.setEnabled(false);
-    }
+    if (setup.world.shadow) this.car.model.shadow.setEnabled(false);
+    this.setRealShadow(true);
+    this.car.onModelChange = () => this.setRealShadow(this.realShadow);
   }
 
   get route() { return this.setup.world.route; }
 
   /** Ombra vera o macchia finta (per i telefoni lenti). */
+  private realShadow = true;
   setRealShadow(on: boolean) {
+    this.realShadow = on;
     const sh = this.setup.world.shadow;
     if (!sh) return;
     const map = sh.getShadowMap()!;
-    map.renderList = on ? [this.car.model.body, this.car.model.trim, this.car.model.wheels] : [];
+    map.renderList = on ? [...this.car.model.casters] : [];
     map.refreshRate = on ? 1 : 0;
     this.car.model.shadow.setEnabled(!on);
   }

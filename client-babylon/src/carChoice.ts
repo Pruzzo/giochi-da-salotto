@@ -1,0 +1,253 @@
+// Le auto tra cui scegliere: l'utilitaria disegnata dal gioco, o la "Car Concept" dei modelli di esempio
+// Khronos (Eric Chadwick, CC BY 4.0, vedi public/auto/CREDITI.md) in tre colori.
+// La fisica è la stessa: cambia solo quello che si vede. Le ruote del modello seguono sospensioni,
+// rotazione e sterzo calcolati da vehicle.ts.
+import type { Scene } from '@babylonjs/core/scene';
+import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
+import { Mesh } from '@babylonjs/core/Meshes/mesh';
+import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
+import { VertexBuffer } from '@babylonjs/core/Buffers/buffer';
+import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
+import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector';
+import { Color3 } from '@babylonjs/core/Maths/math.color';
+import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTexture';
+import { CubeTexture } from '@babylonjs/core/Materials/Textures/cubeTexture';
+import '@babylonjs/core/Materials/Textures/Loaders/envTextureLoader';
+import type { Vehicle } from './vehicle';
+
+export type CarId = 'utilitaria' | 'concept-rossa' | 'concept-perla' | 'concept-grafite';
+export const CARS: { id: CarId; name: string; variant?: string }[] = [
+  { id: 'utilitaria', name: 'Utilitaria' },
+  { id: 'concept-rossa', name: 'Concept rossa', variant: 'Carmine Candy' },
+  { id: 'concept-perla', name: 'Concept perla', variant: 'Pearly Swirly' },
+  { id: 'concept-grafite', name: 'Concept grafite', variant: 'Torched Graphite' },
+];
+export const CONCEPT_CREDIT = 'Auto Concept: Eric Chadwick, Darmstadt Graphics Group, CC BY 4.0';
+
+const KEY = 'cronoscalata-babylon:auto';
+export function savedCar(): CarId {
+  try { const v = localStorage.getItem(KEY) as CarId | null; return CARS.some((c) => c.id === v) ? v! : 'utilitaria'; } catch { return 'utilitaria'; }
+}
+function saveCar(id: CarId) { try { localStorage.setItem(KEY, id); } catch { /* pazienza */ } }
+
+const BASE = import.meta.env.BASE_URL;
+// I loghi Khronos e 3D Commerce sono marchi esclusi dalla licenza: via dai materiali che li usano.
+const LOGO_EMISSIVE = ['Hardware', 'Mirror', 'Brake', 'Rim1', 'Rim2'];
+
+/** Quello che si butta quando si cambia auto: il contenitore e ciò che sta sotto la radice dell'auto. */
+interface Loaded { container: TransformNode; extra: TransformNode[] }
+
+export class CarChooser {
+  current: CarId = 'utilitaria';
+  private loaded: Loaded | null = null;
+  private busy: Promise<void> = Promise.resolve();
+
+  constructor(private scene: Scene, private car: Vehicle) {}
+
+  /** Mette l'auto scelta (la carica la prima volta). Una scelta alla volta. */
+  use(id: CarId): Promise<void> {
+    this.busy = this.busy.then(() => this.apply(id)).catch((e) => { console.error(e); this.showProcedural(true); this.current = 'utilitaria'; });
+    saveCar(id);
+    return this.busy;
+  }
+
+  private showProcedural(on: boolean) {
+    const m = this.car.model;
+    for (const mesh of [m.body, m.trim, m.wheels, ...m.extra]) mesh.setEnabled(on);
+    m.glbWheels = null; m.glbBrake = null;
+    m.casters = on ? [m.body, m.trim, m.wheels] : m.casters;
+    this.car.onModelChange?.();
+  }
+
+  private async apply(id: CarId) {
+    const def = CARS.find((c) => c.id === id) ?? CARS[0];
+    if (this.loaded) {
+      for (const n of this.loaded.extra) n.dispose(false, true);
+      this.loaded.container.dispose(false, true);
+      this.loaded = null;
+    }
+    if (!def.variant) { this.showProcedural(true); this.current = id; return; }
+    this.loaded = await this.loadConcept(def.variant);
+    this.current = id;
+  }
+
+  private async loadConcept(variant: string): Promise<Loaded> {
+    const scene = this.scene;
+    const { ImportMeshAsync } = await import('@babylonjs/core/Loading/sceneLoader');
+    await import('@babylonjs/loaders/glTF/glTFFileLoader');
+    const { KHR_materials_variants } = await import('@babylonjs/loaders/glTF/2.0');
+    if (!scene.environmentTexture) {
+      // i materiali PBR del modello hanno bisogno di qualcosa da riflettere
+      const env = CubeTexture.CreateFromPrefilteredData(`${BASE}auto/ambiente.env`, scene);
+      scene.environmentTexture = env;
+      scene.environmentIntensity = 1;
+    }
+    // i materiali del modello si compilano coi riflessi solo se l'ambiente è già pronto
+    const env = scene.environmentTexture!;
+    if (!env.isReady()) await new Promise<void>((ok) => { const t = setInterval(() => { if (env.isReady()) { clearInterval(t); ok(); } }, 50); });
+    const res = await ImportMeshAsync(`${BASE}auto/car-concept.glb`, scene);
+    const top = res.meshes[0] as Mesh;
+    KHR_materials_variants.SelectVariant(top, variant);
+
+    // via i loghi: targa nostra, spalle delle gomme scure, niente texture luminose col logo
+    const plate = new DynamicTexture('targa-concept', { width: 512, height: 128 }, scene, true);
+    const g = plate.getContext() as unknown as CanvasRenderingContext2D;
+    g.fillStyle = '#f4f4f0'; g.fillRect(0, 0, 512, 128);
+    g.fillStyle = '#1d3d8f'; g.fillRect(0, 0, 54, 128); g.fillRect(458, 0, 54, 128);
+    g.fillStyle = '#1c1d1f'; g.font = 'bold 76px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('GE 2810', 256, 68);
+    plate.update(true);
+    for (const mat of res.meshes.map((m) => m.material).filter(Boolean) as any[]) {
+      if (LOGO_EMISSIVE.includes(mat.name) || !mat.name) { mat.emissiveTexture = null; }
+      if (mat.name === 'License') { mat.albedoTexture = plate; mat.emissiveTexture = null; }
+      if (mat.name === 'Tireside') { mat.albedoTexture = null; mat.bumpTexture = null; mat.albedoColor = new Color3(0.03, 0.03, 0.03); }
+    }
+
+    // dove sono le ruote nel modello, e quanto è grande
+    top.computeWorldMatrix(true);
+    const wheelNode = (name: string) => res.transformNodes.find((t) => t.name === name)!;
+    const centerOf = (node: TransformNode) => {
+      const { min, max } = node.getHierarchyBoundingVectors(true);
+      return { c: min.add(max).scale(0.5), r: Math.max(max.y - min.y, max.z - min.z, max.x - min.x) / 2 };
+    };
+    const W = { fl: wheelNode('WheelFrontL'), fr: wheelNode('WheelFrontR'), rl: wheelNode('WheelRearL'), rr: wheelNode('WheelRearR') };
+    const C = Object.fromEntries(Object.entries(W).map(([k, n]) => [k, centerOf(n)])) as Record<keyof typeof W, { c: Vector3; r: number }>;
+    const front = C.fl.c.add(C.fr.c).scale(0.5); const rear = C.rl.c.add(C.rr.c).scale(0.5);
+    const f = front.subtract(rear).normalize();
+    let a = C.fl.c.subtract(C.fr.c).normalize(); // verso la ruota sinistra
+    let u = Vector3.Cross(f, a);
+    const bodyCenter = top.getHierarchyBoundingVectors(true); const mid = bodyCenter.min.add(bodyCenter.max).scale(0.5);
+    if (Vector3.Dot(u, mid.subtract(front.add(rear).scale(0.5))) < 0) { a = a.scale(-1); u = Vector3.Cross(f, a); }
+    const wheelbase = Vector3.Distance(front, rear);
+    const cfg = this.car.cfg;
+    const s = cfg.wheelbase / wheelbase;
+
+    // il modello dentro un contenitore: asse delle ruote in x, alto in y, avanti in z, scala della fisica
+    const model = this.car.model;
+    const container = new TransformNode('auto-concept', scene);
+    container.parent = model.root;
+    const rot = new Matrix(); Matrix.FromXYZAxesToRef(a, u, f, rot);
+    const R = rot.transpose();
+    container.rotationQuaternion = Quaternion.FromRotationMatrix(R);
+    container.scaling.setAll(s);
+    const centerAxles = front.add(rear).scale(0.5);
+    const placed = Vector3.TransformCoordinates(centerAxles, R).scale(s);
+    container.position.set(-placed.x, cfg.wheelRadius - placed.y, -placed.z);
+    top.parent = container;
+    // tutta la gerarchia ricalcolata dall'alto: le matrici dei nodi intermedi erano ancora quelle di prima
+    const refresh = () => { container.computeWorldMatrix(true); for (const n of container.getDescendants(false)) (n as TransformNode).computeWorldMatrix?.(true); };
+    refresh();
+
+    // ogni ruota su un perno nostro, al suo centro: la fisica lo muove, lo gira e lo sterza
+    const rootInv = model.root.computeWorldMatrix(true).clone().invert();
+    const pivots: TransformNode[] = [];
+    const wheelMeshes: AbstractMesh[] = [];
+    for (const [k, node] of Object.entries(W) as [keyof typeof W, TransformNode][]) {
+      node.computeWorldMatrix(true);
+      const world = centerOf(node).c;
+      const local = Vector3.TransformCoordinates(world, rootInv);
+      const pv = new TransformNode(`perno-${k}`, scene);
+      pv.parent = model.root; pv.position.copyFrom(local);
+      pv.computeWorldMatrix(true);
+      node.setParent(pv);
+      // ruote del modello e ruote della fisica possono avere raggi diversi: si adeguano
+      pv.scaling.setAll(cfg.wheelRadius / Math.max(0.05, C[k].r * s));
+      pivots.push(pv);
+      wheelMeshes.push(...node.getChildMeshes());
+    }
+    // nello stesso ordine delle ruote della fisica: davanti sinistra, davanti destra, dietro sinistra, dietro destra
+    const byX = (p: TransformNode) => p.position.x;
+    const fr = pivots.slice(0, 2).sort((p, q) => byX(q) - byX(p)); const rr = pivots.slice(2).sort((p, q) => byX(q) - byX(p));
+    const ordered = [fr[0], fr[1], rr[0], rr[1]];
+
+    // la carrozzeria: un pezzo per materiale (da un centinaio di draw call a una trentina)
+    const body = res.meshes.filter((m) => m !== top && m.getTotalVertices() > 0 && !wheelMeshes.includes(m)) as Mesh[];
+    const groups = new Map<any, Mesh[]>();
+    for (const m of body) { const k = m.material; if (!groups.has(k)) groups.set(k, []); groups.get(k)!.push(m); }
+    const finalMeshes: AbstractMesh[] = [];
+    let gi = 0;
+    refresh();
+    const mergedSources: Mesh[] = [];
+    for (const [mat, list] of groups) {
+      const merged = mergeInto(list, rootInv, `concept-${gi++}`, scene);
+      if (!merged) { finalMeshes.push(...list); continue; }
+      merged.material = mat; merged.parent = model.root;
+      mergedSources.push(...list);
+      finalMeshes.push(merged);
+    }
+    // gli originali si buttano tutti alla fine (cancellarne uno porterebbe via anche i pezzi appesi sotto)
+    for (const m of mergedSources) { m.setEnabled(false); m.isVisible = false; }
+    for (const m of [...finalMeshes, ...wheelMeshes]) {
+      m.isPickable = false; m.receiveShadows = false;
+      // l'auto è sempre davanti alla telecamera: niente scarto per ingombro (quello dei pezzi uniti era vecchio)
+      m.computeWorldMatrix(true); m.refreshBoundingInfo({}); m.alwaysSelectAsActiveMesh = true;
+    }
+    // vetri: trasparenza semplice invece della rifrazione vera, che ridisegna tutta la scena una seconda volta
+    for (const mat of new Set([...finalMeshes, ...wheelMeshes].map((m) => m.material).filter(Boolean)) as Set<any>) {
+      if (mat.subSurface?.isRefractionEnabled) {
+        mat.subSurface.isRefractionEnabled = false;
+        mat.alpha = 0.35; mat.transparencyMode = 2; // ALPHABLEND
+      }
+      // un po' più di luce: le nostre luci sono pensate per i materiali semplici della città
+      if ('directIntensity' in mat) { mat.directIntensity = 1.3; mat.environmentIntensity = 1.1; }
+    }
+    // senza rifrazione non serve più la seconda passata della scena per i vetri
+    const helper = (scene as any)._transmissionHelper;
+    if (helper) { helper.dispose(); (scene as any)._transmissionHelper = undefined; }
+
+    // stop: il materiale "Brakelight" si accende in frenata
+    const brake = [...new Set([...finalMeshes, ...wheelMeshes].map((m) => m.material).filter((m: any) => m?.name === 'Brakelight'))] as any[];
+    const base = brake.map((m) => m.emissiveColor?.clone() ?? new Color3(0, 0, 0));
+    model.glbBrake = (on) => brake.forEach((m, i) => { m.emissiveColor = on ? new Color3(1, 0.1, 0.05) : base[i]; });
+
+    // via la carrozzeria disegnata; le ruote del modello seguono la fisica
+    for (const mesh of [model.body, model.trim, model.wheels, ...model.extra]) mesh.setEnabled(false);
+    model.glbWheels = ordered;
+    model.casters = [...finalMeshes, ...wheelMeshes];
+    this.car.onModelChange?.();
+    return { container, extra: [...ordered, ...finalMeshes] };
+  }
+}
+
+/**
+ * Unisce i pezzi in una mesh sola nello spazio dell'auto (`toLocal` porta dal mondo all'auto).
+ * Tiene posizioni, normali e coordinate delle texture (anche le seconde, se qualcuno le usa).
+ */
+function mergeInto(list: Mesh[], toLocal: Matrix, name: string, scene: Scene): Mesh | null {
+  const parts: VertexData[] = [];
+  const uv2 = list.some((m) => m.isVerticesDataPresent(VertexBuffer.UV2Kind));
+  // le tangenti servono alle mappe delle normali della vernice: si tengono se ce le hanno tutti
+  const tangents = list.every((m) => m.isVerticesDataPresent(VertexBuffer.TangentKind));
+  for (const m of list) {
+    if (!m.getTotalVertices()) continue;
+    m.computeWorldMatrix(true);
+    const n = m.getTotalVertices();
+    const vd = new VertexData();
+    vd.positions = Float32Array.from(m.getVerticesData(VertexBuffer.PositionKind) ?? []);
+    vd.normals = Float32Array.from(m.getVerticesData(VertexBuffer.NormalKind) ?? new Float32Array(n * 3));
+    vd.uvs = Float32Array.from(m.getVerticesData(VertexBuffer.UVKind) ?? new Float32Array(n * 2));
+    if (uv2) vd.uvs2 = Float32Array.from(m.getVerticesData(VertexBuffer.UV2Kind) ?? new Float32Array(n * 2));
+    if (tangents) vd.tangents = Float32Array.from(m.getVerticesData(VertexBuffer.TangentKind)!);
+    const idx = m.getIndices();
+    vd.indices = idx ? Array.from(idx) : Array.from({ length: n }, (_, i) => i);
+    vd.transform(m.getWorldMatrix().multiply(toLocal));
+    // la scala del modello accorcia anche le normali: vanno rimesse a lunghezza 1, se no la luce non c'è
+    const N = vd.normals as Float32Array;
+    for (let k = 0; k < N.length; k += 3) { const l = Math.hypot(N[k], N[k + 1], N[k + 2]) || 1; N[k] /= l; N[k + 1] /= l; N[k + 2] /= l; }
+    if (vd.tangents) { const T = vd.tangents as Float32Array; for (let k = 0; k < T.length; k += 4) { const l = Math.hypot(T[k], T[k + 1], T[k + 2]) || 1; T[k] /= l; T[k + 1] /= l; T[k + 2] /= l; } }
+    // il verso dei triangoli va tenuto com'era a schermo: se cambia il segno del determinante, si gira
+    if ((m.getWorldMatrix().determinant() < 0) !== (toLocal.determinant() < 0)) {
+      const I = vd.indices as number[];
+      for (let k = 0; k < I.length; k += 3) { const t = I[k + 1]; I[k + 1] = I[k + 2]; I[k + 2] = t; }
+    }
+    parts.push(vd);
+  }
+  if (!parts.length) return null;
+  const all = parts[0];
+  for (const p of parts.slice(1)) all.merge(p, true);
+  const mesh = new Mesh(name, scene);
+  all.applyToMesh(mesh);
+  // il glTF ha i triangoli in senso antiorario: si tiene lo stesso verso degli originali, se no la luce va sul lato sbagliato
+  mesh.overrideMaterialSideOrientation = list[0].overrideMaterialSideOrientation;
+  return mesh;
+}

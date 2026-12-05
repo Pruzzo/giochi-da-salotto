@@ -7,6 +7,7 @@ import { TouchControls } from './controls';
 import { Proto } from './proto';
 import { Debug, tuningPanel } from './debug';
 import { AutoQuality } from './quality';
+import { CarChooser, savedCar } from './carChoice';
 
 const q = new URLSearchParams(location.search);
 const trackId = 'via-carli';
@@ -25,8 +26,10 @@ try {
   const drive = new Drive(st);
   drive.placeAt(4);
   drive.autopilot = !!q.get('autopilota');
+  const cars = new CarChooser(st.scene, drive.car);
+  if (savedCar() !== 'utilitaria') { loading.textContent = 'Carico l\'auto…'; await cars.use(savedCar()); drive.placeAt(4); }
   const controls = new TouchControls();
-  const game = new Proto(drive, controls, trackId, app);
+  const game = new Proto(drive, controls, trackId, app, cars);
   const dbg = new Debug(st.engine, st.scene, st.times, !!(q.get('debug') || q.get('info')));
   app.append(dbg.el);
   if (q.get('debug')) app.append(tuningPanel(drive.car));
@@ -38,7 +41,7 @@ try {
   st.engine.runRenderLoop(() => { if (!document.hidden) st.scene.render(); });
   addEventListener('resize', () => st.engine.resize());
   (window as any).__drive = {
-    drive, st, game, dbg, quality,
+    drive, st, game, dbg, quality, cars,
     /** Un tratto simulato senza disegnare: lo stato ogni `every` secondi. */
     sim(seconds: number, every = 1) {
       const out: any[] = [];

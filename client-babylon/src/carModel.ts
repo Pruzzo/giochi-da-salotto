@@ -79,8 +79,16 @@ export interface CarModel {
   brake: StandardMaterial;
   wheels: Mesh; // una mesh, quattro thin instance
   shadow: Mesh;
+  /** Altri pezzi del modello disegnato (fari, stop): spariscono se si carica un'altra auto. */
+  extra: Mesh[];
+  /** Le mesh che fanno ombra. */
+  casters: AbstractMeshLike[];
+  /** Con un modello caricato: i perni delle sue ruote (davanti sx, davanti dx, dietro sx, dietro dx) e i suoi stop. */
+  glbWheels: TransformNode[] | null;
+  glbBrake: ((on: boolean) => void) | null;
   setBrake(on: boolean): void;
 }
+type AbstractMeshLike = import('@babylonjs/core/Meshes/abstractMesh').AbstractMesh;
 
 export function buildCarModel(scene: Scene, cfg: CarConfig): CarModel {
   const L = cfg.length / 2; const W = cfg.width / 2;
@@ -328,6 +336,9 @@ export function buildCarModel(scene: Scene, cfg: CarConfig): CarModel {
   for (const m of [body, trim, stops, wheels, shadow]) m.isPickable = false;
   return {
     root, body, trim, brake, wheels, shadow,
+    extra: [stops, ...(scene.getMeshByName('fari') ? [scene.getMeshByName('fari') as Mesh] : [])],
+    casters: [body, trim, wheels],
+    glbWheels: null, glbBrake: null,
     setBrake(on) { brake.emissiveColor = on ? new Color3(1, 0.12, 0.08) : Color3.Black(); },
   };
 }

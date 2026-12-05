@@ -32,6 +32,13 @@ html, body { margin: 0; height: 100%; background: #b9d6ee; color: var(--paper); 
 .panel__check { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .panel__check input { width: 22px; height: 22px; }
 
+/* la scelta dell'auto */
+.cars { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 30em; }
+.cars__btn { min-height: 44px; padding: 0 14px; border: 2px solid rgb(255 255 255 / .55); border-radius: 22px; background: transparent; color: var(--paper); font: inherit; font-weight: 700; }
+.cars__btn[aria-pressed="true"] { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.panel__credit { margin: 0; min-height: 1.2em; font-size: .78rem; opacity: .7; }
+.panel__btn:disabled { opacity: .5; }
+
 /* comandi: semitrasparenti, sopra la scena */
 .pad { position: absolute; left: 0; right: 0; bottom: 0; height: min(42%, 260px); display: flex; justify-content: space-between; gap: 12px; padding: 12px max(12px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); touch-action: none; }
 .pad__side { display: flex; gap: 10px; width: min(46%, 260px); }

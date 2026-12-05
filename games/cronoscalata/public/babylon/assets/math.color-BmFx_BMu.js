@@ -1,0 +1,1 @@
+import{r as e}from"./math.color.pure-DGER5NIx.js";e();

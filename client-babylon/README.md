@@ -62,6 +62,21 @@ Il riferimento è l'auto del demo [DiStraction](https://www.babylonjs.com/Demos/
 - **Ruote:** cerchi a cinque razze.
 - **Ombra:** vera, solo per l'auto, su una mappa da 2048 che segue l'auto. Col primo gradino della qualità automatica diventa la macchia finta.
 
+## Le auto tra cui scegliere
+
+Nel menu del prototipo si sceglie tra quattro auto: l'utilitaria disegnata dal gioco, o la "Car Concept" in tre colori (rossa, perla, grafite). La scelta resta ricordata e vale anche nel gioco vero col motore di prova. La fisica è la stessa per tutte: cambia solo l'aspetto.
+
+La Concept è un modello d'esempio di Khronos, di Eric Chadwick (Darmstadt Graphics Group, CC BY 4.0). I crediti sono in `public/auto/CREDITI.md` e nel menu, quando la si sceglie. Si carica solo se la si sceglie: 11,8 MB, circa 5 s da localhost. Al caricamento `src/carChoice.ts`:
+
+- toglie i loghi Khronos e 3D Commerce, che sono marchi esclusi dalla licenza: la targa diventa "GE 2810" e le spalle delle gomme diventano scure;
+- orienta e scala il modello sulle misure della fisica, guardando dove sono le ruote;
+- monta ogni ruota su un perno che segue sospensione, rotazione e sterzo;
+- unisce i pezzi per materiale, da circa 100 a 17;
+- sostituisce la rifrazione dei vetri con una trasparenza semplice, perché quella vera ridisegna tutta la scena;
+- carica `public/auto/ambiente.env` per i riflessi dei materiali PBR.
+
+Con la Concept la scena fa circa 160 draw call e 740 mila triangoli, contro 84 e 310 mila dell'utilitaria.
+
 ## La fisica dell'auto, in breve
 
 Il telaio è un box dinamico da 1150 kg con il baricentro basso e spostato in avanti. A ogni passo fisico (60 al secondo, a passo fisso) ogni ruota lancia un raggio verso il basso. Dove tocca:

@@ -38,6 +38,8 @@ export class Vehicle {
   readonly body: PhysicsBody;
   readonly model: CarModel;
   readonly controls: Controls = { steer: 0, throttle: 0, brake: 0 };
+  /** Chiamata quando cambia il modello dell'auto (per esempio per aggiornare chi fa ombra). */
+  onModelChange: (() => void) | null = null;
   /** Velocità in avanti, m/s (negativa in retro). */
   speed = 0;
   steerAngle = 0;
@@ -271,7 +273,20 @@ export class Vehicle {
       m.copyToArray(this.wheelMats, k * 16);
     });
     this.model.wheels.thinInstanceBufferUpdated('matrix');
-    this.model.setBrake(this.controls.brake > 0 && this.speed > 0.3);
+    // modello caricato: i suoi perni seguono le stesse sospensioni, rotazioni e sterzate
+    const pv = this.model.glbWheels;
+    if (pv) {
+      const rp = this.model.root.position;
+      this.wheels.forEach((wh, k) => {
+        const p = pv[k];
+        p.position.y = wh.local.y - wh.susp - rp.y;
+        p.position.z = wh.local.z - rp.z;
+        p.rotation.set(wh.spin, wh.front ? this.steerAngle : 0, 0);
+      });
+    }
+    const braking = this.controls.brake > 0 && this.speed > 0.3;
+    this.model.setBrake(braking);
+    this.model.glbBrake?.(braking);
     const p = this.node.position; const f = this.forward();
     const s = this.model.shadow;
     s.position.set(p.x, (this.grounded ? this.groundY : p.y - this.groundOffset) + 0.04, p.z);

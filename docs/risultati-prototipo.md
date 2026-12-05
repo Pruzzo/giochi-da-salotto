@@ -73,6 +73,12 @@ Ora i giri col pilota automatico durano 3:57 (Via Carli), 2:28 (Gramsci) e 3:34 
 
 Begato ha tornanti con raggio di circa 4 m: si passano solo a passo d'uomo.
 
+## Passo dei Giovi
+
+Strada nuova, fatta con gli strumenti di `tools/tracciati` e provata subito col motore di prova: da Ponterosso (Mignanego) al passo, 3,9 km e 210 m di salita sulla statale 35. Il pilota automatico la fa in 4:13 senza soste; partita intera riuscita con un telefono per motore. Medaglie: 4:18, 5:00 e 6:00.
+
+È la strada più pesante: al via circa 530 mila triangoli contro i 335 mila di Via Carli, soprattutto per il terreno fine attorno ai tornanti. Gli alberi sono 21 mila nel file: il client ne disegna al massimo 6.000, prima quelli vicini alla strada. Su Mapillary non c'è nessuna foto della strada, quindi le facciate restano stimate.
+
 ## Cose da decidere guardando il prototipo
 
 - **Guida.** Con la fisica vera le strade di Genova restano strette come quelle vere (5–6 m). L'auto però non è più chiusa in un corridoio invisibile: i limiti sono palazzi, guardrail, marciapiedi e cordoli bianchi e rossi, cioè cose che si vedono. Si può uscire di strada e il pulsante ↺ rimette in pista. Va provato con i pollici, non col pilota automatico.

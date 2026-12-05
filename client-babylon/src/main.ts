@@ -10,11 +10,12 @@ import { AutoQuality } from './quality';
 import { CarChooser, DISEGNATA, savedCar } from './carChoice';
 
 const q = new URLSearchParams(location.search);
-// la strada: ?strada=<id> (le tre del gioco), se no Via Carli
+// la strada: ?strada=<id> (quelle del gioco), se no Via Carli
 const STRADE = [
   { id: 'via-carli', nome: 'Via Carli' },
   { id: 'gramsci-castelletto', nome: 'Gramsci – Castelletto' },
   { id: 'salita-begato', nome: 'Salita a Begato' },
+  { id: 'passo-dei-giovi', nome: 'Passo dei Giovi' },
 ];
 const trackId = STRADE.find((t) => t.id === q.get('strada'))?.id ?? 'via-carli';
 const app = document.getElementById('app')!;

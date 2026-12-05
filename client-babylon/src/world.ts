@@ -677,8 +677,19 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
   {
     const close = nearOf(S, route, 70, 10);
     const mid = nearOf(S, route, 130, 10);
-    // lontano dalla strada: un albero su due, e senza tronco (non si vede)
-    const trees = S.trees.filter(([x, z], k) => near(x, z) && (mid(x, z) || k % 2 === 0));
+    // al massimo TREE_BUDGET alberi (si disegnano tutti, anche fuori vista): prima quelli vicini alla strada,
+    // poi quelli a media distanza, poi i lontani, diradati quanto serve. I lontani sono senza tronco.
+    const TREE_BUDGET = 6000;
+    const inView = S.trees.filter(([x, z]) => near(x, z));
+    const nClose = inView.filter(([x, z]) => close(x, z)).length;
+    const nMid = inView.filter(([x, z]) => !close(x, z) && mid(x, z)).length;
+    const nFar = inView.length - nClose - nMid;
+    const left = Math.max(0, TREE_BUDGET - nClose);
+    const keepMid = Math.min(1, left / Math.max(1, nMid));
+    const keepFar = Math.min(0.5, Math.max(0, left - nMid) / Math.max(1, nFar));
+    // scelta fissa e sparsa, non a strisce: dipende solo dalla posizione dell'albero
+    const pick = (x: number, z: number, f: number) => f >= 1 || ((Math.sin(x * 12.9898 + z * 78.233) * 43758.5453) % 1 + 1) % 1 < f;
+    const trees = inView.filter(([x, z]) => close(x, z) || (mid(x, z) ? pick(x, z, keepMid) : pick(x, z, keepFar)));
     const trunk = CreateCylinder('tronchi', { height: 1, diameterTop: 0.28, diameterBottom: 0.44, tessellation: 5, cap: Mesh.NO_CAP }, scene);
     const crown = CreateIcoSphere('chiome', { radius: 1, subdivisions: 1, flat: true }, scene);
     const tm: Matrix[] = []; const cm: Matrix[] = [];

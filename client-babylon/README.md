@@ -1,6 +1,6 @@
 # Cronoscalata, prototipo Babylon.js
 
-Il client 3D di Cronoscalata rifatto con Babylon.js 9.36 e la fisica Havok 1.3.14. È nato su una sola strada (Via Carli) e ora vale per tutte e tre.
+Il client 3D di Cronoscalata rifatto con Babylon.js 9.36 e la fisica Havok 1.3.14. È nato su una sola strada (Via Carli) e ora vale per tutte le strade del gioco.
 Serve a decidere se portare tutto il gioco su Babylon. Il piano è in `docs/stato-attuale.md` (com'era prima) e `docs/risultati-prototipo.md` (cosa si è misurato).
 
 Gli script Python, i file strada e il server Node non sono stati toccati.
@@ -23,13 +23,13 @@ Dopo ogni modifica al client va rifatto `npm run build` e committata la cartella
 
 | Indirizzo | Cosa |
 | --- | --- |
-| `/games/cronoscalata/babylon/index.html` | il prototipo: gara a tempo coi portali e guida libera, su una delle tre strade |
+| `/games/cronoscalata/babylon/index.html` | il prototipo: gara a tempo coi portali e guida libera, su una delle strade del gioco |
 | `/games/cronoscalata/babylon/havok.html` | M0: un cubo che cade, per vedere se Havok si carica |
 | nel gioco vero, sala d'attesa | casella "Motore di prova": quel telefono guida con Babylon |
 
 Parametri della pagina del prototipo:
 
-- `?strada=gramsci-castelletto` (o `salita-begato`, `via-carli`): la strada; si sceglie anche dal menu;
+- `?strada=gramsci-castelletto` (o `salita-begato`, `passo-dei-giovi`, `via-carli`): la strada; si sceglie anche dal menu;
 - `?info=1`: fps, draw call, triangoli, memoria, tempi di caricamento;
 - `?debug=1`: come sopra, più i cursori per i numeri dell'auto (`carConfig.ts`), con il pulsante per copiarli;
 - `?autopilota=1`: l'auto guida da sola (per i test);
@@ -116,4 +116,4 @@ Il file sul disco non cambia: tutto si fa al caricamento.
 
 ## Test
 
-Senza telefono si prova col simulatore: `Drive.simulate(secondi, ogni, sonda)` fa avanzare Havok a passi fissi senza disegnare, e `window.__drive.sim(...)` lo espone nella pagina. Col pilota automatico un giro di Via Carli (4 minuti simulati) richiede circa 3 secondi. Il pilota fa Via Carli in 3:57, Gramsci – Castelletto in 2:28 e Salita a Begato in 3:34, senza mai fermarsi; nei tornanti stretti rallenta quanto serve allo sterzo.
+Senza telefono si prova col simulatore: `Drive.simulate(secondi, ogni, sonda)` fa avanzare Havok a passi fissi senza disegnare, e `window.__drive.sim(...)` lo espone nella pagina. Col pilota automatico un giro di Via Carli (4 minuti simulati) richiede circa 3 secondi. Il pilota fa Via Carli in 3:57, Gramsci – Castelletto in 2:28, Salita a Begato in 3:34 e Passo dei Giovi in 4:13, senza mai fermarsi; nei tornanti stretti rallenta quanto serve allo sterzo.

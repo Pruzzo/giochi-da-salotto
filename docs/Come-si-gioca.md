@@ -222,6 +222,7 @@ Ognuno per sé, su una strada che esiste davvero: una salita di Genova ricostrui
    | *Via Gramsci – Castelletto*: da Via Gramsci, sotto la Sopraelevata, su per Corso Carbonara fino alla Spianata | 1,9 km | 62 m |
    | *Salita a Begato*: da Via Rivarolo su per Via Tofane e Via Negrotto Cambiaso | 2,5 km | 137 m |
    | *Via Carli*: da Pontedecimo, sotto la ferrovia e su per i tornanti di Via Val d'Astico e Via Carli | 2,8 km | 148 m |
+   | *Passo dei Giovi*: da Ponterosso (Mignanego) su per i tornanti della statale 35 fino al passo | 3,9 km | 210 m |
 
    La strada vale per tutta la partita: per cambiarla si fa una partita nuova. Mentre si aspetta, ogni telefono prepara la strada: quando c'è scritto *Strada pronta*, è pronto anche lui.
 2. Il master tocca **Fai partire il giro**. Sulla TV compare la mappa della strada, sul telefono l'auto alla partenza, sotto il portale a scacchi. Conto alla rovescia **3, 2, 1**, e si parte tutti insieme.

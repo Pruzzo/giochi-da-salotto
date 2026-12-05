@@ -4,7 +4,7 @@
 import { setup } from './setup';
 import { Drive } from './drive';
 import { GateView, gatesFor } from './checkpoints';
-import { CarChooser, savedCar } from './carChoice';
+import { CarChooser, DISEGNATA, savedCar } from './carChoice';
 
 interface Hooks { onFinish?(): void; onBump?(): void; onProgress?(s: number, extra?: { cp: number }): void }
 interface Holder { hooks: Hooks }
@@ -17,7 +17,7 @@ export async function mountStage(holder: HTMLElement, trackId: string, st: Holde
   const S = await setup(canvas, trackId, { scaling: 1 / Math.min(devicePixelRatio, 1.75), antialias: true, reach: 280, aniso: 4, carShadow: 2048 });
   const drive = new Drive(S);
   // l'auto scelta nel prototipo vale anche qui
-  if (savedCar() !== 'utilitaria') await new CarChooser(S.scene, drive.car).use(savedCar());
+  if (savedCar() !== DISEGNATA) await new CarChooser(S.scene, drive.car).use(savedCar());
   const gates = gatesFor(drive.route);
   const view = new GateView(S.scene, gates);
   let next = 0; let finished = false; let lastProgress = -1;

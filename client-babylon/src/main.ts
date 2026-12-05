@@ -7,7 +7,7 @@ import { TouchControls } from './controls';
 import { Proto } from './proto';
 import { Debug, tuningPanel } from './debug';
 import { AutoQuality } from './quality';
-import { CarChooser, savedCar } from './carChoice';
+import { CarChooser, DISEGNATA, savedCar } from './carChoice';
 
 const q = new URLSearchParams(location.search);
 const trackId = 'via-carli';
@@ -27,7 +27,7 @@ try {
   drive.placeAt(4);
   drive.autopilot = !!q.get('autopilota');
   const cars = new CarChooser(st.scene, drive.car);
-  if (savedCar() !== 'utilitaria') { loading.textContent = 'Carico l\'auto…'; await cars.use(savedCar()); drive.placeAt(4); }
+  if (savedCar() !== DISEGNATA) { loading.textContent = 'Carico l\'auto…'; await cars.use(savedCar()); drive.placeAt(4); }
   const controls = new TouchControls();
   const game = new Proto(drive, controls, trackId, app, cars);
   const dbg = new Debug(st.engine, st.scene, st.times, !!(q.get('debug') || q.get('info')));

@@ -15,3 +15,12 @@ per materiale e le ruote animate dalla fisica del gioco.
 
 "environmentSpecular.env" dagli asset di Babylon.js (https://github.com/BabylonJS/Assets),
 licenza Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+## utilitaria.glb
+
+"Rally Car" v1 (LOD0) di tevy.dev (https://tevy.dev/models/rally-car), dedicato al pubblico dominio
+con CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Nessun marchio nel modello.
+
+Modifiche: decompresso (meshopt) e senza le due texture KTX2 (occlusione e normali delle gomme), per
+caricarlo senza decodificatori esterni. Al caricamento il gioco toglie fari supplementari, fango,
+roll-bar, presa d'aria e livrea, e ridipinge la carrozzeria in tinta unita.

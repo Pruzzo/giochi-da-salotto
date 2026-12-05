@@ -52,15 +52,17 @@ Per ogni telefono, dentro l'app, in modalità aereo, su un giro completo di Via 
 
 Per Three.js gli fps si leggono a occhio, oppure si aggiunge un contatore: oggi il client Three.js non ne ha uno.
 
-## Seconda auto
+## Le auto
 
-Nel menu si può scegliere anche la "Car Concept" dei modelli d'esempio Khronos (CC BY 4.0), in tre colori. Si carica in circa 5 s da localhost (11,8 MB). Con lei la scena passa a circa 160 draw call e 740 mila triangoli.
+L'auto predefinita è un'utilitaria presa da un modello libero (tevy.dev, CC0) e resa da strada. Pesa 1,5 MB e si carica in circa 3 s da localhost. Con lei la scena fa circa 146 draw call e 440 mila triangoli. Ha fatto il giro col pilota automatico in circa 4 minuti simulati, senza ribaltarsi ed è entrata in una partita intera nel gioco vero.
 
-Ha fatto il giro col pilota automatico ed è entrata in una partita intera nel gioco vero. Nel browser automatico la grafica software ci mette più di 30 secondi per fotogramma sul telefono emulato, quindi sui telefoni veri va controllata per prima.
+Si può scegliere anche la "Car Concept" dei modelli d'esempio Khronos (CC BY 4.0), in tre colori: 11,8 MB, circa 5 s. Anche la Concept ha fatto il giro e una partita intera. Rimane anche l'auto disegnata dal gioco, la più leggera.
+
+Nel browser automatico la grafica software è lentissima con i modelli veri: sui telefoni veri vanno controllati per primi.
 
 ## Cose da decidere guardando il prototipo
 
 - **Guida.** Con la fisica vera le strade di Genova restano strette come quelle vere (5–6 m). L'auto però non è più chiusa in un corridoio invisibile: i limiti sono palazzi, guardrail, marciapiedi e cordoli bianchi e rossi, cioè cose che si vedono. Si può uscire di strada e il pulsante ↺ rimette in pista. Va provato con i pollici, non col pilota automatico.
 - **Tempi.** Il pilota automatico fa il giro in 3:51. Le soglie delle medaglie (3:55 oro, 4:35 argento, 5:30 bronzo) sono solo una prima ipotesi.
 - **Dati della strada.** Il client leviga le quote e sistema gli incroci al caricamento. Se si porta tutto su Babylon, conviene farlo una volta sola in `genera.py`, e caricare così più in fretta.
-- **Peso.** 3,8 MB in più nell'app, più 12 MB per la Concept, e circa 1 s di costruzione in più a CPU piena.
+- **Peso.** 3,8 MB in più nell'app, più 1,5 MB per l'utilitaria e 12 MB per la Concept, e circa 1 s di costruzione in più a CPU piena.

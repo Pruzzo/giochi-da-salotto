@@ -3,7 +3,7 @@
 import { GateView, gatesFor, type Gate } from './checkpoints';
 import type { Drive } from './drive';
 import type { TouchControls } from './controls';
-import { CARS, CONCEPT_CREDIT, type CarChooser } from './carChoice';
+import { CARS, creditOf, type CarChooser } from './carChoice';
 
 export type Mode = 'libera' | 'tempo';
 type Phase = 'menu' | 'via' | 'gara' | 'arrivo';
@@ -121,7 +121,7 @@ export class Proto {
     const help = h('p', 'panel__note', 'Tastiera: frecce o WASD, R per rimetterti in strada.');
     // la scelta dell'auto: cambia solo l'aspetto, la guida è la stessa
     const carRow = h('div', 'cars'); carRow.setAttribute('role', 'group'); carRow.setAttribute('aria-label', 'L\'auto');
-    const credit = h('p', 'panel__credit', this.cars.current === 'utilitaria' ? '' : CONCEPT_CREDIT);
+    const credit = h('p', 'panel__credit', creditOf(this.cars.current));
     const paint = () => { for (const b of carRow.children) (b as HTMLElement).setAttribute('aria-pressed', String((b as HTMLElement).dataset.id === this.cars.current)); };
     for (const c of CARS) {
       const b = h('button', 'cars__btn', c.name); b.dataset.id = c.id;
@@ -132,7 +132,7 @@ export class Proto {
         await this.cars.use(c.id);
         b.textContent = c.name;
         for (const x of [go, free]) x.disabled = false;
-        credit.textContent = this.cars.current === 'utilitaria' ? '' : CONCEPT_CREDIT;
+        credit.textContent = creditOf(this.cars.current);
         paint();
         this.drive.placeAt(4);
       });

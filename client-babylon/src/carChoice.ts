@@ -1,5 +1,5 @@
-// Le auto tra cui scegliere: l'utilitaria disegnata dal gioco, o la "Car Concept" dei modelli di esempio
-// Khronos (Eric Chadwick, CC BY 4.0, vedi public/auto/CREDITI.md) in tre colori.
+// Le auto tra cui scegliere: l'utilitaria di tevy.dev (CC0) in tre colori, la "Car Concept" dei modelli
+// di esempio Khronos (Eric Chadwick, CC BY 4.0) in tre colori, o l'auto disegnata dal gioco. Crediti in public/auto/CREDITI.md.
 // La fisica è la stessa: cambia solo quello che si vede. Le ruote del modello seguono sospensioni,
 // rotazione e sterzo calcolati da vehicle.ts.
 import type { Scene } from '@babylonjs/core/scene';
@@ -15,18 +15,29 @@ import { CubeTexture } from '@babylonjs/core/Materials/Textures/cubeTexture';
 import '@babylonjs/core/Materials/Textures/Loaders/envTextureLoader';
 import type { Vehicle } from './vehicle';
 
-export type CarId = 'utilitaria' | 'concept-rossa' | 'concept-perla' | 'concept-grafite';
-export const CARS: { id: CarId; name: string; variant?: string }[] = [
-  { id: 'utilitaria', name: 'Utilitaria' },
-  { id: 'concept-rossa', name: 'Concept rossa', variant: 'Carmine Candy' },
-  { id: 'concept-perla', name: 'Concept perla', variant: 'Pearly Swirly' },
-  { id: 'concept-grafite', name: 'Concept grafite', variant: 'Torched Graphite' },
-];
-export const CONCEPT_CREDIT = 'Auto Concept: Eric Chadwick, Darmstadt Graphics Group, CC BY 4.0';
+/** Un modello GLB e come montarlo: nomi dei nodi delle ruote (davanti sx, davanti dx, dietro sx, dietro dx). */
+interface GlbDef { file: string; wheels: [string, string, string, string]; credit: string; variant?: string; fix?(mats: any[], res: any): void }
+export interface CarDef { id: string; name: string; glb?: GlbDef }
 
+const CONCEPT = { file: 'car-concept.glb', wheels: ['WheelFrontL', 'WheelFrontR', 'WheelRearL', 'WheelRearR'] as [string, string, string, string], credit: 'Auto Concept: Eric Chadwick, Darmstadt Graphics Group, CC BY 4.0', fix: fixConcept };
+const TEVY = { file: 'utilitaria.glb', wheels: ['wheel_FL', 'wheel_FR', 'wheel_RL', 'wheel_RR'] as [string, string, string, string], credit: 'Utilitaria: tevy.dev, CC0' };
+export const CARS: CarDef[] = [
+  { id: 'utilitaria-rossa', name: 'Utilitaria rossa', glb: { ...TEVY, fix: civile('#a3141b') } },
+  { id: 'utilitaria-bianca', name: 'Utilitaria bianca', glb: { ...TEVY, fix: civile('#e8e8e4') } },
+  { id: 'utilitaria-blu', name: 'Utilitaria blu', glb: { ...TEVY, fix: civile('#1d3a6e') } },
+  { id: 'concept-rossa', name: 'Concept rossa', glb: { ...CONCEPT, variant: 'Carmine Candy' } },
+  { id: 'concept-perla', name: 'Concept perla', glb: { ...CONCEPT, variant: 'Pearly Swirly' } },
+  { id: 'concept-grafite', name: 'Concept grafite', glb: { ...CONCEPT, variant: 'Torched Graphite' } },
+  { id: 'disegnata', name: 'Disegnata (leggera)' },
+];
+/** L'auto disegnata dal gioco: c'è sempre, si usa anche se un modello non si carica. */
+export const DISEGNATA = 'disegnata';
+const DEFAULT_CAR = 'utilitaria-rossa';
+export type CarId = string;
+export const creditOf = (id: string) => CARS.find((c) => c.id === id)?.glb?.credit ?? '';
 const KEY = 'cronoscalata-babylon:auto';
 export function savedCar(): CarId {
-  try { const v = localStorage.getItem(KEY) as CarId | null; return CARS.some((c) => c.id === v) ? v! : 'utilitaria'; } catch { return 'utilitaria'; }
+  try { const v = localStorage.getItem(KEY) as CarId | null; return CARS.some((c) => c.id === v) ? v! : DEFAULT_CAR; } catch { return DEFAULT_CAR; }
 }
 function saveCar(id: CarId) { try { localStorage.setItem(KEY, id); } catch { /* pazienza */ } }
 
@@ -38,7 +49,7 @@ const LOGO_EMISSIVE = ['Hardware', 'Mirror', 'Brake', 'Rim1', 'Rim2'];
 interface Loaded { container: TransformNode; extra: TransformNode[] }
 
 export class CarChooser {
-  current: CarId = 'utilitaria';
+  current: CarId = DISEGNATA;
   private loaded: Loaded | null = null;
   private busy: Promise<void> = Promise.resolve();
 
@@ -46,7 +57,7 @@ export class CarChooser {
 
   /** Mette l'auto scelta (la carica la prima volta). Una scelta alla volta. */
   use(id: CarId): Promise<void> {
-    this.busy = this.busy.then(() => this.apply(id)).catch((e) => { console.error(e); this.showProcedural(true); this.current = 'utilitaria'; });
+    this.busy = this.busy.then(() => this.apply(id)).catch((e) => { console.error(e); this.showProcedural(true); this.current = DISEGNATA; });
     saveCar(id);
     return this.busy;
   }
@@ -66,12 +77,12 @@ export class CarChooser {
       this.loaded.container.dispose(false, true);
       this.loaded = null;
     }
-    if (!def.variant) { this.showProcedural(true); this.current = id; return; }
-    this.loaded = await this.loadConcept(def.variant);
+    if (!def.glb) { this.showProcedural(true); this.current = id; return; }
+    this.loaded = await this.loadGlb(def.glb);
     this.current = id;
   }
 
-  private async loadConcept(variant: string): Promise<Loaded> {
+  private async loadGlb(def: GlbDef): Promise<Loaded> {
     const scene = this.scene;
     const { ImportMeshAsync } = await import('@babylonjs/core/Loading/sceneLoader');
     await import('@babylonjs/loaders/glTF/glTFFileLoader');
@@ -85,32 +96,19 @@ export class CarChooser {
     // i materiali del modello si compilano coi riflessi solo se l'ambiente è già pronto
     const env = scene.environmentTexture!;
     if (!env.isReady()) await new Promise<void>((ok) => { const t = setInterval(() => { if (env.isReady()) { clearInterval(t); ok(); } }, 50); });
-    const res = await ImportMeshAsync(`${BASE}auto/car-concept.glb`, scene);
+    const res = await ImportMeshAsync(`${BASE}auto/${def.file}`, scene);
     const top = res.meshes[0] as Mesh;
-    KHR_materials_variants.SelectVariant(top, variant);
-
-    // via i loghi: targa nostra, spalle delle gomme scure, niente texture luminose col logo
-    const plate = new DynamicTexture('targa-concept', { width: 512, height: 128 }, scene, true);
-    const g = plate.getContext() as unknown as CanvasRenderingContext2D;
-    g.fillStyle = '#f4f4f0'; g.fillRect(0, 0, 512, 128);
-    g.fillStyle = '#1d3d8f'; g.fillRect(0, 0, 54, 128); g.fillRect(458, 0, 54, 128);
-    g.fillStyle = '#1c1d1f'; g.font = 'bold 76px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('GE 2810', 256, 68);
-    plate.update(true);
-    for (const mat of res.meshes.map((m) => m.material).filter(Boolean) as any[]) {
-      if (LOGO_EMISSIVE.includes(mat.name) || !mat.name) { mat.emissiveTexture = null; }
-      if (mat.name === 'License') { mat.albedoTexture = plate; mat.emissiveTexture = null; }
-      if (mat.name === 'Tireside') { mat.albedoTexture = null; mat.bumpTexture = null; mat.albedoColor = new Color3(0.03, 0.03, 0.03); }
-    }
+    if (def.variant) KHR_materials_variants.SelectVariant(top, def.variant);
+    def.fix?.(res.meshes.map((m) => m.material).filter(Boolean), res);
 
     // dove sono le ruote nel modello, e quanto è grande
     top.computeWorldMatrix(true);
-    const wheelNode = (name: string) => res.transformNodes.find((t) => t.name === name)!;
+    const wheelNode = (name: string) => (res.transformNodes.find((t) => t.name === name) ?? res.meshes.find((t) => t.name === name)) as TransformNode;
     const centerOf = (node: TransformNode) => {
       const { min, max } = node.getHierarchyBoundingVectors(true);
       return { c: min.add(max).scale(0.5), r: Math.max(max.y - min.y, max.z - min.z, max.x - min.x) / 2 };
     };
-    const W = { fl: wheelNode('WheelFrontL'), fr: wheelNode('WheelFrontR'), rl: wheelNode('WheelRearL'), rr: wheelNode('WheelRearR') };
+    const W = { fl: wheelNode(def.wheels[0]), fr: wheelNode(def.wheels[1]), rl: wheelNode(def.wheels[2]), rr: wheelNode(def.wheels[3]) };
     const C = Object.fromEntries(Object.entries(W).map(([k, n]) => [k, centerOf(n)])) as Record<keyof typeof W, { c: Vector3; r: number }>;
     const front = C.fl.c.add(C.fr.c).scale(0.5); const rear = C.rl.c.add(C.rr.c).scale(0.5);
     const f = front.subtract(rear).normalize();
@@ -124,7 +122,7 @@ export class CarChooser {
 
     // il modello dentro un contenitore: asse delle ruote in x, alto in y, avanti in z, scala della fisica
     const model = this.car.model;
-    const container = new TransformNode('auto-concept', scene);
+    const container = new TransformNode('auto-glb', scene);
     container.parent = model.root;
     const rot = new Matrix(); Matrix.FromXYZAxesToRef(a, u, f, rot);
     const R = rot.transpose();
@@ -153,7 +151,7 @@ export class CarChooser {
       // ruote del modello e ruote della fisica possono avere raggi diversi: si adeguano
       pv.scaling.setAll(cfg.wheelRadius / Math.max(0.05, C[k].r * s));
       pivots.push(pv);
-      wheelMeshes.push(...node.getChildMeshes());
+      wheelMeshes.push(...node.getChildMeshes(), ...(node instanceof Mesh ? [node] : []));
     }
     // nello stesso ordine delle ruote della fisica: davanti sinistra, davanti destra, dietro sinistra, dietro destra
     const byX = (p: TransformNode) => p.position.x;
@@ -161,7 +159,7 @@ export class CarChooser {
     const ordered = [fr[0], fr[1], rr[0], rr[1]];
 
     // la carrozzeria: un pezzo per materiale (da un centinaio di draw call a una trentina)
-    const body = res.meshes.filter((m) => m !== top && m.getTotalVertices() > 0 && !wheelMeshes.includes(m)) as Mesh[];
+    const body = res.meshes.filter((m) => m !== top && m.isEnabled() && m.getTotalVertices() > 0 && !wheelMeshes.includes(m)) as Mesh[];
     const groups = new Map<any, Mesh[]>();
     for (const m of body) { const k = m.material; if (!groups.has(k)) groups.set(k, []); groups.get(k)!.push(m); }
     const finalMeshes: AbstractMesh[] = [];
@@ -169,7 +167,7 @@ export class CarChooser {
     refresh();
     const mergedSources: Mesh[] = [];
     for (const [mat, list] of groups) {
-      const merged = mergeInto(list, rootInv, `concept-${gi++}`, scene);
+      const merged = mergeInto(list, rootInv, `auto-glb-${gi++}`, scene);
       if (!merged) { finalMeshes.push(...list); continue; }
       merged.material = mat; merged.parent = model.root;
       mergedSources.push(...list);
@@ -196,7 +194,7 @@ export class CarChooser {
     if (helper) { helper.dispose(); (scene as any)._transmissionHelper = undefined; }
 
     // stop: il materiale "Brakelight" si accende in frenata
-    const brake = [...new Set([...finalMeshes, ...wheelMeshes].map((m) => m.material).filter((m: any) => m?.name === 'Brakelight'))] as any[];
+    const brake = [...new Set([...finalMeshes, ...wheelMeshes].map((m) => m.material).filter((m: any) => ['Brakelight', 'light_rear_body', 'light_rear'].includes(m?.name)))] as any[];
     const base = brake.map((m) => m.emissiveColor?.clone() ?? new Color3(0, 0, 0));
     model.glbBrake = (on) => brake.forEach((m, i) => { m.emissiveColor = on ? new Color3(1, 0.1, 0.05) : base[i]; });
 
@@ -250,4 +248,36 @@ function mergeInto(list: Mesh[], toLocal: Matrix, name: string, scene: Scene): M
   // il glTF ha i triangoli in senso antiorario: si tiene lo stesso verso degli originali, se no la luce va sul lato sbagliato
   mesh.overrideMaterialSideOrientation = list[0].overrideMaterialSideOrientation;
   return mesh;
+}
+
+/** Concept: via i loghi Khronos e 3D Commerce (targa nostra, spalle delle gomme scure, niente texture luminose col logo). */
+function fixConcept(mats: any[]) {
+  const scene = mats[0].getScene();
+  const plate = new DynamicTexture('targa-concept', { width: 512, height: 128 }, scene, true);
+  const g = plate.getContext() as unknown as CanvasRenderingContext2D;
+  g.fillStyle = '#f4f4f0'; g.fillRect(0, 0, 512, 128);
+  g.fillStyle = '#1d3d8f'; g.fillRect(0, 0, 54, 128); g.fillRect(458, 0, 54, 128);
+  g.fillStyle = '#1c1d1f'; g.font = 'bold 76px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('GE 2810', 256, 68);
+  plate.update(true);
+  for (const mat of mats) {
+    if (LOGO_EMISSIVE.includes(mat.name) || !mat.name) { mat.emissiveTexture = null; }
+    if (mat.name === 'License') { mat.albedoTexture = plate; mat.emissiveTexture = null; }
+    if (mat.name === 'Tireside') { mat.albedoTexture = null; mat.bumpTexture = null; mat.albedoColor = new Color3(0.03, 0.03, 0.03); }
+  }
+}
+
+/** L'auto da rally di tevy.dev (rally-car v1, LOD0) resa da strada: via fari supplementari, fango, roll-bar, presa d'aria e livrea; vernice in tinta unita. */
+function civile(hex: string) {
+  return (mats: any[], res: any) => {
+    const paint = Color3.FromHexString(hex).toLinearSpace();
+    for (const m of res.meshes as AbstractMesh[]) if (['light_pod', 'mud_flaps', 'roll_cage', 'roof_scoop'].includes(m.name)) m.setEnabled(false);
+    for (const t of res.transformNodes as TransformNode[]) if (['light_pod', 'mud_flaps', 'roll_cage', 'roof_scoop'].includes(t.name)) t.setEnabled(false);
+    for (const mat of mats) {
+      if (['paint_body', 'livery_blue_body', 'livery_blue', 'mud_body', 'mud_light_body', 'mud'].includes(mat.name)) {
+        mat.albedoColor = paint.clone(); mat.roughness = 0.25; mat.metallic = 0;
+        if (mat.clearCoat) { mat.clearCoat.isEnabled = true; mat.clearCoat.intensity = 1; }
+      }
+    }
+  };
 }

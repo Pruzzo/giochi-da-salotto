@@ -64,18 +64,27 @@ Il riferimento è l'auto del demo [DiStraction](https://www.babylonjs.com/Demos/
 
 ## Le auto tra cui scegliere
 
-Nel menu del prototipo si sceglie tra quattro auto: l'utilitaria disegnata dal gioco, o la "Car Concept" in tre colori (rossa, perla, grafite). La scelta resta ricordata e vale anche nel gioco vero col motore di prova. La fisica è la stessa per tutte: cambia solo l'aspetto.
+Nel menu del prototipo si sceglie tra sette auto. La scelta resta ricordata e vale anche nel gioco vero col motore di prova. La fisica è la stessa per tutte: cambia solo l'aspetto. I crediti sono in `public/auto/CREDITI.md` e nel menu.
 
-La Concept è un modello d'esempio di Khronos, di Eric Chadwick (Darmstadt Graphics Group, CC BY 4.0). I crediti sono in `public/auto/CREDITI.md` e nel menu, quando la si sceglie. Si carica solo se la si sceglie: 11,8 MB, circa 5 s da localhost. Al caricamento `src/carChoice.ts`:
+| Auto | Modello | Peso |
+| --- | --- | --- |
+| Utilitaria rossa (predefinita), bianca, blu | "Rally Car" di tevy.dev, CC0, resa da strada | 1,5 MB, circa 50 mila triangoli, circa 3 s |
+| Concept rossa, perla, grafite | "Car Concept" di Eric Chadwick (Darmstadt Graphics Group), CC BY 4.0 | 11,8 MB, circa 430 mila triangoli, circa 5 s |
+| Disegnata (leggera) | fatta dal gioco con poche forme (`carModel.ts`) | niente da scaricare |
 
-- toglie i loghi Khronos e 3D Commerce, che sono marchi esclusi dalla licenza: la targa diventa "GE 2810" e le spalle delle gomme diventano scure;
+L'auto disegnata è anche il ripiego se un modello non si carica.
+
+Ogni modello si aggiunge in `CARS` (`src/carChoice.ts`): il file, i nomi dei quattro nodi delle ruote e, se serve, una funzione che sistema i materiali. Al caricamento `src/carChoice.ts`:
+
 - orienta e scala il modello sulle misure della fisica, guardando dove sono le ruote;
 - monta ogni ruota su un perno che segue sospensione, rotazione e sterzo;
-- unisce i pezzi per materiale, da circa 100 a 17;
+- unisce i pezzi per materiale;
 - sostituisce la rifrazione dei vetri con una trasparenza semplice, perché quella vera ridisegna tutta la scena;
 - carica `public/auto/ambiente.env` per i riflessi dei materiali PBR.
 
-Con la Concept la scena fa circa 160 draw call e 740 mila triangoli, contro 84 e 310 mila dell'utilitaria.
+Utilitaria: il file originale usa la compressione meshopt e texture KTX2, che in Babylon richiedono decodificatori da internet. È stato decompresso e le due texture KTX2 (occlusione, normali delle gomme) sono state tolte. Al caricamento si tolgono fari supplementari, fango, roll-bar, presa d'aria e livrea (`civile()`).
+
+Concept: si tolgono i loghi Khronos e 3D Commerce, che sono marchi esclusi dalla licenza. La targa diventa "GE 2810" e le spalle delle gomme diventano scure.
 
 ## La fisica dell'auto, in breve
 

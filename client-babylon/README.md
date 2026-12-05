@@ -1,0 +1,84 @@
+# Cronoscalata, prototipo Babylon.js
+
+Il client 3D di Cronoscalata rifatto con Babylon.js 9.36 e la fisica Havok 1.3.14, su una sola strada (Via Carli) e una sola auto.
+Serve a decidere se portare tutto il gioco su Babylon. Il piano è in `docs/stato-attuale.md` (com'era prima) e `docs/risultati-prototipo.md` (cosa si è misurato).
+
+Gli script Python, i file strada e il server Node non sono stati toccati.
+
+## Comandi
+
+```sh
+cd client-babylon
+npm ci
+npm run dev     # Vite su http://localhost:5173/games/cronoscalata/babylon/ (strade dal server Node su :3000)
+npm run build   # scrive in games/cronoscalata/public/babylon/: l'app Android lo impacchetta col resto
+npm run check   # controllo dei tipi
+```
+
+In sviluppo il server del gioco deve girare a parte (`npm start` nella cartella principale): Vite gli chiede le strade e Socket.IO. `NODE_URL` cambia l'indirizzo.
+
+Dopo ogni modifica al client va rifatto `npm run build` e committata la cartella `games/cronoscalata/public/babylon/`: è quella che servono il server e l'app.
+
+## Dove si apre
+
+| Indirizzo | Cosa |
+| --- | --- |
+| `/games/cronoscalata/babylon/index.html` | il prototipo: gara a tempo coi portali e guida libera |
+| `/games/cronoscalata/babylon/havok.html` | M0: un cubo che cade, per vedere se Havok si carica |
+| nel gioco vero, sala d'attesa su Via Carli | casella "Motore di prova": quel telefono guida con Babylon |
+
+Parametri della pagina del prototipo:
+
+- `?info=1`: fps, draw call, triangoli, memoria, tempi di caricamento;
+- `?debug=1`: come sopra, più i cursori per i numeri dell'auto (`carConfig.ts`), con il pulsante per copiarli;
+- `?autopilota=1`: l'auto guida da sola (per i test);
+- `?scala=2`: meno pixel (1 = pieni).
+
+Nel gioco vero il motore si sceglie per telefono, dalla casella nella sala d'attesa o con `?motore=babylon` / `?motore=three` sull'indirizzo del gioco. La scelta resta ricordata.
+
+## I file
+
+| File | Cosa fa |
+| --- | --- |
+| `src/track.ts` | legge il file strada, il percorso (`Route`), quote e superfici; leviga il profilo del percorso (`smoothTrack`) |
+| `src/world.ts` | la scena: terreno, strade, cordoli, marciapiedi, ponti, gallerie, palazzi, facciate di riempimento, alberi, lampioni; i collisori per Havok |
+| `src/textures.ts` | le texture disegnate su canvas (facciate genovesi, asfalto, tetti) |
+| `src/carConfig.ts` | **tutti i numeri dell'auto** |
+| `src/carModel.ts` | il modello dell'auto e lo slot per un GLB (`carConfig.modelUrl`) |
+| `src/vehicle.ts` | la fisica dell'auto: raycast vehicle sopra Havok |
+| `src/camera.ts` | la telecamera da inseguimento |
+| `src/drive.ts` | una sessione di guida (mondo, auto, telecamera, avanzamento); pilota automatico e simulatore per i test |
+| `src/proto.ts`, `src/checkpoints.ts` | il gioco del prototipo: modalità, portali, tempi, medaglie |
+| `src/controls.ts` | pulsanti touch, tastiera, inclinazione |
+| `src/debug.ts`, `src/quality.ts` | diagnostica, pannello dei numeri, qualità automatica |
+| `src/stage.ts` | l'ingresso usato dal gioco vero (`stage.js`), stessa interfaccia della guida Three.js |
+
+## La fisica dell'auto, in breve
+
+Il telaio è un box dinamico da 1150 kg con il baricentro basso e spostato in avanti. A ogni passo fisico (60 al secondo, a passo fisso) ogni ruota lancia un raggio verso il basso. Dove tocca:
+
+- una molla con smorzatore spinge il telaio;
+- la gomma oppone una forza allo scivolamento laterale, fino a μ × carico (cerchio d'aderenza), e oltre scivola;
+- motore sulle ruote davanti, freni su tutte;
+- lo sterzo cala con la velocità.
+
+Gli aiuti (controllo di trazione, stabilità, antirollio) sono attivi e si regolano in `carConfig.ts`.
+
+Cose imparate su Havok in Babylon 9:
+
+- `applyForce` cambia subito la velocità del corpo. Impostare dopo la velocità angolare cancella le forze, quindi gli aiuti si danno come impulsi.
+- L'inerzia in `setMassProperties` va data per unità di massa.
+- Una mesh statica di centinaia di metri perde precisione: il suolo "sale" di decine di centimetri e il telaio galleggia o esplode. Il suolo è diviso in riquadri da 50 m con i vertici relativi al centro.
+- Per teletrasportare un corpo dinamico serve `disablePreStep = false` per un passo.
+
+## Cosa fa il client con i dati della strada
+
+Il file sul disco non cambia: tutto si fa al caricamento.
+
+- **Pendenze**: le quote vengono dal modello del terreno a 25 m e lungo il percorso salgono e scendono del 25 % ogni poche decine di metri. Con la fisica vera diventano trampolini, così il profilo del percorso si leviga e la differenza si porta a terreno, strade e palazzi vicini.
+- **Incroci**: dove una strada laterale si sovrappone alla carreggiata resta un filo sotto il percorso. Senza questo, in un incrocio c'era un gradino di un metro.
+- **Terreno**: fino a 1 m oltre il bordo della carreggiata sta sempre sotto l'asfalto.
+
+## Test
+
+Senza telefono si prova col simulatore: `Drive.simulate(secondi, ogni, sonda)` fa avanzare Havok a passi fissi senza disegnare, e `window.__drive.sim(...)` lo espone nella pagina. Col pilota automatico un giro di Via Carli (4 minuti simulati) richiede circa 3 secondi.

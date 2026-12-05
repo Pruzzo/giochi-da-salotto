@@ -51,6 +51,7 @@ export class Drive {
     const route = this.route;
     s = Math.max(3, Math.min(route.total - 5, s));
     const p = route.at(s);
+    this.setup.world.ensurePhysics(p.x, p.z);
     const q = route.at(s + 8);
     const L = Math.hypot(q.x - p.x, q.z - p.z) || 1;
     const dx = (q.x - p.x) / L; const dz = (q.z - p.z) / L;
@@ -76,6 +77,8 @@ export class Drive {
 
   /** Comandi, posizione lungo il percorso, auto persa. Senza disegnare: la usa anche il simulatore dei test. */
   logic() {
+    const at = this.car.position;
+    this.setup.world.ensurePhysics(at.x, at.z);
     if (this.autopilot) this.pilot();
     const ctl = this.car.controls;
     ctl.handbrake = !this.running;

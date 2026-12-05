@@ -4,7 +4,6 @@
 import { Scene } from '@babylonjs/core/scene';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
-import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { Color3, Color4 } from '@babylonjs/core/Maths/math.color';
 import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector';
@@ -16,7 +15,7 @@ import { CreateIcoSphere } from '@babylonjs/core/Meshes/Builders/icoSphereBuilde
 import { CreatePlane } from '@babylonjs/core/Meshes/Builders/planeBuilder';
 import { CreateGround } from '@babylonjs/core/Meshes/Builders/groundBuilder';
 import { PhysicsBody } from '@babylonjs/core/Physics/v2/physicsBody';
-import { PhysicsShapeBox, PhysicsShapeContainer, PhysicsShapeMesh } from '@babylonjs/core/Physics/v2/physicsShape';
+import { PhysicsShapeMesh } from '@babylonjs/core/Physics/v2/physicsShape';
 import { PhysicsMotionType } from '@babylonjs/core/Physics/v2/IPhysicsEnginePlugin';
 import '@babylonjs/core/Meshes/thinInstanceMesh';
 import { Route, SURF, holeOf, nearOf, surfaceOf, terrainOf, type Building, type TrackData } from './track';
@@ -33,8 +32,11 @@ export interface World {
   terrain: (x: number, z: number) => number;
   inHole: (x: number, z: number) => boolean;
   sun: DirectionalLight; T: ReturnType<typeof textures>;
-  stats: { buildings: number; fillers: number; groundTris: number; boxes: number };
+  stats: { buildings: number; fillers: number; groundTris: number; boxes: number; prof: Record<string, number> };
   setViewDistance(far: number): void;
+  /** Costruisce subito i collisori attorno al punto (gli altri arrivano un po' alla volta). */
+  ensurePhysics(x: number, z: number, r?: number): void;
+  buildAllPhysics(): void;
 }
 
 const SKY = new Color3(0.725, 0.839, 0.933);
@@ -53,7 +55,11 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
   const nearPhys = nearOf(S, route, physicsReach, 5);
   const NX = S.nx; const NY = S.ny; const ST = S.step;
   const inside = (x: number, z: number) => x > 1 && z > 1 && x < (NX - 1) * ST && z < (NY - 1) * ST;
+  const prof: Record<string, number> = {}; let t0 = performance.now();
+  const lap = (k: string) => { const t = performance.now(); prof[k] = Math.round(t - t0); t0 = t; };
   const T = textures(scene, aniso);
+  lap('texture');
+
 
   scene.clearColor = new Color4(SKY.r, SKY.g, SKY.b, 1);
   scene.fogMode = Scene.FOGMODE_LINEAR;
@@ -125,13 +131,16 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
     boxes.push({ c: new Vector3(cx, (y0 + y1) / 2, cz), q: Quaternion.RotationAxis(Vector3.Up(), yaw), e: new Vector3(thick, y1 - y0, L + thick * 0.5) });
   };
 
+  lap('inizio');
   // ---------- incroci: il percorso ha la precedenza ----------
   // Dove una strada laterale si sovrappone alla carreggiata del percorso, resta un filo sotto:
   // con le quote del modello del terreno sarebbe un gradino (anche di un metro) in mezzo alla strada.
   // Vicino al percorso la laterale si infittisce ogni 2 m, così il raccordo segue la carreggiata.
   const nRoute = route.p.length;
+  const nearRoute30 = nearOf(S, route, 30, 5);
   for (const r of S.roads) {
     if (r.k === 'route') continue;
+    if (!r.p.some(([x, z]) => nearRoute30(x, z))) continue; // lontana dal percorso: niente da fare
     const reachSide = r.w / 2;
     const dense: [number, number, number][] = []; const denseSw: [number, number][] = [];
     for (let i = 0; i < r.p.length; i++) {
@@ -139,7 +148,7 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
       dense.push([a[0], a[1], a[2]]); if (r.sw) denseSw.push(r.sw[i]);
       if (i === r.p.length - 1) break;
       const b = r.p[i + 1]; const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      const nearRoute = route.locate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0, nRoute).dd < (L / 2 + 12) ** 2;
+      const nearRoute = (nearRoute30(a[0], a[1]) || nearRoute30(b[0], b[1])) && route.locate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0, nRoute).dd < (L / 2 + 12) ** 2;
       const n = nearRoute ? Math.floor(L / 2) : 0;
       for (let k = 1; k <= n; k++) {
         const t = k / (n + 1);
@@ -149,6 +158,7 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
     }
     for (let i = 0; i < dense.length; i++) {
       const p = dense[i];
+      if (!nearRoute30(p[0], p[1])) continue;
       const loc = route.locate(p[0], p[1], 0, nRoute);
       const overlap = loc.w / 2 + reachSide + 0.3;
       if (loc.dd < overlap * overlap && !r.tn && !r.br) {
@@ -159,6 +169,7 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
     r.p = dense; if (r.sw) r.sw = denseSw;
   }
 
+  lap('incroci');
   // ---------- terreno ----------
   let minH = Infinity;
   for (let k = 0; k < S.HG.length; k++) minH = Math.min(minH, S.HG[k] / 10);
@@ -305,6 +316,7 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
     bg.material = material('fondo', { color: '#5f7f48' }); bg.isPickable = false; bg.freezeWorldMatrix();
   }
 
+  lap('terreno');
   // ---------- strade ----------
   const rib = { tunnel: B(), ballast: B(), asph: B(), walk: B(), curb: B(), line: B(), foot: B(), rail: B(), bridge: B(), kerb: B() };
   const posts: V3[] = []; const pillars: V3[] = [];
@@ -439,6 +451,7 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
     const g = terrain(x, z) - 1; return Matrix.Scaling(1, top - g, 1).multiply(Matrix.Translation(x, (top + g) / 2, z));
   }), '#a8a39a');
 
+  lap('strade');
   // ---------- acqua ----------
   {
     const bk = B();
@@ -452,6 +465,7 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
     meshFrom('acqua', bk, material('acqua', { color: '#4d7d8c', zOffset: -1 }));
   }
 
+  lap('acqua');
   // ---------- facciate di riempimento ----------
   // Dove OpenStreetMap non ha palazzi ma la zona è abitata, una fila di case lungo la strada
   // invece del prato vuoto. Solo su terreno quasi piano e lontano da strade e altri palazzi.
@@ -509,6 +523,7 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
     }
   }
 
+  lap('riempimento');
   // ---------- palazzi ----------
   let shownBuildings = 0;
   {
@@ -597,6 +612,7 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
     for (const { mat, b } of groups.values()) meshFrom(`palazzi${g++}`, b, mat);
   }
 
+  lap('palazzi');
   // ---------- alberi ----------
   {
     const close = nearOf(S, route, 70, 10);
@@ -655,51 +671,86 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
     banner.material = portalMat; banner.freezeWorldMatrix();
   }
 
+  lap('alberi e lampioni');
   // ---------- fisica: suolo e muri fermi ----------
-  // Il suolo è diviso in riquadri da 50 m, ognuno con i vertici relativi al suo centro:
-  // una mesh unica da centinaia di metri, in Havok, perde precisione (il suolo "sale" di decine di cm).
-  {
-    const TILE = 50;
-    const tiles = new Map<string, number[]>();
-    for (let k = 0; k < col.pos.length; k += 9) {
-      const cx = (col.pos[k] + col.pos[k + 3] + col.pos[k + 6]) / 3; const cz = (col.pos[k + 2] + col.pos[k + 5] + col.pos[k + 8]) / 3;
-      const key = `${Math.floor(cx / TILE)},${Math.floor(cz / TILE)}`;
-      let t = tiles.get(key); if (!t) tiles.set(key, (t = []));
-      for (let q = 0; q < 9; q++) t.push(col.pos[k + q]);
-    }
-    for (const [key, pos] of tiles) {
-      const [ti, tj] = key.split(',').map(Number);
-      const ox = (ti + 0.5) * TILE; const oz = (tj + 0.5) * TILE;
-      let oy = 0; for (let k = 1; k < pos.length; k += 3) oy += pos[k]; oy /= pos.length / 3;
-      for (let k = 0; k < pos.length; k += 3) { pos[k] -= ox; pos[k + 1] -= oy; pos[k + 2] -= oz; }
-      const m = new Mesh(`suolo-fisica`, scene);
-      const vd = new VertexData();
-      vd.positions = pos;
-      vd.indices = Array.from({ length: pos.length / 3 }, (_, i) => i);
-      vd.applyToMesh(m);
-      m.position.set(ox, oy, oz);
-      m.isVisible = false; m.isPickable = false; m.freezeWorldMatrix();
-      const body = new PhysicsBody(m, PhysicsMotionType.STATIC, false, scene);
-      const shape = new PhysicsShapeMesh(m, scene);
-      shape.material = { friction: 0.9, restitution: 0 };
-      shape.filterMembershipMask = MASK.static;
-      body.shape = shape;
-    }
-    const node = new TransformNode('muri-fisica', scene);
-    const wbody = new PhysicsBody(node, PhysicsMotionType.STATIC, false, scene);
-    const container = new PhysicsShapeContainer(scene);
-    for (const b of boxes) {
-      const child = new PhysicsShapeBox(b.c, b.q, b.e, scene);
-      container.addChild(child);
-    }
-    container.material = { friction: 0.05, restitution: 0.15 };
-    container.filterMembershipMask = MASK.static;
-    wbody.shape = container;
+  // Tutto diviso in riquadri da 50 m, ognuno con i vertici relativi al suo centro: una mesh unica da
+  // centinaia di metri, in Havok, perde precisione (il suolo "sale" di decine di centimetri).
+  // Per ogni riquadro due corpi: il suolo (attrito pieno) e i muri (scivolosi, come triangoli di box).
+  // All'avvio si costruiscono solo i riquadri vicino alla partenza; gli altri un po' alla volta, in
+  // ordine lungo il percorso, e comunque prima che l'auto ci arrivi (ensurePhysics).
+  const TILE = 50;
+  type Tile = { ground: number[]; walls: number[]; s: number; built: boolean };
+  const tiles = new Map<string, Tile>();
+  const tileOf = (x: number, z: number) => `${Math.floor(x / TILE)},${Math.floor(z / TILE)}`;
+  const tileAt = (key: string) => { let t = tiles.get(key); if (!t) tiles.set(key, (t = { ground: [], walls: [], s: Infinity, built: false })); return t; };
+  for (let k = 0; k < col.pos.length; k += 9) {
+    const cx = (col.pos[k] + col.pos[k + 3] + col.pos[k + 6]) / 3; const cz = (col.pos[k + 2] + col.pos[k + 5] + col.pos[k + 8]) / 3;
+    const t = tileAt(tileOf(cx, cz));
+    for (let q = 0; q < 9; q++) t.ground.push(col.pos[k + q]);
   }
+  {
+    const corner = new Vector3(); const m = new Matrix();
+    const SIGNS = [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]];
+    const FACES = [[0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], [0, 1, 5], [0, 5, 4], [3, 7, 6], [3, 6, 2], [0, 4, 7], [0, 7, 3], [1, 2, 6], [1, 6, 5]];
+    for (const b of boxes) {
+      Matrix.ComposeToRef(Vector3.One(), b.q, b.c, m);
+      const P = SIGNS.map(([sx, sy, sz]) => { corner.set(sx * b.e.x / 2, sy * b.e.y / 2, sz * b.e.z / 2); return Vector3.TransformCoordinates(corner, m); });
+      const t = tileAt(tileOf(b.c.x, b.c.z));
+      for (const f of FACES) for (const i of f) t.walls.push(P[i].x, P[i].y, P[i].z);
+    }
+  }
+  for (let s = 0; s <= route.total; s += 10) {
+    const p = route.at(s);
+    for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
+      const t = tiles.get(tileOf(p.x + di * TILE * 0.6, p.z + dj * TILE * 0.6));
+      if (t) t.s = Math.min(t.s, s);
+    }
+  }
+  const staticMesh = (name: string, pos: number[], friction: number, restitution: number) => {
+    let ox = 0; let oy = 0; let oz = 0; const n = pos.length / 3;
+    for (let k = 0; k < pos.length; k += 3) { ox += pos[k]; oy += pos[k + 1]; oz += pos[k + 2]; }
+    ox /= n; oy /= n; oz /= n;
+    const local = new Float32Array(pos.length);
+    for (let k = 0; k < pos.length; k += 3) { local[k] = pos[k] - ox; local[k + 1] = pos[k + 1] - oy; local[k + 2] = pos[k + 2] - oz; }
+    const m = new Mesh(name, scene);
+    const vd = new VertexData(); vd.positions = local; vd.indices = Array.from({ length: n }, (_, i) => i);
+    vd.applyToMesh(m);
+    m.position.set(ox, oy, oz);
+    m.isVisible = false; m.isPickable = false; m.freezeWorldMatrix();
+    const body = new PhysicsBody(m, PhysicsMotionType.STATIC, false, scene);
+    const shape = new PhysicsShapeMesh(m, scene);
+    shape.material = { friction, restitution };
+    shape.filterMembershipMask = MASK.static;
+    body.shape = shape;
+  };
+  const build = (t: Tile) => {
+    if (t.built) return;
+    t.built = true;
+    if (t.ground.length) staticMesh('suolo-fisica', t.ground, 0.9, 0);
+    if (t.walls.length) staticMesh('muri-fisica', t.walls, 0.05, 0.15);
+    t.ground = []; t.walls = [];
+  };
+  /** Costruisce subito i riquadri attorno a (x, z). */
+  const ensurePhysics = (x: number, z: number, r = 60) => {
+    for (let dz = -r; dz <= r; dz += TILE / 2) for (let dx = -r; dx <= r; dx += TILE / 2) {
+      const t = tiles.get(tileOf(x + dx, z + dz)); if (t && !t.built) build(t);
+    }
+  };
+  const queue = [...tiles.values()].sort((a, b) => a.s - b.s);
+  const start = route.at(0);
+  ensurePhysics(start.x, start.z, 80);
+  // il resto, pochi millisecondi per fotogramma
+  const bg = scene.onBeforeRenderObservable.add(() => {
+    const t0 = performance.now();
+    while (queue.length && performance.now() - t0 < 4) build(queue.shift()!);
+    if (!queue.length) scene.onBeforeRenderObservable.remove(bg);
+  });
+  const buildAllPhysics = () => { while (queue.length) build(queue.shift()!); };
 
+  lap('fisica');
   for (const m of mats) m.freeze();
   return {
-    scene, route, S, terrain, inHole, sun, T, setViewDistance,
-    stats: { buildings: shownBuildings, fillers: fillers.length, groundTris, boxes: boxes.length },
+    scene, route, S, terrain, inHole, sun, T, setViewDistance, ensurePhysics, buildAllPhysics,
+    stats: { buildings: shownBuildings, fillers: fillers.length, groundTris, boxes: boxes.length, prof },
   };
 }

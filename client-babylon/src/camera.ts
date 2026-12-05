@@ -12,8 +12,8 @@ import { MASK } from './world';
 
 export class ChaseCamera {
   readonly camera: FreeCamera;
-  distance = 6.2;
-  height = 2.5;
+  distance = 7.2;
+  height = 3.3;
   private pos = new Vector3();
   private look = new Vector3();
   private ray = new PhysicsRaycastResult();
@@ -39,7 +39,8 @@ export class ChaseCamera {
     const speed = Math.max(0, car.speed);
     const dist = this.distance + Math.min(2, speed * 0.07);
     const want = p.add(flat.scale(-dist)); want.y = p.y + this.height;
-    const look = p.add(flat.scale(5 + speed * 0.25)); look.y = p.y + 1.0;
+    // si guarda un po' in basso davanti all'auto: l'auto resta sopra i pulsanti, la strada si vede lontano
+    const look = p.add(flat.scale(6 + speed * 0.25)); look.y = p.y + 0.1;
 
     // non nei muri
     const from = p.add(new Vector3(0, 1.3, 0));

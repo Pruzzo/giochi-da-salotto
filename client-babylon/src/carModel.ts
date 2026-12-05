@@ -85,43 +85,77 @@ export function buildCarModel(scene: Scene, cfg: CarConfig): CarModel {
 
   // ---------- carrozzeria ----------
   const parts: VertexData[] = [];
-  // fiancata bassa: muso corto, cofano, parabrezza da y 0.95, coda quasi verticale
-  parts.push(extrude([
-    [-L + 0.03, 0.24], [L - 0.05, 0.24], [L, 0.42], [L - 0.02, 0.62], [L - 0.2, 0.76], [0.95, 0.93],
-    [-L + 0.25, 0.97], [-L + 0.05, 0.9], [-L - 0.01, 0.62],
-  ], (y) => (y > 0.8 ? W - 0.04 : W), C.white));
-  // padiglione: vetri scuri che si stringono verso il tetto
-  parts.push(extrude([[0.93, 0.92], [0.08, 1.39], [-L + 0.38, 1.41], [-L + 0.22, 0.95]], (y) => W - 0.07 - (y - 0.92) * 0.32, C.glass));
-  // tetto, montanti e specchietti
-  parts.push(box(-0.7, 0.7, 1.39, cfg.height, -L + 0.42, 0.06, C.white));
+  const zf = cfg.wheelbase / 2; const zr = -cfg.wheelbase / 2; const ar = cfg.wheelRadius + 0.06; // raggio dei passaruota
+  const arch = (zc: number) => {
+    // semicerchio sopra la ruota, da davanti a dietro (il profilo gira da davanti verso dietro sul fondo)
+    const pts: [number, number][] = [];
+    for (let k = 0; k <= 8; k++) { const a = (k / 8) * Math.PI; pts.push([zc + Math.cos(a) * ar, cfg.wheelRadius + Math.sin(a) * ar]); }
+    return pts;
+  };
+  const sill = 0.3;
+  // fiancata: dal muso in basso, lungo il fondo con i passaruota, su per la coda, sul cofano
+  const side: [number, number][] = [
+    [L - 0.04, sill], ...arch(zf),
+    ...arch(zr), [-L + 0.04, sill], [-L - 0.01, 0.55], [-L + 0.03, 0.95], [0.95, 0.9], [L - 0.2, 0.74], [L, 0.6], [L + 0.01, 0.42],
+  ];
+  const bodyHalf = (y: number) => (y > 0.8 ? W - 0.03 : W);
+  parts.push(extrude(side, bodyHalf, C.white));
+  // fodere dei passaruota: scure, appena dentro la fiancata
+  for (const zc of [zf, zr]) parts.push(box(-W + 0.04, W - 0.04, 0.05, cfg.wheelRadius + ar - 0.02, zc - ar, zc + ar, C.black));
+  // padiglione nel colore della carrozzeria, più stretto in alto
+  const cab: [number, number][] = [[0.95, 0.9], [0.05, 1.4], [-L + 0.47, 1.44], [-L + 0.07, 0.95]];
+  const cabHalf = (y: number) => W - 0.08 - Math.max(0, y - 0.9) * 0.28;
+  parts.push(extrude(cab, cabHalf, C.white));
+  // vetri: un velo scuro appena fuori dal padiglione
+  const glassSide = (poly: [number, number][], sg: number) => {
+    const P = poly.map(([z, y]) => [sg * (cabHalf(y) + 0.006), y, z] as [number, number, number]);
+    const pos: number[] = []; const idx: number[] = [];
+    for (const p of P) pos.push(...p);
+    for (const [a, b, c] of triangulate(poly)) { if (sg > 0) idx.push(a, b, c); else idx.push(a, c, b); }
+    const vd = new VertexData(); vd.positions = pos; vd.indices = idx; return colorize(vd, C.glass);
+  };
   for (const sg of [-1, 1]) {
-    const x = sg * (W - 0.2);
-    parts.push(box(x - 0.03, x + 0.03, 0.96, 1.4, -0.62, -0.5, C.white)); // montante centrale
-    parts.push(box(x - 0.05, x + 0.05, 0.95, 1.38, -L + 0.3, -L + 0.62, C.white)); // montante posteriore
-    parts.push(box(sg * W - 0.06 + sg * 0.08, sg * W + 0.06 + sg * 0.08, 0.98, 1.1, 0.72, 0.86, C.white)); // specchietto
-    // passaruota scuri: si vedono attorno alle ruote
-    for (const z of [cfg.wheelbase / 2, -cfg.wheelbase / 2]) parts.push(box(sg * W - 0.012, sg * W + 0.012, 0.05, 0.72, z - 0.4, z + 0.4, C.black));
-    // fari e luci dietro
-    parts.push(box(sg * 0.62 - 0.17, sg * 0.62 + 0.17, 0.62, 0.72, L - 0.12, L - 0.02, C.light));
+    parts.push(glassSide([[0.82, 0.96], [0.12, 1.34], [-0.5, 1.36], [-0.5, 0.96]], sg));
+    parts.push(glassSide([[-0.62, 0.96], [-0.62, 1.36], [-L + 0.58, 1.38], [-L + 0.22, 1.0]], sg));
   }
-  // paraurti, griglia, targhe
-  parts.push(box(-W + 0.02, W - 0.02, 0.22, 0.44, L - 0.06, L + 0.03, C.plastic));
-  parts.push(box(-W + 0.02, W - 0.02, 0.22, 0.48, -L - 0.03, -L + 0.06, C.plastic));
-  parts.push(box(-0.45, 0.45, 0.5, 0.6, L - 0.08, L - 0.01, C.black));
-  parts.push(box(-0.26, 0.26, 0.3, 0.41, L + 0.03, L + 0.04, C.plate));
-  parts.push(box(-0.26, 0.26, 0.55, 0.66, -L - 0.03, -L - 0.02, C.plate));
+  // parabrezza e lunotto: quadrilateri sulle facce inclinate, spostati di poco verso l'esterno
+  const slanted = (z0: number, y0: number, z1: number, y1: number, inset: number) => {
+    const dz = z1 - z0; const dy = y1 - y0; const L2 = Math.hypot(dz, dy);
+    let nz = dy / L2; let ny = -dz / L2; if (ny < 0) { nz = -nz; ny = -ny; }
+    const e = 0.006; const a = [z0 + nz * e, y0 + ny * e]; const b = [z1 + nz * e, y1 + ny * e];
+    const pos = [-cabHalf(y0) + inset, a[1], a[0], cabHalf(y0) - inset, a[1], a[0], cabHalf(y1) - inset, b[1], b[0], -cabHalf(y1) + inset, b[1], b[0]];
+    const vd = new VertexData(); vd.positions = pos; vd.indices = [0, 1, 2, 0, 2, 3]; return colorize(vd, C.glass);
+  };
+  parts.push(slanted(0.9, 0.93, 0.1, 1.37, 0.06));
+  { // lunotto sulla faccia posteriore del padiglione, dal 12 % al 90 % della sua altezza
+    const [za, ya] = cab[3]; const [zb, yb] = cab[2];
+    const at = (t: number) => [za + (zb - za) * t, ya + (yb - ya) * t];
+    const [z0, y0] = at(0.9); const [z1, y1] = at(0.12);
+    parts.push(slanted(z0, y0, z1, y1, 0.08));
+  }
+  // specchietti, fari, paraurti sottili, targhe
+  for (const sg of [-1, 1]) {
+    parts.push(box(sg * W - 0.06 + sg * 0.08, sg * W + 0.06 + sg * 0.08, 0.98, 1.1, 0.72, 0.86, C.white));
+    parts.push(box(sg * 0.62 - 0.18, sg * 0.62 + 0.18, 0.6, 0.7, L - 0.1, L - 0.01, C.light));
+  }
+  parts.push(box(-W + 0.03, W - 0.03, sill, 0.44, L - 0.03, L + 0.03, C.plastic));
+  parts.push(box(-W + 0.03, W - 0.03, sill, 0.47, -L - 0.03, -L + 0.03, C.plastic));
+  parts.push(box(-0.42, 0.42, 0.47, 0.56, L - 0.06, L + 0.015, C.black));
+  parts.push(box(-0.26, 0.26, 0.32, 0.43, L + 0.03, L + 0.04, C.plate));
+  parts.push(box(-0.26, 0.26, 0.58, 0.69, -L - 0.02, -L - 0.01, C.plate));
   const all = parts[0];
   for (const p of parts.slice(1)) all.merge(p, true);
   const vd = finish(all);
   const body = new Mesh('carrozzeria', scene);
   vd.applyToMesh(body);
   const paint = new StandardMaterial('vernice', scene);
-  paint.diffuseColor = Color3.White(); paint.specularColor = new Color3(0.35, 0.35, 0.35); paint.specularPower = 48;
+  paint.diffuseColor = Color3.White(); paint.specularColor = new Color3(0.3, 0.3, 0.3); paint.specularPower = 48;
+  paint.backFaceCulling = false; paint.twoSidedLighting = true;
   body.material = paint; body.parent = root;
 
   // ---------- stop: si accendono in frenata ----------
   const stopParts: VertexData[] = [];
-  for (const sg of [-1, 1]) stopParts.push(box(sg * 0.64 - 0.17, sg * 0.64 + 0.17, 0.74, 0.88, -L - 0.02, -L + 0.06, [1, 1, 1]));
+  for (const sg of [-1, 1]) stopParts.push(box(sg * 0.66 - 0.15, sg * 0.66 + 0.15, 0.72, 0.86, -L - 0.005, -L + 0.06, [1, 1, 1]));
   const sv = finish(stopParts[0].merge(stopParts[1], true));
   const stops = new Mesh('stop', scene);
   sv.applyToMesh(stops);

@@ -1,44 +1,57 @@
-// Pagina del prototipo (provvisoria per M2): guida con la tastiera, ?autopilota=1 per i test.
-import { SceneInstrumentation } from '@babylonjs/core/Instrumentation/sceneInstrumentation';
+// La pagina del prototipo: Via Carli guidabile da telefono, offline, servita dal server Node.
+// ?debug=1 numeri dell'auto e diagnostica; ?info=1 solo diagnostica; ?autopilota=1 guida da sola (test).
+import './proto.css';
 import { setup } from './setup';
 import { Drive } from './drive';
+import { TouchControls } from './controls';
+import { Proto } from './proto';
+import { Debug, tuningPanel } from './debug';
+import { AutoQuality } from './quality';
 
 const q = new URLSearchParams(location.search);
+const trackId = 'via-carli';
+const app = document.getElementById('app')!;
 const canvas = document.createElement('canvas');
-canvas.style.cssText = 'width:100%;height:100%;display:block;touch-action:none';
-document.body.style.cssText = 'margin:0;height:100vh;overflow:hidden';
-document.body.append(canvas);
+canvas.className = 'view';
+canvas.setAttribute('aria-label', 'La strada davanti a te');
+app.append(canvas);
+const loading = document.getElementById('carico')!;
 
-const st = await setup(canvas, q.get('strada') ?? 'via-carli', { scaling: q.get('scala') ? Number(q.get('scala')) : undefined });
-const drive = new Drive(st);
-drive.placeAt(Number(q.get('s') ?? 4));
-drive.autopilot = !!q.get('autopilota');
-drive.hooks.onLost = (why) => { console.log('persa', why, Math.round(drive.s)); drive.placeAt(drive.s); };
-const keys = new Set<string>();
-addEventListener('keydown', (e) => keys.add(e.key));
-addEventListener('keyup', (e) => keys.delete(e.key));
-st.scene.onBeforeRenderObservable.add(() => {
-  if (drive.autopilot) return;
-  const c = drive.car.controls;
-  c.steer = (keys.has('ArrowLeft') || keys.has('a') ? 1 : 0) - (keys.has('ArrowRight') || keys.has('d') ? 1 : 0);
-  c.throttle = keys.has('ArrowUp') || keys.has('w') ? 1 : 0;
-  c.brake = keys.has('ArrowDown') || keys.has('s') ? 1 : 0;
-});
-drive.start();
-const inst = new SceneInstrumentation(st.scene);
-st.engine.runRenderLoop(() => st.scene.render());
-addEventListener('resize', () => st.engine.resize());
-(window as any).__drive = {
-  drive, st, draws: () => inst.drawCallsCounter.current,
-  /** Un tratto simulato: restituisce lo stato ogni `every` secondi. */
-  sim(seconds: number, every = 1) {
-    const out: any[] = [];
-    drive.simulate(seconds, every, (t) => {
-      const c = drive.car; const u = c.up(); const p = c.position;
-      out.push({ t: +t.toFixed(1), s: Math.round(drive.s), kmh: drive.speedKmh, d: +drive.d.toFixed(1), up: +u.y.toFixed(2), gr: c.grounded, slip: +c.slip().toFixed(2), x: +p.x.toFixed(1), y: +p.y.toFixed(1), z: +p.z.toFixed(1), thr: c.controls.throttle, br: c.controls.brake, st: +c.controls.steer.toFixed(2) });
-      return drive.left < 4;
-    });
-    return out;
-  },
-};
-document.body.dataset.pronto = '1';
+const lite = (navigator.hardwareConcurrency || 4) <= 4 || Math.min(screen.width, screen.height) < 400;
+const baseScaling = 1 / Math.min(devicePixelRatio, lite ? 1.25 : 1.75);
+
+try {
+  const st = await setup(canvas, trackId, { scaling: q.get('scala') ? Number(q.get('scala')) : baseScaling, antialias: !lite, reach: lite ? 220 : 280, aniso: lite ? 2 : 4 });
+  const drive = new Drive(st);
+  drive.placeAt(4);
+  drive.autopilot = !!q.get('autopilota');
+  const controls = new TouchControls();
+  const game = new Proto(drive, controls, trackId, app);
+  const dbg = new Debug(st.engine, st.scene, st.times, !!(q.get('debug') || q.get('info')));
+  app.append(dbg.el);
+  if (q.get('debug')) app.append(tuningPanel(drive.car));
+  const quality = new AutoQuality(st.engine, st.scene, st.world, drive.chase, q.get('scala') ? Number(q.get('scala')) : baseScaling);
+  quality.onChange = (l) => { dbg.stats.quality = l; };
+  if (drive.autopilot) game.start((q.get('modo') as any) ?? 'tempo');
+  loading.remove();
+  // il disegno si ferma quando la pagina non si vede
+  st.engine.runRenderLoop(() => { if (!document.hidden) st.scene.render(); });
+  addEventListener('resize', () => st.engine.resize());
+  (window as any).__drive = {
+    drive, st, game, dbg, quality,
+    /** Un tratto simulato senza disegnare: lo stato ogni `every` secondi. */
+    sim(seconds: number, every = 1) {
+      const out: any[] = [];
+      drive.simulate(seconds, every, (t) => {
+        const c = drive.car; const u = c.up(); const p = c.position;
+        out.push({ t: +t.toFixed(1), s: Math.round(drive.s), kmh: drive.speedKmh, d: +drive.d.toFixed(1), up: +u.y.toFixed(2), gr: c.grounded, slip: +c.slip().toFixed(2), x: +p.x.toFixed(1), y: +p.y.toFixed(1), z: +p.z.toFixed(1), thr: c.controls.throttle, br: c.controls.brake, st: +c.controls.steer.toFixed(2) });
+        return drive.left < 4;
+      });
+      return out;
+    },
+  };
+  document.body.dataset.pronto = '1';
+} catch (e: any) {
+  loading.textContent = `Questo telefono non riesce a disegnare la strada: ${e?.message ?? e}`;
+  console.error(e);
+}

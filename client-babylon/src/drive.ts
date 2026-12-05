@@ -23,6 +23,8 @@ export class Drive {
   /** Scostamento laterale dal centro del percorso, positivo a destra. */
   d = 0;
   running = false;
+  /** Orologio della guida in ms: avanza coi fotogrammi (o coi passi del simulatore). */
+  now = 0;
   hooks: DriveHooks = {};
   autopilot = false;
   private last = 0;
@@ -65,6 +67,7 @@ export class Drive {
     const now = performance.now();
     const dt = this.last ? Math.min(0.1, (now - this.last) / 1000) : 1 / 60;
     this.last = now;
+    this.now += dt * 1000;
     this.logic();
     this.car.updateVisuals();
     this.chase.update(dt);
@@ -98,6 +101,8 @@ export class Drive {
       scene.onBeforePhysicsObservable.notifyObservers(scene);
       (pe as any)._step(h);
       scene.onAfterPhysicsObservable.notifyObservers(scene);
+      this.now += h * 1000;
+      this.hooks.onFrame?.(h);
       if (i % k === 0 && probe(i * h)) return i * h;
     }
     return seconds;

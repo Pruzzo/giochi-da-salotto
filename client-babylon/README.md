@@ -29,7 +29,7 @@ Dopo ogni modifica al client va rifatto `npm run build` e committata la cartella
 
 Parametri della pagina del prototipo:
 
-- `?strada=gramsci-castelletto` (o `salita-begato`, `passo-dei-giovi`, `via-carli`): la strada; si sceglie anche dal menu;
+- `?strada=gramsci-castelletto` (o `salita-begato`, `passo-dei-giovi`, `peralto-righi`, `via-carli`): la strada; si sceglie anche dal menu;
 - `?info=1`: fps, draw call, triangoli, memoria, tempi di caricamento;
 - `?debug=1`: come sopra, più i cursori per i numeri dell'auto (`carConfig.ts`), con il pulsante per copiarli;
 - `?autopilota=1`: l'auto guida da sola (per i test);
@@ -116,4 +116,4 @@ Il file sul disco non cambia: tutto si fa al caricamento.
 
 ## Test
 
-Senza telefono si prova col simulatore: `Drive.simulate(secondi, ogni, sonda)` fa avanzare Havok a passi fissi senza disegnare, e `window.__drive.sim(...)` lo espone nella pagina. Col pilota automatico un giro di Via Carli (4 minuti simulati) richiede circa 3 secondi. Il pilota fa Via Carli in 3:57, Gramsci – Castelletto in 2:28, Salita a Begato in 3:34 e Passo dei Giovi in 4:13, senza mai fermarsi; nei tornanti stretti rallenta quanto serve allo sterzo.
+Senza telefono si prova col simulatore: `Drive.simulate(secondi, ogni, sonda)` fa avanzare Havok a passi fissi senza disegnare, e `window.__drive.sim(...)` lo espone nella pagina. Col pilota automatico un giro di Via Carli (4 minuti simulati) richiede circa 3 secondi. Il pilota fa Via Carli in 3:57, Gramsci – Castelletto in 2:28, Salita a Begato in 3:34, Passo dei Giovi in 4:13 e Via del Peralto in 2:42, senza mai fermarsi; nei tornanti stretti rallenta quanto serve allo sterzo.

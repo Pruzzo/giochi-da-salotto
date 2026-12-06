@@ -79,6 +79,12 @@ Strada nuova, fatta con gli strumenti di `tools/tracciati` e provata subito col 
 
 È la strada più pesante: al via circa 530 mila triangoli contro i 335 mila di Via Carli, soprattutto per il terreno fine attorno ai tornanti. Gli alberi sono 21 mila nel file: il client ne disegna al massimo 6.000, prima quelli vicini alla strada. Su Mapillary non c'è nessuna foto della strada, quindi le facciate restano stimate.
 
+## Via del Peralto – Righi
+
+Strada nuova, scelta perché è la salita più fotografata su Mapillary: foto su 118 tratti da 20 m su 119 e su tutti i 14 palazzi affacciati, quasi tutte del 2018. Il generatore però non usa ancora le foto: le facciate restano stimate come altrove.
+
+Da Porta delle Chiappe al Righi, 2,4 km e 170 m di salita. L'arrivo è poco prima del ricciolo finale davanti al piazzale, dove un'auto che va dritta finiva contro il bordo. Il pilota automatico la fa in 2:42 senza soste; partita intera riuscita con un telefono per motore. Medaglie: 2:47, 3:15 e 3:55. Al via circa 420 mila triangoli e 75 draw call.
+
 ## Cose da decidere guardando il prototipo
 
 - **Guida.** Con la fisica vera le strade di Genova restano strette come quelle vere (5–6 m). L'auto però non è più chiusa in un corridoio invisibile: i limiti sono palazzi, guardrail, marciapiedi e cordoli bianchi e rossi, cioè cose che si vedono. Si può uscire di strada e il pulsante ↺ rimette in pista. Va provato con i pollici, non col pilota automatico.

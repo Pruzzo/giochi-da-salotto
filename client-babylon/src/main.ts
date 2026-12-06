@@ -16,6 +16,7 @@ const STRADE = [
   { id: 'gramsci-castelletto', nome: 'Gramsci – Castelletto' },
   { id: 'salita-begato', nome: 'Salita a Begato' },
   { id: 'passo-dei-giovi', nome: 'Passo dei Giovi' },
+  { id: 'peralto-righi', nome: 'Via del Peralto – Righi' },
 ];
 const trackId = STRADE.find((t) => t.id === q.get('strada'))?.id ?? 'via-carli';
 const app = document.getElementById('app')!;

@@ -1,6 +1,6 @@
 // Le auto tra cui scegliere: l'utilitaria di tevy.dev (CC0) in tre colori, la "Car Concept" dei modelli
-// di esempio Khronos (Eric Chadwick, CC BY 4.0) in tre colori, la Toyota Trueno AE86 di Flamestroke (CC BY 4.0)
-// o l'auto disegnata dal gioco. Crediti in public/auto/CREDITI.md.
+// di esempio Khronos (Eric Chadwick, CC BY 4.0) in tre colori, la Toyota Trueno AE86 di Flamestroke (CC BY 4.0),
+// la Polo GTI e la Fiesta ST di Ddiaz Design (CC BY-NC-SA 4.0) o l'auto disegnata dal gioco. Crediti in public/auto/CREDITI.md.
 // La fisica è la stessa per tutte tranne la Trueno, che ha la trazione dietro e derapa (`physics`).
 // Le ruote del modello seguono sospensioni, rotazione e sterzo calcolati da vehicle.ts.
 import type { Scene } from '@babylonjs/core/scene';
@@ -17,8 +17,16 @@ import '@babylonjs/core/Materials/Textures/Loaders/envTextureLoader';
 import type { Vehicle } from './vehicle';
 import type { CarConfig } from './carConfig';
 
-/** Un modello GLB e come montarlo: nomi dei nodi delle ruote (davanti sx, davanti dx, dietro sx, dietro dx). */
-interface GlbDef { file: string; wheels: [string, string, string, string]; credit: string; variant?: string; fix?(mats: any[], res: any): void }
+/**
+ * Le ruote di un modello fatte di tanti pezzi sparsi: `parts` dice quali (per nome), `front` un pezzo che sta
+ * davanti (un faro). Il gioco li raggruppa per posizione; un pezzo che va da una ruota all'altra si divide in due.
+ */
+interface WheelParts { parts: RegExp; front: RegExp }
+/**
+ * Un modello GLB e come montarlo: nomi dei nodi delle ruote (davanti sx, davanti dx, dietro sx, dietro dx)
+ * oppure i pezzi da raggruppare.
+ */
+interface GlbDef { file: string; wheels: [string, string, string, string] | WheelParts; credit: string; variant?: string; fix?(mats: any[], res: any): void }
 export interface CarDef { id: string; name: string; glb?: GlbDef; physics?: Partial<CarConfig> }
 
 const CONCEPT = { file: 'car-concept.glb', wheels: ['WheelFrontL', 'WheelFrontR', 'WheelRearL', 'WheelRearR'] as [string, string, string, string], credit: 'Auto Concept: Eric Chadwick, Darmstadt Graphics Group, CC BY 4.0', fix: fixConcept };
@@ -26,6 +34,9 @@ const CONCEPT = { file: 'car-concept.glb', wheels: ['WheelFrontL', 'WheelFrontR'
 const TRUENO = { file: 'trueno.glb', wheels: ['fl', 'fr', 'rl', 'rr'] as [string, string, string, string], credit: 'Toyota Trueno AE86 (Initial D): Flamestroke, CC BY 4.0' };
 /** La Trueno derapa: trazione dietro, retrotreno che si alleggerisce sterzando forte, controsterzo che aiuta. */
 const DRIFT: Partial<CarConfig> = { rearDrive: true, drift: 0.42, driftSpeed: 9, driftAngle: 0.6, counterSteer: 0.7, stability: 0.35 };
+// Polo e Fiesta: modelli di Ddiaz Design, CC BY-NC-SA 4.0 (il gioco è gratuito), così come sono
+const POLO = { file: 'polo.glb', wheels: { parts: /lod0_wheel_|tire_map/, front: /headlightL/ }, credit: 'Volkswagen Polo GTI 2011: Ddiaz Design, CC BY-NC-SA 4.0' };
+const FIESTA = { file: 'fiesta.glb', wheels: { parts: /^fiesta:w\d/, front: /Grille/ }, credit: 'Ford Fiesta ST 2013: Ddiaz Design, CC BY-NC-SA 4.0' };
 const TEVY = { file: 'utilitaria.glb', wheels: ['wheel_FL', 'wheel_FR', 'wheel_RL', 'wheel_RR'] as [string, string, string, string], credit: 'Utilitaria: tevy.dev, CC0' };
 export const CARS: CarDef[] = [
   { id: 'utilitaria-rossa', name: 'Utilitaria rossa', glb: { ...TEVY, fix: civile('#a3141b') } },
@@ -35,6 +46,8 @@ export const CARS: CarDef[] = [
   { id: 'concept-perla', name: 'Concept perla', glb: { ...CONCEPT, variant: 'Pearly Swirly' } },
   { id: 'concept-grafite', name: 'Concept grafite', glb: { ...CONCEPT, variant: 'Torched Graphite' } },
   { id: 'trueno', name: 'Trueno AE86 (derapa)', glb: TRUENO, physics: DRIFT },
+  { id: 'polo', name: 'Polo GTI', glb: POLO },
+  { id: 'fiesta', name: 'Fiesta ST', glb: FIESTA },
   { id: 'disegnata', name: 'Disegnata (leggera)' },
 ];
 /** L'auto disegnata dal gioco: c'è sempre, si usa anche se un modello non si carica. */
@@ -123,7 +136,9 @@ export class CarChooser {
       const { min, max } = node.getHierarchyBoundingVectors(true);
       return { c: min.add(max).scale(0.5), r: Math.max(max.y - min.y, max.z - min.z, max.x - min.x) / 2 };
     };
-    const W = { fl: wheelNode(def.wheels[0]), fr: wheelNode(def.wheels[1]), rl: wheelNode(def.wheels[2]), rr: wheelNode(def.wheels[3]) };
+    const names = Array.isArray(def.wheels) ? def.wheels : null;
+    const [wfl, wfr, wrl, wrr] = names ? names.map(wheelNode) : groupWheels(top, res.meshes, def.wheels as WheelParts);
+    const W = { fl: wfl, fr: wfr, rl: wrl, rr: wrr };
     const C = Object.fromEntries(Object.entries(W).map(([k, n]) => [k, centerOf(n)])) as Record<keyof typeof W, { c: Vector3; r: number }>;
     const front = C.fl.c.add(C.fr.c).scale(0.5); const rear = C.rl.c.add(C.rr.c).scale(0.5);
     const f = front.subtract(rear).normalize();
@@ -209,7 +224,7 @@ export class CarChooser {
     if (helper) { helper.dispose(); (scene as any)._transmissionHelper = undefined; }
 
     // stop: il materiale "Brakelight" si accende in frenata
-    const brake = [...new Set([...finalMeshes, ...wheelMeshes].map((m) => m.material).filter((m: any) => ['Brakelight', 'light_rear_body', 'light_rear', 'taillight'].includes(m?.name)))] as any[];
+    const brake = [...new Set([...finalMeshes, ...wheelMeshes].map((m) => m.material).filter((m: any) => ['Brakelight', 'light_rear_body', 'light_rear', 'taillight', 'red_glass'].includes(m?.name)))] as any[];
     const base = brake.map((m) => m.emissiveColor?.clone() ?? new Color3(0, 0, 0));
     model.glbBrake = (on) => brake.forEach((m, i) => { m.emissiveColor = on ? new Color3(1, 0.1, 0.05) : base[i]; });
 
@@ -220,6 +235,78 @@ export class CarChooser {
     this.car.onModelChange?.();
     return { container, extra: [...ordered, ...finalMeshes] };
   }
+}
+
+/**
+ * Raggruppa i pezzi delle ruote in quattro nodi (davanti sx, davanti dx, dietro sx, dietro dx; destra e sinistra
+ * poi le rimette a posto loadGlb guardando dove sta la carrozzeria). I nodi stanno sotto la radice del modello.
+ */
+function groupWheels(top: AbstractMesh, meshes: AbstractMesh[], spec: WheelParts): TransformNode[] {
+  const scene = top.getScene();
+  for (const m of meshes) m.computeWorldMatrix(true);
+  const all = top.getHierarchyBoundingVectors(true);
+  const size = all.max.subtract(all.min); const mid = all.min.add(all.max).scale(0.5);
+  // l'auto è più lunga che larga: così si sa qual è l'asse della lunghezza
+  const len: 'x' | 'z' = size.x > size.z ? 'x' : 'z'; const lat: 'x' | 'z' = len === 'x' ? 'z' : 'x';
+  const frontMesh = meshes.find((m) => spec.front.test(m.name) && m.getTotalVertices() > 0);
+  if (!frontMesh) throw new Error('manca il pezzo davanti');
+  const frontSign = Math.sign(frontMesh.getBoundingInfo().boundingBox.centerWorld[len] - mid[len]);
+  const groups: Record<'fl' | 'fr' | 'rl' | 'rr', AbstractMesh[]> = { fl: [], fr: [], rl: [], rr: [] };
+  for (const m of meshes) {
+    if (m === top || !spec.parts.test(m.name) || !m.getTotalVertices()) continue;
+    const bb = m.getBoundingInfo().boundingBox;
+    const wide = bb.maximumWorld[lat] - bb.minimumWorld[lat] > size[lat] * 0.5;
+    for (const p of wide ? splitSides(m as Mesh, lat, mid[lat]) : [m]) {
+      const c = p.getBoundingInfo().boundingBox.centerWorld;
+      const front = Math.sign(c[len] - mid[len]) === frontSign;
+      groups[`${front ? 'f' : 'r'}${c[lat] > mid[lat] ? 'l' : 'r'}` as keyof typeof groups].push(p);
+    }
+  }
+  return (['fl', 'fr', 'rl', 'rr'] as const).map((k) => {
+    if (!groups[k].length) throw new Error(`nessun pezzo per la ruota ${k}`);
+    const g = new TransformNode(`ruota-${k}`, scene);
+    g.parent = top;
+    for (const p of groups[k]) p.setParent(g);
+    return g;
+  });
+}
+
+/** Divide una mesh in due (i triangoli da una parte e dall'altra di `at` lungo `axis`), e nasconde l'originale. */
+function splitSides(m: Mesh, axis: 'x' | 'z', at: number): Mesh[] {
+  const M = m.computeWorldMatrix(true);
+  const pos = m.getVerticesData(VertexBuffer.PositionKind)!;
+  const n = pos.length / 3;
+  const idx = m.getIndices() ?? Array.from({ length: n }, (_, i) => i);
+  const coord = new Float32Array(n); const v = new Vector3();
+  for (let i = 0; i < n; i++) { Vector3.TransformCoordinatesFromFloatsToRef(pos[3 * i], pos[3 * i + 1], pos[3 * i + 2], M, v); coord[i] = v[axis]; }
+  const kinds = m.getVerticesDataKinds();
+  const out: Mesh[] = [];
+  for (const side of [1, -1]) {
+    const map = new Map<number, number>(); const ni: number[] = [];
+    for (let t = 0; t < idx.length; t += 3) {
+      const c = (coord[idx[t]] + coord[idx[t + 1]] + coord[idx[t + 2]]) / 3;
+      if (Math.sign(c - at) !== side) continue;
+      for (const k of [idx[t], idx[t + 1], idx[t + 2]]) { if (!map.has(k)) map.set(k, map.size); ni.push(map.get(k)!); }
+    }
+    if (!ni.length) continue;
+    const piece = new Mesh(`${m.name}-${side > 0 ? 'a' : 'b'}`, m.getScene());
+    for (const kind of kinds) {
+      const data = m.getVerticesData(kind)!; const stride = data.length / n;
+      const nd = new Float32Array(map.size * stride);
+      for (const [o, w] of map) for (let s = 0; s < stride; s++) nd[w * stride + s] = data[o * stride + s];
+      piece.setVerticesData(kind, nd, false, stride);
+    }
+    piece.setIndices(ni);
+    piece.material = m.material;
+    piece.overrideMaterialSideOrientation = m.overrideMaterialSideOrientation;
+    piece.parent = m.parent;
+    piece.position.copyFrom(m.position); piece.scaling.copyFrom(m.scaling);
+    if (m.rotationQuaternion) piece.rotationQuaternion = m.rotationQuaternion.clone(); else piece.rotation.copyFrom(m.rotation);
+    piece.computeWorldMatrix(true);
+    out.push(piece);
+  }
+  m.setEnabled(false);
+  return out;
 }
 
 /**

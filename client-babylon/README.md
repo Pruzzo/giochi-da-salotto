@@ -65,18 +65,20 @@ Il riferimento è l'auto del demo [DiStraction](https://www.babylonjs.com/Demos/
 
 ## Le auto tra cui scegliere
 
-Nel menu del prototipo si sceglie tra otto auto. La scelta resta ricordata e vale anche nel gioco vero col motore di prova. La fisica è la stessa per tutte tranne la Trueno, che derapa (sotto). I crediti sono in `public/auto/CREDITI.md` e nel menu.
+Nel menu del prototipo si sceglie tra dieci auto. La scelta resta ricordata e vale anche nel gioco vero col motore di prova. La fisica è la stessa per tutte tranne la Trueno, che derapa (sotto). I crediti sono in `public/auto/CREDITI.md` e nel menu.
 
 | Auto | Modello | Peso |
 | --- | --- | --- |
 | Utilitaria rossa (predefinita), bianca, blu | "Rally Car" di tevy.dev, CC0, resa da strada | 1,5 MB, circa 50 mila triangoli, circa 3 s |
 | Concept rossa, perla, grafite | "Car Concept" di Eric Chadwick (Darmstadt Graphics Group), CC BY 4.0 | 11,8 MB, circa 430 mila triangoli, circa 5 s |
 | Trueno AE86 (derapa) | "Toyota Trueno AE86 (Initial D)" di Flamestroke, CC BY 4.0, così com'è | 6,5 MB, circa 157 mila triangoli |
+| Polo GTI | "2011 Volkswagen Polo GTI" di Ddiaz Design, CC BY-NC-SA 4.0 (solo gioco gratuito), così com'è | 9,3 MB, circa 177 mila triangoli, interni compresi |
+| Fiesta ST | "2013 Ford Fiesta ST" di Ddiaz Design, CC BY-NC-SA 4.0 (solo gioco gratuito), così com'è | 2,9 MB, circa 43 mila triangoli |
 | Disegnata (leggera) | fatta dal gioco con poche forme (`carModel.ts`) | niente da scaricare |
 
 L'auto disegnata è anche il ripiego se un modello non si carica.
 
-Ogni modello si aggiunge in `CARS` (`src/carChoice.ts`): il file, i nomi dei quattro nodi delle ruote e, se serve, una funzione che sistema i materiali. Al caricamento `src/carChoice.ts`:
+Ogni modello si aggiunge in `CARS` (`src/carChoice.ts`): il file, i nomi dei quattro nodi delle ruote e, se serve, una funzione che sistema i materiali. Se le ruote sono tanti pezzi sparsi, come in Polo e Fiesta, al posto dei nomi si dà un'espressione che trova i pezzi e una che trova un pezzo davanti (un faro): il gioco li raggruppa per posizione, e un pezzo che va da una ruota all'altra si divide in due. Al caricamento `src/carChoice.ts`:
 
 - orienta e scala il modello sulle misure della fisica, guardando dove sono le ruote;
 - monta ogni ruota su un perno che segue sospensione, rotazione e sterzo;

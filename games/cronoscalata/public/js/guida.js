@@ -63,7 +63,8 @@ export function createGuida(canvas, world, q, hooks = {}) {
   const { car, stop } = buildCar();
   scene.add(car);
 
-  const input = { left: false, right: false, gas: false, brake: false };
+  // sterzo da -1 (destra) a 1 (sinistra), gas e freno da 0 a 1; auto = il gas va da solo
+  const input = { steer: 0, gas: 0, brake: 0, auto: false };
   const st = { x: 0, z: 0, yaw: 0, v: 0, steer: 0, idx: 0, s: 0, y: 0, pitch: 0, running: false, finished: false, scraping: 0 };
   const camPos = new THREE.Vector3();
   const camLook = new THREE.Vector3();
@@ -97,9 +98,10 @@ export function createGuida(canvas, world, q, hooks = {}) {
     st.pitch += (Math.atan(slope) - st.pitch) * Math.min(1, dt * 8);
 
     const drive = st.running && !st.finished;
-    const gas = drive && input.gas; const brake = drive && input.brake;
-    if (gas && st.v >= -0.2) st.v += P.accel * dt * Math.max(0.15, 1 - st.v / P.top);
-    else if (brake && st.v > 0.3) st.v -= P.brake * dt;
+    let gas = drive ? Math.min(1, input.gas) : 0; let brake = drive ? Math.min(1, input.brake) : 0;
+    if (drive && input.auto && !brake && !gas) [gas, brake] = autoGas(loc0.s);
+    if (gas && st.v >= -0.2) st.v += P.accel * gas * dt * Math.max(0.15, 1 - st.v / P.top);
+    else if (brake && st.v > 0.3) st.v -= P.brake * brake * dt;
     else if (brake) st.v = Math.max(-P.topReverse, st.v - P.reverse * dt);
     else if (gas) st.v = Math.min(0, st.v + P.brake * dt);
     else st.v -= Math.sign(st.v) * Math.min(Math.abs(st.v), (P.roll + 0.012 * st.v * st.v) * dt);
@@ -107,7 +109,7 @@ export function createGuida(canvas, world, q, hooks = {}) {
     st.v -= P.gravity * slope * dt;
     if (!drive && Math.abs(st.v) < 0.3) st.v = 0;
 
-    const want = drive ? (input.left ? 1 : 0) - (input.right ? 1 : 0) : 0;
+    const want = drive ? Math.max(-1, Math.min(1, input.steer)) : 0;
     st.steer += (want - st.steer) * Math.min(1, dt * 7);
     const sp = Math.abs(st.v);
     const grip = Math.min(1, sp / 5) * (1 - 0.4 * Math.min(1, sp / P.top));
@@ -144,6 +146,27 @@ export function createGuida(canvas, world, q, hooks = {}) {
       hooks.onFinish?.();
     }
     if (Math.abs(st.s - lastProgress) > 10) { lastProgress = st.s; hooks.onProgress?.(st.s); }
+  }
+
+  /**
+   * Il gas da solo: una velocità prudente per il tratto davanti, che tiene conto delle curve dei prossimi metri,
+   * di quanto gira lo sterzo a quella velocità e dello spazio per frenare. Restituisce [gas, freno].
+   */
+  function autoGas(s) {
+    const P = PHYSICS;
+    let target = 15;
+    for (let k = 4; k <= 60; k += 4) {
+      const a = route.dir(s + k - 3, 3); const b = route.dir(s + k + 3, 3);
+      const turn = Math.abs(Math.atan2(a.x * b.z - a.z * b.x, a.x * b.x + a.z * b.z)) / 6; // rad/m
+      const yawMax = 0.8 * P.steer * 1.6; // quanto gira l'auto al secondo, con un po' di margine
+      const vSteer = yawMax / (turn + yawMax * 0.4 / P.top);
+      const vCurve = Math.min(vSteer, Math.sqrt(4.2 / Math.max(1e-4, turn)));
+      target = Math.min(target, Math.sqrt(vCurve * vCurve + 2 * 4 * Math.max(0, k - 6)));
+    }
+    target = Math.max(3, target) * (1 - 0.25 * Math.abs(st.steer));
+    const v = st.v;
+    // sotto la velocità giusta c'è sempre un po' di gas: nei tornanti in salita a passo d'uomo serve
+    return [v < target ? Math.min(1, 0.35 + (target - v) * 0.6) : 0, v > target + 2 ? Math.min(1, (v - target - 2) * 0.3) : 0];
   }
 
   let carY = null;

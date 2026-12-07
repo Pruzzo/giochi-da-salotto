@@ -146,21 +146,41 @@ export class Drive {
     const angle = Math.atan(2 * c.wheelbase * Math.sin(alpha) / Ld);
     const maxNow = c.maxSteer / (1 + Math.abs(car.speed) / c.steerFade);
     car.controls.steer = Math.max(-1, Math.min(1, angle / maxNow));
-    // velocità: la più bassa richiesta dalle curve dei prossimi metri (a_lat ~ 5,5 m/s²), e lo spazio per frenare
-    let target = c.topSpeed;
+    const target = this.targetSpeed();
+    car.controls.throttle = car.speed < target - 0.5 ? 1 : 0;
+    car.controls.brake = car.speed > target + 1.5 ? 1 : 0;
+  }
+
+  /**
+   * La velocità giusta per il tratto che si ha davanti: la più bassa richiesta dalle curve dei prossimi metri
+   * (a_lat ~ 5,5 m/s²) e dallo sterzo, con lo spazio per frenare. `top` la limita sui rettilinei.
+   */
+  targetSpeed(top = carConfig.topSpeed, aLat = 5.5) {
+    const r = this.route; const c = carConfig;
+    let target = top;
     for (let k = 4; k <= 70; k += 4) {
       const a = r.dir(this.s + k - 3, 3); const b = r.dir(this.s + k + 3, 3);
       const turn = Math.abs(Math.atan2(a.x * b.z - a.z * b.x, a.x * b.x + a.z * b.z)) / 6; // rad/m
       // e lo sterzo, che cala con la velocità: nei tornanti stretti si va a passo d'uomo
       const need = Math.atan(turn * 1.15 * c.wheelbase);
       const vSteer = need > 1e-3 ? Math.max(1.5, c.steerFade * (c.maxSteer / need - 1)) : 99;
-      const vCurve = Math.min(vSteer, Math.sqrt(5.5 / Math.max(1e-4, turn)));
+      const vCurve = Math.min(vSteer, Math.sqrt(aLat / Math.max(1e-4, turn)));
       const vHere = Math.sqrt(vCurve * vCurve + 2 * 5 * Math.max(0, k - 6));
       target = Math.min(target, vHere);
     }
-    target = Math.max(1.5, target);
-    car.controls.throttle = car.speed < target - 0.5 ? 1 : 0;
-    car.controls.brake = car.speed > target + 1.5 ? 1 : 0;
+    return Math.max(1.5, target);
+  }
+
+  /**
+   * Il gas da solo, per chi guida solo con lo sterzo: tiene una velocità prudente per il tratto davanti,
+   * più bassa di quella del pilota automatico, e frena un po' se si arriva troppo forti.
+   */
+  autoGas() {
+    const car = this.car; const v = car.speed;
+    const target = this.targetSpeed(16, 4.2) * (1 - 0.25 * Math.abs(car.controls.steer));
+    // sotto la velocità giusta c'è sempre un po' di gas: nei tornanti in salita a passo d'uomo serve
+    car.controls.throttle = v < target ? Math.min(1, 0.35 + (target - v) * 0.6) : 0;
+    car.controls.brake = v > target + 2 ? Math.min(1, (v - target - 2) * 0.3) : 0;
   }
 
   /** Metri da percorrere per arrivare, utile ai test. */

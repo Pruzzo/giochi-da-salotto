@@ -227,7 +227,12 @@ Ognuno per sé, su una strada che esiste davvero: una salita di Genova ricostrui
 
    La strada vale per tutta la partita: per cambiarla si fa una partita nuova. Mentre si aspetta, ogni telefono prepara la strada: quando c'è scritto *Strada pronta*, è pronto anche lui.
 2. Il master tocca **Fai partire il giro**. Sulla TV compare la mappa della strada, sul telefono l'auto alla partenza, sotto il portale a scacchi. Conto alla rovescia **3, 2, 1**, e si parte tutti insieme.
-3. Si tiene il telefono con due mani: a sinistra i tasti per **sterzare**, a destra **Gas** e **Freno**. Tenendo premuto Freno da fermi si va in retromarcia. Chi tiene il gas durante il conto alla rovescia parte al via.
+3. Ognuno sceglie in sala d'attesa **come guida**, sotto *Come guidi*. Il telefono se lo ricorda.
+   - **Gas da solo** (il modo normale): l'auto accelera da sola e rallenta prima delle curve. Si tiene premuta la metà sinistra o destra dello schermo per curvare: più vicino al bordo, più si sterza. Con due dita, una per parte, si frena.
+   - **Slitta e pedale**: a sinistra si sposta un pomello per sterzare, poco o tanto; lasciandolo torna dritto. A destra un pedale: su è gas, giù è freno, e più si spinge più forte.
+   - **Pollice unico**: si appoggia il pollice dove si vuole e quel punto diventa il centro. Di lato si sterza, in su si dà gas, in giù si frena.
+
+   Tenendo il freno da fermi si va in retromarcia. Chi tiene il gas durante il conto alla rovescia parte al via.
 4. L'auto resta sulla strada del percorso. Chi tocca il bordo striscia e rallenta. In salita si perde velocità, in discesa se ne prende, e nei tornanti bisogna frenare prima.
 5. Sulla TV la mappa mostra dove è ognuno, con un pallino del suo colore, e accanto quanta strada ha fatto. Chi passa sotto il portale d'arrivo ha il suo tempo. Il tempo massimo è 8 minuti. Chi è arrivato, se è il master, può **fermare il tempo per tutti**.
 6. A fine giro la TV mostra il tempo di ognuno e la classifica dei **tempi migliori**. Poi il master tocca **Un altro giro**, sulla stessa strada, oppure **Fine partita**. Si fanno quanti giri si vuole: in classifica conta il giro migliore di ognuno.

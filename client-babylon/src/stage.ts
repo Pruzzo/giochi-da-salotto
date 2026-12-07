@@ -6,6 +6,8 @@ import { Drive } from './drive';
 import { GateView, gatesFor } from './checkpoints';
 import { CarChooser, DISEGNATA, savedCar } from './carChoice';
 
+/** I comandi dal telefono: sterzo da -1 (destra) a 1 (sinistra), gas e freno da 0 a 1; auto = il gas va da solo. */
+interface Input { steer: number; gas: number; brake: number; auto: boolean }
 interface Hooks { onFinish?(): void; onBump?(): void; onProgress?(s: number, extra?: { cp: number }): void }
 interface Holder { hooks: Hooks }
 
@@ -21,7 +23,7 @@ export async function mountStage(holder: HTMLElement, trackId: string, st: Holde
   const gates = gatesFor(drive.route);
   const view = new GateView(S.scene, gates);
   let next = 0; let finished = false; let lastProgress = -1;
-  const input = { left: false, right: false, gas: false, brake: false };
+  const input: Input = { steer: 0, gas: 0, brake: 0, auto: false };
 
   const reset = () => {
     drive.placeAt(next > 0 ? gates[next - 1].s + 3 : Math.max(4, drive.s));
@@ -37,9 +39,9 @@ export async function mountStage(holder: HTMLElement, trackId: string, st: Holde
   drive.hooks.onBump = () => st.hooks.onBump?.();
   drive.hooks.onFrame = () => {
     const c = drive.car.controls;
-    c.steer = (input.left ? 1 : 0) - (input.right ? 1 : 0);
-    c.throttle = input.gas ? 1 : 0;
-    c.brake = input.brake ? 1 : 0;
+    c.steer = Math.max(-1, Math.min(1, input.steer));
+    if (input.auto && !input.brake && !input.gas) drive.autoGas();
+    else { c.throttle = Math.min(1, input.gas); c.brake = Math.min(1, input.brake); }
     if (!drive.running || finished) return;
     const gt = gates[next];
     if (gt && drive.s >= gt.s && Math.abs(drive.d) <= gt.half + 1.5) { next++; view.show(next); }

@@ -3,6 +3,7 @@ import { page, rosterItems, switchGame, waitingNote } from '/js/kit/ui.js';
 import { stars, tally } from '/js/kit/stars.js';
 import { BABYLON_TRACKS, currentStage, engineChoice, setEngineChoice, stageFor } from './stage.js';
 import { sounds } from './audio.js';
+import { MODES, modeChoice, padFor, setModeChoice } from './comandi.js';
 import { about, clock, km } from './testo.js';
 
 export function phoneView(state, ctx) {
@@ -21,6 +22,12 @@ function lobby(state, { act, leave }) {
   // il motore di prova, per confrontare i due client sullo stesso telefono
   const engineBox = h('input', { type: 'checkbox', checked: engineChoice() === 'babylon', onChange: (e) => { setEngineChoice(e.target.checked ? 'babylon' : 'three'); if (loading) prepare(loading); } });
   const engineToggle = h('label', { class: 'note engine-toggle' }, engineBox, ' Motore di prova (Babylon con fisica vera)');
+  // come guida questo telefono: lo sceglie ognuno per sé
+  const modeBox = h('div', { class: 'tracks', role: 'group', 'aria-label': 'Come guidi' });
+  const paintModes = () => fill(modeBox, MODES.map((m) => h('button', {
+    class: 'track', 'aria-pressed': String(m.id === modeChoice()), onClick: () => { setModeChoice(m.id); paintModes(); },
+  }, h('span', { class: 'track__name' }, m.nome), h('span', { class: 'track__meta' }, m.riga))));
+  paintModes();
   const el = page('lobby',
     h('header', { class: 'phone-head' },
       h('h1', { class: 'hello' }, `Ciao ${state.you.name}!`),
@@ -28,6 +35,7 @@ function lobby(state, { act, leave }) {
     status, claim,
     h('section', { class: 'block' }, h('h2', { class: 'heading' }, 'Giocatori'), list),
     settings, ready,
+    h('section', { class: 'block' }, h('h2', { class: 'heading' }, 'Come guidi'), modeBox),
     h('p', { class: 'note' }, 'Gioco in versione alpha: dicci cosa non va.'),
     engineToggle,
     switchGame(state, act),
@@ -68,27 +76,29 @@ function lobby(state, { act, leave }) {
 const KEYS = { ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ArrowUp: 'gas', w: 'gas', ArrowDown: 'brake', s: 'brake' };
 
 // I comandi valgono per tutte le pagine della guida: chi tiene il gas durante il 3, 2, 1 parte al via.
+// Lo schermo segue il modo scelto (comandi.js); la tastiera va sempre, e sopra lo schermo vince lei.
 const keys = new Set();
-const fingers = new Map();
-let pad = null;
+let pad = null; // { el, read(), release() }
 function press() {
   const g = currentStage()?.guida;
-  const on = new Set(fingers.values());
-  const input = { left: false, right: false, gas: false, brake: false };
-  for (const k of Object.keys(input)) input[k] = on.has(k) || keys.has(k);
+  const input = pad ? pad.read() : { steer: 0, gas: 0, brake: 0, auto: false };
+  if (keys.size) {
+    input.steer = (keys.has('left') ? 1 : 0) - (keys.has('right') ? 1 : 0);
+    if (keys.has('gas')) input.gas = 1;
+    if (keys.has('brake')) input.brake = 1;
+  }
   if (g) Object.assign(g.input, input);
-  if (pad?.isConnected) for (const b of pad.querySelectorAll('.drive-pad__btn')) b.classList.toggle('is-on', input[b.dataset.key]);
 }
 function onKey(e) {
   const k = KEYS[e.key];
-  if (!k || !pad?.isConnected) return;
+  if (!k || !pad?.el.isConnected) return;
   e.preventDefault();
   if (e.type === 'keydown') keys.add(k); else keys.delete(k);
   press();
 }
 addEventListener('keydown', onKey);
 addEventListener('keyup', onKey);
-addEventListener('blur', () => { keys.clear(); fingers.clear(); press(); });
+addEventListener('blur', () => { keys.clear(); pad?.release(); press(); });
 
 function waitTurn() {
   return page('watch', h('h1', { class: 'shout shout--small' }, 'Giro già partito'), h('p', { class: 'note' }, 'Guarda la TV: corri dal prossimo giro.'));
@@ -104,15 +114,13 @@ function drive(state, { act }) {
   const count = h('p', { class: 'drive__count', 'aria-live': 'polite', hidden: true });
   const wait = h('p', { class: 'drive__wait' }, 'Preparo la strada…');
   const done = h('div', { class: 'drive__done', hidden: true });
-  const keyBtn = (key, label, cls) => h('button', { class: `drive-pad__btn drive-pad__btn--${cls}`, 'data-key': key, 'aria-label': label, tabindex: -1 },
-    h('span', { 'aria-hidden': 'true' }, { left: '◀', right: '▶', gas: '▲', brake: '▼' }[key]), h('small', {}, label));
-  pad = h('div', { class: 'drive-pad' },
-    h('div', { class: 'drive-pad__side' }, keyBtn('left', 'Sinistra', 'steer'), keyBtn('right', 'Destra', 'steer')),
-    h('div', { class: 'drive-pad__side' }, keyBtn('brake', 'Freno', 'brake'), keyBtn('gas', 'Gas', 'gas')));
+  const myPad = padFor(modeChoice(), () => { if (pad?.el.isConnected) press(); });
+  myPad.el.hidden = false;
+  pad = myPad;
   const stopAll = state.you.isAdmin && h('button', { class: 'btn btn--ghost btn--wide', onClick: () => act('stopRound') }, 'Ferma il tempo per tutti');
   const admin = stopAll && h('div', { class: 'drive__admin', hidden: true }, stopAll);
   holder.append(st.canvas, wait, count, done);
-  const el = page('drive', h('header', { class: 'drive__head' }, watch, dist, speed), holder, pad, admin);
+  const el = page('drive', h('header', { class: 'drive__head' }, watch, dist, speed), holder, myPad.el, admin);
 
   let latest = state;
   let sentFinish = false;
@@ -140,13 +148,6 @@ function drive(state, { act }) {
   // il 3, 2, 1, contato in locale dal tempo che manca
   let goAt = 0;
   let shown = null;
-
-  // ogni dito tiene premuto il tasto che ha sotto, e può scivolare sull'altro
-  const keyAt = (e) => document.elementFromPoint(e.clientX, e.clientY)?.closest('.drive-pad__btn')?.dataset.key ?? null;
-  pad.addEventListener('pointerdown', (e) => { e.preventDefault(); fingers.set(e.pointerId, keyAt(e)); press(); });
-  pad.addEventListener('pointermove', (e) => { if (fingers.has(e.pointerId)) { fingers.set(e.pointerId, keyAt(e)); press(); } });
-  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) pad.addEventListener(type, (e) => { fingers.delete(e.pointerId); press(); });
-  pad.addEventListener('contextmenu', (e) => e.preventDefault());
 
   let base = performance.now() - (state.elapsedMs ?? 0);
   function setup(s) {
@@ -193,7 +194,7 @@ function drive(state, { act }) {
       h('p', {}, me.best === me.doneMs ? 'È il tuo tempo migliore.' : `Il tuo migliore resta ${clock(me.best)}.`),
       h('p', {}, others ? `${others === 1 ? 'Manca ancora una persona' : `Mancano ancora ${others} persone`}. Guarda la TV.` : 'Guarda la TV.'));
     done.hidden = false;
-    pad.hidden = true;
+    myPad.el.hidden = true;
     admin?.removeAttribute('hidden');
   }
 
@@ -211,7 +212,8 @@ function drive(state, { act }) {
       if (st.hooks !== hooks) return; // c'è già la pagina nuova: i comandi restano suoi
       st.hooks = {};
       keys.clear();
-      fingers.clear();
+      myPad.release();
+      if (pad === myPad) pad = null;
       press();
     },
   };

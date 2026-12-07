@@ -1,7 +1,8 @@
 // L'auto: un "raycast vehicle" scritto a mano sopra Havok, come nei demo della community Babylon.
 // Il telaio è un corpo rigido dinamico. A ogni passo fisico ogni ruota lancia un raggio verso il basso:
 // dove tocca, una molla con smorzatore spinge il telaio e la gomma tiene di lato fino a un limite,
-// oltre il quale scivola (derapata). Motore davanti, freni su tutte, sterzo che cala con la velocità.
+// oltre il quale scivola (derapata). Motore davanti (o dietro, per l'auto da derapata), freni su tutte,
+// sterzo che cala con la velocità.
 import type { Scene } from '@babylonjs/core/scene';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector';
@@ -45,6 +46,10 @@ export class Vehicle {
   steerAngle = 0;
   grounded = 0;
   upsideDownFor = 0;
+  /** 0..1: quanto l'auto è in derapata (solo per le auto con `drift`). */
+  drifting = 0;
+  /** Angolo tra il muso e la direzione in cui va l'auto (rad, segno come lo sterzo). */
+  slipAngle = 0;
   /** Quota del suolo sotto il telaio (ultimo raggio che ha toccato). */
   private groundY = 0;
   private readonly wheels: Wheel[];
@@ -135,7 +140,7 @@ export class Vehicle {
       this.body.setLinearVelocity(Vector3.Zero());
       this.body.setAngularVelocity(Vector3.Zero());
     });
-    this.steerAngle = 0; this.speed = 0; this.upsideDownFor = 0;
+    this.steerAngle = 0; this.speed = 0; this.upsideDownFor = 0; this.drifting = 0; this.slipAngle = 0;
     for (const wh of this.wheels) { wh.susp = this.cfg.restLength; wh.contact = false; }
   }
 
@@ -156,10 +161,27 @@ export class Vehicle {
     const speedF = Vector3.Dot(v, fwd);
     this.speed = speedF;
     const input = this.controls;
+    const side = Vector3.TransformNormal(new Vector3(1, 0, 0), M);
+    const speedS = Vector3.Dot(v, side);
+    // angolo di derapata: verso dove va l'auto rispetto al muso (stesso verso dello sterzo)
+    this.slipAngle = speedF > 2 ? Math.atan2(speedS, speedF) : 0;
 
-    // sterzo: il massimo cala con la velocità, il volante gira a una velocità finita
+    // derapata: sterzando forte in velocità il retrotreno si alleggerisce e l'auto si mette di traverso;
+    // finisce quando si raddrizza lo sterzo e l'auto torna in linea
+    if (c.drift > 0) {
+      const enter = speedF > c.driftSpeed && Math.abs(input.steer) > 0.6 && input.brake < 0.9;
+      const keep = speedF > c.driftSpeed * 0.5 && (Math.abs(this.slipAngle) > 0.12 || Math.abs(input.steer) > 0.35);
+      const goal = enter ? 1 : keep ? Math.min(this.drifting, 0.8) : 0;
+      this.drifting += Math.max(-dt * 1.5, Math.min(dt * 3, goal - this.drifting));
+    } else this.drifting = 0;
+
+    // sterzo: il massimo cala con la velocità, il volante gira a una velocità finita;
+    // in derapata le ruote davanti seguono un po' la direzione dell'auto (controsterzo)
     const maxSteer = c.maxSteer / (1 + Math.abs(speedF) / c.steerFade);
-    const target = input.steer * maxSteer;
+    let target = input.steer * maxSteer;
+    if (this.drifting > 0 && c.counterSteer > 0) {
+      target = Math.max(-c.maxSteer, Math.min(c.maxSteer, target + c.counterSteer * this.drifting * this.slipAngle));
+    }
     const back = target === 0 || Math.sign(target) !== Math.sign(this.steerAngle);
     const rate = (back ? c.steerReturn : c.steerRate) * dt;
     this.steerAngle += Math.max(-rate, Math.min(rate, target - this.steerAngle));
@@ -176,10 +198,13 @@ export class Vehicle {
     if (input.handbrake) { drive = 0; brake = c.brakeForce; } // fermi al via, anche in salita
 
     const massPerWheel = c.mass / 4;
-    // differenziale autobloccante: la spinta va alle ruote davanti in proporzione al carico del passo prima,
+    // differenziale autobloccante: la spinta va alle ruote motrici in proporzione al carico del passo prima,
     // così una ruota sollevata (tornanti svergolati, cordoli) non si mangia metà della potenza
-    const frontLoad = this.wheels.reduce((a, wh) => a + (wh.front ? wh.load : 0), 0);
-    const shares = this.wheels.map((wh) => (frontLoad > 200 ? 0.25 + 0.5 * wh.load / frontLoad : 0.5));
+    const driven = (wh: Wheel) => wh.front !== !!c.rearDrive;
+    const drivenLoad = this.wheels.reduce((a, wh) => a + (driven(wh) ? wh.load : 0), 0);
+    const shares = this.wheels.map((wh) => (drivenLoad > 200 ? 0.25 + 0.5 * wh.load / drivenLoad : 0.5));
+    // in derapata il retrotreno tiene meno, di lato e per spingere
+    const rearLoose = 1 - c.drift * this.drifting;
     let grounded = 0; let groundSum = 0;
     for (const [wi, wh] of this.wheels.entries()) {
       const A = Vector3.TransformCoordinates(wh.local, M);
@@ -217,10 +242,10 @@ export class Vehicle {
       const vLat = Vector3.Dot(vC, ws);
       const vLong = Vector3.Dot(vC, wf);
       let fLat = -vLat * c.lateralStiffness;
-      const grip = (wh.front ? c.gripFront : c.gripRear) * fs;
-      let fLong = wh.front ? drive * shares[wi] : 0;
-      // controllo di trazione: la spinta prende solo l'aderenza che la curva lascia libera
-      if (c.traction && fLong !== 0) fLong = Math.sign(fLong) * Math.min(Math.abs(fLong), 0.92 * Math.sqrt(Math.max(0, grip * grip - fLat * fLat)));
+      const grip = (wh.front ? c.gripFront : c.gripRear * rearLoose) * fs;
+      let fLong = driven(wh) ? drive * shares[wi] : 0;
+      // controllo di trazione: la spinta prende solo l'aderenza che la curva lascia libera (non in derapata)
+      if (c.traction && fLong !== 0 && this.drifting < 0.3) fLong = Math.sign(fLong) * Math.min(Math.abs(fLong), 0.92 * Math.sqrt(Math.max(0, grip * grip - fLat * fLat)));
       if (brake > 0) {
         // non oltre quello che serve a fermarsi in questo passo: niente tremolio da fermi
         const stop = Math.abs(vLong) * massPerWheel / dt;
@@ -254,9 +279,20 @@ export class Vehicle {
       const wy = Vector3.Dot(w, up);
       const want = speedF * Math.tan(this.steerAngle) / c.wheelbase;
       const excess = wy - want;
-      // solo se l'auto gira più di quanto chiede lo sterzo (sovrasterzo, testacoda)
+      // solo se l'auto gira più di quanto chiede lo sterzo (sovrasterzo, testacoda); in derapata lo si lascia fare
+      const stab = c.stability * (1 - this.drifting);
       if (Math.abs(wy) > Math.abs(want) && Math.sign(excess) === Math.sign(wy)) {
-        this.body.applyAngularImpulse(up.scale(-excess * c.stability * Math.min(1, dt * 6) * iYaw));
+        this.body.applyAngularImpulse(up.scale(-excess * stab * Math.min(1, dt * 6) * iYaw));
+      }
+      // derapata sì, testacoda no: oltre l'angolo massimo il muso torna verso dove va l'auto
+      if (c.drift > 0 && speedF > 3) {
+        const beta = this.slipAngle; const over = Math.abs(beta) - c.driftAngle;
+        if (over > 0) {
+          // velocità di rotazione che riporta l'angolo dentro il limite in circa un terzo di secondo
+          const wantW = Math.sign(beta) * over * 3;
+          const fix = wantW - wy;
+          if (Math.sign(fix) === Math.sign(beta)) this.body.applyAngularImpulse(up.scale(fix * Math.min(1, dt * 8) * iYaw));
+        }
       }
       const rollRate = Vector3.Dot(w, fwd);
       this.body.applyAngularImpulse(fwd.scale(-rollRate * c.antiRoll * Math.min(1, dt * 10) * iRoll));

@@ -51,6 +51,13 @@ export const carConfig = {
   stability: 0.65, // 0..1: frena la rotazione quando l'auto gira più di quanto chiede lo sterzo
   antiRoll: 0.8, // 0..1: tiene dritta l'auto in curva e sulle cunette
   autoRight: true, // rimette in piedi l'auto se si ribalta
+
+  // ---------- trazione e derapata (cambiano con l'auto scelta, vedi carChoice.ts) ----------
+  rearDrive: false, // trazione posteriore
+  drift: 0, // 0..1: quanta aderenza perde il retrotreno quando si sterza forte in velocità (0 = niente derapata)
+  driftSpeed: 9, // m/s: sotto questa velocità non si entra in derapata
+  driftAngle: 0.55, // rad: angolo di derapata oltre il quale l'aiuto riporta il muso verso la strada
+  counterSteer: 0, // 0..1: in derapata le ruote davanti controsterzano da sole
 };
 
 export type CarConfig = typeof carConfig;
@@ -73,4 +80,8 @@ export const TUNABLE: [keyof CarConfig, number, number, number][] = [
   ['stability', 0, 1, 0.05],
   ['antiRoll', 0, 1, 0.05],
   ['drag', 0, 2, 0.02],
+  ['drift', 0, 1, 0.05],
+  ['driftSpeed', 3, 20, 0.5],
+  ['driftAngle', 0.2, 1.2, 0.05],
+  ['counterSteer', 0, 1, 0.05],
 ];

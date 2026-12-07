@@ -65,12 +65,13 @@ Il riferimento è l'auto del demo [DiStraction](https://www.babylonjs.com/Demos/
 
 ## Le auto tra cui scegliere
 
-Nel menu del prototipo si sceglie tra sette auto. La scelta resta ricordata e vale anche nel gioco vero col motore di prova. La fisica è la stessa per tutte: cambia solo l'aspetto. I crediti sono in `public/auto/CREDITI.md` e nel menu.
+Nel menu del prototipo si sceglie tra otto auto. La scelta resta ricordata e vale anche nel gioco vero col motore di prova. La fisica è la stessa per tutte tranne la Trueno, che derapa (sotto). I crediti sono in `public/auto/CREDITI.md` e nel menu.
 
 | Auto | Modello | Peso |
 | --- | --- | --- |
 | Utilitaria rossa (predefinita), bianca, blu | "Rally Car" di tevy.dev, CC0, resa da strada | 1,5 MB, circa 50 mila triangoli, circa 3 s |
 | Concept rossa, perla, grafite | "Car Concept" di Eric Chadwick (Darmstadt Graphics Group), CC BY 4.0 | 11,8 MB, circa 430 mila triangoli, circa 5 s |
+| Trueno AE86 (derapa) | "Toyota Trueno AE86 (Initial D)" di Flamestroke, CC BY 4.0, così com'è | 6,5 MB, circa 157 mila triangoli |
 | Disegnata (leggera) | fatta dal gioco con poche forme (`carModel.ts`) | niente da scaricare |
 
 L'auto disegnata è anche il ripiego se un modello non si carica.
@@ -86,6 +87,17 @@ Ogni modello si aggiunge in `CARS` (`src/carChoice.ts`): il file, i nomi dei qua
 Utilitaria: il file originale usa la compressione meshopt e texture KTX2, che in Babylon richiedono decodificatori da internet. È stato decompresso e le due texture KTX2 (occlusione, normali delle gomme) sono state tolte. Al caricamento si tolgono fari supplementari, fango, roll-bar, presa d'aria e livrea (`civile()`).
 
 Concept: si tolgono i loghi Khronos e 3D Commerce, che sono marchi esclusi dalla licenza. La targa diventa "GE 2810" e le spalle delle gomme diventano scure.
+
+## La Trueno che derapa
+
+Ogni auto può avere la sua fisica (`physics` in `CARS`): si parte da `carConfig.ts` e si cambiano solo le voci date, mai le misure. La Trueno ha:
+
+- **trazione posteriore**;
+- **derapata**: sterzando oltre il 60 % sopra i 32 km/h il retrotreno perde il 42 % di aderenza e l'auto si mette di traverso; la derapata finisce quando si raddrizza lo sterzo e l'auto torna in linea;
+- **controsterzo automatico**: in derapata le ruote davanti seguono la direzione in cui va l'auto, così col pollice basta tenere lo sterzo;
+- **niente testacoda**: oltre circa 35° di traverso un aiuto riporta il muso verso la strada; il controllo di stabilità normale si spegne durante la derapata.
+
+Le voci sono `rearDrive`, `drift`, `driftSpeed`, `driftAngle` e `counterSteer`, regolabili con `?debug=1`.
 
 ## La fisica dell'auto, in breve
 

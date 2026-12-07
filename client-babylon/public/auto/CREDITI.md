@@ -24,3 +24,13 @@ con CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Nessun marchio
 Modifiche: decompresso (meshopt) e senza le due texture KTX2 (occlusione e normali delle gomme), per
 caricarlo senza decodificatori esterni. Al caricamento il gioco toglie fari supplementari, fango,
 roll-bar, presa d'aria e livrea, e ridipinge la carrozzeria in tinta unita.
+
+## trueno.glb
+
+"Toyota Trueno AE86 (Initial D)" di Flamestroke
+(https://sketchfab.com/3d-models/toyota-trueno-ae86-initial-d-40c0a445f8fa42568c7ecf208b6d97bd).
+Licenza Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+Il file è quello scaricato da Sketchfab, senza modifiche. Al caricamento il gioco unisce le parti per
+materiale e fa girare le ruote con la fisica. Nomi e marchi (Toyota, Trueno, Initial D) appartengono
+ai rispettivi titolari e non sono coperti dalla licenza del modello.

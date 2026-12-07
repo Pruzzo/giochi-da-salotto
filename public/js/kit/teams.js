@@ -16,7 +16,8 @@ const Cap = (text) => text.charAt(0).toUpperCase() + text.slice(1);
  * @param spec.goal      una riga: come si vince
  * @param spec.roles     { roleId: { label, short, brief: [righe] } } istruzioni di ogni ruolo
  * @param spec.settings  [{ key, label, text(value) }] impostazioni del turno, nell'ordine
- * @param spec.phone     { playing(state, ctx, team) } il telefono di chi gioca durante il turno
+ * @param spec.phone     { playing(state, ctx, team), briefing?(state, ctx) -> { el, update(s), destroy? } } il telefono
+ *                       di chi gioca durante il turno; `briefing`, se c'è, aggiunge una parte sotto i ruoli
  * @param spec.tv        { zone(state, team) -> { el, update(s, team), destroy? }, legend?(state) } la zona TV di una squadra
  * @param spec.outcome   (team, state) => testo del risultato della squadra a fine turno
  * @param spec.sounds    { go?, done?, end? } facoltativi
@@ -145,6 +146,7 @@ export function teamViews(spec) {
     });
     const rolesBox = h('div', { class: 'role-pick' });
     const admin = h('div');
+    const extra = spec.phone.briefing?.(state, ctx) ?? null;
     const go = h('button', { class: 'btn btn--red btn--wide', onClick: () => act('go') }, 'Via!');
     const goNote = h('p', { class: 'note' });
     const el = page('briefing',
@@ -155,6 +157,7 @@ export function teamViews(spec) {
         h('p', {}, spec.goal),
         h('p', { class: 'brief__warn' }, AWAY_WARNING)),
       h('section', { class: 'block' }, h('h2', { class: 'heading' }, team0.played ? 'Il tuo ruolo in questo turno' : 'Scegli il tuo ruolo'), rolesBox),
+      extra?.el,
       admin,
       state.you.isAdmin && h('div', { class: 'dock' }, goNote, go));
     if (nameInput) nameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
@@ -185,6 +188,7 @@ export function teamViews(spec) {
           taken && h('span', { class: 'role-pick__who' }, `l’ha scelto ${mate.name}`),
           mine && h('span', { class: 'role-pick__who' }, 'tu'));
         }));
+        extra?.update(s);
         const myRole = s.you.teamRole && spec.roles[s.you.teamRole];
         if (myRole) {
           rolesBox.append(h('ul', { class: 'brief__list' }, myRole.brief.map((line) => h('li', {}, line))));
@@ -196,6 +200,7 @@ export function teamViews(spec) {
           goNote.textContent = missing ? `Aspettiamo i ruoli di ${missing === 1 ? 'una squadra' : `${missing} squadre`}.` : 'Tutti pronti: si parte quando vuoi.';
         }
       },
+      destroy: () => extra?.destroy?.(),
     };
   }
 

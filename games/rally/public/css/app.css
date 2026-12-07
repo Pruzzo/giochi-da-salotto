@@ -1,0 +1,44 @@
+/* "Rally a due": le note del navigatore, la guida del pilota (le classi .drive sono di Cronoscalata), la TV. */
+
+/* ---------- Istruzioni: quando guidi tu ---------- */
+.rally-garage { display: flex; flex-direction: column; gap: var(--s3); }
+.rally-garage__title { margin-top: var(--s3); }
+
+/* ---------- Navigatore ---------- */
+.rally-nav { gap: var(--s3); }
+.nav-info { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.nav-card { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; column-gap: var(--s4); padding: var(--s4); border: 3px solid var(--ink); border-radius: 10px; background: var(--paper); transition: background .2s, color .2s, border-color .2s; }
+.nav-card.is-hot { background: var(--red); border-color: var(--red); color: #fff; }
+.nav-card__words { min-width: 0; }
+.nav-card__text { margin: 0; font-size: 1.7rem; font-weight: 800; line-height: 1.1; }
+.nav-card__link { margin: var(--s1) 0 0; font-size: 1.1rem; font-weight: 700; opacity: .85; }
+.nav-card__dist { grid-column: 1 / -1; margin: var(--s2) 0 0; font-size: 2.2rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+.note-glyph { display: inline-flex; align-items: baseline; gap: 2px; font-weight: 800; line-height: 1; min-width: 2.2em; }
+.note-glyph__n { font-size: .9em; }
+.note-glyph--big { font-size: 3.4rem; }
+.note-glyph--crest { font-size: 1.4em; }
+.nav-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s3); align-items: start; }
+.nav-list { display: flex; flex-direction: column; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+.nav-list__item { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s2); align-items: baseline; padding-bottom: var(--s2); border-bottom: 2px solid var(--grid, rgb(0 0 0 / .12)); font-weight: 700; }
+.nav-list__item .note-glyph { font-size: 1.3rem; }
+.nav-list__link { grid-column: 2; font-size: var(--t-small); color: var(--pencil); }
+.nav-map { min-width: 0; }
+.mini { display: block; width: 100%; height: auto; max-height: 46vh; }
+.mini__casing { fill: none; stroke: var(--ink); stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+.mini__road { fill: none; stroke: var(--paper); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.mini__mark { fill: var(--ink); }
+.mini__label { fill: var(--paper); font-size: 12px; font-weight: 800; }
+.mini__car { fill: var(--red); stroke: var(--paper); stroke-width: 2; }
+.nav-done { padding: var(--s4); border: 3px solid var(--red); border-radius: 10px; text-align: center; }
+.nav-done[hidden] { display: none; }
+.nav-done__title { margin: 0 0 var(--s2); font-size: 2rem; font-weight: 800; color: var(--red); }
+
+/* ---------- TV ---------- */
+.rally-zone { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: calc(var(--q) * .4); height: 100%; min-height: 0; }
+.rally-zone__map { min-height: 0; display: flex; align-items: center; justify-content: center; }
+.rally-zone__map .route-map { max-height: 100%; }
+.rally-zone__info { display: flex; align-items: baseline; gap: calc(var(--q) * .8); flex-wrap: wrap; }
+.rally-zone__time { margin: 0; font-size: calc(var(--q) * 1.6); font-weight: 800; font-variant-numeric: tabular-nums; }
+.rally-zone__line { margin: 0; font-size: calc(var(--q) * .8); color: var(--pencil); }
+.rally-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+.rally-role { margin: 0; font-size: var(--t-small); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pencil); }

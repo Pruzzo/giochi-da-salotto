@@ -17,6 +17,7 @@ const STRADE = [
   { id: 'salita-begato', nome: 'Salita a Begato' },
   { id: 'passo-dei-giovi', nome: 'Passo dei Giovi' },
   { id: 'peralto-righi', nome: 'Via del Peralto – Righi' },
+  { id: 'col-de-turini', nome: 'Col de Turini' },
 ];
 const trackId = STRADE.find((t) => t.id === q.get('strada'))?.id ?? 'via-carli';
 const app = document.getElementById('app')!;

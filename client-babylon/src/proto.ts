@@ -10,7 +10,7 @@ type Phase = 'menu' | 'via' | 'gara' | 'arrivo';
 
 /** Soglie delle medaglie in secondi (oro, argento, bronzo). Prese da un giro del pilota automatico (≈ 4:00). */
 // secondi per oro, argento e bronzo; il pilota automatico fa 3:57, 2:28, 3:34 e 4:13
-const MEDALS: Record<string, [number, number, number]> = { 'via-carli': [235, 275, 330], 'gramsci-castelletto': [150, 175, 210], 'salita-begato': [218, 255, 305], 'passo-dei-giovi': [258, 300, 360], 'peralto-righi': [167, 195, 235] };
+const MEDALS: Record<string, [number, number, number]> = { 'via-carli': [235, 275, 330], 'gramsci-castelletto': [150, 175, 210], 'salita-begato': [218, 255, 305], 'passo-dei-giovi': [258, 300, 360], 'peralto-righi': [167, 195, 235], 'col-de-turini': [360, 420, 500] };
 const MEDAL_NAMES = ['oro', 'argento', 'bronzo'];
 const MEDAL_TEXT: Record<string, string> = { oro: 'Medaglia d\'oro', argento: 'Medaglia d\'argento', bronzo: 'Medaglia di bronzo' };
 

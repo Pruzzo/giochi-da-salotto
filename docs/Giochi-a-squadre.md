@@ -1,6 +1,6 @@
 # Giochi a squadre
 
-**Labirinto al buio** e **Disinnesca la bomba** si giocano a squadre di due, con le stesse regole per formare le squadre e scegliere i ruoli. Si accendono dalla console come gli altri giochi.
+**Labirinto al buio**, **Disinnesca la bomba** e **Rally a due** si giocano a squadre di due, con le stesse regole per formare le squadre e scegliere i ruoli. Si accendono dalla console come gli altri giochi.
 
 ## Regole comuni dei giochi a squadre
 
@@ -607,3 +607,36 @@ Il nord è sempre in alto, e l'esploratore non sa dove sia l'uscita. La torcia s
 **Da provare giocando**
 
 - La mappa si capovolge ogni 8 passi in tutte le grandezze. Se nel labirinto grande risulta troppo facile, si capovolge più spesso.
+
+## Rally a due
+
+Una squadra, un'auto, una salita vera. La strada la sceglie il master prima di ogni turno: si parte dal **Col de Turini**, la salita del Rally di Montecarlo (5 km di tornanti fino al colle), e ci sono anche le salite di Genova di Cronoscalata. C'è la nebbia: il pilota vede la strada solo per pochi metri, e le curve gliele dice il navigatore, che ha le note come un copilota di rally.
+
+**Ruoli**
+
+| | Cosa vede | Cosa fa |
+| --- | --- | --- |
+| **Pilota** | Sul telefono: la strada in 3D nella nebbia, i comandi, il tempo e i km/h. | Guida con l'auto, i comandi e la visuale che ha scelto. |
+| **Navigatore** | Sul telefono: la prossima nota in grande con i metri che mancano, le quattro dopo e la strada dei prossimi 300 m vista dall'alto. | Legge le note ad alta voce, un po' prima delle curve. |
+| **TV** | Per ogni squadra: la strada dall'alto con l'auto, i chilometri fatti, la velocità e il tempo. | |
+
+**Le note**
+
+- Si ricavano dalla forma della strada, curva per curva, per qualunque strada. Ogni curva ha la **direzione** e un **grado** da 1 (lentissima) a 6 (quasi dritta), dal raggio più stretto: 1 sotto i 13 m, 2 sotto i 22, 3 sotto i 34, 4 sotto i 52, 5 sotto gli 85, 6 fino a 170 m. Un'inversione di almeno 135° con raggio sotto i 26 m è un **tornante**.
+- Aggiunte: **lunga** (più di 110° o più di 70 m), **chiude** (la seconda metà è molto più stretta della prima), **apre** (il contrario). **Dosso** dove la strada smette di salire e poi scende di almeno un metro e mezzo in 16 m (le gobbe più piccole sono rumore delle quote).
+- Tra una nota e l'altra: **e** se la curva dopo arriva entro 22 m, se no i metri di rettilineo arrotondati (30, 50, 70, 100, 150…).
+- Esempio: *Sinistra 3 lunga, 100, destra 2 chiude e tornante sinistro.*
+- Sul telefono del navigatore la nota diventa **rossa** quando l'auto ci arriva in meno di 4,5 secondi: è il momento di leggerla, se non l'ha già fatto.
+
+**Come si gioca**
+
+1. **Prima di ogni turno** il master sceglie la strada, la nebbia (**leggera**, si vede fino a 90 m, o **fitta**, 45 m) e il tempo (da 8 a 15 minuti; col pilota automatico si sale in 7). Nelle istruzioni del turno ognuno sceglie, per quando guiderà, il modo di guidare, l'auto e la visuale, come in Cronoscalata. Intanto la strada si prepara sul telefono di chi guida in quel turno (il navigatore non ne ha bisogno), e si rifà se il master cambia strada.
+2. Al **Via** tutte le squadre partono insieme dopo il 3, 2, 1, ognuna con la sua auto sulla stessa strada (le auto non si vedono tra loro).
+3. Il pilota guida; chi esce di strada tocca **↺** e torna in carreggiata. Gli urti si contano e si vedono a fine turno, ma non tolgono tempo.
+4. Il turno finisce quando tutte le squadre sono in cima o quando scade il tempo.
+
+**Punti**
+
+Contano solo se c'è più di una squadra. Chi arriva in cima prende punti secondo l'ordine d'arrivo: 10, 8, 6, 5, 4, 3, poi 2. Chi non arriva prende 0, e a fine turno si vede fino a dove è salito. I punti li prendono tutti e due.
+
+Al turno dopo i ruoli si scambiano.

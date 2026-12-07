@@ -42,6 +42,11 @@ const ART = {
     p('M6 43h22q6 0 2-5l-8-8q-4-4 2-4h12q6 0 2-5l-6-6'),
     p('M30 15V4l9 3.5-9 3.5', 'art__red'),
   ],
+  // il quaderno delle note, e la curva da leggere in rosso
+  rally: () => [
+    p('M10 6h22v36H10zM15 14h12M15 21h8M15 34h12'),
+    p('M24 31V27q0-6 6-6h10M36 17l4 4-4 4', 'art__red'),
+  ],
   // i muri, l'ingresso e l'omino
   labirinto: () => [
     p('M14 6h28v36H6V6M14 14h20v20H14V22M22 22h4v4M34 24h8'),

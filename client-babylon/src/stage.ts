@@ -22,6 +22,7 @@ export async function mountStage(holder: HTMLElement, trackId: string, st: Holde
   // l'auto scelta (in sala d'attesa o nel prototipo) vale anche qui
   const cars = new CarChooser(S.scene, drive.car);
   if (savedCar() !== DISEGNATA) await cars.use(savedCar());
+  const fog0 = S.scene.fogColor.clone(); const sky0 = S.scene.clearColor.clone(); const sun0 = S.world.sun.intensity;
   const gates = gatesFor(drive.route);
   const view = new GateView(S.scene, gates);
   let next = 0; let finished = false; let lastProgress = -1;
@@ -78,6 +79,22 @@ export async function mountStage(holder: HTMLElement, trackId: string, st: Holde
     /** Da dietro o dal cruscotto (si sceglie in sala d'attesa); vale da subito. */
     setView(v: View) { drive.chase.setView(v); },
     view() { return drive.chase.view; },
+    /**
+     * Nebbia di montagna (Rally a due): si vede fino a `m` metri, cielo e sole spariscono. null: il tempo di sempre.
+     */
+    setFog(m: number | null) {
+      const sc = S.scene; const w = S.world;
+      if (m) {
+        sc.fogColor.set(0.80, 0.82, 0.84); sc.clearColor.set(0.80, 0.82, 0.84, 1);
+        w.setViewDistance(m); sc.fogStart = m * 0.12;
+        w.sun.intensity = sun0 * 0.45;
+        drive.chase.camera.maxZ = m + 30;
+      } else {
+        sc.fogColor.copyFrom(fog0); sc.clearColor.copyFrom(sky0);
+        w.setViewDistance(520); w.sun.intensity = sun0;
+        drive.chase.camera.maxZ = 900;
+      }
+    },
     progress() { return drive.s; },
     destroy() { ro.disconnect(); S.engine.dispose(); canvas.remove(); again.remove(); },
   };

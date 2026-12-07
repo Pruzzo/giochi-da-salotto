@@ -147,3 +147,12 @@ test('nuova partita: tempi azzerati, la strada si può cambiare', () => {
   game.setTrack(players[0], 'b');
   assert.equal(game.trackId, 'b');
 });
+
+test('le auto della sala d\'attesa sono quelle del motore di prova', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const src = await readFile(new URL('../client-babylon/src/carChoice.ts', import.meta.url), 'utf8');
+  const block = src.slice(src.indexOf('export const CARS'), src.indexOf('];', src.indexOf('export const CARS')));
+  const babylon = [...block.matchAll(/\{ id: '([^']+)'/g)].map((m) => m[1]);
+  const { AUTO } = await import('../games/cronoscalata/public/js/auto.js');
+  assert.deepEqual(AUTO.map((a) => a.id), babylon);
+});

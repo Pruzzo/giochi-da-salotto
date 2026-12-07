@@ -25,7 +25,7 @@ Dopo ogni modifica al client va rifatto `npm run build` e committata la cartella
 | --- | --- |
 | `/games/cronoscalata/babylon/index.html` | il prototipo: gara a tempo coi portali e guida libera, su una delle strade del gioco |
 | `/games/cronoscalata/babylon/havok.html` | M0: un cubo che cade, per vedere se Havok si carica |
-| nel gioco vero, sala d'attesa | casella "Motore di prova": quel telefono guida con Babylon |
+| nel gioco vero, sala d'attesa | casella "Motore di prova": quel telefono guida con Babylon; sotto "La tua auto" si sceglie l'auto (elenco in `games/cronoscalata/public/js/auto.js`, da tenere uguale a `CARS`: lo controlla un test) |
 
 Parametri della pagina del prototipo:
 

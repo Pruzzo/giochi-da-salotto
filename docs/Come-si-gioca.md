@@ -246,7 +246,8 @@ Su ogni strada ognuno può provare, dal suo telefono, un motore grafico nuovo, c
 
 - L'auto non è più chiusa sulla strada: i limiti sono palazzi, guardrail, marciapiedi e cordoli bianchi e rossi. Chi finisce fuori tocca **↺** in alto a destra e torna in strada.
 - Lungo la salita i portali a strisce segnano la strada.
-- L'auto è un'utilitaria rossa. Per sceglierne un'altra si apre dal browser del telefono l'indirizzo del gioco con `/games/cronoscalata/babylon/` in fondo (per esempio `http://192.168.1.20:3000/games/cronoscalata/babylon/`). Lì si guida anche da soli, su una delle tre strade, con le medaglie. C'è l'utilitaria in tre colori, la Concept in tre colori e l'auto disegnata, la più leggera. La scelta vale anche in partita.
+- L'auto si sceglie in sala d'attesa, sotto **La tua auto**, che compare quando la casella è accesa: l'utilitaria in tre colori, la Concept in tre colori, la **Trueno AE86**, la Polo GTI, la Fiesta ST e l'auto disegnata, la più leggera. La Trueno ha la trazione dietro e **derapa**: sterzando forte in velocità si mette di traverso e controsterza da sola. Concept e Polo sono pesanti: sui telefoni lenti conviene l'utilitaria o l'auto disegnata.
+- Per guidare da soli, su una delle strade e con le medaglie, si apre dal browser del telefono l'indirizzo del gioco con `/games/cronoscalata/babylon/` in fondo (per esempio `http://192.168.1.20:3000/games/cronoscalata/babylon/`). Anche lì si sceglie l'auto, e la scelta vale anche in partita.
 
 Il motore di prova è più pesante: su un telefono lento la grafica si abbassa da sola.
 

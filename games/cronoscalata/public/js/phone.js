@@ -4,6 +4,7 @@ import { stars, tally } from '/js/kit/stars.js';
 import { BABYLON_TRACKS, currentStage, engineChoice, setEngineChoice, stageFor } from './stage.js';
 import { sounds } from './audio.js';
 import { MODES, modeChoice, padFor, setModeChoice } from './comandi.js';
+import { AUTO, autoChoice, setAutoChoice } from './auto.js';
 import { about, clock, km } from './testo.js';
 
 export function phoneView(state, ctx) {
@@ -20,7 +21,7 @@ function lobby(state, { act, leave }) {
   const claim = h('button', { class: 'btn btn--ghost btn--wide', onClick: () => act('claimAdmin') }, 'Diventa master');
   const settings = h('section', { class: 'block' });
   // il motore di prova, per confrontare i due client sullo stesso telefono
-  const engineBox = h('input', { type: 'checkbox', checked: engineChoice() === 'babylon', onChange: (e) => { setEngineChoice(e.target.checked ? 'babylon' : 'three'); if (loading) prepare(loading); } });
+  const engineBox = h('input', { type: 'checkbox', checked: engineChoice() === 'babylon', onChange: (e) => { setEngineChoice(e.target.checked ? 'babylon' : 'three'); showCars(); if (loading) prepare(loading); } });
   const engineToggle = h('label', { class: 'note engine-toggle' }, engineBox, ' Motore di prova (Babylon con fisica vera)');
   // come guida questo telefono: lo sceglie ognuno per sé
   const modeBox = h('div', { class: 'tracks', role: 'group', 'aria-label': 'Come guidi' });
@@ -28,6 +29,24 @@ function lobby(state, { act, leave }) {
     class: 'track', 'aria-pressed': String(m.id === modeChoice()), onClick: () => { setModeChoice(m.id); paintModes(); },
   }, h('span', { class: 'track__name' }, m.nome), h('span', { class: 'track__meta' }, m.riga))));
   paintModes();
+  // l'auto, solo col motore di prova: se la strada è già pronta si cambia subito
+  const autoBox = h('div', { class: 'tracks', role: 'group', 'aria-label': 'La tua auto' });
+  const autoSection = h('section', { class: 'block', hidden: true }, h('h2', { class: 'heading' }, 'La tua auto'), autoBox);
+  const paintCars = () => fill(autoBox, AUTO.map((a) => h('button', {
+    class: 'track', 'aria-pressed': String(a.id === autoChoice()), onClick: () => pickCar(a.id),
+  }, h('span', { class: 'track__name' }, a.nome), h('span', { class: 'track__meta' }, a.riga))));
+  paintCars();
+  let trackNow = null;
+  const showCars = () => { autoSection.hidden = !(engineChoice() === 'babylon' && BABYLON_TRACKS.includes(trackNow)); };
+  function pickCar(id) {
+    setAutoChoice(id); paintCars();
+    const st = currentStage();
+    if (st?.motore !== 'babylon' || !st.guida?.setCar) return; // la strada si sta ancora preparando: userà la scelta nuova
+    ready.textContent = 'Carico l\'auto…';
+    st.guida.setCar(id)
+      .then(() => { if (currentStage() === st) ready.textContent = 'Strada pronta (motore di prova).'; })
+      .catch(() => { if (currentStage() === st) ready.textContent = 'Questa auto non si carica: resta quella disegnata.'; });
+  }
   const el = page('lobby',
     h('header', { class: 'phone-head' },
       h('h1', { class: 'hello' }, `Ciao ${state.you.name}!`),
@@ -36,6 +55,7 @@ function lobby(state, { act, leave }) {
     h('section', { class: 'block' }, h('h2', { class: 'heading' }, 'Giocatori'), list),
     settings, ready,
     h('section', { class: 'block' }, h('h2', { class: 'heading' }, 'Come guidi'), modeBox),
+    autoSection,
     h('p', { class: 'note' }, 'Gioco in versione alpha: dicci cosa non va.'),
     engineToggle,
     switchGame(state, act),
@@ -65,6 +85,7 @@ function lobby(state, { act, leave }) {
           }, h('span', { class: 'track__name' }, t.nome), h('span', { class: 'track__meta' }, `${t.citta} · ${km(t.lunghezza)} · ${t.dislivello} m di salita`))))
           : h('p', {}, about(s.track)));
       engineToggle.hidden = !BABYLON_TRACKS.includes(s.track?.id);
+      trackNow = s.track?.id ?? null; showCars();
       // la strada si prepara mentre si aspetta: al via è già pronta
       if (s.track && loading !== s.track.id) prepare(s.track.id);
     },

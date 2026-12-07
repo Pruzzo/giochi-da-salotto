@@ -18,8 +18,9 @@ export async function mountStage(holder: HTMLElement, trackId: string, st: Holde
   holder.append(canvas);
   const S = await setup(canvas, trackId, { scaling: 1 / Math.min(devicePixelRatio, 1.75), antialias: true, reach: 280, aniso: 4, carShadow: 2048 });
   const drive = new Drive(S);
-  // l'auto scelta nel prototipo vale anche qui
-  if (savedCar() !== DISEGNATA) await new CarChooser(S.scene, drive.car).use(savedCar());
+  // l'auto scelta (in sala d'attesa o nel prototipo) vale anche qui
+  const cars = new CarChooser(S.scene, drive.car);
+  if (savedCar() !== DISEGNATA) await cars.use(savedCar());
   const gates = gatesFor(drive.route);
   const view = new GateView(S.scene, gates);
   let next = 0; let finished = false; let lastProgress = -1;
@@ -65,6 +66,14 @@ export async function mountStage(holder: HTMLElement, trackId: string, st: Holde
     start() { drive.start(); },
     hold() { drive.hold(); },
     speedKmh() { return drive.speedKmh; },
+    /** Cambia auto (si sceglie in sala d'attesa): la carica e la rimette dov'era, ferma. */
+    async setCar(id: string) {
+      if (cars.current === id) return;
+      await cars.use(id);
+      drive.placeAt(Math.max(4, drive.s));
+    },
+    /** L'auto montata adesso. */
+    car() { return cars.current; },
     progress() { return drive.s; },
     destroy() { ro.disconnect(); S.engine.dispose(); canvas.remove(); again.remove(); },
   };

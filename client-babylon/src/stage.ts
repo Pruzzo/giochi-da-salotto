@@ -5,6 +5,7 @@ import { setup } from './setup';
 import { Drive } from './drive';
 import { GateView, gatesFor } from './checkpoints';
 import { CarChooser, DISEGNATA, savedCar } from './carChoice';
+import type { View } from './camera';
 
 /** I comandi dal telefono: sterzo da -1 (destra) a 1 (sinistra), gas e freno da 0 a 1; auto = il gas va da solo. */
 interface Input { steer: number; gas: number; brake: number; auto: boolean }
@@ -74,6 +75,9 @@ export async function mountStage(holder: HTMLElement, trackId: string, st: Holde
     },
     /** L'auto montata adesso. */
     car() { return cars.current; },
+    /** Da dietro o dal cruscotto (si sceglie in sala d'attesa); vale da subito. */
+    setView(v: View) { drive.chase.setView(v); },
+    view() { return drive.chase.view; },
     progress() { return drive.s; },
     destroy() { ro.disconnect(); S.engine.dispose(); canvas.remove(); again.remove(); },
   };

@@ -4,7 +4,7 @@ import { stars, tally } from '/js/kit/stars.js';
 import { BABYLON_TRACKS, currentStage, engineChoice, setEngineChoice, stageFor } from './stage.js';
 import { sounds } from './audio.js';
 import { MODES, modeChoice, padFor, setModeChoice } from './comandi.js';
-import { AUTO, autoChoice, setAutoChoice } from './auto.js';
+import { AUTO, VISUALI, autoChoice, setAutoChoice, setVisualeChoice, visualeChoice } from './auto.js';
 import { about, clock, km } from './testo.js';
 
 export function phoneView(state, ctx) {
@@ -36,8 +36,16 @@ function lobby(state, { act, leave }) {
     class: 'track', 'aria-pressed': String(a.id === autoChoice()), onClick: () => pickCar(a.id),
   }, h('span', { class: 'track__name' }, a.nome), h('span', { class: 'track__meta' }, a.riga))));
   paintCars();
+  // la visuale, anche questa solo col motore di prova: vale da subito se la strada è pronta
+  const viewBox = h('div', { class: 'tracks', role: 'group', 'aria-label': 'La visuale' });
+  const viewSection = h('section', { class: 'block', hidden: true }, h('h2', { class: 'heading' }, 'La visuale'), viewBox);
+  const paintViews = () => fill(viewBox, VISUALI.map((v) => h('button', {
+    class: 'track', 'aria-pressed': String(v.id === visualeChoice()),
+    onClick: () => { setVisualeChoice(v.id); paintViews(); const st = currentStage(); if (st?.motore === 'babylon') st.guida?.setView?.(v.id); },
+  }, h('span', { class: 'track__name' }, v.nome), h('span', { class: 'track__meta' }, v.riga))));
+  paintViews();
   let trackNow = null;
-  const showCars = () => { autoSection.hidden = !(engineChoice() === 'babylon' && BABYLON_TRACKS.includes(trackNow)); };
+  const showCars = () => { autoSection.hidden = viewSection.hidden = !(engineChoice() === 'babylon' && BABYLON_TRACKS.includes(trackNow)); };
   function pickCar(id) {
     setAutoChoice(id); paintCars();
     const st = currentStage();
@@ -56,6 +64,7 @@ function lobby(state, { act, leave }) {
     settings, ready,
     h('section', { class: 'block' }, h('h2', { class: 'heading' }, 'Come guidi'), modeBox),
     autoSection,
+    viewSection,
     h('p', { class: 'note' }, 'Gioco in versione alpha: dicci cosa non va.'),
     engineToggle,
     switchGame(state, act),

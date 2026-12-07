@@ -33,6 +33,8 @@ interface Wheel {
 const ATTACH_Y = -0.05;
 const BOX = { y0: -0.3, y1: 0.55 };
 const RAY_LIFT = 0.35;
+/** Giri del volante per angolo delle ruote. */
+const STEERING_RATIO = 7;
 
 export class Vehicle {
   readonly node: TransformNode;
@@ -323,6 +325,12 @@ export class Vehicle {
         p.position.z = wh.local.z - rp.z;
         p.rotation.set(wh.spin, wh.front ? this.steerAngle : 0, 0);
       });
+    }
+    // il volante dell'abitacolo gira con lo sterzo (circa un giro e mezzo da un fine corsa all'altro)
+    const cab = this.model.cabin;
+    if (cab.wheel && cab.wheelAxis) {
+      cab.wheel.rotationQuaternion ??= new Quaternion();
+      Quaternion.RotationAxisToRef(cab.wheelAxis, this.steerAngle * STEERING_RATIO, cab.wheel.rotationQuaternion);
     }
     const braking = this.controls.brake > 0 && this.speed > 0.3;
     this.model.setBrake(braking);

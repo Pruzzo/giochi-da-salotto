@@ -101,6 +101,16 @@ Ogni auto può avere la sua fisica (`physics` in `CARS`): si parte da `carConfig
 
 Le voci sono `rearDrive`, `drift`, `driftSpeed`, `driftAngle` e `counterSteer`, regolabili con `?debug=1`.
 
+## La visuale dal cruscotto
+
+Due visuali (`camera.ts`): **da dietro**, quella di sempre, e **dal cruscotto**, agli occhi di chi guida. Si sceglie in sala d'attesa (sotto **La visuale**), nel menu ☰ del prototipo o col tasto V; la chiave è `cronoscalata-babylon:visuale`.
+
+- La telecamera sta ferma con l'auto: segue il beccheggio, non il rollio, e lo sguardo è un filo addolcito.
+- Dove stanno gli occhi lo dice `cabin` nel modello (`carChoice.ts`): con `wheel` i pezzi del volante, e gli occhi stanno dietro e sopra di lui; il volante va su un perno suo e gira con lo sterzo (7 volte l'angolo delle ruote). L'asse lo ricava dalla forma del volante; per la cloche della Concept si danno `hub` e `axis`.
+- Polo, Utilitaria e Concept hanno il volante che gira; la Fiesta ha l'interno in un pezzo solo, e il volante resta fermo.
+- Trueno e auto disegnata non hanno l'interno: si guarda dal cofano (`hood`).
+- Da dentro i vetri si schiariscono, e la telecamera disegna da 5 cm invece che da 25.
+
 ## La fisica dell'auto, in breve
 
 Il telaio è un box dinamico da 1150 kg con il baricentro basso e spostato in avanti. A ogni passo fisico (60 al secondo, a passo fisso) ogni ruota lancia un raggio verso il basso. Dove tocca:

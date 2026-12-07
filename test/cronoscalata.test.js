@@ -156,3 +156,14 @@ test('le auto della sala d\'attesa sono quelle del motore di prova', async () =>
   const { AUTO } = await import('../games/cronoscalata/public/js/auto.js');
   assert.deepEqual(AUTO.map((a) => a.id), babylon);
 });
+
+test('le visuali della sala d\'attesa sono quelle del motore di prova', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const src = await readFile(new URL('../client-babylon/src/camera.ts', import.meta.url), 'utf8');
+  const babylon = JSON.parse(src.match(/export const VIEWS: View\[\] = (\[[^\]]*\])/)[1].replaceAll("'", '"'));
+  const key = src.match(/VIEW_KEY = '([^']+)'/)[1];
+  const lobby = await readFile(new URL('../games/cronoscalata/public/js/auto.js', import.meta.url), 'utf8');
+  const { VISUALI } = await import('../games/cronoscalata/public/js/auto.js');
+  assert.deepEqual(VISUALI.map((v) => v.id), babylon);
+  assert.ok(lobby.includes(`'${key}'`));
+});

@@ -119,7 +119,7 @@ export class Proto {
       if (err) { tilt.checked = false; this.toast(err, 3500); } else tilt.disabled = true;
     });
     tiltLabel.append(tilt, document.createTextNode(' Sterzo inclinando il telefono'));
-    const help = h('p', 'panel__note', 'Tastiera: frecce o WASD, R per rimetterti in strada.');
+    const help = h('p', 'panel__note', 'Tastiera: frecce o WASD, R per rimetterti in strada, V per cambiare visuale.');
     // la strada: si ricarica la pagina con l'altra
     const roadRow = h('div', 'cars'); roadRow.setAttribute('role', 'group'); roadRow.setAttribute('aria-label', 'La strada');
     for (const t of this.strade) {
@@ -150,7 +150,17 @@ export class Proto {
       carRow.append(b);
     }
     paint();
-    this.panel(title, sub, h('p', 'panel__note', best), roadRow, carRow, credit, go, free, tiltLabel, help);
+    // la visuale: da dietro o dal cruscotto
+    const viewRow = h('div', 'cars'); viewRow.setAttribute('role', 'group'); viewRow.setAttribute('aria-label', 'La visuale');
+    const chase = this.drive.chase;
+    const paintView = () => { for (const b of viewRow.children) (b as HTMLElement).setAttribute('aria-pressed', String((b as HTMLElement).dataset.id === chase.view)); };
+    for (const [id, nome] of [['dietro', 'Visuale da dietro'], ['cruscotto', 'Dal cruscotto']] as const) {
+      const b = h('button', 'cars__btn', nome); b.dataset.id = id;
+      b.addEventListener('click', () => { chase.setView(id); paintView(); });
+      viewRow.append(b);
+    }
+    paintView();
+    this.panel(title, sub, h('p', 'panel__note', best), roadRow, carRow, credit, viewRow, go, free, tiltLabel, help);
   }
 
   start(mode: Mode) {

@@ -86,8 +86,23 @@ export interface CarModel {
   /** Con un modello caricato: i perni delle sue ruote (davanti sx, davanti dx, dietro sx, dietro dx) e i suoi stop. */
   glbWheels: TransformNode[] | null;
   glbBrake: ((on: boolean) => void) | null;
+  /**
+   * Per la visuale dal cruscotto: dove stanno gli occhi di chi guida (nello spazio di `root`), se l'auto ha
+   * l'abitacolo (se no gli occhi stanno sul cofano), il volante che gira con lo sterzo e i vetri da schiarire.
+   */
+  cabin: Cabin;
   setBrake(on: boolean): void;
 }
+export interface Cabin {
+  eye: Vector3;
+  inside: boolean;
+  wheel: TransformNode | null;
+  wheelAxis: Vector3 | null;
+  /** I vetri del modello e la loro trasparenza di partenza: da dentro si schiariscono. */
+  glass: { mat: { alpha: number }; alpha: number }[];
+}
+/** L'auto disegnata non ha l'interno: occhi sul cofano, appena davanti al parabrezza. */
+export const proceduralCabin = (): Cabin => ({ eye: new Vector3(0, 1.26, 0.75), inside: false, wheel: null, wheelAxis: null, glass: [] });
 type AbstractMeshLike = import('@babylonjs/core/Meshes/abstractMesh').AbstractMesh;
 
 export function buildCarModel(scene: Scene, cfg: CarConfig): CarModel {
@@ -338,7 +353,7 @@ export function buildCarModel(scene: Scene, cfg: CarConfig): CarModel {
     root, body, trim, brake, wheels, shadow,
     extra: [stops, ...(scene.getMeshByName('fari') ? [scene.getMeshByName('fari') as Mesh] : [])],
     casters: [body, trim, wheels],
-    glbWheels: null, glbBrake: null,
+    glbWheels: null, glbBrake: null, cabin: proceduralCabin(),
     setBrake(on) { brake.emissiveColor = on ? new Color3(1, 0.12, 0.08) : Color3.Black(); },
   };
 }

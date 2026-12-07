@@ -45,6 +45,8 @@ try {
   const quality = new AutoQuality(st.engine, st.scene, st.world, drive.chase, q.get('scala') ? Number(q.get('scala')) : baseScaling, (on) => drive.setRealShadow(on));
   quality.onChange = (l) => { dbg.stats.quality = l; };
   if (drive.autopilot) game.start((q.get('modo') as any) ?? 'tempo');
+  // V cambia visuale (da dietro, dal cruscotto)
+  addEventListener('keydown', (e) => { if ((e.key === 'v' || e.key === 'V') && !e.repeat) drive.chase.setView(drive.chase.view === 'dietro' ? 'cruscotto' : 'dietro'); });
   loading.remove();
   // il disegno si ferma quando la pagina non si vede
   st.engine.runRenderLoop(() => { if (!document.hidden) st.scene.render(); });

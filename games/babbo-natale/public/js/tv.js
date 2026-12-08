@@ -23,12 +23,16 @@ function race(state) {
   const table = h('ol', { class: 'hunt' });
   const wish = h('p', { class: 'hunt__list' });
   const turnEl = h('p', { class: 'hunt__turn-no' });
-  const news = h('div', { class: 'news news--tv', hidden: true });
+  // Le offerte restano sempre sulla TV; quando cambiano il pannello lo dice.
+  const deals = h('div', { class: 'deals__list' });
+  const dealsHead = h('h2', { class: 'deals__title' });
+  const dealsNote = h('p', { class: 'deals__note' });
+  const side = h('aside', { class: 'deals' }, dealsHead, dealsNote, deals);
   const el = tvPage('hunt-page',
     h('header', { class: 'hunt__head' },
       h('div', { class: 'hunt__top' }, h('h1', { class: 'say' }, 'Babbo Natale si è perso'), turnEl),
       wish, timer.el),
-    table, news);
+    h('div', { class: 'hunt__body' }, table, side));
   const seen = new Map(); // id -> { found, stage } per i suoni
   let turn = state.turn;
   let newsTimer = 0;
@@ -42,13 +46,20 @@ function race(state) {
         turn = s.turn;
         sounds.arrive();
         if (s.pricesChanged) {
-          fill(news, h('div', { class: 'news__card' },
-            h('p', { class: 'news__title' }, PRICE_NEWS.title), h('p', {}, PRICE_NEWS.text), priceRows(s.priceNews)));
-          news.hidden = false;
           sounds.news();
+          side.classList.remove('is-new');
+          void side.offsetWidth; // riparte l'animazione
+          side.classList.add('is-new');
           clearTimeout(newsTimer);
-          newsTimer = setTimeout(() => { news.hidden = true; }, 8000);
+          newsTimer = setTimeout(() => side.classList.remove('is-new'), 8000);
         }
+      }
+      const fresh = side.classList.contains('is-new');
+      dealsHead.textContent = fresh ? PRICE_NEWS.title : 'Le offerte';
+      dealsNote.textContent = s.pricesChangeIn === 1 ? 'Cambiano al prossimo turno.' : `Cambiano tra ${s.pricesChangeIn} turni.`;
+      if (deals.dataset.period !== String(s.period)) {
+        deals.dataset.period = String(s.period);
+        fill(deals, priceRows(s.priceNews));
       }
       fill(wish, h('span', { class: 'pencil' }, 'La lista: '), s.list.map((g) => g.name).join(', '));
       const rows = order(s.players);
@@ -67,13 +78,14 @@ function race(state) {
       table.style.setProperty('--n', Math.max(rows.length, 1));
       fill(table,
         h('li', { class: 'hunt__row hunt__row--head' },
-          h('span', {}), h('span', {}, 'Monete'), h('span', {}, 'Regali'), h('span', {}, 'Dove')),
+          h('span', {}), h('span', {}, 'Monete'), h('span', {}, 'Regali')),
         rows.map((p) => h('li', { class: `hunt__row${p.stage === 'done' ? ' is-done' : ''}${p.acted ? ' is-away' : ''}${p.online ? '' : ' is-off'}` },
-          h('span', { class: 'written is-name hunt__name' }, p.name, stars(p.wins)),
+          h('span', { class: 'hunt__who' },
+            h('span', { class: 'written is-name hunt__name' }, p.name, stars(p.wins)),
+            h('span', { class: 'hunt__where red' }, where(p))),
           h('span', { class: 'hunt__money' }, String(p.money)),
           h('span', { class: 'hunt__gifts', 'aria-label': `${p.found.length} regali su ${s.list.length}` },
-            s.list.map((g) => h('span', { class: `gift${p.found.includes(g.id) ? ' is-got' : ''}`, title: g.name }))),
-          h('span', { class: 'hunt__where red' }, where(p)))));
+            s.list.map((g) => h('span', { class: `gift${p.found.includes(g.id) ? ' is-got' : ''}`, title: g.name }))))));
     },
     destroy: () => { timer.destroy(); clearTimeout(newsTimer); },
   };

@@ -119,4 +119,4 @@ Chi non lo trova fa 0 punti. A pari punti vince chi è arrivato prima. La partit
 
 ## La TV
 
-Mostra il turno con il tempo che resta e a che punto è ogni giocatore: le monete, i regali della lista già trovati e la città dove si trova, o dove sta andando. A fine partita mostra la classifica e dove si era perso Babbo Natale.
+Mostra il turno con il tempo che resta e a che punto è ogni giocatore: le monete, i regali della lista già trovati e la città dove si trova, o dove sta andando. Accanto restano sempre in vista le offerte del momento: una riga per oggetto, con le città dove costa di più o di meno. Quando i prezzi cambiano il pannello lo annuncia. A fine partita mostra la classifica e dove si era perso Babbo Natale.

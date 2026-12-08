@@ -119,15 +119,17 @@
 .hunt-page { display: flex; flex-direction: column; gap: calc(var(--q) * 1); padding: calc(var(--q) * 1.5) calc(var(--q) * 2) var(--q) var(--margin); }
 .hunt__head { display: flex; flex-direction: column; gap: calc(var(--q) * .3); }
 .hunt__list { font-size: calc(var(--q) * 1); font-weight: 600; }
+.hunt__body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--q) * 21); gap: calc(var(--q) * 1.2); }
 .hunt { display: flex; flex-direction: column; --row: min(calc(var(--q) * 2.6), calc((100vh - var(--q) * 10) / (var(--n) + 1))); }
-.hunt__row { display: grid; grid-template-columns: minmax(0, 2.2fr) 1fr 2.4fr 2.4fr; align-items: center; column-gap: calc(var(--q) * .6); min-height: var(--row); border-bottom: 2px solid var(--grid); font-size: min(calc(var(--q) * 1.2), calc(var(--row) * .5)); }
+.hunt__row { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--q) * 3) auto; align-items: center; column-gap: calc(var(--q) * .6); min-height: var(--row); border-bottom: 2px solid var(--grid); font-size: min(calc(var(--q) * 1.2), calc(var(--row) * .5)); }
 .hunt__row--head { min-height: calc(var(--q) * 1.6); font-size: calc(var(--q) * .8); font-weight: 700; color: var(--pencil); text-transform: uppercase; letter-spacing: .08em; }
 .hunt__name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .hunt__money, .hunt__turn { font-variant-numeric: tabular-nums; font-weight: 700; }
 .hunt__gifts { display: flex; gap: .25em; }
-.gift { width: .9em; height: .9em; border: 2px solid var(--ink); }
+.gift { width: .75em; height: .75em; border: 2px solid var(--ink); }
 .gift.is-got { background: var(--red); border-color: var(--red); animation: write-in .4s var(--out) both; }
-.hunt__where { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hunt__who { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.hunt__where { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .7em; }
 .hunt__row.is-done .hunt__name { text-decoration: underline wavy var(--red) .09em; text-underline-offset: .22em; }
 .hunt__row.is-away .hunt__where { font-style: italic; }
 .hunt__row.is-off { opacity: .5; }
@@ -211,6 +213,23 @@
 .pricenews .glyph { width: 16px; height: 16px; }
 .news__card--list { max-height: 85vh; overflow-y: auto; }
 
+/* ---------- TV: le offerte sempre in vista ---------- */
+.deals { min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: calc(var(--q) * .3); padding: calc(var(--q) * .8) calc(var(--q) * .9); background: var(--paper); border-top: calc(var(--q) * .4) solid var(--ink); box-shadow: 0 1px 2px rgb(60 35 10 / .3), 0 6px 16px rgb(60 35 10 / .22); }
+.deals.is-new { border-top-color: var(--red); animation: deals-pop .6s var(--out); }
+.deals__title { font-family: var(--school); font-weight: 400; font-size: calc(var(--q) * 1.1); line-height: 1.3; }
+.deals.is-new .deals__title { color: var(--red); }
+.deals__note { font-size: calc(var(--q) * .8); color: var(--pencil); }
+.deals__list { min-height: 0; overflow: hidden; }
+.deals .pricenews { display: block; columns: 2; column-gap: calc(var(--q) * .9); column-rule: 1px solid var(--grid); }
+.deals .pricenews__row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 calc(var(--q) * .4); break-inside: avoid; border-bottom: 0; line-height: 1.2; padding-block: calc(var(--q) * .2); }
+.deals .pricenews__where { align-items: flex-start; }
+.deals .pricenews__name { font-size: calc(var(--q) * .85); }
+.deals .pricenews__value { display: none; }
+.deals .pricenews__where { gap: 0; }
+.deals .pricenews__place { font-size: calc(var(--q) * .8); }
+.deals .pricenews .glyph { width: calc(var(--q) * .7); height: calc(var(--q) * .7); }
+@keyframes deals-pop { from { transform: translateY(calc(var(--q) * -.6)) rotate(-1deg); } }
+
 /* ---------- Sala d'attesa: le regole ---------- */
 .howto__list { display: flex; flex-direction: column; gap: var(--s2); padding-left: var(--s5); list-style: decimal; line-height: 1.45; }
 .howto__list li::marker { color: var(--red); font-family: var(--school); }
@@ -249,7 +268,7 @@
 [data-style="kraft"] :is(.hunt__money, .hunt__turn, .wish__box) { font-weight: 400; }
 
 @media (prefers-reduced-motion: reduce) {
-  .gift.is-got, .news__card, .peek__babbo, .peek__shutter { animation: none; }
+  .gift.is-got, .news__card, .peek__babbo, .peek__shutter, .deals.is-new { animation: none; }
   .peek__shutter { display: none; }
   .sleigh { animation: none; left: calc(50% - 75px); }
 }

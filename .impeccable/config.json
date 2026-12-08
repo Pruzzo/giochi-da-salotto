@@ -45,6 +45,15 @@
         "rule": "design-system-font",
         "value": "permanent marker",
         "createdAt": "2026-11-12T08:30:10.431Z"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "games/babbo-natale/public/css/app.css"
+        ],
+        "createdAt": "2026-12-08T11:15:01.786Z",
+        "reason": "Claude: .snowfield::after is a drawn snowy hill (ellipse with an ink outline on top), not a card with an accent border"
       }
     ]
   }

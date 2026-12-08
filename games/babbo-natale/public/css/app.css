@@ -146,10 +146,10 @@
 @keyframes ride { from { transform: translate(-160px, 0) rotate(-2deg); } 50% { transform: translate(calc(50vw - 100px), -10px) rotate(1deg); } to { transform: translate(calc(100vw + 20px), 0) rotate(-2deg); } }
 
 /* ---------- Avvisi ---------- */
-.notice { padding: var(--s3) var(--s4); border-left: 4px solid var(--red); background: color-mix(in srgb, var(--red) 8%, var(--paper)); }
+.notice { font-weight: 600; color: var(--red); }
 .news { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: var(--s4); background: rgb(14 15 17 / .55); }
 .news[hidden] { display: none; }
-.news__card { width: min(100%, 360px); display: flex; flex-direction: column; gap: var(--s3); padding: var(--s5) var(--s4) var(--s4); background: var(--paper); border-top: 10px solid var(--red); border-radius: 4px; box-shadow: 0 12px 40px rgb(0 0 0 / .35); animation: drop .5s var(--out) both; }
+.news__card { width: min(100%, 360px); display: flex; flex-direction: column; gap: var(--s3); padding: var(--s5) var(--s4) var(--s4); background: var(--paper); border-top: 10px solid var(--red); box-shadow: 0 12px 40px rgb(0 0 0 / .35); animation: drop .5s var(--out) both; }
 .news__title { font-family: var(--school); font-size: var(--t-display); line-height: 1.25; color: var(--red); }
 @keyframes drop { from { transform: translateY(-30px) rotate(-2deg); opacity: 0; } }
 .news--tv { position: absolute; }

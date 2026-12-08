@@ -12,5 +12,6 @@ import piacere from './piacere/index.js';
 import esciDallaCitta from './esci-dalla-citta/index.js';
 import cronoscalata from './cronoscalata/index.js';
 import rally from './rally/index.js';
+import babboNatale from './babbo-natale/index.js';
 
-export default [nomiCoseCitta, codiceSegreto, impiccato, anagrammi, piacere, esciDallaCitta, cronoscalata, rally, labirinto, bomba];
+export default [babboNatale, nomiCoseCitta, codiceSegreto, impiccato, anagrammi, piacere, esciDallaCitta, cronoscalata, rally, labirinto, bomba];

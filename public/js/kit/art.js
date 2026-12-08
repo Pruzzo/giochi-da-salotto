@@ -52,6 +52,11 @@ const ART = {
     p('M14 6h28v36H6V6M14 14h20v20H14V22M22 22h4v4M34 24h8'),
     dot(10, 9.5, 2.6, 'art__red-fill'),
   ],
+  // la casa con il camino, e la finestra accesa dove si è perso
+  'babbo-natale': () => [
+    p('M7 22 24 8l17 14M11 19v24h26V19M31 13V7h5v10'),
+    p('M15 24h7v7h-7zM20 43v-7h8v7'), p('M26 24h7v7h-7z', 'art__red-fill'),
+  ],
   // la bomba e la miccia accesa
   bomba: () => [
     dot(21, 29.5, 13), p('M27 17.5l3.5-4 5 4.4-3.4 4M33.2 15.6q4.3-7 9.3-2.6'),

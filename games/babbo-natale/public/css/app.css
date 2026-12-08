@@ -1,0 +1,109 @@
+/* Solo "Babbo Natale si è perso": case, bancarelle, gara sulla TV. Carta, bottoni e copertina sono in /css/kit.css. */
+
+/* ---------- Le case ---------- */
+.street { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); align-items: end; }
+.house { display: flex; flex-direction: column; align-items: stretch; min-width: 0; }
+.house__roof { position: relative; height: 34px; background: var(--ink); clip-path: polygon(50% 0, 100% 100%, 0 100%); margin-inline: -4px; }
+.house__reindeer { position: absolute; left: 50%; top: -20px; width: 48px; height: 24px; transform: translateX(-50%); overflow: visible; }
+.house__roof:has(.house__reindeer) { clip-path: none; background: none; }
+.house__roof:has(.house__reindeer)::before { content: ""; position: absolute; inset: 0; background: var(--ink); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.house__reindeer path { fill: none; stroke: var(--pencil); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.house__nose { fill: var(--red); }
+.house__body { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--s2); padding: var(--s2) var(--s2) 0; background: var(--paper); border: 2px solid var(--ink); border-top: 0; }
+.house__windows { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s2); width: 100%; }
+.house__door { width: 30%; height: 22px; border: 2px solid var(--ink); border-bottom: 0; }
+.house__snow { height: 22px; border-top: 3px solid var(--grid); }
+.house__steps { display: block; width: 100%; height: 100%; }
+.house__steps ellipse { fill: var(--pencil); opacity: .75; }
+
+.window { aspect-ratio: 1; min-width: 0; width: 100%; display: grid; place-items: center; padding: 0; border: 2px solid var(--ink); border-radius: 2px; font: inherit; color: var(--ink); }
+.window.is-dark { background: color-mix(in srgb, var(--ink) 22%, var(--paper)); }
+.window.is-lit { background: var(--marker); }
+.window.is-empty { background: var(--paper); color: var(--pencil); }
+.window.is-babbo { background: var(--red); border-color: var(--red); }
+.window__x { font-size: 1.4rem; line-height: 1; }
+.window__hat { width: 70%; }
+.window__hat path { fill: #fff; stroke: #fff; stroke-width: 2; stroke-linejoin: round; }
+.window__hat circle { fill: #fff; }
+.street.is-open .window { aspect-ratio: auto; min-height: 52px; min-width: 0; }
+.street.is-open .window:not(.is-empty, .is-babbo) { cursor: pointer; box-shadow: 0 2px 0 var(--ink); }
+.street.is-open .window:active { transform: translateY(2px); box-shadow: none; }
+
+.street--small { gap: var(--s2); }
+.street--small .house__roof { height: 22px; }
+.street--small .window { min-height: 22px; border-width: 1.5px; }
+.street--small .house__door { height: 14px; }
+.street--small .house__snow { height: 14px; }
+.street--small .house__reindeer { width: 34px; height: 17px; top: -14px; }
+
+/* ---------- Telefono ---------- */
+.trip { gap: var(--s5); }
+.turn-no { font-weight: 700; font-size: 1.05rem; flex: none; }
+.purse { flex: none; font-family: var(--school); color: var(--red); font-size: 1.1rem; }
+.sheet-head .timer { flex: 1; }
+.run { display: flex; flex-direction: column; gap: var(--s5); }
+.city { font-family: var(--school); font-weight: 400; font-size: var(--t-display); line-height: 1.4; color: var(--ink-deep); margin-bottom: var(--s3); }
+
+.stall { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s4); background: var(--paper); border: 2px solid var(--ink); border-radius: 6px; }
+.stall__name { font-size: var(--t-title); font-weight: 800; }
+.stall.is-closed { opacity: .6; }
+.offers { display: flex; flex-direction: column; }
+.offer { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name price" "act act"; gap: var(--s1) var(--s3); padding-block: var(--s3); border-bottom: 2px solid var(--grid); }
+.offer:last-child { border-bottom: 0; }
+.offer__name { grid-area: name; font-weight: 600; overflow-wrap: anywhere; }
+.offer__have { font-weight: 400; font-size: var(--t-small); }
+.offer__price { grid-area: price; font-family: var(--school); font-size: var(--t-title); color: var(--ink); text-align: right; white-space: nowrap; }
+.offer__price small { font-size: var(--t-small); }
+.offer__price.is-alto, .offer__price.is-basso { color: var(--red); }
+.offer__act { grid-area: act; display: flex; gap: var(--s2); }
+.mini { min-height: 48px; min-width: 96px; padding: var(--s2) var(--s4); font: inherit; font-weight: 700; color: var(--paper); background: var(--ink); border: 2px solid var(--ink); border-radius: 6px; }
+.mini--ghost { color: var(--ink); background: var(--paper); }
+.mini:disabled { opacity: .35; }
+.mini:active:not(:disabled) { transform: translateY(2px); }
+.hints { display: flex; flex-direction: column; gap: var(--s2); padding-left: var(--s4); list-style: disc; }
+
+.wish { display: flex; flex-direction: column; gap: var(--s2); }
+.wish__item { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: var(--s3); }
+.wish__box { width: 24px; height: 24px; display: grid; place-items: center; border: 2px solid var(--ink); font-weight: 800; color: var(--red); }
+.wish__item.is-got span:nth-child(2) { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.wish__value { font-size: var(--t-small); }
+.bag { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); }
+.atlas { display: flex; flex-direction: column; gap: var(--s3); }
+.atlas li { line-height: 1.45; }
+.end-link { align-self: center; padding: var(--s3); color: var(--red); }
+.choice--cities { justify-content: flex-start; }
+
+.banner { display: flex; flex-direction: column; gap: var(--s1); padding: var(--s4); background: var(--red); color: #fff; border-radius: 6px; }
+.banner__big { font-family: var(--school); font-size: var(--t-display); line-height: 1.3; }
+.found { display: flex; flex-direction: column; align-items: center; gap: var(--s4); text-align: center; padding-top: var(--s5); }
+.found .street { width: min(100%, 320px); }
+
+/* ---------- TV ---------- */
+.hunt-page { display: flex; flex-direction: column; gap: calc(var(--q) * 1); padding: calc(var(--q) * 1.5) calc(var(--q) * 2) var(--q) var(--margin); }
+.hunt__head { display: flex; flex-direction: column; gap: calc(var(--q) * .3); }
+.hunt__list { font-size: calc(var(--q) * 1); font-weight: 600; }
+.hunt { display: flex; flex-direction: column; --row: min(calc(var(--q) * 2.6), calc((100vh - var(--q) * 10) / (var(--n) + 1))); }
+.hunt__row { display: grid; grid-template-columns: minmax(0, 2.2fr) 1fr 2.4fr .8fr 2fr; align-items: center; column-gap: calc(var(--q) * .6); min-height: var(--row); border-bottom: 2px solid var(--grid); font-size: min(calc(var(--q) * 1.2), calc(var(--row) * .5)); }
+.hunt__row--head { min-height: calc(var(--q) * 1.6); font-size: calc(var(--q) * .8); font-weight: 700; color: var(--pencil); text-transform: uppercase; letter-spacing: .08em; }
+.hunt__name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hunt__money, .hunt__turn { font-variant-numeric: tabular-nums; font-weight: 700; }
+.hunt__gifts { display: flex; gap: .25em; }
+.gift { width: .9em; height: .9em; border: 2px solid var(--ink); }
+.gift.is-got { background: var(--red); border-color: var(--red); animation: write-in .4s var(--out) both; }
+.hunt__where { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hunt__row.is-done .hunt__name { text-decoration: underline wavy var(--red) .09em; text-underline-offset: .22em; }
+.hunt__row.is-away { opacity: .5; }
+
+/* ---------- Kraft ---------- */
+[data-style="kraft"] .stall { border: 0; border-radius: 2px; box-shadow: 0 1px 2px rgb(60 35 10 / .3), 0 6px 16px rgb(60 35 10 / .22); }
+[data-style="kraft"] .stall__name { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .08em; font-size: var(--t-lead); }
+[data-style="kraft"] .offer__name { font-weight: 400; }
+[data-style="kraft"] :is(.mini, .banner, .window) { border-radius: 2px; }
+[data-style="kraft"] .mini { font-weight: 400; letter-spacing: .04em; }
+[data-style="kraft"] .turn-no { font-weight: 400; }
+[data-style="kraft"] .hunt__row--head { font-weight: 400; }
+[data-style="kraft"] :is(.hunt__money, .hunt__turn, .wish__box) { font-weight: 400; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gift.is-got { animation: none; }
+}

@@ -4,6 +4,7 @@
 - [App Android](App-Android.md)
 - [Installazione sul PC](Installazione-sul-PC.md)
 - [Come si gioca](Come-si-gioca.md)
+  - [Babbo Natale si è perso](Babbo-Natale-si-e-perso.md)
   - [Nomi, cose e città](Come-si-gioca.md#nomi-cose-e-città)
   - [Codice segreto](Come-si-gioca.md#codice-segreto)
   - [L'impiccato](Come-si-gioca.md#limpiccato)

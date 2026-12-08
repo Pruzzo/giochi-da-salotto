@@ -21,6 +21,7 @@ Si può usare in **due modi**: con l'**app Android** oppure con un **server su P
 
 ## I giochi
 
+- **Babbo Natale si è perso**: stessa lista di regali per tutti, si compra e si rivende tra le città, poi si cerca Babbo Natale dietro le finestre. Vince chi ci mette meno turni.
 - **Nomi, cose e città**: la ruota sceglie la lettera, tutti scrivono 5 parole a tempo, il master corregge sulla TV.
 - **Codice segreto**: lo schermo nasconde 4 pastelli e ognuno prova a indovinarli dal telefono, aiutato dai pallini.
 - **L'impiccato**: tutti indovinano la stessa parola, ognuno sul suo telefono; la TV mostra l'omino di ciascuno.

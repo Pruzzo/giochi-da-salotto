@@ -14,12 +14,25 @@ const reindeer = () => svg('house__reindeer',
 const steps = () => svg('house__steps',
   ...[[6, 17], [16, 9], [26, 17], [36, 9]].map(([x, y]) => h('svg:ellipse', { cx: x, cy: y, rx: 4, ry: 3 })));
 
-const HAT = 'M4 20 L14 6 Q18 2 22 8 L24 12 M4 20 H24';
+/** Babbo Natale che sorride: cappello, barba, guance rosse. Griglia 60 per 60. */
+export function babboFace(cls = '') {
+  const p = (d, c) => h('svg:path', { d, class: c });
+  const c = (cx, cy, r, k) => h('svg:circle', { cx, cy, r, class: k });
+  return h('svg:svg', { viewBox: '0 0 60 60', class: `babbo ${cls}`, 'aria-hidden': 'true' },
+    p('M10 24q2-18 22-18 12 0 18 10l4 8', 'babbo__hat'),
+    c(54, 26, 4, 'babbo__pom'),
+    p('M8 24h40q2 0 2 3t-2 3H8q-2 0-2-3t2-3z', 'babbo__brim'),
+    p('M13 30h30v8q0 6-6 6H19q-6 0-6-6z', 'babbo__skin'),
+    p('M10 34q0 22 18 22t18-22q-4 6-9 6-3-4-9-4t-9 4q-5 0-9-6z', 'babbo__beard'),
+    c(22, 35, 1.8, 'babbo__eye'), c(34, 35, 1.8, 'babbo__eye'),
+    c(18, 40, 2.6, 'babbo__cheek'), c(38, 40, 2.6, 'babbo__cheek'),
+    p('M22 44q6 5 12 0', 'babbo__smile'));
+}
 
 function pane(win, { onOpen, label }) {
   const state = win.babbo ? 'is-babbo' : win.opened ? 'is-empty' : win.lit ? 'is-lit' : 'is-dark';
   const kids = win.babbo
-    ? h('svg:svg', { viewBox: '0 0 28 24', class: 'window__hat', 'aria-hidden': 'true' }, path(HAT), h('svg:circle', { cx: 24, cy: 12, r: 2.5 }))
+    ? babboFace('window__babbo')
     : win.opened ? h('span', { class: 'window__x', 'aria-hidden': 'true' }, '×') : null;
   const text = win.babbo ? 'Babbo Natale!' : win.opened ? 'vuota' : win.lit ? 'accesa' : 'spenta';
   if (!onOpen || win.opened) return h('span', { class: `window ${state}`, role: 'img', 'aria-label': `${label}, ${text}` }, kids);

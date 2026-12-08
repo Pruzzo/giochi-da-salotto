@@ -20,11 +20,29 @@
 .window.is-dark { background: color-mix(in srgb, var(--ink) 22%, var(--paper)); }
 .window.is-lit { background: var(--marker); }
 .window.is-empty { background: var(--paper); color: var(--pencil); }
-.window.is-babbo { background: var(--red); border-color: var(--red); }
+.window.is-babbo { background: var(--marker); overflow: hidden; align-items: end; }
 .window__x { font-size: 1.4rem; line-height: 1; }
-.window__hat { width: 70%; }
-.window__hat path { fill: #fff; stroke: #fff; stroke-width: 2; stroke-linejoin: round; }
-.window__hat circle { fill: #fff; }
+.window__babbo { width: 92%; margin-bottom: -6%; }
+
+/* ---------- Babbo Natale ---------- */
+.babbo path, .babbo circle { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.babbo .babbo__hat, .babbo .babbo__cheek { fill: var(--red); }
+.babbo .babbo__cheek { stroke: none; opacity: .55; }
+.babbo :is(.babbo__brim, .babbo__pom, .babbo__beard) { fill: #fff; }
+.babbo .babbo__skin { fill: #f6d2b8; }
+.babbo .babbo__eye { fill: var(--ink); stroke: none; }
+.babbo .babbo__smile { fill: none; stroke-width: 2.4; }
+
+/* Trovato: le ante si aprono e lui sale, sorridendo. */
+.peek { position: relative; width: 168px; height: 168px; overflow: hidden; background: var(--marker); border: 4px solid var(--ink); box-shadow: inset 0 -10px 0 color-mix(in srgb, var(--ink) 12%, transparent); }
+.peek__babbo { position: absolute; left: 50%; bottom: -8px; width: 140px; transform: translate(-50%, 0); animation: peek-up 1s .45s var(--out) both, nod 2.4s 1.6s ease-in-out infinite; }
+.peek__shutter { position: absolute; z-index: 1; top: 0; bottom: 0; width: 50%; background: color-mix(in srgb, var(--ink) 22%, var(--paper)); border: 3px solid var(--ink); }
+.peek__shutter--l { left: 0; transform-origin: left center; animation: shutter-l .6s var(--out) both; }
+.peek__shutter--r { right: 0; transform-origin: right center; animation: shutter-r .6s var(--out) both; }
+@keyframes shutter-l { to { transform: perspective(300px) rotateY(80deg); } }
+@keyframes shutter-r { to { transform: perspective(300px) rotateY(-80deg); } }
+@keyframes peek-up { from { transform: translate(-50%, 110%); } }
+@keyframes nod { 50% { transform: translate(-50%, 0) rotate(-4deg); } }
 .street.is-open .window { aspect-ratio: auto; min-height: 52px; min-width: 0; }
 .street.is-open .window:not(.is-empty, .is-babbo) { cursor: pointer; box-shadow: 0 2px 0 var(--ink); }
 .street.is-open .window:active { transform: translateY(2px); box-shadow: none; }
@@ -65,10 +83,11 @@
 .offers { display: flex; flex-direction: column; }
 .offer { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--s3); min-height: 56px; padding-block: var(--s1); border-bottom: 1px solid var(--grid); }
 .offer:last-child { border-bottom: 0; }
+/* Il giallo dice "questo ti serve": un regalo della lista che non hai ancora. */
+.offer.is-wanted { margin-inline: calc(var(--s2) * -1); padding-inline: var(--s2); background: color-mix(in srgb, var(--marker) 55%, var(--paper)); }
 .offer__name { display: flex; flex-direction: column; min-width: 0; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
 .offer__meta { font-weight: 400; font-size: var(--t-label); color: var(--red); letter-spacing: .02em; }
 .offer__price { font-family: var(--school); font-size: var(--t-lead); color: var(--ink); text-align: right; white-space: nowrap; min-width: 2.4em; }
-.offer__price small { margin-left: 2px; font-size: var(--t-label); }
 .offer__price.is-alto { color: var(--red); }
 .offer__price.is-basso { color: var(--cheap); }
 .offer__act { display: flex; gap: var(--s1); }
@@ -81,7 +100,9 @@
 .wish { display: flex; flex-direction: column; gap: var(--s2); }
 .wish__item { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: var(--s3); }
 .wish__box { width: 24px; height: 24px; display: grid; place-items: center; border: 2px solid var(--ink); font-weight: 800; color: var(--red); }
-.wish__item.is-got span:nth-child(2) { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.wish__name { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.wish__where { font-size: var(--t-label); color: var(--pencil); }
+.wish__item.is-got .wish__name { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
 .wish__value { font-size: var(--t-small); }
 .bag { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); }
 .atlas { display: flex; flex-direction: column; gap: var(--s3); }
@@ -179,14 +200,24 @@
 
 /* ---------- I prezzi nuovi ---------- */
 .pricenews { display: flex; flex-direction: column; }
-.pricenews__row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--s3); padding-block: var(--s2); border-bottom: 1px solid var(--grid); }
+.pricenews__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--s3); padding-block: var(--s2); border-bottom: 1px solid var(--grid); }
 .pricenews__row:last-child { border-bottom: 0; }
-.pricenews__city { font-size: var(--t-small); color: var(--pencil); overflow-wrap: anywhere; }
-.pricenews__up, .pricenews__down { display: inline-flex; align-items: center; gap: var(--s1); font-weight: 700; white-space: nowrap; }
-.pricenews__up { color: var(--red); }
-.pricenews__down { color: var(--cheap); }
+.pricenews__name { display: flex; flex-direction: column; font-weight: 700; line-height: 1.25; }
+.pricenews__value { font-weight: 400; font-size: var(--t-label); color: var(--pencil); }
+.pricenews__where { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s1); }
+.pricenews__place { display: inline-flex; align-items: center; gap: var(--s1); white-space: nowrap; font-size: var(--t-small); }
+.pricenews__place.is-alto { color: var(--red); }
+.pricenews__place.is-basso { color: var(--cheap); }
 .pricenews .glyph { width: 16px; height: 16px; }
 .news__card--list { max-height: 85vh; overflow-y: auto; }
+
+/* ---------- Sala d'attesa: le regole ---------- */
+.howto__list { display: flex; flex-direction: column; gap: var(--s2); padding-left: var(--s5); list-style: decimal; line-height: 1.45; }
+.howto__list li::marker { color: var(--red); font-family: var(--school); }
+.standing__who { display: flex; flex-direction: column; min-width: 0; }
+.standing__who small { font-size: var(--t-label); }
+.pagella__who { display: flex; flex-direction: column; min-width: 0; }
+.pagella__why { font-size: calc(var(--q) * .8); }
 
 /* ---------- Avvisi ---------- */
 .notice { font-weight: 600; color: var(--red); }
@@ -200,7 +231,8 @@
 .news--tv .news__title { font-size: calc(var(--q) * 2.4); }
 .news--tv .news__card { width: min(80%, calc(var(--q) * 34)); max-height: 90%; }
 .news--tv .pricenews .glyph { width: calc(var(--q) * .9); height: calc(var(--q) * .9); }
-.news--tv .pricenews__city { font-size: calc(var(--q) * .9); }
+.news--tv .pricenews__place, .news--tv .pricenews__value { font-size: calc(var(--q) * .9); }
+.news--tv .pricenews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--q) * 1.5); }
 
 /* ---------- Kraft ---------- */
 [data-style="kraft"] :is(.door, .ticket) { border-radius: 2px; }
@@ -212,11 +244,12 @@
 [data-style="kraft"] :is(.mini, .banner, .window) { border-radius: 2px; }
 [data-style="kraft"] .mini { font-weight: 400; letter-spacing: .04em; }
 [data-style="kraft"] .tb__stat b { font-weight: 400; }
-[data-style="kraft"] .pricenews :is(.pricenews__up, .pricenews__down) { font-weight: 400; }
+[data-style="kraft"] .pricenews__name { font-weight: 400; }
 [data-style="kraft"] .hunt__row--head { font-weight: 400; }
 [data-style="kraft"] :is(.hunt__money, .hunt__turn, .wish__box) { font-weight: 400; }
 
 @media (prefers-reduced-motion: reduce) {
-  .gift.is-got, .news__card { animation: none; }
+  .gift.is-got, .news__card, .peek__babbo, .peek__shutter { animation: none; }
+  .peek__shutter { display: none; }
   .sleigh { animation: none; left: calc(50% - 75px); }
 }

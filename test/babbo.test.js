@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  GIFTS, Game, GameError, HELP, HOUSES, ITEMS, LEVELS, LEVEL_IDS, WINDOWS, makeWorld, pawnPrice, periodOf, stallPrices,
+  GIFTS, Game, GameError, HELP, HOUSES, TURN_BONUS, TURN_PAR, ITEMS, LEVELS, LEVEL_IDS, WINDOWS, makeWorld, pawnPrice, periodOf, stallPrices,
 } from '../games/babbo-natale/game.js';
 
 function setup(names = ['Anna', 'Bruno'], { level = 'facile' } = {}) {
@@ -295,18 +295,30 @@ test('con un po\' di commercio la lista si finisce', () => {
   }
 });
 
-test('il riepilogo dei prezzi dice, per ogni bancarella, cosa costa il doppio e cosa la metà', () => {
+test('il riepilogo dei prezzi ha una riga per oggetto, con le città dove costa di più o di meno', () => {
   const { game, players: [anna] } = setup(['Anna'], { level: 'media' });
   game.startGame(anna);
   const news = game.view({ role: 'tv' }).priceNews;
+  assert.equal(new Set(news.map((r) => r.id)).size, news.length, 'una riga per oggetto');
   const stalls = game.world.cities.flatMap((c) => c.places).filter((p) => p.kind === 'bancarella');
-  assert.equal(news.length, stalls.length);
+  assert.equal(news.reduce((n, r) => n + r.places.length, 0), stalls.length * 2, 'un doppio e una metà per bancarella');
   for (const row of news) {
-    const high = [...ITEMS.values()].find((i) => i.name === row.high.name);
-    const low = [...ITEMS.values()].find((i) => i.name === row.low.name);
-    assert.equal(row.high.price, high.value * 2);
-    assert.equal(row.low.price, Math.ceil(low.value / 2));
+    for (const pl of row.places) assert.equal(pl.price, pl.trend === 'alto' ? row.value * 2 : Math.ceil(row.value / 2));
   }
+});
+
+test('i punti sono le monete rimaste più il premio per i turni', () => {
+  const { game, players: [anna, bruno] } = setup();
+  game.startGame(anna);
+  const a = game.boards.get(anna.id);
+  const b = game.boards.get(bruno.id);
+  Object.assign(a, { stage: 'done', doneTurn: 10, money: 20, rank: 1 });
+  Object.assign(b, { stage: 'done', doneTurn: 12, money: 40, rank: 2 });
+  assert.equal(game.totals().get(anna.id), 20 + TURN_BONUS * (TURN_PAR - 10));
+  assert.equal(game.totals().get(bruno.id), 40 + TURN_BONUS * (TURN_PAR - 12));
+  assert.deepEqual(game.standings(), [bruno.id, anna.id], 'Bruno arriva dopo ma con più monete: 180 contro 170');
+  Object.assign(a, { doneTurn: 50 });
+  assert.equal(game.totals().get(anna.id), 20, 'oltre il 40° turno restano solo le monete');
 });
 
 test('i nomi sono brevi', () => {

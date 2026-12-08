@@ -53,6 +53,9 @@ export const HINT_COST = 5;
 export const MAX_HINTS = 2;
 export const TRAIN_COST = 6;
 export const HELP = 5; // gli elfi aiutano chi resta senza monete e senza niente da vendere
+// Punti di chi trova Babbo Natale: le monete rimaste, più 5 punti per ogni turno prima del 40°.
+export const TURN_BONUS = 5;
+export const TURN_PAR = 40;
 export const HOUSES = 3;
 export const WINDOWS = 4;
 
@@ -456,38 +459,45 @@ export class Game extends Table {
 
   // ---------- Vista ----------
 
-  /** Chi trova Babbo Natale prende punti in ordine di arrivo; chi non l'ha trovato, zero. */
+  /** I punti di chi ha trovato Babbo Natale: monete rimaste più il premio per i turni. Chi non l'ha trovato, zero. */
+  scoreOf(b) {
+    if (!b || b.stage !== 'done') return { points: 0, coins: 0, bonus: 0 };
+    const bonus = TURN_BONUS * Math.max(0, TURN_PAR - b.doneTurn);
+    return { points: b.money + bonus, coins: b.money, bonus };
+  }
+
   totals() {
     const totals = new Map([...this.players.keys()].map((id) => [id, 0]));
-    for (const [id, b] of this.boards) {
-      if (totals.has(id) && b.rank) totals.set(id, MAX_PLAYERS + 1 - b.rank);
-    }
+    for (const [id, b] of this.boards) if (totals.has(id)) totals.set(id, this.scoreOf(b).points);
     return totals;
   }
 
-  /** Classifica: prima chi ha finito, in ordine di arrivo; poi gli altri, per regali trovati e monete. */
+  /** Classifica: prima chi ha trovato Babbo Natale, per punti e poi per chi è arrivato prima; poi gli altri, per regali e monete. */
   standings() {
     const rows = [...this.players.values()].filter((p) => this.boards.has(p.id)).map((p) => {
       const b = this.boards.get(p.id);
-      return { id: p.id, rank: b.rank, found: this.world.list.filter((id) => b.inv[id] > 0).length, money: b.money };
+      return { id: p.id, done: b.stage === 'done', points: this.scoreOf(b).points, rank: b.rank ?? 99, found: this.world.list.filter((id) => b.inv[id] > 0).length, money: b.money };
     });
-    rows.sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || b.found - a.found || b.money - a.money);
+    rows.sort((a, b) => (b.done - a.done) || b.points - a.points || a.rank - b.rank || b.found - a.found || b.money - a.money);
     return rows.map((r) => r.id);
   }
 
-  /** I prezzi del periodo in corso: in ogni bancarella cosa costa il doppio e cosa la metà. Uguale per tutti. */
+  /**
+   * I prezzi cambiati nel periodo in corso, oggetto per oggetto: una riga per oggetto, con le città dove
+   * costa di più o di meno. Uguale per tutti.
+   */
   priceNews() {
-    const rows = [];
+    const byItem = new Map();
     this.world.cities.forEach((city, ci) => city.places.forEach((pl, pi) => {
       if (pl.kind !== 'bancarella') return;
-      const offers = this.pricesAt(ci, pi);
-      const pick = (trend) => {
-        const o = offers.find((x) => x.trend === trend);
-        return { name: ITEMS.get(o.id).name, price: o.price };
-      };
-      rows.push({ city: city.name, high: pick('alto'), low: pick('basso') });
+      for (const o of this.pricesAt(ci, pi)) {
+        if (!o.trend) continue;
+        const item = ITEMS.get(o.id);
+        if (!byItem.has(o.id)) byItem.set(o.id, { id: o.id, name: item.name, value: item.value, places: [] });
+        byItem.get(o.id).places.push({ city: city.name, price: o.price, trend: o.trend });
+      }
     }));
-    return rows;
+    return [...byItem.values()].sort((a, b) => a.name.localeCompare(b.name));
   }
 
   hintTexts(board) {
@@ -506,6 +516,7 @@ export class Game extends Table {
       return {
         ...this.seat(p),
         total: totals.get(p.id) ?? 0,
+        score: this.scoreOf(b),
         playing: !!b,
         money: b?.money ?? null,
         found: b ? listOf(b) : [],
@@ -528,6 +539,7 @@ export class Game extends Table {
       levels: LEVEL_IDS.map((id) => ({ id, ...LEVELS[id] })),
       turnSec: this.turnSec,
       turnSecs: TURN_SECS,
+      scoring: { bonus: TURN_BONUS, par: TURN_PAR },
       turn: this.turn,
       period,
       // I prezzi cambiano per tutti all'inizio di questo turno: telefoni e TV lo annunciano.

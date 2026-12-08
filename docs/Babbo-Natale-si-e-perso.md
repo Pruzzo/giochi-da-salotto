@@ -1,15 +1,17 @@
 # Babbo Natale si è perso
 
-La vigilia di Natale Babbo Natale si è perso, e i regali sono rimasti sparsi per le bancarelle dei paesi del Nord. Prima di riportarlo a casa bisogna recuperarli tutti. Ognuno gioca sul suo telefono, tutti con la stessa lista e con gli stessi turni. Vince chi trova Babbo Natale per primo.
+La vigilia di Natale Babbo Natale si è perso, e i regali sono rimasti sparsi per le bancarelle dei paesi del Nord. Prima di riportarlo a casa bisogna recuperarli tutti. Ognuno gioca sul suo telefono, tutti con la stessa lista e con gli stessi turni. Chi trova Babbo Natale prende punti: le monete che gli restano, più un premio se lo trova presto. Vince chi fa più punti.
 
 ## In breve
 
 1. Tutti ricevono la stessa lista di regali e gli stessi soldi.
 2. A ogni turno si entra nei posti della città, si compra e si vende, poi si parte per un'altra città.
 3. Con la lista completa le bancarelle chiudono e compaiono le case. Si apre una finestra per turno.
-4. Chi trova Babbo Natale per primo vince.
+4. Chi trova Babbo Natale prende punti: monete rimaste più un premio per i turni.
 
 ## La sala d'attesa
+
+In sala d'attesa ognuno legge sul telefono le regole in cinque righe.
 
 Il master sceglie la difficoltà:
 
@@ -33,7 +35,7 @@ Chi non ha scelto quando scade il tempo parte per la città successiva dell'elen
 
 ## La barra in alto
 
-In alto sul telefono ci sono sempre il turno, il tempo che resta, le monete e i regali della lista già presi, per esempio 2/4. Toccando i regali si apre la lista, con quello che hai nella borsa.
+In alto sul telefono ci sono sempre il turno, il tempo che resta, le monete e i regali della lista già presi, per esempio 2/4. Toccando i regali si apre la lista: una riga per regalo, con le città dove lo vende una bancarella, e sotto quello che hai nella borsa.
 
 ## Le città e i posti
 
@@ -78,7 +80,7 @@ Tutti gli oggetti si comprano e si vendono. La lista si pesca solo tra i regali.
 
 ## I prezzi
 
-Ogni oggetto ha un valore normale. Ogni 2 turni i prezzi cambiano per tutti insieme: in ogni bancarella un oggetto vale il doppio e uno la metà. Il cambio si annuncia con un avviso, uguale su tutti i telefoni e sulla TV, che elenca per ogni bancarella cosa costa il doppio e cosa la metà. Dentro la bancarella il prezzo a metà è verde, quello al doppio è rosso, e si legge per quanti turni valgono ancora i prezzi.
+Ogni oggetto ha un valore normale. Ogni 2 turni i prezzi cambiano per tutti insieme: in ogni bancarella un oggetto vale il doppio e uno la metà. Il cambio si annuncia con un avviso, uguale su tutti i telefoni e sulla TV, con una riga per ogni oggetto che cambia prezzo e, sotto, le città dove costa di più (in rosso) o di meno (in verde). Dentro la bancarella il prezzo più basso del solito è verde, quello più alto è rosso, e la riga di un regalo della lista che non hai ancora è gialla.
 
 Si guadagna comprando quello che costa la metà e rivendendolo dove vale di più. Con 2 turni di prezzi fermi c'è il tempo di comprare in una città e rivendere nella prossima. Indovinare dove andrà bene è la parte di fortuna. Capire come sfruttarlo è la parte di bravura.
 
@@ -102,7 +104,18 @@ Babbo Natale si è perso in una sola città, mai a Valgelata, nella stessa fines
 - la sua finestra è accesa, ma in ogni casa ce n'è almeno un'altra accesa;
 - sul tetto della sua casa c'è una renna, e davanti alla porta ci sono le impronte nella neve. Altre case hanno la renna o le impronte, ma solo la sua le ha tutte e due.
 
-Vince chi trova Babbo Natale per primo. La partita finisce quando lo hanno trovato tutti, oppure quando il master la chiude.
+Quando lo trovi, Babbo Natale si affaccia sorridente dalla finestra.
+
+## I punti
+
+Chi trova Babbo Natale prende:
+
+- **le monete che gli restano**;
+- **5 punti per ogni turno prima del 40°**: chi lo trova al turno 12 prende 5 × 28 = 140 punti in più.
+
+Esempio: Anna lo trova al turno 10 con 20 monete, 20 + 150 = 170 punti. Bruno lo trova al turno 12 con 40 monete, 40 + 140 = 180 punti. Vince Bruno: arriva dopo, ma ha commerciato meglio.
+
+Chi non lo trova fa 0 punti. A pari punti vince chi è arrivato prima. La partita finisce quando lo hanno trovato tutti, oppure quando il master la chiude.
 
 ## La TV
 

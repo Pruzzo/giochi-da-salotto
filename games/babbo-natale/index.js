@@ -38,7 +38,7 @@ export default {
   id: 'babbo-natale',
   title: 'Babbo Natale si è perso',
   tagline: 'I regali sono sparsi per mezza Italia. Lui pure.',
-  description: 'Compra e rivendi tra le città finché non hai tutti i regali della lista, poi apri le finestre giuste. Vince chi lo trova per primo.',
+  description: 'Compra e rivendi tra le città finché non hai tutti i regali della lista, poi apri le finestre giuste. Vince chi lo trova presto e con più monete.',
   meta: [`1–${MAX_PLAYERS} giocatori`, 'Individuale'],
   page: join(here, 'public', 'index.html'),
   publicDir: join(here, 'public'),

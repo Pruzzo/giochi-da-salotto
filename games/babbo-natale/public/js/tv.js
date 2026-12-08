@@ -2,7 +2,7 @@ import { h, fill } from '/js/kit/dom.js';
 import { coverTv, tvPage } from '/js/kit/ui.js';
 import { stars, tally } from '/js/kit/stars.js';
 import { sounds } from './audio.js';
-import { PRICE_NEWS, order, outcome, priceRows, rules } from './phone.js';
+import { PRICE_NEWS, breakdown, order, outcome, priceRows, rules } from './phone.js';
 import { createTimer } from '/js/kit/timer.js';
 
 export function tvView(state) {
@@ -101,7 +101,7 @@ function final() {
       list.style.setProperty('--n', Math.max(rows.length, 1));
       fill(list, rows.map((p, i) => h('li', { class: `pagella__row${i === 0 && winner ? ' is-top' : ''}`, style: { '--i': i } },
         h('span', { class: 'pagella__pos' }, p.stage === 'done' ? `${p.place}°` : '–'),
-        h('span', { class: 'written is-name' }, p.name),
+        h('span', { class: 'pagella__who' }, h('span', { class: 'written is-name' }, p.name), h('small', { class: 'pencil pagella__why' }, breakdown(p))),
         h('span', { class: 'red' }, outcome(p, s.list.length)))));
     },
   };

@@ -56,9 +56,9 @@ Ognuno per sé, sul suo telefono, con la stessa lista di regali e gli stessi tur
 1. In sala d'attesa il master sceglie la **difficoltà** (Facile, Media, Difficile: più regali in lista e più città) e il **tempo per turno**, 20, 30 o 45 secondi. Poi tocca **Si parte**.
 2. Si parte tutti da Valgelata con le stesse monete. Le città sono di fantasia, ognuna col suo paesaggio. Sul telefono c'è la piazza: un edificio per ogni posto, si tocca per entrare. **Bancarelle** per comprare e vendere, **osteria degli elfi** per gli indizi, **banco dei pegni** per vendere tutto a metà prezzo, **stazione** per il treno veloce.
 3. A fine turno si cambia città: **Parti**, si sceglie dove, e si aspetta in slitta che il turno finisca per tutti. Chi non sceglie in tempo va nella città successiva.
-4. Ogni 2 turni i prezzi cambiano per tutti, con un avviso su telefoni e TV che dice, per ogni bancarella, cosa costa il doppio e cosa la metà. Nella bancarella il prezzo a metà è verde, quello al doppio rosso. In alto si vedono monete e regali presi; toccando i regali si apre la lista.
+4. Ogni 2 turni i prezzi cambiano per tutti, con un avviso su telefoni e TV che dice, per ogni bancarella, cosa costa il doppio e cosa la metà. Nella bancarella il prezzo in sconto è verde, quello più caro rosso, e i regali che ti servono hanno la riga gialla. In alto si vedono monete e regali presi; toccando i regali si apre la lista.
 5. Con tutti i regali in lista le bancarelle chiudono e compaiono le case. A ogni turno si apre una finestra o si cambia città. La renna sul tetto, le impronte nella neve e la luce accesa aiutano.
-6. Vince chi trova Babbo Natale per primo. Sulla TV si vedono il turno, le monete e i regali trovati da ognuno.
+6. Chi trova Babbo Natale prende punti: le monete rimaste più 5 punti per ogni turno prima del 40°. Vince chi fa più punti. Sulla TV si vedono il turno, le monete e i regali trovati da ognuno.
 
 ## Nomi, cose e città
 

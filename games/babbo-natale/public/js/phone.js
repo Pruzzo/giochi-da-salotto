@@ -2,7 +2,7 @@ import { h, fill } from '/js/kit/dom.js';
 import { createTimer } from '/js/kit/timer.js';
 import { page, rosterItems, switchGame, waitingNote } from '/js/kit/ui.js';
 import { stars, tally } from '/js/kit/stars.js';
-import { street } from './houses.js';
+import { babboFace, street } from './houses.js';
 import { building, sleigh } from './buildings.js';
 import { scene } from './scenes.js';
 
@@ -40,6 +40,7 @@ function lobby(state, { act, leave }) {
       h('h1', { class: 'hello' }, `Ciao ${state.you.name}!`),
       h('button', { class: 'link', onClick: leave }, 'Esci')),
     status, claim,
+    howTo(state),
     h('section', { class: 'block' }, h('h2', { class: 'heading' }, 'Giocatori'), list),
     settings,
     switchGame(state, act),
@@ -64,6 +65,21 @@ function lobby(state, { act, leave }) {
   };
 }
 
+/** Le regole in cinque righe, per chi aspetta in sala d'attesa. */
+export const HOW_TO = [
+  'Tutti hanno la stessa lista di regali e le stesse monete.',
+  'In ogni città entri nelle bancarelle: compri dove costa poco, rivendi dove costa tanto.',
+  'A fine turno cambi città. Se non scegli in tempo, ti portano gli elfi.',
+  'Con la lista completa compaiono le case: apri una finestra per turno e trova Babbo Natale.',
+  'Punti: le monete che ti restano, più un premio se lo trovi presto.',
+];
+
+function howTo() {
+  return h('section', { class: 'howto' },
+    h('h2', { class: 'heading' }, 'Come si gioca'),
+    h('ol', { class: 'howto__list' }, HOW_TO.map((t) => h('li', {}, t))));
+}
+
 // ---------- Chi è entrato a partita iniziata ----------
 
 function watching(state, { leave }) {
@@ -85,15 +101,15 @@ const PLACE_LINES = {
 /** L'avviso del cambio prezzi: uguale per tutti, sul telefono e sulla TV. */
 export const PRICE_NEWS = {
   title: 'I prezzi sono cambiati!',
-  text: 'Per 2 turni, in ogni bancarella:',
+  text: 'Valgono per 2 turni.',
 };
 
-/** Le righe dell'avviso: per ogni bancarella, cosa costa il doppio e cosa la metà. */
+/** Le righe dell'avviso: una per oggetto, e sotto le città dove costa di più (rosso) o di meno (verde). */
 export function priceRows(rows) {
   return h('ul', { class: 'pricenews' }, rows.map((r) => h('li', { class: 'pricenews__row' },
-    h('span', { class: 'pricenews__city' }, r.city),
-    h('span', { class: 'pricenews__up' }, glyph('up'), `${r.high.name} ${r.high.price}`),
-    h('span', { class: 'pricenews__down' }, glyph('down'), `${r.low.name} ${r.low.price}`))));
+    h('span', { class: 'pricenews__name' }, r.name, h('small', { class: 'pricenews__value' }, `di solito ${r.value}`)),
+    h('span', { class: 'pricenews__where' }, r.places.map((pl) => h('span', { class: `pricenews__place is-${pl.trend}` },
+      glyph(pl.trend === 'alto' ? 'up' : 'down'), `${pl.city} ${pl.price}`))))));
 }
 
 /** Icone a tratto della barra e degli avvisi, griglia 24. */
@@ -164,12 +180,15 @@ function board(state, { act }) {
 
   // ---- pezzi ----
 
+  /** Una riga per regalo; sotto, le città dove lo vende una bancarella. */
   function wishlist(s) {
     const have = new Set(s.you.inventory.map((i) => i.id));
+    const where = (name) => s.you.cities.filter((c) => c.places.some((pl) => pl.items?.includes(name))).map((c) => c.name);
     return h('section', { class: 'block' },
       h('ul', { class: 'wish' }, s.list.map((g) => h('li', { class: `wish__item${have.has(g.id) ? ' is-got' : ''}` },
         h('span', { class: 'wish__box', 'aria-hidden': 'true' }, have.has(g.id) ? '✓' : ''),
-        h('span', {}, g.name),
+        h('span', { class: 'wish__name' }, g.name,
+          h('small', { class: 'wish__where' }, have.has(g.id) ? 'Preso' : where(g.name).join(', '))),
         h('span', { class: 'pencil wish__value' }, `vale ${g.value}`)))));
   }
 
@@ -204,13 +223,15 @@ function board(state, { act }) {
   function offers(s, place, index) {
     const have = Object.fromEntries(s.you.inventory.map((i) => [i.id, i.n]));
     const wanted = new Set(s.list.map((g) => g.id));
-    return h('ul', { class: 'offers' }, place.offers.map((o) => h('li', { class: `offer${wanted.has(o.id) ? ' is-wanted' : ''}` },
+    return h('ul', { class: 'offers' }, place.offers.map((o) => h('li', { class: `offer${wanted.has(o.id) && !have[o.id] ? ' is-wanted' : ''}` },
       h('span', { class: 'offer__name' },
         h('span', {}, o.name),
         (wanted.has(o.id) || have[o.id]) && h('small', { class: 'offer__meta' },
           [wanted.has(o.id) && 'in lista', have[o.id] && `ne hai ${have[o.id]}`].filter(Boolean).join(' · '))),
-      h('span', { class: `offer__price${o.trend ? ` is-${o.trend}` : ''}`, title: o.trend === 'alto' ? 'vale il doppio' : o.trend === 'basso' ? 'costa la metà' : null },
-        String(o.price), o.trend && h('small', {}, o.trend === 'alto' ? '×2' : '½')),
+      h('span', {
+        class: `offer__price${o.price > o.value ? ' is-alto' : o.price < o.value ? ' is-basso' : ''}`,
+        'aria-label': o.price > o.value ? `${o.price}, più caro del solito` : o.price < o.value ? `${o.price}, in sconto` : String(o.price),
+      }, String(o.price)),
       h('span', { class: 'offer__act' },
         have[o.id] && h('button', { class: 'mini mini--ghost', 'aria-label': `Vendi ${o.name} a ${o.price}`, onClick: () => send('sell', { place: index, item: o.id }) }, 'Vendi'),
         h('button', { class: 'mini', disabled: s.you.money < o.price, 'aria-label': `Compra ${o.name} a ${o.price}`, onClick: () => send('buy', { place: index, item: o.id }) }, 'Compra')))));
@@ -325,12 +346,15 @@ function board(state, { act }) {
 
     if (y.stage === 'done') {
       timer.el.hidden = true;
-      const others = s.players.filter((p) => p.playing && p.online && p.stage !== 'done').length;
+      const others = s.players.filter((pl) => pl.playing && pl.online && pl.stage !== 'done').length;
       fill(body,
         h('div', { class: 'found' },
+          h('div', { class: 'peek', 'aria-hidden': 'true' },
+            h('span', { class: 'peek__shutter peek__shutter--l' }), h('span', { class: 'peek__shutter peek__shutter--r' }),
+            babboFace('peek__babbo')),
           h('h1', { class: 'shout' }, 'Trovato!'),
-          h('p', { class: 'sum' }, `Al turno ${y.doneTurn}${y.rank ? ` · ${y.rank}°` : ''}`),
-          street(y.houses, { small: true }),
+          h('p', { class: 'sum' }, `${s.players.find((pl) => pl.id === y.id)?.score.points ?? 0} punti`),
+          h('p', { class: 'note' }, breakdown(s.players.find((pl) => pl.id === y.id))),
           h('p', { class: 'note' }, others ? `Babbo Natale torna a casa. Mancano ancora ${others}: guarda la TV.` : 'Guarda la TV.')));
       fill(dock, y.isAdmin && h('button', { class: 'btn btn--ghost btn--wide', onClick: () => act('endGame') }, 'Chiudi la partita per tutti'));
       dock.hidden = !y.isAdmin;
@@ -396,8 +420,14 @@ export function order(players) {
 }
 
 export function outcome(p, listLength) {
-  if (p.stage === 'done') return `trovato al turno ${p.doneTurn}`;
+  if (p.stage === 'done') return `${p.score.points} punti`;
   return `${p.found.length} ${p.found.length === 1 ? 'regalo' : 'regali'} su ${listLength}`;
+}
+
+/** Da dove vengono i punti: le monete rimaste e il premio per i turni. */
+export function breakdown(p) {
+  if (p?.stage !== 'done') return '';
+  return `trovato al turno ${p.doneTurn}: ${coins(p.score.coins)} + ${p.score.bonus} per i turni`;
 }
 
 function final(state, { act, leave }) {
@@ -419,10 +449,12 @@ function final(state, { act, leave }) {
       fill(body,
         h('h1', { class: 'shout' }, head),
         me && h('p', { class: 'sum' }, outcome(me, s.list.length)),
+        me && h('p', { class: 'note' }, breakdown(me)),
         me?.wonNow && h('p', { class: 'prize' }, stars(1, { fresh: first }), 'Una vittoria in più stasera'),
         s.babbo && h('p', { class: 'note' }, `Babbo Natale si era perso a ${s.babbo.city}.`),
         h('ol', { class: 'own' }, rows.map((p) => h('li', { class: 'standing' },
-          h('span', { class: 'written is-name' }, p.name), h('span', { class: 'red' }, outcome(p, s.list.length))))),
+          h('span', { class: 'standing__who' }, h('span', { class: 'written is-name' }, p.name), h('small', { class: 'pencil' }, breakdown(p))),
+          h('span', { class: 'red' }, outcome(p, s.list.length))))),
         s.session && h('div', { class: 'final-tally' }, tally(s.session, { fresh: first })));
       first = false;
     },

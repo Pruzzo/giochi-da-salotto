@@ -36,11 +36,26 @@
 .street--small .house__snow { height: 14px; }
 .street--small .house__reindeer { width: 34px; height: 17px; top: -14px; }
 
+/* Il verde dice "conviene": solo i prezzi a metà. Il rosso, già del timbro, i prezzi al doppio. */
+:root { --cheap: #2f7a3d; }
+
+/* ---------- Telefono: la barra in alto ---------- */
+.topbar { position: sticky; top: calc(var(--q) * -.5); z-index: 3; display: flex; flex-direction: column; gap: var(--s2); margin: 0 calc(var(--q) * -1) 0 calc(var(--q) * -.5); padding: var(--s2) var(--q) var(--s2) calc(var(--q) * .5); background: var(--paper); border-bottom: 2px solid var(--ink); }
+.tb__row { display: flex; align-items: center; gap: var(--s2); min-height: 48px; }
+.tb__turn { flex: none; padding: var(--s1) var(--s3); font-family: var(--display, var(--hand)); font-size: var(--t-small); letter-spacing: .12em; text-transform: uppercase; color: var(--paper); background: var(--ink); transform: rotate(-1deg); }
+.tb__stat { display: inline-flex; align-items: center; gap: var(--s2); min-height: 48px; padding: 0 var(--s2); font: inherit; font-size: var(--t-title); line-height: 1; color: var(--ink); background: none; border: 0; }
+.tb__stat b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.tb__stat:first-of-type { margin-left: auto; }
+.tb__stat--gifts { padding-inline: var(--s3); border: 2px solid var(--ink); border-radius: 2px; cursor: pointer; }
+.tb__stat--gifts:active { transform: translateY(1px); }
+.tb__stat--gifts.is-full { color: var(--red); border-color: var(--red); }
+.topbar .timer__secs { font-size: var(--t-title); min-width: 2em; text-align: right; }
+.glyph { width: 24px; height: 24px; flex: none; }
+.glyph path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.glyph--coin .glyph__detail, .glyph--gift .glyph__detail { stroke: var(--red); }
+
 /* ---------- Telefono ---------- */
 .trip { gap: var(--s5); }
-.turn-no { font-weight: 700; font-size: 1.05rem; flex: none; }
-.purse { flex: none; font-family: var(--school); color: var(--red); font-size: 1.1rem; }
-.sheet-head .timer { flex: 1; }
 .run { display: flex; flex-direction: column; gap: var(--s5); }
 .city { font-family: var(--school); font-weight: 400; font-size: var(--t-display); line-height: 1.4; color: var(--ink-deep); margin-bottom: var(--s3); }
 
@@ -54,7 +69,8 @@
 .offer__meta { font-weight: 400; font-size: var(--t-label); color: var(--red); letter-spacing: .02em; }
 .offer__price { font-family: var(--school); font-size: var(--t-lead); color: var(--ink); text-align: right; white-space: nowrap; min-width: 2.4em; }
 .offer__price small { margin-left: 2px; font-size: var(--t-label); }
-.offer__price.is-alto, .offer__price.is-basso { color: var(--red); }
+.offer__price.is-alto { color: var(--red); }
+.offer__price.is-basso { color: var(--cheap); }
 .offer__act { display: flex; gap: var(--s1); }
 .mini { min-height: 44px; min-width: 0; padding: 0 var(--s3); font: inherit; font-size: var(--t-small); font-weight: 700; color: var(--paper); background: var(--ink); border: 2px solid var(--ink); border-radius: 6px; }
 .mini--ghost { color: var(--ink); background: var(--paper); }
@@ -145,16 +161,46 @@
 .sleigh .bld__paper { fill: var(--paper); }
 @keyframes ride { from { transform: translate(-160px, 0) rotate(-2deg); } 50% { transform: translate(calc(50vw - 100px), -10px) rotate(1deg); } to { transform: translate(calc(100vw + 20px), 0) rotate(-2deg); } }
 
+/* ---------- Lo sfondo della città ---------- */
+.town { position: relative; height: 150px; margin: calc(var(--s5) * -1) calc(var(--q) * -1) 0 calc(var(--q) * -.5); overflow: hidden; border-bottom: 2px solid var(--ink); }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene path, .scene circle { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.scene .sc__fill { fill: #fbfaf5; }
+.scene .sc__snow { fill: #fff; }
+.scene .sc__sun { fill: #fff6d8; }
+.scene .sc__flake, .scene .sc__star { fill: #fff; stroke: none; }
+.scene .sc__smoke, .scene .sc__track, .scene .sc__wire { stroke-dasharray: 4 5; }
+.scene .sc__bulb { fill: #ffe45c; stroke-width: 1.5; }
+.scene .sc__flag, .scene .sc__bulb--red, .scene .sc__bell { fill: var(--red); }
+.scene .sc__cane { stroke: var(--red); stroke-width: 7; stroke-dasharray: 7 7; }
+.scene--dark path, .scene--dark circle { stroke: #e9eef5; }
+.scene--dark .sc__fill { fill: #1d2738; }
+.town__name { position: absolute; left: var(--q); bottom: var(--s3); padding: var(--s1) var(--s3); font-family: var(--school); font-weight: 400; font-size: var(--t-display); line-height: 1.3; color: var(--ink-deep); background: var(--paper); transform: rotate(-1deg); box-shadow: 0 1px 2px rgb(60 35 10 / .3), 0 6px 16px rgb(60 35 10 / .22); }
+
+/* ---------- I prezzi nuovi ---------- */
+.pricenews { display: flex; flex-direction: column; }
+.pricenews__row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--s3); padding-block: var(--s2); border-bottom: 1px solid var(--grid); }
+.pricenews__row:last-child { border-bottom: 0; }
+.pricenews__city { font-size: var(--t-small); color: var(--pencil); overflow-wrap: anywhere; }
+.pricenews__up, .pricenews__down { display: inline-flex; align-items: center; gap: var(--s1); font-weight: 700; white-space: nowrap; }
+.pricenews__up { color: var(--red); }
+.pricenews__down { color: var(--cheap); }
+.pricenews .glyph { width: 16px; height: 16px; }
+.news__card--list { max-height: 85vh; overflow-y: auto; }
+
 /* ---------- Avvisi ---------- */
 .notice { font-weight: 600; color: var(--red); }
 .news { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: var(--s4); background: rgb(14 15 17 / .55); }
 .news[hidden] { display: none; }
-.news__card { width: min(100%, 360px); display: flex; flex-direction: column; gap: var(--s3); padding: var(--s5) var(--s4) var(--s4); background: var(--paper); border-top: 10px solid var(--red); box-shadow: 0 12px 40px rgb(0 0 0 / .35); animation: drop .5s var(--out) both; }
+.news__card { width: min(100%, 360px); max-height: 88vh; overflow-y: auto; display: flex; flex-direction: column; gap: var(--s3); padding: var(--s5) var(--s4) var(--s4); background: var(--paper); border-top: 10px solid var(--red); box-shadow: 0 12px 40px rgb(0 0 0 / .35); animation: drop .5s var(--out) both; }
 .news__title { font-family: var(--school); font-size: var(--t-display); line-height: 1.25; color: var(--red); }
 @keyframes drop { from { transform: translateY(-30px) rotate(-2deg); opacity: 0; } }
 .news--tv { position: absolute; }
 .news--tv .news__card { width: min(70%, calc(var(--q) * 30)); font-size: calc(var(--q) * 1.1); gap: calc(var(--q) * .6); padding: calc(var(--q) * 1.4); }
 .news--tv .news__title { font-size: calc(var(--q) * 2.4); }
+.news--tv .news__card { width: min(80%, calc(var(--q) * 34)); max-height: 90%; }
+.news--tv .pricenews .glyph { width: calc(var(--q) * .9); height: calc(var(--q) * .9); }
+.news--tv .pricenews__city { font-size: calc(var(--q) * .9); }
 
 /* ---------- Kraft ---------- */
 [data-style="kraft"] :is(.door, .ticket) { border-radius: 2px; }
@@ -165,7 +211,8 @@
 [data-style="kraft"] .offer__name { font-weight: 400; }
 [data-style="kraft"] :is(.mini, .banner, .window) { border-radius: 2px; }
 [data-style="kraft"] .mini { font-weight: 400; letter-spacing: .04em; }
-[data-style="kraft"] .turn-no { font-weight: 400; }
+[data-style="kraft"] .tb__stat b { font-weight: 400; }
+[data-style="kraft"] .pricenews :is(.pricenews__up, .pricenews__down) { font-weight: 400; }
 [data-style="kraft"] .hunt__row--head { font-weight: 400; }
 [data-style="kraft"] :is(.hunt__money, .hunt__turn, .wish__box) { font-weight: 400; }
 

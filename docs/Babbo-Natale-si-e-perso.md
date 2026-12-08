@@ -1,6 +1,6 @@
 # Babbo Natale si è perso
 
-La vigilia di Natale Babbo Natale si è perso, e i regali sono rimasti sparsi per le bancarelle di mezza Italia. Prima di riportarlo a casa bisogna recuperarli tutti. Ognuno gioca sul suo telefono, tutti con la stessa lista e con gli stessi turni. Vince chi trova Babbo Natale per primo.
+La vigilia di Natale Babbo Natale si è perso, e i regali sono rimasti sparsi per le bancarelle dei paesi del Nord. Prima di riportarlo a casa bisogna recuperarli tutti. Ognuno gioca sul suo telefono, tutti con la stessa lista e con gli stessi turni. Vince chi trova Babbo Natale per primo.
 
 ## In breve
 
@@ -21,15 +21,19 @@ Il master sceglie la difficoltà:
 
 Sceglie anche il tempo per turno: 20, 30 o 45 secondi. All'inizio è 30.
 
-Le città sono Bolzano, Napoli e Milano. Con Media si aggiungono Trento, Torino e Roma, con Difficile anche Merano, Verona e Bologna. Si parte tutti da Bolzano.
+Le città sono Valgelata, Borgocannella e Pinofiocco. Con Media si aggiungono Torronia, Lumicino e Campanella, con Difficile anche Brinamonte, Slittopoli e Zuccherina. Ognuna ha il suo paesaggio. Si parte tutti da Valgelata.
 
 ## I turni
 
-I turni sono uguali per tutti e partono insieme. Sul telefono c'è la piazza della città, con un edificio per ogni posto: si tocca per entrare, e dentro si compra, si vende o si chiede. Da dentro si torna in piazza.
+I turni sono uguali per tutti e partono insieme. Sul telefono c'è la piazza della città, col suo paesaggio e un edificio per ogni posto: si tocca per entrare, e dentro si compra, si vende o si chiede. Da dentro si torna in piazza.
 
 A fine turno si cambia città, sempre. Si tocca **Parti**, si sceglie dove andare e si sale sulla slitta. Chi parte prima aspetta gli altri: tutti arrivano insieme quando il turno finisce. Il turno finisce quando sono partiti tutti, oppure quando scade il tempo.
 
-Chi non ha scelto quando scade il tempo parte per la città successiva dell'elenco: da Bolzano a Napoli, da Napoli a Milano, e dall'ultima si torna a Bolzano. Anche chi ha il telefono spento o scollegato parte così.
+Chi non ha scelto quando scade il tempo parte per la città successiva dell'elenco: da Valgelata a Borgocannella, da Borgocannella a Pinofiocco, e dall'ultima si torna a Valgelata. Anche chi ha il telefono spento o scollegato parte così.
+
+## La barra in alto
+
+In alto sul telefono ci sono sempre il turno, il tempo che resta, le monete e i regali della lista già presi, per esempio 2/4. Toccando i regali si apre la lista, con quello che hai nella borsa.
 
 ## Le città e i posti
 
@@ -50,31 +54,31 @@ Tutti gli oggetti si comprano e si vendono. La lista si pesca solo tra i regali.
 
 | Regalo | Valore |
 | --- | --- |
-| Giradischi | 30 |
-| Monopattino | 20 |
-| Slittino | 18 |
-| Pattini da ghiaccio | 16 |
-| Trenino di legno | 12 |
-| Bambola di pezza | 10 |
+| Chitarra | 30 |
+| Bici | 20 |
+| Slitta | 18 |
+| Pattini | 16 |
+| Trenino | 12 |
+| Bambola | 10 |
 | Tamburo | 10 |
-| Orsacchiotto | 9 |
-| Palla di vetro con la neve | 8 |
-| Libro di fiabe | 8 |
-| Scatola di colori | 7 |
-| Aquilone | 7 |
+| Peluche | 9 |
+| Palla | 8 |
+| Libro | 8 |
+| Colori | 7 |
+| Cappello | 7 |
 
 | Cose buone del mercatino | Valore |
 | --- | --- |
-| Statuine del presepe | 6 |
+| Presepe | 6 |
 | Panettone | 5 |
 | Torrone | 4 |
 | Candele | 4 |
-| Palline per l'albero | 3 |
-| Caldarroste | 3 |
+| Palline | 3 |
+| Castagne | 3 |
 
 ## I prezzi
 
-Ogni oggetto ha un valore normale. Ogni 2 turni i prezzi cambiano per tutti insieme: in ogni bancarella un oggetto vale il doppio e uno la metà. Il cambio si annuncia con un avviso, uguale su tutti i telefoni e sulla TV. Dentro la bancarella si legge per quanti turni valgono ancora i prezzi.
+Ogni oggetto ha un valore normale. Ogni 2 turni i prezzi cambiano per tutti insieme: in ogni bancarella un oggetto vale il doppio e uno la metà. Il cambio si annuncia con un avviso, uguale su tutti i telefoni e sulla TV, che elenca per ogni bancarella cosa costa il doppio e cosa la metà. Dentro la bancarella il prezzo a metà è verde, quello al doppio è rosso, e si legge per quanti turni valgono ancora i prezzi.
 
 Si guadagna comprando quello che costa la metà e rivendendolo dove vale di più. Con 2 turni di prezzi fermi c'è il tempo di comprare in una città e rivendere nella prossima. Indovinare dove andrà bene è la parte di fortuna. Capire come sfruttarlo è la parte di bravura.
 
@@ -93,7 +97,7 @@ Da qui a ogni turno scegli una cosa sola:
 
 Se il tempo scade senza che tu abbia scelto, resti dove sei.
 
-Babbo Natale si è perso in una sola città, mai a Bolzano, nella stessa finestra per tutti. Da fuori si vedono degli indizi:
+Babbo Natale si è perso in una sola città, mai a Valgelata, nella stessa finestra per tutti. Da fuori si vedono degli indizi:
 
 - la sua finestra è accesa, ma in ogni casa ce n'è almeno un'altra accesa;
 - sul tetto della sua casa c'è una renna, e davanti alla porta ci sono le impronte nella neve. Altre case hanno la renna o le impronte, ma solo la sua le ha tutte e due.

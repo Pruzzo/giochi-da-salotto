@@ -4,6 +4,7 @@ import { page, rosterItems, switchGame, waitingNote } from '/js/kit/ui.js';
 import { stars, tally } from '/js/kit/stars.js';
 import { street } from './houses.js';
 import { building, sleigh } from './buildings.js';
+import { scene } from './scenes.js';
 
 export function phoneView(state, ctx) {
   if (state.phase === 'lobby') return lobby(state, ctx);
@@ -84,18 +85,42 @@ const PLACE_LINES = {
 /** L'avviso del cambio prezzi: uguale per tutti, sul telefono e sulla TV. */
 export const PRICE_NEWS = {
   title: 'I prezzi sono cambiati!',
-  text: 'In ogni bancarella adesso un oggetto vale il doppio e uno la metà. Restano così per 2 turni.',
+  text: 'Per 2 turni, in ogni bancarella:',
 };
+
+/** Le righe dell'avviso: per ogni bancarella, cosa costa il doppio e cosa la metà. */
+export function priceRows(rows) {
+  return h('ul', { class: 'pricenews' }, rows.map((r) => h('li', { class: 'pricenews__row' },
+    h('span', { class: 'pricenews__city' }, r.city),
+    h('span', { class: 'pricenews__up' }, glyph('up'), `${r.high.name} ${r.high.price}`),
+    h('span', { class: 'pricenews__down' }, glyph('down'), `${r.low.name} ${r.low.price}`))));
+}
+
+/** Icone a tratto della barra e degli avvisi, griglia 24. */
+const GLYPHS = {
+  coin: ['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', 'M12 7.5l1.3 2.8 3 .3-2.3 2 .7 3-2.7-1.6-2.7 1.6.7-3-2.3-2 3-.3z'],
+  gift: ['M4 10h16v10H4zM3 7h18v3H3z', 'M12 7v13M12 7q-2-4-4.5-3T8 7M12 7q2-4 4.5-3T16 7'],
+  up: ['M12 19V5M6 11l6-6 6 6'],
+  down: ['M12 5v14M6 13l6 6 6-6'],
+};
+export function glyph(name) {
+  const [line, detail] = GLYPHS[name];
+  return h('svg:svg', { viewBox: '0 0 24 24', class: `glyph glyph--${name}`, 'aria-hidden': 'true' },
+    h('svg:path', { d: line }), detail && h('svg:path', { d: detail, class: 'glyph__detail' }));
+}
 
 function board(state, { act }) {
   const timer = createTimer({ onTick: (sec) => { if (sec <= 3 && sec > 0) navigator.vibrate?.(30); } });
-  const turnEl = h('span', { class: 'turn-no' });
-  const moneyEl = h('span', { class: 'purse' });
+  const turnEl = h('span', { class: 'tb__turn' });
+  const moneyNum = h('b', {});
+  const giftNum = h('b', {});
+  const moneyEl = h('span', { class: 'tb__stat', role: 'img' }, glyph('coin'), moneyNum);
+  const giftEl = h('button', { class: 'tb__stat tb__stat--gifts', onClick: () => openPop('list') }, glyph('gift'), giftNum);
   const body = h('div', { class: 'run' });
   const dock = h('div', { class: 'dock' });
-  const news = h('div', { class: 'news', role: 'alertdialog', 'aria-live': 'assertive', hidden: true });
+  const news = h('div', { class: 'news', role: 'dialog', 'aria-modal': 'true', hidden: true, onClick: (e) => { if (e.target === news) hideNews(); } });
   const el = page('trip',
-    h('header', { class: 'sheet-head' }, turnEl, moneyEl, timer.el),
+    h('header', { class: 'topbar' }, h('div', { class: 'tb__row' }, turnEl, moneyEl, giftEl), timer.el),
     body, dock, news);
 
   let last = '';
@@ -115,16 +140,25 @@ function board(state, { act }) {
     act(type, payload, () => { busy = false; });
   };
 
-  function showNews() {
-    fill(news,
-      h('div', { class: 'news__card' },
-        h('p', { class: 'news__title' }, PRICE_NEWS.title),
+  /** I due avvisi: i prezzi nuovi (uguali per tutti) e la propria lista, a richiesta. */
+  function openPop(kind) {
+    const s = current;
+    const card = kind === 'prices'
+      ? h('div', { class: 'news__card' },
+        h('h2', { class: 'news__title' }, PRICE_NEWS.title),
         h('p', {}, PRICE_NEWS.text),
-        h('button', { class: 'btn btn--ink btn--wide', onClick: hideNews }, 'Ho capito')));
+        priceRows(s.priceNews),
+        h('button', { class: 'btn btn--ink btn--wide', onClick: hideNews }, 'Ho capito'))
+      : h('div', { class: 'news__card news__card--list' },
+        h('h2', { class: 'news__title' }, 'La lista'),
+        wishlist(s),
+        bag(s),
+        h('button', { class: 'btn btn--ink btn--wide', onClick: hideNews }, 'Chiudi'));
+    fill(news, card);
     news.hidden = false;
-    navigator.vibrate?.([40, 60, 40]);
     clearTimeout(newsTimer);
-    newsTimer = setTimeout(hideNews, 5000);
+    if (kind === 'prices') navigator.vibrate?.([40, 60, 40]);
+    card.querySelector('button')?.focus({ preventScroll: true });
   }
   function hideNews() { news.hidden = true; clearTimeout(newsTimer); }
 
@@ -133,7 +167,6 @@ function board(state, { act }) {
   function wishlist(s) {
     const have = new Set(s.you.inventory.map((i) => i.id));
     return h('section', { class: 'block' },
-      h('h2', { class: 'heading' }, 'La lista'),
       h('ul', { class: 'wish' }, s.list.map((g) => h('li', { class: `wish__item${have.has(g.id) ? ' is-got' : ''}` },
         h('span', { class: 'wish__box', 'aria-hidden': 'true' }, have.has(g.id) ? '✓' : ''),
         h('span', {}, g.name),
@@ -275,14 +308,19 @@ function board(state, { act }) {
       turn = s.turn;
       inside = null;
       picking = false;
-      if (!first && s.pricesChanged && y.stage === 'market') showNews();
+      if (!first && s.pricesChanged && y.stage === 'market') openPop('prices');
     }
     if (y.stage !== 'market' && inside !== null && y.cities[y.city].places[inside]?.closed) inside = null;
     const sig = JSON.stringify({ ...y, inside, picking, pick, rail, turn: s.turn, others: s.players.map((p) => p.acted) });
     if (sig === last) return;
     last = sig;
     turnEl.textContent = `Turno ${s.turn}`;
-    moneyEl.textContent = coins(y.money);
+    const got = s.list.filter((g) => y.inventory.some((i) => i.id === g.id)).length;
+    moneyNum.textContent = String(y.money);
+    moneyEl.setAttribute('aria-label', coins(y.money));
+    giftNum.textContent = `${got}/${s.list.length}`;
+    giftEl.setAttribute('aria-label', `Regali presi: ${got} su ${s.list.length}. Apri la lista`);
+    giftEl.classList.toggle('is-full', got === s.list.length);
     el.dataset.scene = y.stage === 'done' ? 'done' : y.acted ? 'away' : picking ? 'route' : inside !== null ? 'room' : 'plaza';
 
     if (y.stage === 'done') {
@@ -330,14 +368,12 @@ function board(state, { act }) {
       search && h('div', { class: 'banner' },
         h('p', { class: 'banner__big' }, 'Lista completa!'),
         h('p', {}, 'Le bancarelle hanno chiuso e sono comparse le case. Ogni turno apri una finestra oppure parti.')),
-      h('section', { class: 'block' },
-        h('p', { class: 'room__where' }, search ? 'Le case di' : 'La piazza di'),
-        h('h1', { class: 'city' }, y.cities[y.city].name),
-        search && street(y.houses, { onOpen: (house, window) => send('openWindow', { house, window }) })),
+      h('section', { class: 'town' },
+        scene(y.city),
+        h('h1', { class: 'town__name' }, y.cities[y.city].name)),
+      search && street(y.houses, { onOpen: (house, window) => send('openWindow', { house, window }) }),
       search && y.hints.length > 0 && h('ul', { class: 'hints' }, y.hints.map((t) => h('li', {}, t))),
       square(s),
-      !search && wishlist(s),
-      !search && bag(s),
       y.isAdmin && h('button', { class: 'link end-link', onClick: () => act('endGame') }, 'Chiudi la partita per tutti'));
     fill(dock, h('button', { class: 'btn btn--ink btn--wide', onClick: () => { picking = true; redraw(); } }, search ? 'Cambia città' : 'Parti'));
   }

@@ -59,7 +59,7 @@ test('le bancarelle trattano da 4 a 6 oggetti, non sempre lo stesso numero', () 
 });
 
 test('in ogni bancarella un oggetto vale il doppio e uno la metà', () => {
-  const items = ['giradischi', 'trenino', 'panettone', 'torrone'];
+  const items = ['chitarra', 'trenino', 'panettone', 'torrone'];
   for (let period = 0; period < 30; period += 1) {
     const offers = stallPrices(42, 3, period, items);
     assert.equal(offers.filter((o) => o.trend === 'alto').length, 1);
@@ -188,10 +188,10 @@ test('comprare, vendere, pegni, osteria e stazione', () => {
     return { c, place: w.cities[c].places.findIndex((p) => p.kind === kind) };
   };
   const pawn = find('pegni');
-  b.inv.giradischi = 1;
+  b.inv.chitarra = 1;
   goTo(game, anna, pawn.c);
-  game.sell(anna, { place: pawn.place, item: 'giradischi' });
-  assert.equal(b.money, 100 + pawnPrice('giradischi'));
+  game.sell(anna, { place: pawn.place, item: 'chitarra' });
+  assert.equal(b.money, 100 + pawnPrice('chitarra'));
 
   const inn = find('osteria');
   goTo(game, anna, inn.c);
@@ -293,6 +293,24 @@ test('con un po\' di commercio la lista si finisce', () => {
     assert.equal(done.length, 40, `${level}: finite ${done.length} su 40`);
     assert.ok(avg < 25, `${level}: in media ${avg.toFixed(1)} turni`);
   }
+});
+
+test('il riepilogo dei prezzi dice, per ogni bancarella, cosa costa il doppio e cosa la metà', () => {
+  const { game, players: [anna] } = setup(['Anna'], { level: 'media' });
+  game.startGame(anna);
+  const news = game.view({ role: 'tv' }).priceNews;
+  const stalls = game.world.cities.flatMap((c) => c.places).filter((p) => p.kind === 'bancarella');
+  assert.equal(news.length, stalls.length);
+  for (const row of news) {
+    const high = [...ITEMS.values()].find((i) => i.name === row.high.name);
+    const low = [...ITEMS.values()].find((i) => i.name === row.low.name);
+    assert.equal(row.high.price, high.value * 2);
+    assert.equal(row.low.price, Math.ceil(low.value / 2));
+  }
+});
+
+test('i nomi sono brevi', () => {
+  for (const item of ITEMS.values()) assert.ok(item.name.length <= 9, item.name);
 });
 
 test('i regali sono 12 e la lista più lunga è 8', () => {

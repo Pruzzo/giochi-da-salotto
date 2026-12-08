@@ -2,7 +2,7 @@ import { h, fill } from '/js/kit/dom.js';
 import { coverTv, tvPage } from '/js/kit/ui.js';
 import { stars, tally } from '/js/kit/stars.js';
 import { sounds } from './audio.js';
-import { PRICE_NEWS, order, outcome, rules } from './phone.js';
+import { PRICE_NEWS, order, outcome, priceRows, rules } from './phone.js';
 import { createTimer } from '/js/kit/timer.js';
 
 export function tvView(state) {
@@ -23,8 +23,7 @@ function race(state) {
   const table = h('ol', { class: 'hunt' });
   const wish = h('p', { class: 'hunt__list' });
   const turnEl = h('p', { class: 'hunt__turn-no' });
-  const news = h('div', { class: 'news news--tv', hidden: true },
-    h('div', { class: 'news__card' }, h('p', { class: 'news__title' }, PRICE_NEWS.title), h('p', {}, PRICE_NEWS.text)));
+  const news = h('div', { class: 'news news--tv', hidden: true });
   const el = tvPage('hunt-page',
     h('header', { class: 'hunt__head' },
       h('div', { class: 'hunt__top' }, h('h1', { class: 'say' }, 'Babbo Natale si è perso'), turnEl),
@@ -43,10 +42,12 @@ function race(state) {
         turn = s.turn;
         sounds.arrive();
         if (s.pricesChanged) {
+          fill(news, h('div', { class: 'news__card' },
+            h('p', { class: 'news__title' }, PRICE_NEWS.title), h('p', {}, PRICE_NEWS.text), priceRows(s.priceNews)));
           news.hidden = false;
           sounds.news();
           clearTimeout(newsTimer);
-          newsTimer = setTimeout(() => { news.hidden = true; }, 5000);
+          newsTimer = setTimeout(() => { news.hidden = true; }, 8000);
         }
       }
       fill(wish, h('span', { class: 'pencil' }, 'La lista: '), s.list.map((g) => g.name).join(', '));

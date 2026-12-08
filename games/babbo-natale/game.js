@@ -7,28 +7,29 @@ import { GameError, MAX_PLAYERS, Table } from '../shared/table.js';
 
 export { GameError, MAX_PLAYERS };
 
+// Nomi brevi: devono stare su una riga del telefono, accanto a prezzo e bottoni.
 export const GIFTS = [
-  { id: 'giradischi', name: 'Giradischi', value: 30 },
-  { id: 'monopattino', name: 'Monopattino', value: 20 },
-  { id: 'slittino', name: 'Slittino', value: 18 },
-  { id: 'pattini', name: 'Pattini da ghiaccio', value: 16 },
-  { id: 'trenino', name: 'Trenino di legno', value: 12 },
-  { id: 'bambola', name: 'Bambola di pezza', value: 10 },
+  { id: 'chitarra', name: 'Chitarra', value: 30 },
+  { id: 'bici', name: 'Bici', value: 20 },
+  { id: 'slitta', name: 'Slitta', value: 18 },
+  { id: 'pattini', name: 'Pattini', value: 16 },
+  { id: 'trenino', name: 'Trenino', value: 12 },
+  { id: 'bambola', name: 'Bambola', value: 10 },
   { id: 'tamburo', name: 'Tamburo', value: 10 },
-  { id: 'orsacchiotto', name: 'Orsacchiotto', value: 9 },
-  { id: 'palla-di-vetro', name: 'Palla di vetro con la neve', value: 8 },
-  { id: 'fiabe', name: 'Libro di fiabe', value: 8 },
-  { id: 'colori', name: 'Scatola di colori', value: 7 },
-  { id: 'aquilone', name: 'Aquilone', value: 7 },
+  { id: 'peluche', name: 'Peluche', value: 9 },
+  { id: 'palla', name: 'Palla', value: 8 },
+  { id: 'libro', name: 'Libro', value: 8 },
+  { id: 'colori', name: 'Colori', value: 7 },
+  { id: 'cappello', name: 'Cappello', value: 7 },
 ];
 
 export const GOODS = [
-  { id: 'statuine', name: 'Statuine del presepe', value: 6 },
+  { id: 'presepe', name: 'Presepe', value: 6 },
   { id: 'panettone', name: 'Panettone', value: 5 },
   { id: 'torrone', name: 'Torrone', value: 4 },
   { id: 'candele', name: 'Candele', value: 4 },
-  { id: 'palline', name: "Palline per l'albero", value: 3 },
-  { id: 'caldarroste', name: 'Caldarroste', value: 3 },
+  { id: 'palline', name: 'Palline', value: 3 },
+  { id: 'castagne', name: 'Castagne', value: 3 },
 ];
 
 export const ITEMS = new Map([
@@ -36,8 +37,8 @@ export const ITEMS = new Map([
   ...GOODS.map((g) => [g.id, { ...g, gift: false }]),
 ]);
 
-/** In ordine: le prime 3 per Facile, le prime 6 per Media, tutte per Difficile. */
-export const CITIES = ['Bolzano', 'Napoli', 'Milano', 'Trento', 'Torino', 'Roma', 'Merano', 'Verona', 'Bologna'];
+/** Città di fantasia. In ordine: le prime 3 per Facile, le prime 6 per Media, tutte per Difficile. */
+export const CITIES = ['Valgelata', 'Borgocannella', 'Pinofiocco', 'Torronia', 'Lumicino', 'Campanella', 'Brinamonte', 'Slittopoli', 'Zuccherina'];
 
 export const LEVELS = {
   facile: { label: 'Facile', list: 4, cities: 3, money: 25, places: [2, 2, 2] },
@@ -474,6 +475,21 @@ export class Game extends Table {
     return rows.map((r) => r.id);
   }
 
+  /** I prezzi del periodo in corso: in ogni bancarella cosa costa il doppio e cosa la metà. Uguale per tutti. */
+  priceNews() {
+    const rows = [];
+    this.world.cities.forEach((city, ci) => city.places.forEach((pl, pi) => {
+      if (pl.kind !== 'bancarella') return;
+      const offers = this.pricesAt(ci, pi);
+      const pick = (trend) => {
+        const o = offers.find((x) => x.trend === trend);
+        return { name: ITEMS.get(o.id).name, price: o.price };
+      };
+      rows.push({ city: city.name, high: pick('alto'), low: pick('basso') });
+    }));
+    return rows;
+  }
+
   hintTexts(board) {
     const { babbo, cities } = this.world;
     const texts = [`Babbo Natale si è perso a ${cities[babbo.city].name}.`, `La sua finestra è ${babbo.window < 2 ? 'al piano di sopra' : 'al piano di sotto'}.`];
@@ -518,6 +534,7 @@ export class Game extends Table {
       pricesChanged: this.turn > 1 && (this.turn - 1) % PRICE_TURNS === 0,
       pricesChangeIn: (period + 1) * PRICE_TURNS + 1 - this.turn,
       remainingMs: this.deadline ? Math.max(0, this.deadline - this.now()) : null,
+      priceNews: world && this.phase === 'playing' ? this.priceNews() : [],
       list: world ? world.list.map((id) => ({ id, name: ITEMS.get(id).name, value: ITEMS.get(id).value })) : [],
       cityNames: world ? world.cities.map((c) => c.name) : [],
       babbo: this.phase === 'final' && world ? { city: world.cities[world.babbo.city].name } : null,

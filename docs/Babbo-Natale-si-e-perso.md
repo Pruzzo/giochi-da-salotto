@@ -35,7 +35,7 @@ Chi non ha scelto quando scade il tempo parte per la città successiva dell'elen
 
 Ogni città ha 1 o 2 posti. Un posto può essere:
 
-- **Bancarella.** Tratta 4 oggetti, sempre gli stessi: li vende e li ricompra allo stesso prezzo. Ogni regalo della lista si trova almeno in una bancarella.
+- **Bancarella.** Tratta da 4 a 6 oggetti, sempre gli stessi: li vende e li ricompra allo stesso prezzo. Ogni regalo della lista si trova almeno in una bancarella.
 - **Osteria degli elfi.** Gli elfi hanno visto passare Babbo Natale. Per 5 monete ti danno un indizio, al massimo due: prima la città dove si è perso, poi se la sua finestra è di sopra o di sotto.
 - **Banco dei pegni.** Compra qualsiasi oggetto, subito, a metà del suo valore. Serve quando sei a corto di soldi e la bancarella giusta è lontana.
 - **Stazione.** Il treno veloce: per 6 monete arrivi in un'altra città subito e continui il turno lì. A fine turno si riparte comunque. C'è solo con Media e Difficile.

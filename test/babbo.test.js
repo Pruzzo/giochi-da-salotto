@@ -39,8 +39,8 @@ test('il mondo dipende solo dal seme e rispetta la difficoltà', () => {
       assert.equal(places.filter((p) => p.kind === 'pegni').length, 1);
       for (const id of w.list) assert.ok(places.some((p) => p.items?.includes(id)), `${id} si trova da qualche parte`);
       for (const p of places.filter((q) => q.items)) {
-        assert.equal(p.items.length, 4);
-        assert.equal(new Set(p.items).size, 4);
+        assert.ok(p.items.length >= 4 && p.items.length <= 6, `bancarella da ${p.items.length}`);
+        assert.equal(new Set(p.items).size, p.items.length);
       }
       assert.notEqual(w.babbo.city, 0);
       const both = w.houses.flatMap((row, c) => row.map((h, i) => ({ c, i, both: h.reindeer && h.steps }))).filter((x) => x.both);
@@ -48,6 +48,14 @@ test('il mondo dipende solo dal seme e rispetta la difficoltà', () => {
       assert.ok(w.houses[w.babbo.city][w.babbo.house].lit[w.babbo.window], 'la sua finestra è accesa');
     }
   }
+});
+
+test('le bancarelle trattano da 4 a 6 oggetti, non sempre lo stesso numero', () => {
+  const sizes = new Set();
+  for (let seed = 1; seed < 100; seed += 1) {
+    for (const c of makeWorld(seed, 'media').cities) for (const p of c.places) if (p.items) sizes.add(p.items.length);
+  }
+  assert.deepEqual([...sizes].sort(), [4, 5, 6]);
 });
 
 test('in ogni bancarella un oggetto vale il doppio e uno la metà', () => {

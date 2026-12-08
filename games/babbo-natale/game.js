@@ -47,7 +47,7 @@ export const LEVELS = {
 export const LEVEL_IDS = Object.keys(LEVELS);
 export const TURN_SECS = [20, 30, 45];
 export const PRICE_TURNS = 2; // i prezzi restano fermi per 2 turni, poi cambiano per tutti insieme
-export const STALL_ITEMS = 4; // oggetti che tratta una bancarella
+export const STALL_ITEMS = [4, 6]; // quanti oggetti tratta una bancarella: da 4 a 6
 export const HINT_COST = 5;
 export const MAX_HINTS = 2;
 export const TRAIN_COST = 6;
@@ -107,14 +107,17 @@ export function makeWorld(seed, levelId) {
     [slots[0], slots[j]] = [slots[j], slots[0]];
   }
 
-  // Le merci delle bancarelle: ogni regalo della lista si trova almeno in una, ognuna ha due cose buone.
+  // Le merci delle bancarelle: ogni regalo della lista si trova almeno in una, ognuna ha almeno due
+  // cose buone, e ognuna tratta da 4 a 6 oggetti.
   const stalls = slots.filter((k) => k === 'bancarella').map(() => []);
   shuffle(list, r).forEach((id, i) => stalls[i % stalls.length].push(id));
   const others = GIFTS.map((g) => g.id).filter((id) => !list.includes(id));
+  const [least, most] = STALL_ITEMS;
   for (const stall of stalls) {
+    const size = least + Math.floor(r() * (most - least + 1));
     for (const g of shuffle(GOODS, r).slice(0, 2)) stall.push(g.id);
-    for (const id of shuffle(others, r)) {
-      if (stall.length >= STALL_ITEMS) break;
+    for (const id of shuffle([...others, ...GOODS.map((g) => g.id)], r)) {
+      if (stall.length >= size) break;
       if (!stall.includes(id)) stall.push(id);
     }
   }

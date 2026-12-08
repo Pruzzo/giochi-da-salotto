@@ -48,15 +48,15 @@
 .stall__name { font-size: var(--t-title); font-weight: 800; }
 .stall.is-closed { opacity: .6; }
 .offers { display: flex; flex-direction: column; }
-.offer { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name price" "act act"; gap: var(--s1) var(--s3); padding-block: var(--s3); border-bottom: 2px solid var(--grid); }
+.offer { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--s3); min-height: 56px; padding-block: var(--s1); border-bottom: 1px solid var(--grid); }
 .offer:last-child { border-bottom: 0; }
-.offer__name { grid-area: name; font-weight: 600; overflow-wrap: anywhere; }
-.offer__have { font-weight: 400; font-size: var(--t-small); }
-.offer__price { grid-area: price; font-family: var(--school); font-size: var(--t-title); color: var(--ink); text-align: right; white-space: nowrap; }
-.offer__price small { font-size: var(--t-small); }
+.offer__name { display: flex; flex-direction: column; min-width: 0; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.offer__meta { font-weight: 400; font-size: var(--t-label); color: var(--red); letter-spacing: .02em; }
+.offer__price { font-family: var(--school); font-size: var(--t-lead); color: var(--ink); text-align: right; white-space: nowrap; min-width: 2.4em; }
+.offer__price small { margin-left: 2px; font-size: var(--t-label); }
 .offer__price.is-alto, .offer__price.is-basso { color: var(--red); }
-.offer__act { grid-area: act; display: flex; gap: var(--s2); }
-.mini { min-height: 48px; min-width: 96px; padding: var(--s2) var(--s4); font: inherit; font-weight: 700; color: var(--paper); background: var(--ink); border: 2px solid var(--ink); border-radius: 6px; }
+.offer__act { display: flex; gap: var(--s1); }
+.mini { min-height: 44px; min-width: 0; padding: 0 var(--s3); font: inherit; font-size: var(--t-small); font-weight: 700; color: var(--paper); background: var(--ink); border: 2px solid var(--ink); border-radius: 6px; }
 .mini--ghost { color: var(--ink); background: var(--paper); }
 .mini:disabled { opacity: .35; }
 .mini:active:not(:disabled) { transform: translateY(2px); }

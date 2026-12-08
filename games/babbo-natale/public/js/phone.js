@@ -171,23 +171,22 @@ function board(state, { act }) {
   function offers(s, place, index) {
     const have = Object.fromEntries(s.you.inventory.map((i) => [i.id, i.n]));
     const wanted = new Set(s.list.map((g) => g.id));
-    return h('ul', { class: 'offers' }, place.offers.map((o) => h('li', { class: 'offer' },
+    return h('ul', { class: 'offers' }, place.offers.map((o) => h('li', { class: `offer${wanted.has(o.id) ? ' is-wanted' : ''}` },
       h('span', { class: 'offer__name' },
-        o.name,
-        wanted.has(o.id) && h('span', { class: 'tag' }, ' in lista'),
-        have[o.id] && h('span', { class: 'pencil offer__have' }, ` · ne hai ${have[o.id]}`)),
-      h('span', { class: `offer__price${o.trend ? ` is-${o.trend}` : ''}` },
-        String(o.price),
-        o.trend && h('small', {}, o.trend === 'alto' ? ' il doppio' : ' metà')),
+        h('span', {}, o.name),
+        (wanted.has(o.id) || have[o.id]) && h('small', { class: 'offer__meta' },
+          [wanted.has(o.id) && 'in lista', have[o.id] && `ne hai ${have[o.id]}`].filter(Boolean).join(' · '))),
+      h('span', { class: `offer__price${o.trend ? ` is-${o.trend}` : ''}`, title: o.trend === 'alto' ? 'vale il doppio' : o.trend === 'basso' ? 'costa la metà' : null },
+        String(o.price), o.trend && h('small', {}, o.trend === 'alto' ? '×2' : '½')),
       h('span', { class: 'offer__act' },
-        h('button', { class: 'mini', disabled: s.you.money < o.price, onClick: () => send('buy', { place: index, item: o.id }) }, 'Compra'),
-        have[o.id] && h('button', { class: 'mini mini--ghost', onClick: () => send('sell', { place: index, item: o.id }) }, 'Vendi')))));
+        have[o.id] && h('button', { class: 'mini mini--ghost', 'aria-label': `Vendi ${o.name} a ${o.price}`, onClick: () => send('sell', { place: index, item: o.id }) }, 'Vendi'),
+        h('button', { class: 'mini', disabled: s.you.money < o.price, 'aria-label': `Compra ${o.name} a ${o.price}`, onClick: () => send('buy', { place: index, item: o.id }) }, 'Compra')))));
   }
 
   function pawn(s, index) {
     if (!s.you.inventory.length) return h('p', { class: 'note' }, 'Non hai niente da impegnare.');
     return h('ul', { class: 'offers' }, s.you.inventory.map((i) => h('li', { class: 'offer' },
-      h('span', { class: 'offer__name' }, i.name, h('span', { class: 'pencil offer__have' }, ` · ne hai ${i.n}`)),
+      h('span', { class: 'offer__name' }, h('span', {}, i.name), h('small', { class: 'offer__meta' }, `ne hai ${i.n}`)),
       h('span', { class: 'offer__price' }, String(i.pawn)),
       h('span', { class: 'offer__act' },
         h('button', { class: 'mini mini--ghost', onClick: () => send('sell', { place: index, item: i.id }) }, 'Vendi')))));

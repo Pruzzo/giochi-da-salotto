@@ -19,7 +19,7 @@ function setup(names = ['Anna', 'Bruno'], { level = 'facile' } = {}) {
     return p;
   });
   game.setSettings(players[0], { level });
-  const fire = (t = timers[0]) => { timers.splice(timers.indexOf(t), 1); clock += t.ms; t.fn(); };
+  const fire = () => { const t = timers.shift(); clock += t.ms; t.fn(); };
   return { game, players, timers, fire };
 }
 
@@ -67,6 +67,15 @@ test('in ogni bancarella un oggetto vale il doppio e uno la metà', () => {
   assert.equal(periodOf(3), 1);
 });
 
+
+/** Porta il giocatore nella città c: se è già lì, passa da un'altra e torna. */
+function goTo(game, player, c) {
+  const b = game.boards.get(player.id);
+  if (b.city === c) return;
+  game.travel(player, { city: c });
+  if (b.acted) game.endTurn(); // chi altro gioca non ha ancora chiuso: il tempo scade
+}
+
 test('partita completa: lista, case, Babbo Natale', () => {
   const { game, players: [anna, bruno] } = setup();
   assert.throws(() => game.startGame(bruno), GameError);
@@ -74,30 +83,36 @@ test('partita completa: lista, case, Babbo Natale', () => {
   assert.equal(game.phase, 'playing');
   const b = game.boards.get(anna.id);
   assert.equal(b.money, 25);
+  assert.equal(game.view({ role: 'player', player: anna }).you.houses, null, 'le case non si vedono durante il mercato');
 
-  // La lista si compra a forza: soldi infiniti, si va dove serve.
   b.money = 10_000;
   for (const id of game.world.list) {
     const c = game.world.cities.findIndex((city) => city.places.some((p) => p.items?.includes(id)));
-    if (b.city !== c) game.endTurn(anna, { city: c });
+    goTo(game, anna, c);
     const place = game.world.cities[c].places.findIndex((p) => p.items?.includes(id));
     game.buy(anna, { place, item: id });
   }
   assert.equal(b.stage, 'houses');
+  assert.equal(game.view({ role: 'player', player: anna }).you.houses.length, HOUSES);
   assert.throws(() => game.buy(anna, { place: 0, item: game.world.list[0] }), GameError);
 
   const { babbo } = game.world;
-  if (b.city !== babbo.city) game.endTurn(anna, { city: babbo.city });
+  goTo(game, anna, babbo.city);
   const wrong = (babbo.window + 1) % WINDOWS;
-  const before = b.turn;
+  const turn = game.turn;
   assert.deepEqual(game.openWindow(anna, { house: babbo.house, window: wrong }), { found: false });
-  assert.equal(b.turn, before + 1);
-  assert.throws(() => game.openWindow(anna, { house: babbo.house, window: wrong }), GameError);
+  assert.ok(b.acted, 'una finestra per turno');
+  assert.throws(() => game.openWindow(anna, { house: babbo.house, window: babbo.window }), /aspetta/);
+  game.endTurn();
+  assert.equal(game.turn, turn + 1);
+  assert.equal(b.city, babbo.city, 'nel finale chi apre una finestra resta in città');
   assert.deepEqual(game.openWindow(anna, { house: babbo.house, window: babbo.window }), { found: true });
   assert.equal(b.stage, 'done');
   assert.equal(b.rank, 1);
+  assert.equal(b.doneTurn, turn + 1);
   assert.equal(game.phase, 'playing', 'Bruno sta ancora giocando');
-  assert.equal(game.totals().get(anna.id), 1000 - b.turn);
+  assert.ok(game.totals().get(anna.id) > 0);
+  assert.equal(game.totals().get(bruno.id), 0);
 
   const tv = game.view({ role: 'tv' });
   assert.equal(tv.players[0].found.length, 4);
@@ -109,13 +124,45 @@ test('partita completa: lista, case, Babbo Natale', () => {
   assert.equal(game.view({ role: 'tv' }).babbo.city, game.world.cities[babbo.city].name);
 });
 
+test('i turni sono uguali per tutti: chi parte prima aspetta gli altri', () => {
+  const { game, players: [anna, bruno], timers, fire } = setup(['Anna', 'Bruno', 'Carla']);
+  const carla = [...game.players.values()][2];
+  game.startGame(anna);
+  assert.equal(timers.length, 1);
+  assert.equal(timers[0].ms, 30_000);
+  assert.throws(() => game.travel(anna, { city: 0 }), /cambia città/);
+  game.travel(anna, { city: 2 });
+  assert.equal(game.turn, 1, 'Anna aspetta');
+  assert.equal(game.boards.get(anna.id).city, 0, 'si arriva a fine turno');
+  assert.throws(() => game.buy(anna, { place: 0, item: game.world.cities[0].places[0].items[0] }), /aspetta/);
+  assert.equal(game.view({ role: 'tv' }).players[0].travelling, game.world.cities[2].name);
+  game.travel(bruno, { city: 1 });
+  assert.equal(game.turn, 1, 'manca Carla');
+
+  // Carla non sceglie: il tempo scade e parte per la città successiva.
+  fire();
+  assert.equal(game.turn, 2);
+  assert.equal(game.boards.get(anna.id).city, 2);
+  assert.equal(game.boards.get(bruno.id).city, 1);
+  assert.equal(game.boards.get(carla.id).city, 1);
+  assert.equal(game.boards.get(carla.id).last, 'late');
+
+  // Quando hanno scelto tutti il turno finisce subito, anche se qualcuno è disconnesso.
+  game.disconnect(carla);
+  game.travel(anna, { city: 0 });
+  game.travel(bruno, { city: 0 });
+  assert.equal(game.turn, 3);
+  assert.equal(game.view({ role: 'tv' }).pricesChanged, true, 'al turno 3 cambiano i prezzi');
+  assert.equal(game.boards.get(carla.id).city, 2, 'chi è sparito parte comunque');
+});
+
 test('comprare, vendere, pegni, osteria e stazione', () => {
   const { game, players: [anna] } = setup(['Anna'], { level: 'media' });
   game.startGame(anna);
   const b = game.boards.get(anna.id);
   const w = game.world;
   const stall = w.cities[0].places.findIndex((p) => p.kind === 'bancarella');
-  const offers = game.pricesAt(b, 0, stall);
+  const offers = game.pricesAt(0, stall);
   const cheap = [...offers].sort((x, y) => x.price - y.price)[0];
   game.buy(anna, { place: stall, item: cheap.id });
   assert.equal(b.money, 40 - cheap.price);
@@ -134,12 +181,12 @@ test('comprare, vendere, pegni, osteria e stazione', () => {
   };
   const pawn = find('pegni');
   b.inv.giradischi = 1;
-  game.endTurn(anna, { city: pawn.c });
+  goTo(game, anna, pawn.c);
   game.sell(anna, { place: pawn.place, item: 'giradischi' });
   assert.equal(b.money, 100 + pawnPrice('giradischi'));
 
   const inn = find('osteria');
-  game.endTurn(anna, { city: inn.c });
+  goTo(game, anna, inn.c);
   game.hint(anna, { place: inn.place });
   game.hint(anna, { place: inn.place });
   assert.throws(() => game.hint(anna, { place: inn.place }), GameError);
@@ -148,34 +195,12 @@ test('comprare, vendere, pegni, osteria e stazione', () => {
   assert.match(you.hints[0], new RegExp(w.cities[w.babbo.city].name));
 
   const station = find('stazione');
-  game.endTurn(anna, { city: station.c });
-  const turn = b.turn;
+  goTo(game, anna, station.c);
+  const turn = game.turn;
   const dest = (station.c + 1) % w.cities.length;
   game.train(anna, { place: station.place, city: dest });
   assert.equal(b.city, dest);
-  assert.equal(b.turn, turn, 'il treno non costa un turno');
-});
-
-test('il tempo del turno: scade, si resta, e chi è sparito non perde turni', () => {
-  const { game, players: [anna, bruno], timers, fire } = setup();
-  game.setSettings(anna, { turnSec: 10 });
-  game.startGame(anna);
-  assert.equal(timers.length, 2);
-  assert.ok(timers.every((t) => t.ms === 10_000));
-  const a = game.boards.get(anna.id);
-  fire(timers[0]);
-  assert.equal(a.turn, 2);
-  assert.equal(a.city, 0);
-
-  // Bruno chiude il telefono: il suo turno si ferma finché non torna.
-  const bb = game.boards.get(bruno.id);
-  game.disconnect(bruno);
-  fire(timers[0]); // il timer di Bruno, partito insieme a quello di Anna
-  assert.equal(bb.turn, 1);
-  assert.ok(bb.paused);
-  game.connect(bruno);
-  assert.ok(!bb.paused);
-  assert.ok(bb.deadline > 0);
+  assert.equal(game.turn, turn, 'il treno non chiude il turno');
 });
 
 test('chi resta al verde e senza niente da vendere riceve qualche moneta', () => {
@@ -183,11 +208,12 @@ test('chi resta al verde e senza niente da vendere riceve qualche moneta', () =>
   game.startGame(anna);
   const b = game.boards.get(anna.id);
   b.money = 1;
-  game.endTurn(anna, { city: 0 });
+  game.travel(anna, { city: 1 });
   assert.equal(b.money, 1 + HELP);
+  assert.equal(b.last, 'help');
   b.money = 0;
   b.inv.torrone = 1;
-  game.endTurn(anna, { city: 0 });
+  game.travel(anna, { city: 2 });
   assert.equal(b.money, 0, 'il torrone si può vendere');
 });
 
@@ -196,7 +222,7 @@ test('chi entra a partita iniziata guarda e basta', () => {
   game.startGame(anna);
   const carla = game.join({ name: 'Carla' });
   game.connect(carla);
-  assert.throws(() => game.endTurn(carla, { city: 1 }), /partita iniziata/);
+  assert.throws(() => game.travel(carla, { city: 1 }), /partita iniziata/);
   assert.equal(game.view({ role: 'player', player: carla }).you.playing, false);
 });
 
@@ -212,43 +238,43 @@ function autoplay(seed, level) {
   const stallsOf = (c) => w.cities[c].places.map((p, i) => ({ p, i })).filter(({ p }) => p.kind === 'bancarella');
   for (let guard = 0; guard < 200 && b.stage === 'market'; guard += 1) {
     for (const { i } of stallsOf(b.city)) {
-      for (const o of game.pricesAt(b, b.city, i)) {
+      for (const o of game.pricesAt(b.city, i)) {
         if (b.inv[o.id] > 0 && !w.list.includes(o.id) && o.trend !== 'basso') {
           while (b.inv[o.id] > 0) game.sell(anna, { place: i, item: o.id });
         }
       }
     }
     for (const { i } of stallsOf(b.city)) {
-      for (const o of game.pricesAt(b, b.city, i)) {
+      for (const o of game.pricesAt(b.city, i)) {
         const last = w.list.filter(need).length === 1;
         if (need(o.id) && b.money >= o.price + (last ? 0 : 3) && b.stage === 'market') game.buy(anna, { place: i, item: o.id });
       }
     }
     if (b.stage !== 'market') break;
     for (const { i } of stallsOf(b.city)) {
-      for (const o of game.pricesAt(b, b.city, i)) {
+      for (const o of game.pricesAt(b.city, i)) {
         if (o.trend === 'basso' && !w.list.includes(o.id)) {
           for (let k = 0; k < 5 && b.money >= o.price; k += 1) game.buy(anna, { place: i, item: o.id });
         }
       }
     }
     // Dove andare: dove vendo meglio quello che ho, o dove c'è un regalo che posso permettermi.
-    const next = { ...b, turn: b.turn + 1 };
-    let best = b.city;
+    let best = (b.city + 1) % w.cities.length;
     let score = -1;
     w.cities.forEach((_, c) => {
+      if (c === b.city) return;
       let s = 0;
       for (const { i } of stallsOf(c)) {
-        for (const o of game.pricesAt(next, c, i)) {
+        for (const o of game.pricesAt(c, i, game.turn + 1)) {
           if (o.trend === 'alto' && b.inv[o.id] > 0 && !w.list.includes(o.id)) s += o.price * b.inv[o.id];
           if (need(o.id) && b.money >= o.price) s += 100;
         }
       }
       if (s > score) { score = s; best = c; }
     });
-    game.endTurn(anna, { city: best });
+    game.travel(anna, { city: best });
   }
-  return { done: b.stage !== 'market', turns: b.turn };
+  return { done: b.stage !== 'market', turns: game.turn };
 }
 
 test('con un po\' di commercio la lista si finisce', () => {

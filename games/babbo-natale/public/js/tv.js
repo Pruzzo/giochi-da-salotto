@@ -2,7 +2,8 @@ import { h, fill } from '/js/kit/dom.js';
 import { coverTv, tvPage } from '/js/kit/ui.js';
 import { stars, tally } from '/js/kit/stars.js';
 import { sounds } from './audio.js';
-import { order, outcome, rules } from './phone.js';
+import { PRICE_NEWS, order, outcome, rules } from './phone.js';
+import { createTimer } from '/js/kit/timer.js';
 
 export function tvView(state) {
   if (state.phase === 'lobby') {
@@ -18,18 +19,36 @@ export function tvView(state) {
 // ---------- La gara: monete e regali di ognuno ----------
 
 function race(state) {
+  const timer = createTimer({ onTick: (sec) => { if (sec > 0 && sec <= 5) sounds.hurry(); } });
   const table = h('ol', { class: 'hunt' });
   const wish = h('p', { class: 'hunt__list' });
+  const turnEl = h('p', { class: 'hunt__turn-no' });
+  const news = h('div', { class: 'news news--tv', hidden: true },
+    h('div', { class: 'news__card' }, h('p', { class: 'news__title' }, PRICE_NEWS.title), h('p', {}, PRICE_NEWS.text)));
   const el = tvPage('hunt-page',
     h('header', { class: 'hunt__head' },
-      h('h1', { class: 'say' }, 'Babbo Natale si è perso'),
-      wish),
-    table);
+      h('div', { class: 'hunt__top' }, h('h1', { class: 'say' }, 'Babbo Natale si è perso'), turnEl),
+      wish, timer.el),
+    table, news);
   const seen = new Map(); // id -> { found, stage } per i suoni
+  let turn = state.turn;
+  let newsTimer = 0;
 
   return {
     el,
     update(s) {
+      if (s.remainingMs !== null) timer.sync(s.remainingMs, s.turnSec * 1000);
+      turnEl.textContent = `Turno ${s.turn}`;
+      if (s.turn !== turn) {
+        turn = s.turn;
+        sounds.arrive();
+        if (s.pricesChanged) {
+          news.hidden = false;
+          sounds.news();
+          clearTimeout(newsTimer);
+          newsTimer = setTimeout(() => { news.hidden = true; }, 5000);
+        }
+      }
       fill(wish, h('span', { class: 'pencil' }, 'La lista: '), s.list.map((g) => g.name).join(', '));
       const rows = order(s.players);
       for (const p of rows) {
@@ -41,19 +60,21 @@ function race(state) {
         }
         seen.set(p.id, { found: p.found.length, stage: p.stage });
       }
+      const where = (p) => (p.stage === 'done' ? `trovato! ${p.rank}°`
+        : p.travelling ? `→ ${p.travelling}`
+          : p.stage === 'houses' ? `cerca a ${p.city}` : p.city);
       table.style.setProperty('--n', Math.max(rows.length, 1));
       fill(table,
         h('li', { class: 'hunt__row hunt__row--head' },
-          h('span', {}), h('span', {}, 'Monete'), h('span', {}, 'Regali'), h('span', {}, 'Turno'), h('span', {}, 'Dove')),
-        rows.map((p) => h('li', { class: `hunt__row${p.stage === 'done' ? ' is-done' : ''}${p.online ? '' : ' is-away'}` },
+          h('span', {}), h('span', {}, 'Monete'), h('span', {}, 'Regali'), h('span', {}, 'Dove')),
+        rows.map((p) => h('li', { class: `hunt__row${p.stage === 'done' ? ' is-done' : ''}${p.acted ? ' is-away' : ''}${p.online ? '' : ' is-off'}` },
           h('span', { class: 'written is-name hunt__name' }, p.name, stars(p.wins)),
           h('span', { class: 'hunt__money' }, String(p.money)),
           h('span', { class: 'hunt__gifts', 'aria-label': `${p.found.length} regali su ${s.list.length}` },
             s.list.map((g) => h('span', { class: `gift${p.found.includes(g.id) ? ' is-got' : ''}`, title: g.name }))),
-          h('span', { class: 'hunt__turn' }, String(p.turn)),
-          h('span', { class: 'hunt__where red' },
-            p.stage === 'done' ? `trovato! ${p.rank}°` : p.stage === 'houses' ? `cerca a ${p.city}` : p.city))));
+          h('span', { class: 'hunt__where red' }, where(p)))));
     },
+    destroy: () => { timer.destroy(); clearTimeout(newsTimer); },
   };
 }
 

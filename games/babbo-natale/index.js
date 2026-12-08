@@ -15,7 +15,7 @@ function start(nsp, ctx) {
     if (game.phase === 'lobby') return `in attesa dei giocatori, ${who}`;
     if (game.phase === 'final') return `partita finita, ${who}`;
     const done = [...game.boards.values()].filter((b) => b.stage === 'done').length;
-    return done ? `${done} su ${game.boards.size} hanno trovato Babbo Natale` : `si cercano i regali, ${who}`;
+    return done ? `turno ${game.turn}, ${done} su ${game.boards.size} hanno trovato Babbo Natale` : `turno ${game.turn}, si cercano i regali, ${who}`;
   };
 
   const actions = {
@@ -25,7 +25,7 @@ function start(nsp, ctx) {
     sell: (p, a) => game.sell(p, { place: a.place, item: a.item }),
     hint: (p, a) => game.hint(p, { place: a.place }),
     train: (p, a) => game.train(p, { place: a.place, city: a.city }),
-    endTurn: (p, a) => game.endTurn(p, { city: a.city }),
+    travel: (p, a) => game.travel(p, { city: a.city }),
     openWindow: (p, a) => game.openWindow(p, { house: a.house, window: a.window }),
     endGame: (p) => game.endGame(p),
     newGame: (p) => game.newGame(p),
@@ -38,7 +38,7 @@ export default {
   id: 'babbo-natale',
   title: 'Babbo Natale si è perso',
   tagline: 'I regali sono sparsi per mezza Italia. Lui pure.',
-  description: 'Compra e rivendi tra le città finché non hai tutti i regali della lista, poi apri le finestre giuste. Vince chi lo trova con meno turni.',
+  description: 'Compra e rivendi tra le città finché non hai tutti i regali della lista, poi apri le finestre giuste. Vince chi lo trova per primo.',
   meta: [`1–${MAX_PLAYERS} giocatori`, 'Individuale'],
   page: join(here, 'public', 'index.html'),
   publicDir: join(here, 'public'),

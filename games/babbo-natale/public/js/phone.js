@@ -3,6 +3,7 @@ import { createTimer } from '/js/kit/timer.js';
 import { page, rosterItems, switchGame, waitingNote } from '/js/kit/ui.js';
 import { stars, tally } from '/js/kit/stars.js';
 import { street } from './houses.js';
+import { building, sleigh } from './buildings.js';
 
 export function phoneView(state, ctx) {
   if (state.phase === 'lobby') return lobby(state, ctx);
@@ -11,7 +12,6 @@ export function phoneView(state, ctx) {
 }
 
 const coins = (n) => (n === 1 ? '1 moneta' : `${n} monete`);
-const turns = (n) => (n === 1 ? '1 turno' : `${n} turni`);
 
 export function rules(s) {
   const r = s.levels.find((l) => l.id === s.level);
@@ -75,28 +75,60 @@ function watching(state, { leave }) {
 
 // ---------- La partita ----------
 
+const PLACE_LINES = {
+  osteria: 'Gli elfi hanno visto passare Babbo Natale.',
+  pegni: 'Compra tutto, subito, a metà del valore.',
+  stazione: 'Il treno veloce: arrivi subito, senza chiudere il turno.',
+};
+
+/** L'avviso del cambio prezzi: uguale per tutti, sul telefono e sulla TV. */
+export const PRICE_NEWS = {
+  title: 'I prezzi sono cambiati!',
+  text: 'In ogni bancarella adesso un oggetto vale il doppio e uno la metà. Restano così per 2 turni.',
+};
+
 function board(state, { act }) {
   const timer = createTimer({ onTick: (sec) => { if (sec <= 3 && sec > 0) navigator.vibrate?.(30); } });
   const turnEl = h('span', { class: 'turn-no' });
   const moneyEl = h('span', { class: 'purse' });
   const body = h('div', { class: 'run' });
   const dock = h('div', { class: 'dock' });
+  const news = h('div', { class: 'news', role: 'alertdialog', 'aria-live': 'assertive', hidden: true });
   const el = page('trip',
     h('header', { class: 'sheet-head' }, turnEl, moneyEl, timer.el),
-    body, dock);
+    body, dock, news);
 
   let last = '';
   let turn = 0;
-  let dest = null; // dove partire a fine turno; null = resta
+  let inside = null; // posto in cui sei entrato, null = in piazza
+  let picking = false; // stai scegliendo dove andare
+  let pick = null; // città scelta
   let rail = null; // città scelta alla stazione
   let busy = false;
+  let newsTimer = 0;
   let current = state;
 
+  const redraw = () => { last = ''; draw(current); };
   const send = (type, payload) => {
     if (busy) return;
     busy = true;
     act(type, payload, () => { busy = false; });
   };
+
+  function showNews() {
+    fill(news,
+      h('div', { class: 'news__card' },
+        h('p', { class: 'news__title' }, PRICE_NEWS.title),
+        h('p', {}, PRICE_NEWS.text),
+        h('button', { class: 'btn btn--ink btn--wide', onClick: hideNews }, 'Ho capito')));
+    news.hidden = false;
+    navigator.vibrate?.([40, 60, 40]);
+    clearTimeout(newsTimer);
+    newsTimer = setTimeout(hideNews, 5000);
+  }
+  function hideNews() { news.hidden = true; clearTimeout(newsTimer); }
+
+  // ---- pezzi ----
 
   function wishlist(s) {
     const have = new Set(s.you.inventory.map((i) => i.id));
@@ -108,7 +140,35 @@ function board(state, { act }) {
         h('span', { class: 'pencil wish__value' }, `vale ${g.value}`)))));
   }
 
-  function stall(s, place, index) {
+  function bag(s) {
+    return h('section', { class: 'block' },
+      h('h2', { class: 'heading' }, 'Nella borsa'),
+      s.you.inventory.length
+        ? h('ul', { class: 'bag' }, s.you.inventory.map((i) => h('li', {}, `${i.name}${i.n > 1 ? ` ×${i.n}` : ''}`)))
+        : h('p', { class: 'note' }, 'Ancora niente.'));
+  }
+
+  function notice(s) {
+    const y = s.you;
+    if (y.last === 'late') return h('p', { class: 'notice' }, `Tempo scaduto: gli elfi ti hanno caricato sulla slitta per ${y.cities[y.city].name}.`);
+    if (y.last === 'help') return h('p', { class: 'notice' }, 'Eri al verde: gli elfi ti hanno prestato 5 monete.');
+    return null;
+  }
+
+  /** La piazza: un edificio per ogni posto, si tocca per entrare. */
+  function square(s) {
+    const y = s.you;
+    const city = y.cities[y.city];
+    const open = city.places.map((pl, i) => ({ pl, i })).filter(({ pl }) => !pl.closed);
+    if (!open.length) return null;
+    return h('div', { class: 'plaza' },
+      open.map(({ pl, i }) => h('button', { class: `door door--${pl.kind}`, onClick: () => { inside = i; redraw(); } },
+        building(pl.kind),
+        h('span', { class: 'door__name' }, pl.name),
+        h('span', { class: 'door__what' }, pl.items ? pl.items.join(', ') : PLACE_LINES[pl.kind]))));
+  }
+
+  function offers(s, place, index) {
     const have = Object.fromEntries(s.you.inventory.map((i) => [i.id, i.n]));
     const wanted = new Set(s.list.map((g) => g.id));
     return h('ul', { class: 'offers' }, place.offers.map((o) => h('li', { class: 'offer' },
@@ -120,10 +180,7 @@ function board(state, { act }) {
         String(o.price),
         o.trend && h('small', {}, o.trend === 'alto' ? ' il doppio' : ' metà')),
       h('span', { class: 'offer__act' },
-        h('button', {
-          class: 'mini', disabled: s.you.money < o.price,
-          onClick: () => send('buy', { place: index, item: o.id }),
-        }, 'Compra'),
+        h('button', { class: 'mini', disabled: s.you.money < o.price, onClick: () => send('buy', { place: index, item: o.id }) }, 'Compra'),
         have[o.id] && h('button', { class: 'mini mini--ghost', onClick: () => send('sell', { place: index, item: o.id }) }, 'Vendi')))));
   }
 
@@ -140,124 +197,160 @@ function board(state, { act }) {
     return [
       s.you.hints.length
         ? h('ul', { class: 'hints' }, s.you.hints.map((t) => h('li', {}, t)))
-        : h('p', { class: 'note' }, 'Gli elfi hanno visto passare Babbo Natale.'),
-      s.you.hintsLeft > 0 && h('button', {
-        class: 'btn btn--ghost btn--wide', disabled: s.you.money < s.you.hintCost,
-        onClick: () => send('hint', { place: index }),
-      }, `Chiedi un indizio · ${coins(s.you.hintCost)}`),
+        : h('p', { class: 'note' }, 'Un elfo ti fa segno di avvicinarti. Le chiacchiere però si pagano.'),
+      s.you.hintsLeft > 0
+        ? h('button', { class: 'btn btn--ghost btn--wide', disabled: s.you.money < s.you.hintCost, onClick: () => send('hint', { place: index }) },
+          `Chiedi un indizio · ${coins(s.you.hintCost)}`)
+        : h('p', { class: 'note' }, 'Gli elfi ti hanno detto tutto quello che sanno.'),
     ];
   }
 
   function station(s, index) {
     const others = s.you.cities.map((c, i) => [i, c.name]).filter(([i]) => i !== s.you.city);
-    if (rail === s.you.city || rail === null || !others.some(([i]) => i === rail)) rail = others[0][0];
+    if (!others.some(([i]) => i === rail)) rail = others[0][0];
     return [
       h('div', { class: 'choice', role: 'group', 'aria-label': 'Dove vuoi andare in treno' },
-        others.map(([i, name]) => h('button', {
-          class: 'choice__item', 'aria-pressed': String(i === rail), onClick: () => { rail = i; last = ''; draw(current); },
-        }, name))),
+        others.map(([i, name]) => h('button', { class: 'choice__item', 'aria-pressed': String(i === rail), onClick: () => { rail = i; redraw(); } }, name))),
       h('button', {
         class: 'btn btn--ghost btn--wide', disabled: s.you.money < s.you.trainCost,
-        onClick: () => send('train', { place: index, city: rail }),
-      }, `Treno veloce per ${s.you.cities[rail].name} · ${coins(s.you.trainCost)}`),
-      h('p', { class: 'note' }, 'Arrivi subito, senza perdere il turno.'),
+        onClick: () => { inside = null; send('train', { place: index, city: rail }); },
+      }, `Treno per ${s.you.cities[rail].name} · ${coins(s.you.trainCost)}`),
     ];
   }
 
-  function places(s) {
-    const city = s.you.cities[s.you.city];
-    return city.places.map((place, index) => h('section', { class: `stall stall--${place.kind}${place.closed ? ' is-closed' : ''}` },
-      h('h2', { class: 'stall__name' }, place.name),
-      place.closed ? h('p', { class: 'note' }, 'Chiusa. Ora si cerca Babbo Natale.')
-        : place.kind === 'bancarella' ? stall(s, place, index)
-          : place.kind === 'pegni' ? [h('p', { class: 'note' }, 'Compra tutto, subito, a metà del valore.'), pawn(s, index)]
-            : place.kind === 'osteria' ? inn(s, index)
-              : station(s, index)));
+  /** Dentro un posto: l'insegna cambia colore e il resto della città sparisce. */
+  function room(s, index) {
+    const pl = s.you.cities[s.you.city].places[index];
+    const content = pl.kind === 'bancarella' ? offers(s, pl, index)
+      : pl.kind === 'pegni' ? pawn(s, index)
+        : pl.kind === 'osteria' ? inn(s, index)
+          : station(s, index);
+    return h('section', { class: `room room--${pl.kind}` },
+      h('header', { class: 'room__sign' },
+        h('span', { class: 'room__where' }, s.you.cities[s.you.city].name),
+        h('h1', { class: 'room__name' }, pl.name),
+        h('span', { class: 'room__line' }, pl.kind === 'bancarella' ? changeLine(s) : PLACE_LINES[pl.kind])),
+      h('div', { class: 'room__body' }, content));
   }
 
-  function bag(s) {
-    return h('section', { class: 'block' },
-      h('h2', { class: 'heading' }, 'Nella borsa'),
-      s.you.inventory.length
-        ? h('ul', { class: 'bag' }, s.you.inventory.map((i) => h('li', {}, `${i.name}${i.n > 1 ? ` ×${i.n}` : ''}`)))
-        : h('p', { class: 'note' }, 'Ancora niente.'));
+  function changeLine(s) {
+    return s.pricesChangeIn === 1 ? 'Prezzi validi fino a fine turno' : `Prezzi validi per ${s.pricesChangeIn} turni`;
   }
 
-  function map(s) {
-    return h('section', { class: 'block' },
-      h('h2', { class: 'heading' }, 'Le altre città'),
-      h('ul', { class: 'atlas' }, s.you.cities.map((c, i) => i !== s.you.city && h('li', {},
-        h('b', {}, c.name), ' ',
-        h('span', { class: 'pencil' }, c.places.map((p) => (p.items ? `bancarella (${p.items.join(', ')})` : p.name.toLowerCase())).join('; '))))));
+  /** Dove vai: un cartoncino per città, con quello che ci trovi. */
+  function picker(s) {
+    const y = s.you;
+    const others = y.cities.map((c, i) => ({ c, i })).filter(({ i }) => i !== y.city);
+    if (!others.some(({ i }) => i === pick)) pick = others[0].i;
+    return h('section', { class: 'route' },
+      h('h1', { class: 'city' }, 'Dove vai?'),
+      h('p', { class: 'note' }, 'Si parte adesso e si arriva quando il turno finisce per tutti.'),
+      h('ul', { class: 'tickets' }, others.map(({ c, i }) => h('li', {},
+        h('button', { class: 'ticket', 'aria-pressed': String(i === pick), onClick: () => { pick = i; redraw(); } },
+          h('span', { class: 'ticket__city' }, c.name),
+          h('span', { class: 'ticket__what' }, c.places.map((pl) => (pl.items && !pl.closed ? `bancarella: ${pl.items.join(', ')}` : pl.closed ? null : pl.name.toLowerCase())).filter(Boolean).join(' · ')))))));
   }
 
-  function travel(s) {
-    const here = s.you.city;
-    const target = dest ?? here;
-    const go = target === here ? `Resta a ${s.you.cities[here].name}` : `Parti per ${s.you.cities[target].name}`;
-    return [
-      h('div', { class: 'choice choice--cities', role: 'group', 'aria-label': 'Dove sarai al prossimo turno' },
-        s.you.cities.map((c, i) => h('button', {
-          class: 'choice__item', 'aria-pressed': String(i === target),
-          onClick: () => { dest = i === here ? null : i; last = ''; draw(current); },
-        }, i === here ? `Resta` : c.name))),
-      h('button', { class: 'btn btn--ink btn--wide', onClick: () => send('endTurn', { city: target }) }, go),
-    ];
+  /** In viaggio: la slitta attraversa la neve finché il turno non finisce. */
+  function journey(s) {
+    const y = s.you;
+    const waiting = s.players.filter((p) => p.playing && p.online && p.stage !== 'done' && !p.acted && p.id !== y.id).map((p) => p.name);
+    const to = y.dest !== null ? y.cities[y.dest].name : null;
+    return h('section', { class: 'journey' },
+      to ? h('div', { class: 'snowfield', 'aria-hidden': 'true' }, sleigh()) : street(y.houses ?? [], { small: true }),
+      h('h1', { class: 'shout shout--small' }, to ? `In viaggio per ${to}` : 'Finestra vuota'),
+      h('p', { class: 'note' }, to ? 'Si arriva quando il turno finisce per tutti.' : 'Babbo Natale non è qui. Al prossimo turno apri un\'altra finestra o cambia città.'),
+      waiting.length > 0 && h('p', { class: 'note' }, `Aspettiamo ${list(waiting)}.`));
   }
+
+  function list(names) {
+    return names.length > 1 ? `${names.slice(0, -1).join(', ')} e ${names.at(-1)}` : names[0];
+  }
+
+  // ---- disegno ----
 
   function draw(s) {
-    const you = s.you;
-    if (you.turn !== turn) { turn = you.turn; dest = null; }
-    const sig = JSON.stringify({ ...you, remainingMs: 0, dest, rail });
+    const y = s.you;
+    if (s.turn !== turn) {
+      const first = turn === 0;
+      turn = s.turn;
+      inside = null;
+      picking = false;
+      if (!first && s.pricesChanged && y.stage === 'market') showNews();
+    }
+    if (y.stage !== 'market' && inside !== null && y.cities[y.city].places[inside]?.closed) inside = null;
+    const sig = JSON.stringify({ ...y, inside, picking, pick, rail, turn: s.turn, others: s.players.map((p) => p.acted) });
     if (sig === last) return;
     last = sig;
-    turnEl.textContent = `Turno ${you.turn}`;
-    moneyEl.textContent = coins(you.money);
-    const cityName = you.cities[you.city].name;
+    turnEl.textContent = `Turno ${s.turn}`;
+    moneyEl.textContent = coins(y.money);
+    el.dataset.scene = y.stage === 'done' ? 'done' : y.acted ? 'away' : picking ? 'route' : inside !== null ? 'room' : 'plaza';
 
-    if (you.stage === 'done') {
+    if (y.stage === 'done') {
       timer.el.hidden = true;
       const others = s.players.filter((p) => p.playing && p.online && p.stage !== 'done').length;
       fill(body,
         h('div', { class: 'found' },
           h('h1', { class: 'shout' }, 'Trovato!'),
-          h('p', { class: 'sum' }, `In ${turns(you.turn)}${you.rank ? ` · ${you.rank}°` : ''}`),
-          street(you.houses, { small: true }),
+          h('p', { class: 'sum' }, `Al turno ${y.doneTurn}${y.rank ? ` · ${y.rank}°` : ''}`),
+          street(y.houses, { small: true }),
           h('p', { class: 'note' }, others ? `Babbo Natale torna a casa. Mancano ancora ${others}: guarda la TV.` : 'Guarda la TV.')));
-      fill(dock, s.you.isAdmin && h('button', { class: 'btn btn--ghost btn--wide', onClick: () => act('endGame') }, 'Chiudi la partita per tutti'));
-      dock.hidden = !s.you.isAdmin;
+      fill(dock, y.isAdmin && h('button', { class: 'btn btn--ghost btn--wide', onClick: () => act('endGame') }, 'Chiudi la partita per tutti'));
+      dock.hidden = !y.isAdmin;
+      return;
+    }
+    timer.el.hidden = false;
+    dock.hidden = false;
+
+    if (y.acted) {
+      fill(body, journey(s));
+      fill(dock, y.isAdmin && h('button', { class: 'link end-link', onClick: () => act('endGame') }, 'Chiudi la partita per tutti'));
+      dock.hidden = !y.isAdmin;
       return;
     }
 
-    const search = you.stage === 'houses';
-    const change = you.pricesChangeIn === 1 ? 'I prezzi cambiano al prossimo turno.' : `I prezzi cambiano tra ${you.pricesChangeIn} turni.`;
+    if (picking) {
+      fill(body, picker(s));
+      fill(dock, h('div', { class: 'dock__pair' },
+        h('button', { class: 'btn btn--ghost', onClick: () => { picking = false; redraw(); } }, 'Annulla'),
+        h('button', { class: 'btn btn--ink', onClick: () => send('travel', { city: pick }) }, `Parti per ${y.cities[pick].name}`)));
+      return;
+    }
+
+    if (inside !== null) {
+      fill(body, room(s, inside));
+      fill(dock, h('div', { class: 'dock__pair' },
+        h('button', { class: 'btn btn--ghost', onClick: () => { inside = null; redraw(); } }, 'In piazza'),
+        h('button', { class: 'btn btn--ink', onClick: () => { inside = null; picking = true; redraw(); } }, 'Parti')));
+      return;
+    }
+
+    const search = y.stage === 'houses';
     fill(body,
+      notice(s),
       search && h('div', { class: 'banner' },
         h('p', { class: 'banner__big' }, 'Lista completa!'),
-        h('p', {}, 'Le bancarelle hanno chiuso. Apri una finestra per turno: dov\'è Babbo Natale?')),
+        h('p', {}, 'Le bancarelle hanno chiuso e sono comparse le case. Ogni turno apri una finestra oppure parti.')),
       h('section', { class: 'block' },
-        h('h1', { class: 'city' }, cityName),
-        street(you.houses, { small: !search, onOpen: search ? (house, window) => send('openWindow', { house, window }) : null }),
-        !search && h('p', { class: 'note' }, change)),
-      places(s),
-      search && you.hints.length && h('ul', { class: 'hints' }, you.hints.map((t) => h('li', {}, t))),
+        h('p', { class: 'room__where' }, search ? 'Le case di' : 'La piazza di'),
+        h('h1', { class: 'city' }, y.cities[y.city].name),
+        search && street(y.houses, { onOpen: (house, window) => send('openWindow', { house, window }) })),
+      search && y.hints.length > 0 && h('ul', { class: 'hints' }, y.hints.map((t) => h('li', {}, t))),
+      square(s),
       !search && wishlist(s),
       !search && bag(s),
-      map(s),
-      s.you.isAdmin && h('button', { class: 'link end-link', onClick: () => act('endGame') }, 'Chiudi la partita per tutti'));
-    dock.hidden = false;
-    fill(dock, travel(s));
+      y.isAdmin && h('button', { class: 'link end-link', onClick: () => act('endGame') }, 'Chiudi la partita per tutti'));
+    fill(dock, h('button', { class: 'btn btn--ink btn--wide', onClick: () => { picking = true; redraw(); } }, search ? 'Cambia città' : 'Parti'));
   }
 
   return {
     el,
     update(s) {
       current = s;
-      if (s.you.remainingMs !== null) timer.sync(s.you.remainingMs, s.turnSec * 1000);
-      timer.el.hidden = s.you.remainingMs === null;
+      if (s.remainingMs !== null) timer.sync(s.remainingMs, s.turnSec * 1000);
       draw(s);
     },
-    destroy: () => timer.destroy(),
+    destroy: () => { timer.destroy(); clearTimeout(newsTimer); },
   };
 }
 
@@ -268,7 +361,7 @@ export function order(players) {
 }
 
 export function outcome(p, listLength) {
-  if (p.stage === 'done') return `trovato in ${turns(p.turn)}`;
+  if (p.stage === 'done') return `trovato al turno ${p.doneTurn}`;
   return `${p.found.length} ${p.found.length === 1 ? 'regalo' : 'regali'} su ${listLength}`;
 }
 

@@ -51,14 +51,14 @@ Chi vince una partita, a qualunque gioco, prende una **stella**. Le stelle resta
 
 ## Babbo Natale si è perso
 
-Ognuno per sé, sul suo telefono, con la stessa lista di regali. Regolamento completo in [Babbo Natale si è perso](Babbo-Natale-si-e-perso.md).
+Ognuno per sé, sul suo telefono, con la stessa lista di regali e gli stessi turni. Regolamento completo in [Babbo Natale si è perso](Babbo-Natale-si-e-perso.md).
 
-1. In sala d'attesa il master sceglie la **difficoltà** (Facile, Media, Difficile: più regali in lista e più città) e il **tempo per turno**, 10, 20 o 30 secondi. Poi tocca **Si parte**.
-2. Si parte tutti da Bolzano con le stesse monete. In ogni turno si usano i posti della città: **bancarelle** per comprare e vendere, **osteria degli elfi** per gli indizi, **banco dei pegni** per vendere tutto a metà prezzo, **stazione** per il treno veloce.
-3. Ogni 2 turni i prezzi cambiano: in ogni bancarella un oggetto vale il doppio e uno la metà. Si compra a metà e si rivende al doppio.
-4. Il turno si chiude con **Resta** o **Parti per…**: si arriva nella nuova città al turno dopo. Se il tempo scade, si resta.
-5. Con tutti i regali in lista le bancarelle chiudono. Restano le case: una finestra per turno. La renna sul tetto, le impronte nella neve e la luce accesa aiutano a trovare quella giusta.
-6. Vince chi trova Babbo Natale con meno turni. Sulla TV si vedono le monete e i regali trovati da ognuno.
+1. In sala d'attesa il master sceglie la **difficoltà** (Facile, Media, Difficile: più regali in lista e più città) e il **tempo per turno**, 20, 30 o 45 secondi. Poi tocca **Si parte**.
+2. Si parte tutti da Bolzano con le stesse monete. Sul telefono c'è la piazza: un edificio per ogni posto, si tocca per entrare. **Bancarelle** per comprare e vendere, **osteria degli elfi** per gli indizi, **banco dei pegni** per vendere tutto a metà prezzo, **stazione** per il treno veloce.
+3. A fine turno si cambia città: **Parti**, si sceglie dove, e si aspetta in slitta che il turno finisca per tutti. Chi non sceglie in tempo va nella città successiva.
+4. Ogni 2 turni i prezzi cambiano per tutti, con un avviso su telefoni e TV: in ogni bancarella un oggetto vale il doppio e uno la metà.
+5. Con tutti i regali in lista le bancarelle chiudono e compaiono le case. A ogni turno si apre una finestra o si cambia città. La renna sul tetto, le impronte nella neve e la luce accesa aiutano.
+6. Vince chi trova Babbo Natale per primo. Sulla TV si vedono il turno, le monete e i regali trovati da ognuno.
 
 ## Nomi, cose e città
 

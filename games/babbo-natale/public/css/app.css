@@ -83,7 +83,7 @@
 .hunt__head { display: flex; flex-direction: column; gap: calc(var(--q) * .3); }
 .hunt__list { font-size: calc(var(--q) * 1); font-weight: 600; }
 .hunt { display: flex; flex-direction: column; --row: min(calc(var(--q) * 2.6), calc((100vh - var(--q) * 10) / (var(--n) + 1))); }
-.hunt__row { display: grid; grid-template-columns: minmax(0, 2.2fr) 1fr 2.4fr .8fr 2fr; align-items: center; column-gap: calc(var(--q) * .6); min-height: var(--row); border-bottom: 2px solid var(--grid); font-size: min(calc(var(--q) * 1.2), calc(var(--row) * .5)); }
+.hunt__row { display: grid; grid-template-columns: minmax(0, 2.2fr) 1fr 2.4fr 2.4fr; align-items: center; column-gap: calc(var(--q) * .6); min-height: var(--row); border-bottom: 2px solid var(--grid); font-size: min(calc(var(--q) * 1.2), calc(var(--row) * .5)); }
 .hunt__row--head { min-height: calc(var(--q) * 1.6); font-size: calc(var(--q) * .8); font-weight: 700; color: var(--pencil); text-transform: uppercase; letter-spacing: .08em; }
 .hunt__name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .hunt__money, .hunt__turn { font-variant-numeric: tabular-nums; font-weight: 700; }
@@ -92,9 +92,74 @@
 .gift.is-got { background: var(--red); border-color: var(--red); animation: write-in .4s var(--out) both; }
 .hunt__where { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .hunt__row.is-done .hunt__name { text-decoration: underline wavy var(--red) .09em; text-underline-offset: .22em; }
-.hunt__row.is-away { opacity: .5; }
+.hunt__row.is-away .hunt__where { font-style: italic; }
+.hunt__row.is-off { opacity: .5; }
+.hunt__top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--q); }
+.hunt__turn-no { font-family: var(--school); color: var(--red); font-size: calc(var(--q) * 1.4); }
+.hunt__head .timer { margin-top: calc(var(--q) * .3); }
+
+/* ---------- La piazza: un edificio per posto ---------- */
+.room__where { font-size: var(--t-label); text-transform: uppercase; letter-spacing: .1em; color: var(--pencil); }
+.plaza { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+.door { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s1); min-height: 48px; padding: var(--s3); text-align: left; font: inherit; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 6px; cursor: pointer; }
+.door:active { transform: translateY(2px); }
+.door .bld { width: 100%; height: auto; margin-bottom: var(--s1); }
+.door__name { font-weight: 800; }
+.door__what { font-size: var(--t-small); color: var(--pencil); line-height: 1.35; }
+.bld path, .bld circle { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.bld .bld__red { stroke: var(--red); fill: var(--red); }
+.bld .bld__red-fill { fill: var(--red); stroke: var(--red); }
+.bld .bld__paper { fill: var(--paper); }
+
+/* ---------- Dentro un posto: l'insegna cambia ---------- */
+.trip[data-scene="room"] { gap: var(--s4); }
+.room { display: flex; flex-direction: column; gap: var(--s4); }
+.room__sign { display: flex; flex-direction: column; gap: var(--s1); margin-inline: calc(var(--q) * -1); padding: var(--s5) var(--q) var(--s4); color: #fff; background: var(--ink); }
+.room__sign .room__where { color: currentColor; opacity: .8; }
+.room__name { font-family: var(--school); font-weight: 400; font-size: var(--t-display); line-height: 1.3; }
+.room__line { font-size: var(--t-small); opacity: .9; }
+.room--bancarella .room__sign { padding-top: calc(var(--s5) + 18px); background: repeating-linear-gradient(90deg, var(--red) 0 28px, #fff 28px 56px) top / 100% 18px no-repeat, var(--red-deep); }
+.room--osteria .room__sign { background: repeating-linear-gradient(0deg, rgb(0 0 0 / .12) 0 2px, transparent 2px 14px), #7a4b25; }
+.room--pegni .room__sign { background: var(--ink-deep); }
+.room--stazione .room__sign { background: repeating-linear-gradient(90deg, rgb(255 255 255 / .14) 0 2px, transparent 2px 24px), #24456b; }
+.room__body { display: flex; flex-direction: column; gap: var(--s3); }
+
+/* ---------- Dove vai: i biglietti ---------- */
+.route { display: flex; flex-direction: column; gap: var(--s3); }
+.tickets { display: flex; flex-direction: column; gap: var(--s3); }
+.ticket { position: relative; width: 100%; display: flex; flex-direction: column; gap: var(--s1); min-height: 56px; padding: var(--s3) var(--s4) var(--s3) var(--s5); text-align: left; font: inherit; color: var(--ink); background: var(--paper); border: 2px dashed var(--ink); border-radius: 6px; cursor: pointer; }
+.ticket::before { content: ""; position: absolute; left: var(--s2); top: var(--s3); bottom: var(--s3); border-left: 2px dotted var(--pencil); }
+.ticket[aria-pressed="true"] { border-style: solid; border-color: var(--red); box-shadow: inset 0 0 0 2px var(--red); }
+.ticket__city { font-family: var(--school); font-size: var(--t-title); }
+.ticket__what { font-size: var(--t-small); color: var(--pencil); line-height: 1.35; }
+
+/* ---------- In viaggio ---------- */
+.journey { display: flex; flex-direction: column; align-items: center; gap: var(--s4); padding-top: var(--s5); text-align: center; }
+.journey .street { width: min(100%, 320px); }
+.snowfield { position: relative; width: 100%; height: 150px; overflow: hidden; border-bottom: 3px solid var(--grid);
+  background: radial-gradient(circle at 20% 30%, var(--grid) 0 2px, transparent 3px) 0 0 / 40px 40px, radial-gradient(circle at 70% 60%, var(--grid) 0 1.5px, transparent 2.5px) 0 0 / 30px 34px; }
+.snowfield::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -60px; height: 110px; border-radius: 50%; background: var(--paper); border-top: 3px solid var(--ink); }
+.sleigh { position: absolute; z-index: 1; bottom: 34px; left: 0; width: 150px; animation: ride 3.2s linear infinite; }
+.sleigh path, .sleigh circle { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.sleigh .bld__red-fill { fill: var(--red); stroke: none; }
+.sleigh .bld__paper { fill: var(--paper); }
+@keyframes ride { from { transform: translate(-160px, 0) rotate(-2deg); } 50% { transform: translate(calc(50vw - 100px), -10px) rotate(1deg); } to { transform: translate(calc(100vw + 20px), 0) rotate(-2deg); } }
+
+/* ---------- Avvisi ---------- */
+.notice { padding: var(--s3) var(--s4); border-left: 4px solid var(--red); background: color-mix(in srgb, var(--red) 8%, var(--paper)); }
+.news { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: var(--s4); background: rgb(14 15 17 / .55); }
+.news[hidden] { display: none; }
+.news__card { width: min(100%, 360px); display: flex; flex-direction: column; gap: var(--s3); padding: var(--s5) var(--s4) var(--s4); background: var(--paper); border-top: 10px solid var(--red); border-radius: 4px; box-shadow: 0 12px 40px rgb(0 0 0 / .35); animation: drop .5s var(--out) both; }
+.news__title { font-family: var(--school); font-size: var(--t-display); line-height: 1.25; color: var(--red); }
+@keyframes drop { from { transform: translateY(-30px) rotate(-2deg); opacity: 0; } }
+.news--tv { position: absolute; }
+.news--tv .news__card { width: min(70%, calc(var(--q) * 30)); font-size: calc(var(--q) * 1.1); gap: calc(var(--q) * .6); padding: calc(var(--q) * 1.4); }
+.news--tv .news__title { font-size: calc(var(--q) * 2.4); }
 
 /* ---------- Kraft ---------- */
+[data-style="kraft"] :is(.door, .ticket) { border-radius: 2px; }
+[data-style="kraft"] .door { border: 0; box-shadow: 0 1px 2px rgb(60 35 10 / .3), 0 6px 16px rgb(60 35 10 / .22); }
+[data-style="kraft"] .door__name { font-weight: 400; text-transform: uppercase; letter-spacing: .06em; }
 [data-style="kraft"] .stall { border: 0; border-radius: 2px; box-shadow: 0 1px 2px rgb(60 35 10 / .3), 0 6px 16px rgb(60 35 10 / .22); }
 [data-style="kraft"] .stall__name { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .08em; font-size: var(--t-lead); }
 [data-style="kraft"] .offer__name { font-weight: 400; }
@@ -105,5 +170,6 @@
 [data-style="kraft"] :is(.hunt__money, .hunt__turn, .wish__box) { font-weight: 400; }
 
 @media (prefers-reduced-motion: reduce) {
-  .gift.is-got { animation: none; }
+  .gift.is-got, .news__card { animation: none; }
+  .sleigh { animation: none; left: calc(50% - 75px); }
 }

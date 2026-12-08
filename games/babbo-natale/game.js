@@ -1,6 +1,7 @@
 // "Babbo Natale si è perso": ognuno sul suo telefono, stessa lista, stesse città, stessi prezzi.
 // Si comprano e vendono oggetti finché non si hanno tutti i regali della lista, poi si cerca
-// Babbo Natale aprendo le finestre delle case. Vince chi ci mette meno turni.
+// Babbo Natale aprendo le finestre delle case. I turni sono uguali per tutti: a fine turno si
+// cambia città, e chi parte prima aspetta gli altri. Vince chi lo trova per primo.
 // lobby -> playing -> final. Regole complete: docs/Babbo-Natale-si-e-perso.md
 import { GameError, MAX_PLAYERS, Table } from '../shared/table.js';
 
@@ -44,8 +45,8 @@ export const LEVELS = {
   difficile: { label: 'Difficile', list: 8, cities: 9, money: 50, places: [1, 1, 1, 1, 1, 1, 1, 1, 1] },
 };
 export const LEVEL_IDS = Object.keys(LEVELS);
-export const TURN_SECS = [10, 20, 30];
-export const PRICE_TURNS = 2; // i prezzi restano fermi per 2 turni
+export const TURN_SECS = [20, 30, 45];
+export const PRICE_TURNS = 2; // i prezzi restano fermi per 2 turni, poi cambiano per tutti insieme
 export const STALL_ITEMS = 4; // oggetti che tratta una bancarella
 export const HINT_COST = 5;
 export const MAX_HINTS = 2;
@@ -181,46 +182,30 @@ export class Game extends Table {
   constructor(options) {
     super(options);
     this.level = 'facile';
-    this.turnSec = 20;
-    this.timers = new Map(); // playerId -> timer del turno
+    this.turnSec = 30;
     this.resetGame();
   }
 
   resetGame() {
-    this.clearTurnTimers();
+    this.clearPhaseTimer();
     this.phase = 'lobby';
     this.round = 0;
     this.seed = 0;
     this.world = null;
+    this.turn = 0;
+    this.deadline = null;
     this.boards = new Map();
     this.finishers = 0;
   }
 
-  clearTurnTimers() {
-    for (const t of this.timers?.values() ?? []) this.clearTimer(t);
-    this.timers?.clear();
-  }
-
   // ---------- Agganci del tavolo ----------
-
-  connect(player) {
-    // Chi torna dopo essere sparito riparte con un turno intero: il telefono spento non brucia turni.
-    const board = this.boards.get(player.id);
-    if (this.phase === 'playing' && board?.paused) {
-      board.paused = false;
-      this.startClock(player.id);
-    }
-    super.connect(player);
-  }
 
   presenceChanged() {
     this.maybeFinish();
+    this.maybeEndTurn();
   }
 
   forget(player) {
-    const t = this.timers.get(player.id);
-    if (t) this.clearTimer(t);
-    this.timers.delete(player.id);
     if (this.phase === 'lobby') this.boards.delete(player.id);
   }
 
@@ -238,7 +223,7 @@ export class Game extends Table {
       this.level = level;
     }
     if (turnSec !== undefined) {
-      if (!TURN_SECS.includes(turnSec)) throw new GameError('Il turno può durare 10, 20 o 30 secondi.');
+      if (!TURN_SECS.includes(turnSec)) throw new GameError(`Il turno può durare ${TURN_SECS.join(', ')} secondi.`);
       this.turnSec = turnSec;
     }
     this.changed();
@@ -258,22 +243,20 @@ export class Game extends Table {
     this.phase = 'playing';
     for (const p of this.players.values()) {
       this.boards.set(p.id, {
-        city: 0,
-        money: this.world.money,
-        inv: {},
-        turn: 1,
-        stage: 'market',
-        opened: [],
-        hints: 0,
-        deadline: null,
-        paused: false,
-        rank: null,
-        doneAt: null,
+        city: 0, money: this.world.money, inv: {}, stage: 'market',
+        opened: [], hints: 0, helped: 0,
+        dest: null, acted: false, last: null,
+        rank: null, doneTurn: null, doneAt: null,
       });
-      if (p.connections > 0) this.startClock(p.id);
-      else this.boards.get(p.id).paused = true;
     }
+    this.turn = 1;
+    this.startClock();
     this.changed();
+  }
+
+  startClock() {
+    this.deadline = this.now() + this.turnSec * 1000;
+    this.schedule(this.turnSec * 1000, () => this.endTurn());
   }
 
   boardOf(actor) {
@@ -284,38 +267,11 @@ export class Game extends Table {
     return board;
   }
 
-  startClock(id) {
-    const board = this.boards.get(id);
-    const old = this.timers.get(id);
-    if (old) this.clearTimer(old);
-    board.deadline = this.now() + this.turnSec * 1000;
-    const turn = board.turn;
-    this.timers.set(id, this.setTimer(() => this.timeUp(id, turn), this.turnSec * 1000));
-  }
-
-  /** Tempo scaduto: il turno passa e si resta dove si è. Chi non è connesso si ferma finché non torna. */
-  timeUp(id, turn) {
-    this.timers.delete(id);
-    const board = this.boards.get(id);
-    if (this.phase !== 'playing' || !board || board.stage === 'done' || board.turn !== turn) return;
-    if ((this.players.get(id)?.connections ?? 0) === 0) {
-      board.paused = true;
-      board.deadline = null;
-      this.changed();
-      return;
-    }
-    this.nextTurn(id, board, board.city);
-    this.changed();
-  }
-
-  nextTurn(id, board, city) {
-    board.turn += 1;
-    board.city = city;
-    if (board.stage === 'market' && board.money < 2 && !Object.keys(board.inv).length) {
-      board.money += HELP;
-      board.helped = (board.helped ?? 0) + 1;
-    }
-    this.startClock(id);
+  /** Chi è partito o ha aperto la sua finestra aspetta la fine del turno. */
+  freeBoard(actor) {
+    const board = this.boardOf(actor);
+    if (board.acted) throw new GameError('Hai già chiuso il turno: aspetta gli altri.');
+    return board;
   }
 
   placeHere(board, index, kind) {
@@ -329,9 +285,9 @@ export class Game extends Table {
     return city * 4 + index;
   }
 
-  pricesAt(board, city, index) {
+  pricesAt(city, index, turn = this.turn) {
     const place = this.world.cities[city].places[index];
-    return stallPrices(this.seed, this.placeKey(city, index), periodOf(board.turn), place.items);
+    return stallPrices(this.seed, this.placeKey(city, index), periodOf(turn), place.items);
   }
 
   requireMarket(board) {
@@ -339,21 +295,21 @@ export class Game extends Table {
   }
 
   buy(actor, { place, item }) {
-    const board = this.boardOf(actor);
+    const board = this.freeBoard(actor);
     this.requireMarket(board);
     this.placeHere(board, place, 'bancarella');
-    const offer = this.pricesAt(board, board.city, place).find((o) => o.id === item);
+    const offer = this.pricesAt(board.city, place).find((o) => o.id === item);
     if (!offer) throw new GameError('Questa bancarella non lo vende.');
     if (board.money < offer.price) throw new GameError('Non hai abbastanza monete.');
     board.money -= offer.price;
     board.inv[item] = (board.inv[item] ?? 0) + 1;
     if (this.listDone(board)) board.stage = 'houses';
     this.changed();
-    return { money: board.money };
+    return { money: board.money, complete: board.stage === 'houses' };
   }
 
   sell(actor, { place, item }) {
-    const board = this.boardOf(actor);
+    const board = this.freeBoard(actor);
     this.requireMarket(board);
     if (!(board.inv[item] > 0)) throw new GameError('Non ce l\'hai.');
     const kind = this.world.cities[board.city].places[place]?.kind;
@@ -362,7 +318,7 @@ export class Game extends Table {
       price = pawnPrice(item);
     } else {
       this.placeHere(board, place, 'bancarella');
-      const offer = this.pricesAt(board, board.city, place).find((o) => o.id === item);
+      const offer = this.pricesAt(board.city, place).find((o) => o.id === item);
       if (!offer) throw new GameError('Questa bancarella non lo compra.');
       price = offer.price;
     }
@@ -374,7 +330,7 @@ export class Game extends Table {
   }
 
   hint(actor, { place }) {
-    const board = this.boardOf(actor);
+    const board = this.freeBoard(actor);
     this.placeHere(board, place, 'osteria');
     if (board.hints >= MAX_HINTS) throw new GameError('Gli elfi ti hanno già detto tutto quello che sanno.');
     if (board.money < HINT_COST) throw new GameError('Non hai abbastanza monete.');
@@ -383,9 +339,9 @@ export class Game extends Table {
     this.changed();
   }
 
-  /** Il treno veloce: si arriva nello stesso turno. */
+  /** Il treno veloce: si arriva subito e si continua il turno nella città nuova. */
   train(actor, { place, city }) {
-    const board = this.boardOf(actor);
+    const board = this.freeBoard(actor);
     this.placeHere(board, place, 'stazione');
     if (!this.world.cities[city] || city === board.city) throw new GameError('Scegli un\'altra città.');
     if (board.money < TRAIN_COST) throw new GameError('Non hai abbastanza monete.');
@@ -394,16 +350,20 @@ export class Game extends Table {
     this.changed();
   }
 
-  /** Fine del turno: si resta (city uguale) o si parte e si arriva al turno dopo. */
-  endTurn(actor, { city }) {
-    const board = this.boardOf(actor);
+  /** Fine del proprio turno: si parte per un'altra città e ci si arriva quando il turno finisce per tutti. */
+  travel(actor, { city }) {
+    const board = this.freeBoard(actor);
     if (!this.world.cities[city]) throw new GameError('Questa città non c\'è.');
-    this.nextTurn(actor.id, board, city);
+    if (city === board.city) throw new GameError('A fine turno si cambia città.');
+    board.dest = city;
+    board.acted = true;
     this.changed();
+    this.maybeEndTurn();
   }
 
+  /** Nel finale: una finestra per turno. Se è vuota si resta in città e si aspetta il turno dopo. */
   openWindow(actor, { house, window }) {
-    const board = this.boardOf(actor);
+    const board = this.freeBoard(actor);
     if (board.stage !== 'houses') throw new GameError('Prima trova tutti i regali della lista.');
     if (!(house >= 0 && house < HOUSES && window >= 0 && window < WINDOWS)) throw new GameError('Questa finestra non c\'è.');
     const key = (board.city * HOUSES + house) * WINDOWS + window;
@@ -413,18 +373,16 @@ export class Game extends Table {
     const found = babbo.city === board.city && babbo.house === house && babbo.window === window;
     if (found) {
       board.stage = 'done';
-      board.deadline = null;
+      board.doneTurn = this.turn;
       board.doneAt = this.now();
-      const t = this.timers.get(actor.id);
-      if (t) this.clearTimer(t);
-      this.timers.delete(actor.id);
       this.finishers += 1;
       board.rank = this.finishers;
-      this.maybeFinish();
     } else {
-      this.nextTurn(actor.id, board, board.city);
+      board.acted = true;
+      board.last = 'empty';
     }
     this.changed();
+    if (!this.maybeFinish()) this.maybeEndTurn();
     return { found };
   }
 
@@ -432,15 +390,49 @@ export class Game extends Table {
     return this.world.list.every((id) => board.inv[id] > 0);
   }
 
-  maybeFinish() {
+  /** Il turno finisce prima se tutti quelli connessi hanno già chiuso il loro. */
+  maybeEndTurn() {
     if (this.phase !== 'playing') return;
+    const active = this.online().map((p) => this.boards.get(p.id)).filter((b) => b && b.stage !== 'done');
+    if (active.length && active.every((b) => b.acted)) this.endTurn();
+  }
+
+  /** Tutti arrivano insieme. Chi non ha scelto dove andare parte per la città successiva. */
+  endTurn() {
+    if (this.phase !== 'playing') return;
+    const n = this.world.cities.length;
+    for (const board of this.boards.values()) {
+      if (board.stage === 'done') continue;
+      const late = !board.acted && board.stage === 'market';
+      if (late) board.dest = (board.city + 1) % n;
+      if (board.dest !== null) board.city = board.dest;
+      board.last = late ? 'late' : null;
+      board.dest = null;
+      board.acted = false;
+      if (board.stage === 'market' && board.money < 2 && !Object.keys(board.inv).length) {
+        board.money += HELP;
+        board.helped += 1;
+        board.last = 'help';
+      }
+    }
+    this.turn += 1;
+    this.startClock();
+    this.changed();
+  }
+
+  maybeFinish() {
+    if (this.phase !== 'playing') return false;
     const online = this.online().filter((p) => this.boards.has(p.id));
-    if (online.length && online.every((p) => this.boards.get(p.id).stage === 'done')) this.finish();
+    if (online.length && online.every((p) => this.boards.get(p.id).stage === 'done')) {
+      this.finish();
+      return true;
+    }
+    return false;
   }
 
   finish() {
-    this.clearTurnTimers();
-    for (const b of this.boards.values()) b.deadline = null;
+    this.clearPhaseTimer();
+    this.deadline = null;
     this.phase = 'final';
     this.changed();
   }
@@ -460,28 +452,28 @@ export class Game extends Table {
 
   // ---------- Vista ----------
 
-  /** Chi trova Babbo Natale prende punti: più turni ha usato, meno ne prende. Chi non l'ha trovato, zero. */
+  /** Chi trova Babbo Natale prende punti in ordine di arrivo; chi non l'ha trovato, zero. */
   totals() {
     const totals = new Map([...this.players.keys()].map((id) => [id, 0]));
     for (const [id, b] of this.boards) {
-      if (totals.has(id) && b.stage === 'done') totals.set(id, Math.max(1, 1000 - b.turn));
+      if (totals.has(id) && b.rank) totals.set(id, MAX_PLAYERS + 1 - b.rank);
     }
     return totals;
   }
 
-  /** Classifica: prima chi ha finito, per turni e poi per tempo; poi gli altri, per regali trovati. */
+  /** Classifica: prima chi ha finito, in ordine di arrivo; poi gli altri, per regali trovati e monete. */
   standings() {
     const rows = [...this.players.values()].filter((p) => this.boards.has(p.id)).map((p) => {
       const b = this.boards.get(p.id);
-      return { id: p.id, done: b.stage === 'done', turns: b.turn, doneAt: b.doneAt, found: this.world.list.filter((id) => b.inv[id] > 0).length };
+      return { id: p.id, rank: b.rank, found: this.world.list.filter((id) => b.inv[id] > 0).length, money: b.money };
     });
-    rows.sort((a, b) => (b.done - a.done) || (a.done ? a.turns - b.turns || a.doneAt - b.doneAt : b.found - a.found || a.turns - b.turns));
+    rows.sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || b.found - a.found || b.money - a.money);
     return rows.map((r) => r.id);
   }
 
   hintTexts(board) {
     const { babbo, cities } = this.world;
-    const texts = [`Babbo Natale si è perso a ${cities[babbo.city].name}.`, `È in una finestra ${babbo.window < 2 ? 'di sopra' : 'di sotto'}.`];
+    const texts = [`Babbo Natale si è perso a ${cities[babbo.city].name}.`, `La sua finestra è ${babbo.window < 2 ? 'al piano di sopra' : 'al piano di sotto'}.`];
     return texts.slice(0, board.hints);
   }
 
@@ -498,14 +490,17 @@ export class Game extends Table {
         playing: !!b,
         money: b?.money ?? null,
         found: b ? listOf(b) : [],
-        turn: b?.turn ?? null,
         city: b && world ? world.cities[b.city].name : null,
+        travelling: b?.dest != null ? world.cities[b.dest].name : null,
+        acted: !!b?.acted,
         stage: b?.stage ?? null,
         rank: b?.rank ?? null,
+        doneTurn: b?.doneTurn ?? null,
         place: order.indexOf(p.id) + 1 || null,
       };
     });
     const level = LEVELS[this.level];
+    const period = this.turn ? periodOf(this.turn) : 0;
     const state = {
       role,
       phase: this.phase,
@@ -514,7 +509,12 @@ export class Game extends Table {
       levels: LEVEL_IDS.map((id) => ({ id, ...LEVELS[id] })),
       turnSec: this.turnSec,
       turnSecs: TURN_SECS,
-      rules: { list: level.list, cities: level.cities, money: level.money },
+      turn: this.turn,
+      period,
+      // I prezzi cambiano per tutti all'inizio di questo turno: telefoni e TV lo annunciano.
+      pricesChanged: this.turn > 1 && (this.turn - 1) % PRICE_TURNS === 0,
+      pricesChangeIn: (period + 1) * PRICE_TURNS + 1 - this.turn,
+      remainingMs: this.deadline ? Math.max(0, this.deadline - this.now()) : null,
       list: world ? world.list.map((id) => ({ id, name: ITEMS.get(id).name, value: ITEMS.get(id).value })) : [],
       cityNames: world ? world.cities.map((c) => c.name) : [],
       babbo: this.phase === 'final' && world ? { city: world.cities[world.babbo.city].name } : null,
@@ -522,9 +522,7 @@ export class Game extends Table {
       ...this.baseView(),
     };
     const board = player && this.boards.get(player.id);
-    if (player) {
-      state.you = { id: player.id, name: player.name, isAdmin: player.id === this.adminId, playing: !!board };
-    }
+    if (player) state.you = { id: player.id, name: player.name, isAdmin: player.id === this.adminId, playing: !!board };
     if (board && world) state.you = { ...state.you, ...this.boardView(board) };
     return state;
   }
@@ -532,27 +530,25 @@ export class Game extends Table {
   boardView(board) {
     const { cities, houses } = this.world;
     const here = board.city;
-    const period = periodOf(board.turn);
-    const nextChange = (period + 1) * PRICE_TURNS + 1 - board.turn;
     const open = board.stage === 'market';
+    const showHouses = board.stage !== 'market';
     return {
       city: here,
       money: board.money,
-      turn: board.turn,
       stage: board.stage,
       rank: board.rank,
-      remainingMs: board.deadline ? Math.max(0, board.deadline - this.now()) : null,
-      paused: board.paused,
-      pricesChangeIn: nextChange,
+      doneTurn: board.doneTurn,
+      acted: board.acted,
+      dest: board.dest,
+      last: board.last,
       inventory: Object.entries(board.inv).map(([id, n]) => ({
         id, n, name: ITEMS.get(id).name, value: ITEMS.get(id).value, gift: ITEMS.get(id).gift, pawn: pawnPrice(id),
       })),
-      helped: board.helped ?? 0,
       hints: this.hintTexts(board),
       hintsLeft: MAX_HINTS - board.hints,
       hintCost: HINT_COST,
       trainCost: TRAIN_COST,
-      // La mappa: cosa c'è in ogni città, senza prezzi. I prezzi si vedono solo dove sei.
+      // Cosa c'è in ogni città, senza prezzi. I prezzi si vedono solo dentro la bancarella dove sei.
       cities: cities.map((c, ci) => ({
         name: c.name,
         places: c.places.map((p, pi) => ({
@@ -561,19 +557,20 @@ export class Game extends Table {
           closed: !open && (p.kind === 'bancarella' || p.kind === 'pegni'),
           items: p.items?.map((id) => ITEMS.get(id).name),
           offers: ci === here && p.kind === 'bancarella' && open
-            ? this.pricesAt(board, ci, pi).map((o) => ({ ...o, name: ITEMS.get(o.id).name, gift: ITEMS.get(o.id).gift, value: ITEMS.get(o.id).value }))
+            ? this.pricesAt(ci, pi).map((o) => ({ ...o, name: ITEMS.get(o.id).name, gift: ITEMS.get(o.id).gift, value: ITEMS.get(o.id).value }))
             : null,
         })),
       })),
-      houses: houses[here].map((house, hi) => ({
+      // Le case compaiono solo quando la lista è completa.
+      houses: showHouses ? houses[here].map((house, hi) => ({
         reindeer: house.reindeer,
         steps: house.steps,
         windows: house.lit.map((lit, wi) => {
           const opened = board.opened.includes((here * HOUSES + hi) * WINDOWS + wi);
-          const babbo = opened && this.world.babbo.city === here && this.world.babbo.house === hi && this.world.babbo.window === wi;
-          return { lit, opened, babbo };
+          const { babbo } = this.world;
+          return { lit, opened, babbo: opened && babbo.city === here && babbo.house === hi && babbo.window === wi };
         }),
-      })),
+      })) : null,
     };
   }
 }

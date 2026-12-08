@@ -54,8 +54,9 @@ Per un gioco a squadre da due c'è già tutta la parte comune: scelta del colore
 ## Il mondo di Babbo Natale si è perso
 
 - `games/babbo-natale/game.js` costruisce tutto dal seme con `makeWorld(seed, livello)`: lista, città, posti, merci delle bancarelle, dove si è perso Babbo Natale e come sono le case. Lo stesso seme dà la stessa partita a tutti.
-- I prezzi non si salvano: `stallPrices(seed, posto, periodo, oggetti)` li ricalcola. Il periodo dipende dal turno del giocatore, non dall'orologio, così chi è al turno 5 vede gli stessi prezzi che gli altri hanno visto al loro turno 5.
-- Ogni giocatore ha il suo timer del turno sul server. Se scade mentre il telefono è disconnesso, il turno si ferma e riparte intero al ritorno.
+- I prezzi non si salvano: `stallPrices(seed, posto, periodo, oggetti)` li ricalcola dal turno, che è uno solo per tutta la partita.
+- Il turno ha un solo timer sul server. Finisce prima se tutti i giocatori connessi hanno chiuso il loro (`travel` o `openWindow`); in `endTurn` tutti arrivano insieme, e chi non ha scelto va nella città successiva.
+- Piazza, interno dei posti, scelta della città e viaggio sono la stessa pagina del telefono: cambia solo cosa si disegna, in base a `inside`, `picking` e `you.acted`.
 - Il test `con un po' di commercio la lista si finisce` fa giocare 40 partite per difficoltà a un giocatore automatico: se i numeri dell'economia cambiano e lui non finisce più, il test fallisce.
 
 ## Le persone di Piacere!

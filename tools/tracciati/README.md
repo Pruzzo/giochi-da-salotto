@@ -19,7 +19,8 @@ Servono Python 3 con `numpy` e `Pillow`.
    dell'Ambiente (DSM FIRST e DTM, GeoTIFF, CC BY 4.0), `genera.py` li usa per l'altezza vera dei palazzi e
    per mettere un albero su ogni chioma vera, con la sua altezza (`lidar.py`). Si scaricano a mano da
    https://sim.mase.gov.it, "Download Banca Dati PST" (il sito blocca i browser automatici); in Liguria
-   coprono i corsi d'acqua e la costa: Via Carli e Peralto–Righi sì, Begato, Gramsci e Giovi no.
+   coprono i corsi d'acqua e la costa: Via Carli e Peralto–Righi tutte, Gramsci per tre quarti, Begato
+   solo un pezzetto.
 7. `python3 genera.py <cartella>` scrive il tracciato del gioco in
    `games/cronoscalata/public/tracciati/<cartella>.json` e lo aggiunge a `indice.json`: da lì compare
    nella sala d'attesa di Cronoscalata.

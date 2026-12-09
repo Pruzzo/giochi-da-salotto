@@ -15,7 +15,6 @@ const STRADE = [
   { id: 'via-carli', nome: 'Via Carli' },
   { id: 'gramsci-castelletto', nome: 'Gramsci – Castelletto' },
   { id: 'salita-begato', nome: 'Salita a Begato' },
-  { id: 'passo-dei-giovi', nome: 'Passo dei Giovi' },
   { id: 'peralto-righi', nome: 'Via del Peralto – Righi' },
   { id: 'col-de-turini', nome: 'Col de Turini' },
 ];

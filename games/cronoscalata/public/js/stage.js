@@ -5,16 +5,16 @@ import { createGuida, quality } from './guida.js';
 
 let current = null; // { id, motore, ready: Promise, world, guida, canvas, error }
 
-// Motore di prova: Babylon.js con fisica Havok (client-babylon/), su tutte le strade.
-// Si accende per telefono dalla sala d'attesa (o con ?motore=babylon) e resta ricordato.
+// Il motore è Babylon.js con fisica Havok (client-babylon/), su tutte le strade. Il motore leggero (Three.js,
+// l'auto chiusa sulla strada) si sceglie per telefono dalla sala d'attesa (o con ?motore=three) e resta ricordato.
 const KEY = 'cronoscalata.motore';
-export const BABYLON_TRACKS = ['via-carli', 'gramsci-castelletto', 'salita-begato', 'passo-dei-giovi', 'peralto-righi', 'col-de-turini'];
+export const BABYLON_TRACKS = ['via-carli', 'gramsci-castelletto', 'salita-begato', 'peralto-righi', 'col-de-turini'];
 try {
   const m = new URLSearchParams(location.search).get('motore');
   if (m) localStorage.setItem(KEY, m === 'babylon' ? 'babylon' : 'three');
-} catch { /* niente memoria: si usa Three.js */ }
+} catch { /* niente memoria: si usa Babylon */ }
 export function engineChoice() {
-  try { return localStorage.getItem(KEY) === 'babylon' ? 'babylon' : 'three'; } catch { return 'three'; }
+  try { return localStorage.getItem(KEY) === 'three' ? 'three' : 'babylon'; } catch { return 'babylon'; }
 }
 export function setEngineChoice(m) {
   try { localStorage.setItem(KEY, m); } catch { /* pazienza */ }
@@ -34,7 +34,7 @@ function babylonStage(trackId) {
   return st;
 }
 
-/** La scena per quel tracciato. `motore`: 'babylon' per forzare il motore di prova (Rally a due lo usa sempre). */
+/** La scena per quel tracciato. `motore`: 'babylon' per forzare il motore con la fisica (Rally a due lo usa sempre). */
 export function stageFor(trackId, { motore: force } = {}) {
   const motore = force ?? engineFor(trackId);
   if (current?.id === trackId && current.motore === motore) return current;

@@ -20,23 +20,23 @@ function lobby(state, { act, leave }) {
   const ready = h('p', { class: 'note' });
   const claim = h('button', { class: 'btn btn--ghost btn--wide', onClick: () => act('claimAdmin') }, 'Diventa master');
   const settings = h('section', { class: 'block' });
-  // il motore di prova, per confrontare i due client sullo stesso telefono
-  const engineBox = h('input', { type: 'checkbox', checked: engineChoice() === 'babylon', onChange: (e) => { setEngineChoice(e.target.checked ? 'babylon' : 'three'); showCars(); if (loading) prepare(loading); } });
-  const engineToggle = h('label', { class: 'note engine-toggle' }, engineBox, ' Motore di prova (Babylon con fisica vera)');
+  // il motore leggero (Three.js, senza fisica) per i telefoni che non reggono quello con la fisica vera
+  const engineBox = h('input', { type: 'checkbox', checked: engineChoice() === 'three', onChange: (e) => { setEngineChoice(e.target.checked ? 'three' : 'babylon'); showCars(); if (loading) prepare(loading); } });
+  const engineToggle = h('label', { class: 'note engine-toggle' }, engineBox, ' Motore leggero, per i telefoni lenti (senza fisica: l\'auto resta sulla strada)');
   // come guida questo telefono: lo sceglie ognuno per sé
   const modeBox = h('div', { class: 'tracks', role: 'group', 'aria-label': 'Come guidi' });
   const paintModes = () => fill(modeBox, MODES.map((m) => h('button', {
     class: 'track', 'aria-pressed': String(m.id === modeChoice()), onClick: () => { setModeChoice(m.id); paintModes(); },
   }, h('span', { class: 'track__name' }, m.nome), h('span', { class: 'track__meta' }, m.riga))));
   paintModes();
-  // l'auto, solo col motore di prova: se la strada è già pronta si cambia subito
+  // l'auto, solo col motore con la fisica: se la strada è già pronta si cambia subito
   const autoBox = h('div', { class: 'tracks', role: 'group', 'aria-label': 'La tua auto' });
   const autoSection = h('section', { class: 'block', hidden: true }, h('h2', { class: 'heading' }, 'La tua auto'), autoBox);
   const paintCars = () => fill(autoBox, AUTO.map((a) => h('button', {
     class: 'track', 'aria-pressed': String(a.id === autoChoice()), onClick: () => pickCar(a.id),
   }, h('span', { class: 'track__name' }, a.nome), h('span', { class: 'track__meta' }, a.riga))));
   paintCars();
-  // la visuale, anche questa solo col motore di prova: vale da subito se la strada è pronta
+  // la visuale, anche questa solo col motore con la fisica: vale da subito se la strada è pronta
   const viewBox = h('div', { class: 'tracks', role: 'group', 'aria-label': 'La visuale' });
   const viewSection = h('section', { class: 'block', hidden: true }, h('h2', { class: 'heading' }, 'La visuale'), viewBox);
   const paintViews = () => fill(viewBox, VISUALI.map((v) => h('button', {
@@ -52,7 +52,7 @@ function lobby(state, { act, leave }) {
     if (st?.motore !== 'babylon' || !st.guida?.setCar) return; // la strada si sta ancora preparando: userà la scelta nuova
     ready.textContent = 'Carico l\'auto…';
     st.guida.setCar(id)
-      .then(() => { if (currentStage() === st) ready.textContent = 'Strada pronta (motore di prova).'; })
+      .then(() => { if (currentStage() === st) ready.textContent = 'Strada pronta.'; })
       .catch(() => { if (currentStage() === st) ready.textContent = 'Questa auto non si carica: resta quella disegnata.'; });
   }
   const el = page('lobby',
@@ -76,7 +76,7 @@ function lobby(state, { act, leave }) {
     loading = trackId;
     ready.textContent = 'Preparo la strada sul telefono…';
     const st = stageFor(trackId);
-    st.ready.then(() => { if (loading === st.id && currentStage() === st) ready.textContent = st.motore === 'babylon' ? 'Strada pronta (motore di prova).' : 'Strada pronta.'; })
+    st.ready.then(() => { if (loading === st.id && currentStage() === st) ready.textContent = st.motore === 'babylon' ? 'Strada pronta.' : 'Strada pronta (motore leggero).'; })
       .catch(() => { if (loading === st.id && currentStage() === st) ready.textContent = 'Questo telefono non riesce a disegnare la strada in 3D.'; });
   }
   return {
@@ -170,7 +170,7 @@ function drive(state, { act }) {
       const now = performance.now();
       if (latest.phase !== 'drive' || now - lastSent < 900) return;
       lastSent = now;
-      act('progress', { s, ...extra }); // il motore di prova manda anche l'ultimo portale (cp): il server per ora lo ignora
+      act('progress', { s, ...extra }); // il motore con la fisica manda anche l'ultimo portale (cp): il server per ora lo ignora
     },
   };
   st.hooks = hooks;

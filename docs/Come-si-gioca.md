@@ -250,17 +250,17 @@ Ognuno per sé, su una strada che esiste davvero: una salita di Genova ricostrui
 
 Chi entra a giro iniziato aspetta il giro dopo. Chi perde la connessione durante la salita riparte dal punto in cui era, ma il tempo intanto non si è fermato.
 
-### Il motore di prova
+### Il motore
 
-Su ogni strada ognuno può provare, dal suo telefono, un motore grafico nuovo, con la fisica vera: in sala d'attesa spunta la casella **Motore di prova**. La scelta vale per quel telefono e resta ricordata.
+Si guida con un motore grafico con la fisica vera. Chi ha un telefono lento può accendere, in sala d'attesa, la casella **Motore leggero**: l'auto resta chiusa sulla strada e non si scelgono auto e visuale. La scelta vale per quel telefono e resta ricordata.
 
 - L'auto non è più chiusa sulla strada: i limiti sono palazzi, guardrail, marciapiedi e cordoli bianchi e rossi. Chi finisce fuori tocca **↺** in alto a destra e torna in strada.
 - Lungo la salita i portali a strisce segnano la strada.
-- L'auto si sceglie in sala d'attesa, sotto **La tua auto**, che compare quando la casella è accesa: l'utilitaria in tre colori, la Concept in tre colori, la **Trueno AE86**, la Polo GTI, la Fiesta ST e l'auto disegnata, la più leggera. La Trueno ha la trazione dietro e **derapa**: sterzando forte in velocità si mette di traverso e controsterza da sola. Concept e Polo sono pesanti: sui telefoni lenti conviene l'utilitaria o l'auto disegnata.
+- L'auto si sceglie in sala d'attesa, sotto **La tua auto**, che c'è quando il motore leggero è spento: l'utilitaria in tre colori, la Concept in tre colori, la **Trueno AE86**, la Polo GTI, la Fiesta ST e l'auto disegnata, la più leggera. La Trueno ha la trazione dietro e **derapa**: sterzando forte in velocità si mette di traverso e controsterza da sola. Concept e Polo sono pesanti: sui telefoni lenti conviene l'utilitaria o l'auto disegnata.
 - Sotto, in **La visuale**, si sceglie se guidare **da dietro** o **dal cruscotto**, al posto di guida col volante che gira. Trueno e auto disegnata non hanno l'interno: dal cruscotto si guarda dal cofano.
 - Per guidare da soli, su una delle strade e con le medaglie, si apre dal browser del telefono l'indirizzo del gioco con `/games/cronoscalata/babylon/` in fondo (per esempio `http://192.168.1.20:3000/games/cronoscalata/babylon/`). Anche lì si sceglie l'auto, e la scelta vale anche in partita.
 
-Il motore di prova è più pesante: su un telefono lento la grafica si abbassa da sola.
+Su un telefono lento la grafica si abbassa da sola; se non basta, c'è il motore leggero.
 
 Le strade vengono da OpenStreetMap: forma e posizione dei palazzi sono quelle vere, i colori delle facciate e il numero di piani sono ancora stimati.
 

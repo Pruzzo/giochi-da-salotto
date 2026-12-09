@@ -21,12 +21,17 @@ Si può usare in **due modi**: con l'**app Android** oppure con un **server su P
 
 ## I giochi
 
-- **Nomi, cose e città**: la ruota sceglie la lettera, tutti scrivono 5 parole a tempo, l'amministratore corregge sulla TV.
+- **Babbo Natale si è perso**: stessa lista di regali per tutti, si compra e si rivende tra le città, poi si cerca Babbo Natale dietro le finestre. Vince chi lo trova presto e con più monete in tasca.
+- **Nomi, cose e città**: la ruota sceglie la lettera, tutti scrivono 5 parole a tempo, il master corregge sulla TV.
 - **Codice segreto**: lo schermo nasconde 4 pastelli e ognuno prova a indovinarli dal telefono, aiutato dai pallini.
 - **L'impiccato**: tutti indovinano la stessa parola, ognuno sul suo telefono; la TV mostra l'omino di ciascuno.
 - **Anagrammi**: 8 lettere estratte, più parole possibile; quella trovata solo da te vale doppio.
-- **Labirinto al buio** (a squadre di due): uno muove l'omino al buio guardando la TV, l'altro ha la mappa, che ogni tanto si gira.
+- **Piacere!**: una fila di persone si presenta sulla TV, poi tornano sul telefono con altri vestiti: chi è?
+- **Esci dalla città**: la TV mostra la mappa per pochi secondi, poi si guida in prima persona sul telefono e l'uscita si trova a memoria, tra volanti e posti di blocco.
+- **Cronoscalata** (alpha): una salita vera di Genova, o il Col de Turini, rifatta in 3D da OpenStreetMap e dai rilievi del terreno. Ognuno guida dal suo telefono, con la fisica vera e tre auto tra cui scegliere, e vince il tempo migliore.
+- **Labirinto al buio** (a squadre di due): uno muove l'omino al buio con la torcia sul telefono, l'altro ha la mappa, che ogni tanto si capovolge.
 - **Disinnesca la bomba** (a squadre di due): uno ha la bomba sul telefono, l'altro il manuale per smontarla.
+- **Rally a due** (alpha, a squadre di due): colline piene di bivi, nella nebbia. Il pilota vede il bivio solo quando ci arriva, il navigatore sa dove girare.
 
 Fino a 12 giocatori; i giochi a squadre vogliono un numero pari. Regole complete in [Come si gioca](docs/Come-si-gioca.md) e [Giochi a squadre](docs/Giochi-a-squadre.md).
 
@@ -36,7 +41,7 @@ Un dispositivo fa da **server** e tiene la partita: di solito un telefono con l'
 
 - **Console** (`/console`): accende, cambia o chiude il gioco.
 - **TV** (`/tv`): QR code per entrare, ruota, tempo, risposte e classifica.
-- **Telefoni** (`/`): ognuno gioca sul suo, in privato. Chi entra come **amministratore** gioca e in più avvia i turni e assegna i punti.
+- **Telefoni** (`/`): ognuno gioca sul suo, in privato. Chi entra come **master** gioca e in più avvia i turni e assegna i punti.
 
 Se un telefono va in standby ritrova posto e punti. Più dettagli in [Come funziona](docs/Come-funziona.md).
 
@@ -46,7 +51,7 @@ Se un telefono va in standby ritrova posto e punti. Più dettagli in [Come funzi
 
 Non serve un computer: fa tutto un telefono, un tablet o un box Android TV. **L'APK serve solo su quel dispositivo**: gli altri giocatori usano il browser.
 
-Scarica l'APK dalle [release](https://github.com/Pruzzo/giochi-da-salotto/releases/latest), installalo e apri **Giochi da salotto**: il server si accende da solo e mostra la console e il pulsante **Vai a giocare**. Guida completa: [App Android](docs/App-Android.md).
+Scarica l'APK dalle [release](https://github.com/Pruzzo/giochi-da-salotto/releases/latest), installalo e apri **Giochi da salotto**: il server si accende da solo e mostra la console, da cui si sceglie il gioco. Guida completa: [App Android](docs/App-Android.md).
 
 L'app funziona in due modi, e in nessuno dei due serve internet:
 

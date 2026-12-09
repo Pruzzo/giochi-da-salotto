@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prova Havok</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+  html, body { margin: 0; height: 100%; background: #b9d6ee; font: 16px system-ui, sans-serif; touch-action: manipulation; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  #esito { position: fixed; left: 12px; right: 12px; top: 12px; padding: 10px 14px; border-radius: 8px; background: rgb(255 255 255 / .9); }
+</style>
+</head>
+<body>
+<canvas id="vista" aria-label="Un cubo che cade su un piano"></canvas>
+<p id="esito" role="status">Carico Havok…</p>
+<script type="module" src="/src/m0.ts"></script>
+</body>
+</html>

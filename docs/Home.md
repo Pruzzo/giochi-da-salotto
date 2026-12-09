@@ -21,12 +21,17 @@ Si può usare in **due modi**: con l'**app Android** oppure con un **server su P
 
 | Gioco | In breve |
 | --- | --- |
-| **Nomi, cose e città** | La ruota sceglie la lettera, tutti scrivono 5 parole a tempo, l'amministratore corregge sulla TV. |
+| **Babbo Natale si è perso** | Stessa lista di regali per tutti: si compra e si rivende tra le città, poi si cerca Babbo Natale dietro le finestre. Vince chi lo trova presto e con più monete in tasca. |
+| **Nomi, cose e città** | La ruota sceglie la lettera, tutti scrivono 5 parole a tempo, il master corregge sulla TV. |
 | **Codice segreto** | Lo schermo nasconde 4 pastelli; ognuno prova a indovinarli dal telefono con l'aiuto dei pallini. |
 | **L'impiccato** | Ognuno indovina la stessa parola sul suo telefono, la TV mostra l'omino di tutti. |
 | **Anagrammi** | 8 lettere estratte, più parole possibile in tempo; vale doppio quella trovata solo da te. |
-| **Labirinto al buio** | A squadre di due: uno muove l'omino al buio guardando la TV, l'altro ha la mappa, che ogni tanto si gira. |
+| **Piacere!** | Una fila di persone si presenta sulla TV, poi tornano sul telefono con altri vestiti: chi è? Ogni errore costa 5 secondi. |
+| **Esci dalla città** | La TV mostra la città per pochi secondi, poi si guida dal telefono e l'uscita si trova a memoria. Occhio alle volanti e ai posti di blocco. |
+| **Cronoscalata** (alpha) | Una salita vera di Genova, o il Col de Turini, curva per curva. Si guida dal telefono, con la fisica vera, e conta il tempo migliore. |
+| **Labirinto al buio** | A squadre di due: uno muove l'omino al buio con la torcia sul telefono, l'altro ha la mappa, che ogni tanto si capovolge. |
 | **Disinnesca la bomba** | A squadre di due: uno ha la bomba sul telefono, l'altro il manuale per smontarla. |
+| **Rally a due** (alpha) | A squadre di due: colline piene di bivi, nella nebbia. Il pilota vede il bivio solo quando ci arriva, il navigatore sa dove girare. |
 
 Fino a 12 giocatori per partita. Regole complete in [Come si gioca](Come-si-gioca.md). I giochi a squadre vogliono un numero pari di giocatori: regole in [Giochi a squadre](Giochi-a-squadre.md).
 

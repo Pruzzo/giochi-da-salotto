@@ -18,14 +18,14 @@ export function rules(s) {
 function lobby(state, { act, leave }) {
   const list = h('ul', { class: 'roster' });
   const status = h('p', { class: 'note' });
-  const claim = h('button', { class: 'btn btn--ghost btn--wide', onClick: () => act('claimAdmin') }, 'Diventa amministratore');
+  const claim = h('button', { class: 'btn btn--ghost btn--wide', onClick: () => act('claimAdmin') }, 'Diventa master');
   const settings = h('section', { class: 'settings' });
   const el = page('lobby',
     h('header', { class: 'phone-head' },
       h('h1', { class: 'hello' }, `Ciao ${state.you.name}!`),
       h('button', { class: 'link', onClick: leave }, 'Esci')),
     status, claim,
-    h('section', { class: 'block' }, h('h2', { class: 'heading' }, 'In classe'), list),
+    h('section', { class: 'block' }, h('h2', { class: 'heading' }, 'Giocatori'), list),
     settings,
     switchGame(state, act),
     state.you.isAdmin && h('div', { class: 'dock' },

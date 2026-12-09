@@ -22,7 +22,7 @@ public/             console, pagina d'attesa, font, colori e pezzi comuni del cl
   js/kit/           ingresso, copertina TV, voltapagina, timer, suoni, fine partita
 games/
   index.js          elenco dei giochi sulla console
-  shared/           tavolo comune (giocatori, amministratore, riconnessione), WebSocket, testo
+  shared/           tavolo comune (giocatori, master, riconnessione), WebSocket, testo
   <gioco>/
     game.js         regole (nessuna dipendenza di rete, testate in test/)
     index.js        collegamento alla console
@@ -32,14 +32,14 @@ docs/               questa guida, con gli screenshot e lo script che li genera
 test/               test di regole e piattaforma
 ```
 
-- `games/shared/table.js`: la classe `Table` da cui partono tutti i giochi. Gestisce chi è seduto, l'amministratore, i nomi doppi e la riconnessione con un token salvato sul telefono.
+- `games/shared/table.js`: la classe `Table` da cui partono tutti i giochi. Gestisce chi è seduto, il master, i nomi doppi e la riconnessione con un token salvato sul telefono.
 - `games/shared/room.js`: collega un `Table` a un namespace Socket.IO. Raggruppa gli aggiornamenti dello stesso giro di eventi e manda a ognuno solo la sua vista (`game.view({ role, player })`): le risposte degli altri non escono mai dal server prima del tempo.
 - `games/shared/text.js`: accenti e separatori senza `Intl`, perché il Node dell'app Android non ha ICU. Sul server non usare `\p{…}` nelle regex, `normalize()` o `Intl`: lì non funzionano.
 
 ## Aggiungere un gioco
 
-1. Crea una cartella in `games/` che esporta `{ id, title, description, page, publicDir, start }` e aggiungila a `games/index.js`.
-2. `start(nsp, ctx)` riceve un namespace Socket.IO riservato e restituisce `{ status, destroy }`. Passa tutto `ctx` a `openRoom` (`{ joinUrl, onStatus, session, platform }`): con `session`, quando la fase diventa `'final'` chi ha più punti in `totals()` prende una vittoria della serata; con `platform`, l'amministratore può usare **Cambia gioco** (azione `switchGame`, in sala d'attesa e a fine partita). Nella sala d'attesa del telefono metti `switchGame(state, act)` di `/js/kit/ui.js`.
+1. Crea una cartella in `games/` che esporta `{ id, title, tagline, description, meta, page, publicDir, start }`, aggiungila a `games/index.js` e disegna il suo pittogramma in `public/js/kit/art.js`. Per testi e aspetto segui la [Guida di stile](Guida-di-stile.md).
+2. `start(nsp, ctx)` riceve un namespace Socket.IO riservato e restituisce `{ status, destroy }`. Passa tutto `ctx` a `openRoom` (`{ joinUrl, onStatus, session, platform }`): con `session`, quando la fase diventa `'final'` chi ha più punti in `totals()` prende una vittoria della serata; con `platform`, il master può usare **Cambia gioco** (azione `switchGame`, in sala d'attesa e a fine partita). Nella sala d'attesa del telefono metti `switchGame(state, act)` di `/js/kit/ui.js`.
 3. La pagina del gioco deve avere `<meta name="platform-game" content="<id>">` e caricare `/js/platform.js`.
 
 La strada più corta è copiare `games/codice-segreto/`: le regole estendono `Table`, `start` chiama `openRoom` di `games/shared/room.js` con le azioni del gioco, e il client chiama `startClient` di `/js/kit/client.js` con le sue viste di telefono e TV.
@@ -50,6 +50,61 @@ Per un gioco a squadre da due c'è già tutta la parte comune: scelta del colore
 
 - Server: le regole estendono `TeamTable` di `games/shared/teams.js` e definiscono `setupTeam`, `teamTimeout`, `teamPoints` e `teamView` (cosa vede ciascuno della squadra). Le azioni chiamano `playingTeam(actor)` e, a squadra finita, `finishTeam(team, outcome)`. `teamActions(game)` dà le azioni comuni da passare a `openRoom`.
 - Client: `teamViews(spec)` di `/js/kit/teams.js` dà le pagine di telefono e TV per tutte le fasi; il gioco passa le istruzioni, le impostazioni, il telefono durante il turno e la zona della TV di una squadra. Gli stili comuni sono in `/css/teams.css`.
+
+## Il mondo di Babbo Natale si è perso
+
+- `games/babbo-natale/game.js` costruisce tutto dal seme con `makeWorld(seed, livello)`: lista, città, posti, merci delle bancarelle, dove si è perso Babbo Natale e come sono le case. Lo stesso seme dà la stessa partita a tutti.
+- I prezzi non si salvano: `stallPrices(seed, posto, periodo, oggetti)` li ricalcola dal turno, che è uno solo per tutta la partita.
+- Il turno ha un solo timer sul server. Finisce prima se tutti i giocatori connessi hanno chiuso il loro (`travel` o `openWindow`); in `endTurn` tutti arrivano insieme, e chi non ha scelto va nella città successiva.
+- Piazza, interno dei posti, scelta della città e viaggio sono la stessa pagina del telefono: cambia solo cosa si disegna, in base a `inside`, `picking` e `you.acted`.
+- Il test `con un po' di commercio la lista si finisce` fa giocare 40 partite per difficoltà a un giocatore automatico: se i numeri dell'economia cambiano e lui non finisce più, il test fallisce.
+
+## Le persone di Piacere!
+
+Le persone sono disegnate dal codice, non da immagini, e ogni turno ne escono di nuove.
+
+- `games/piacere/public/js/cast.js` decide il turno senza toccare il DOM, così lo usano sia il server sia i test. `makeRound(seed, { known, strangers, level })` restituisce le persone (tratti fissi, nome, vestiti della prima e della seconda parte), l'ordine delle presentazioni e la fila della seconda parte. Con lo stesso seme esce sempre lo stesso turno.
+  - Due persone conosciute differiscono in almeno 3 tratti tra sesso, capelli, colore dei capelli, barba, occhiali, corporatura, altezza, forma del viso e pelle; a *Difficile* gli sconosciuti ne possono avere solo 2 diversi da una di loro.
+  - I nomi di uno stesso turno non cominciano mai con le stesse due lettere.
+  - Nella seconda parte cambiano sempre il sopra, il suo colore e il colore del sotto. A *Facile* i vestiti restano gli stessi.
+- `games/piacere/public/js/people.js` disegna una persona intera in SVG da tratti e vestiti, nel riquadro 200×420 con i piedi su y=404; l'altezza accorcia o allunga la figura dai piedi. Pelle, capelli e vestiti hanno colori fissi, uguali in tutti gli stili; il contorno usa `--fig-line`.
+- Il server non manda mai ai telefoni chi è chi: nella seconda parte ogni telefono riceve solo l'aspetto della persona che ha davanti e l'elenco dei nomi. Il nome di uno sconosciuto arriva nella risposta all'azione, dopo che si è risposto.
+
+## La città di Esci dalla città
+
+- `games/esci-dalla-citta/public/js/city.js` costruisce la città dal seme, senza DOM: la usano il server, i test, la mappa e la guida. Ogni telefono riceve solo il seme e si rifà la stessa città.
+  - Gli incroci stanno su una griglia; le strade sono larghe 2 caselle e gli isolati 3. Un albero casuale collega tutti gli incroci, poi metà delle altre strade restano aperte: vicoli ciechi e giri lunghi. Non c'è una strada che gira attorno alla città.
+  - L'uscita è l'incrocio del bordo più lontano dalla partenza, contando gli incroci. Il primo posto di blocco chiude la strada più corta, gli altri strade a caso, sempre lasciando una strada libera.
+  - Le volanti seguono un giro casuale, avanti e indietro: la posizione dipende solo dai secondi passati (`policeAt(t)`), così è uguale su tutti i telefoni.
+- `drive.js` è un raycaster su canvas a 240 colonne: palazzi con finestre, insegne e neon sui tetti, asfalto disegnato pixel per pixel, palme, volanti e cartello dell'uscita come sagome. Il movimento, gli urti, le volanti e l'uscita si calcolano sul telefono. Il server si fida: registra le fermate (`caught`), l'uscita (`escape`) e la strada fatta (`trace`, un punto al secondo), che serve a rivederla a fine turno e a ripartire da lì dopo una riconnessione.
+
+## Le strade di Cronoscalata
+
+- Le strade si costruiscono fuori dall'app, con gli script in `tools/tracciati/` (vedi il suo [README](https://github.com/Pruzzo/giochi-da-salotto/blob/main/tools/tracciati/README.md)): da pochi punti GPS a un file JSON con terreno, strade, ponti, gallerie, palazzi, alberi e percorso. I dati sono di OpenStreetMap, le quote di TINITALY 10 m (INGV); dove ci sono i riquadri del rilievo LiDAR a 1 m del Ministero dell'Ambiente, scaricati a mano, l'altezza dei palazzi e gli alberi vengono da lì. Il percorso rispetta i sensi unici. Sui pendii ripidi la strada resta in piano con un muro a monte o un parapetto a valle (campo `walls`).
+- `genera.py` scrive il tracciato in `games/cronoscalata/public/tracciati/<id>.json` e aggiorna `indice.json`: nome, lunghezza, dislivello e una traccia semplificata per la mappa sulla TV. Il server legge solo l'indice; ogni telefono scarica il tracciato intero, circa 2 MB.
+- Il motore di partenza è quello con la fisica vera: Babylon.js con Havok, in `client-babylon/` (vedi il suo [README](https://github.com/Pruzzo/giochi-da-salotto/blob/main/client-babylon/README.md)). Si compila con `npm run build` dentro `client-babylon/` e finisce in `games/cronoscalata/public/babylon/`, che va nel repository perché l'app funziona senza internet. Le auto (Trueno, Polo, Fiesta) sono modelli GLB in `client-babylon/public/auto/`; la Fiesta si prepara con `tools/auto/prepara_fiesta.py`, che stacca il volante e la ridipinge.
+- Il motore leggero, per i telefoni lenti, è quello di prima: `scena.js` costruisce la scena con Three.js 0.160, che sta in `public/vendor/` perché l'app funziona senza internet. Le texture sono disegnate su canvas. Il telefono costruisce solo quello che sta a 220-280 metri dal percorso; oltre c'è la nebbia.
+- `guida.js` è la fisica del motore leggero: una sala giochi, non una simulazione. L'auto resta nella carreggiata del percorso, la pendenza toglie o dà velocità, il passo di calcolo è di 20 ms anche se i fotogrammi sono pochi, così un telefono lento non va più piano.
+- `stage.js` sceglie il motore (Babylon, se il telefono non ha acceso *Motore leggero*; Rally a due usa sempre Babylon). La scena si prepara in sala d'attesa e resta viva tra un giro e l'altro: lo stesso canvas passa dalla pagina del conto alla rovescia a quella della guida. Anche i comandi sono comuni alle due pagine.
+- Il server si fida del telefono, come in *Esci dalla città*: riceve dove sei arrivato (`progress`, al massimo una volta al secondo) e l'arrivo (`finish`). Il tempo lo misura lui. Un giro sotto i 20 secondi non vale.
+
+## Lavori in corso: i 30 moduli di Disinnesca la bomba
+
+Tutti i 30 moduli descritti nella [guida](Giochi-a-squadre.md#disinnesca-la-bomba) sono scritti: in `games/bomba/modules.js` c'è la logica del server, e ogni modulo ha il suo pannello sul telefono dell'artificiere e la sua pagina nel manuale. Per ognuno, quello che vede l'artificiere e quello che legge l'esperto sono in [questa pagina di revisione](https://claude.ai/artifact/St1Fp2vAgn5Vb6Lgef4YpQ).
+
+Mancano ancora:
+
+- **La difficoltà del turno.** Per ora la bomba pesca i moduli a caso fra tutti e 30. Bisogna fare:
+  - l'impostazione Facile/Medio/Difficile, che parte da Medio;
+  - il tempo fino a 8 minuti;
+  - la scelta dei moduli dalla complessità giusta, con almeno un modulo del livello più alto;
+  - i punti base 10/15/20;
+  - l'indice del manuale che mostra solo i moduli del turno.
+- **La validazione di tutti i flussi.** I test automatici controllano la risposta giusta, le risposte sbagliate e i passi di ogni modulo. Non c'è ancora stata una partita vera con tutti i moduli, con TV e telefoni. In quella partita va verificato, modulo per modulo:
+  - che le regole si possano spiegare a voce;
+  - che il manuale e il pannello dicano la stessa cosa;
+  - che dopo un errore il modulo riparta bene;
+  - che i moduli che ricordano le mosse fatte prima (Barista, Ascensore) funzionino in tutti i casi.
 
 ## L'app Android
 
@@ -73,5 +128,7 @@ Servono JDK 17, l'SDK Android con NDK 27.2.12479018 e CMake 3.22.1, Node.js e `p
 npm i --no-save playwright-core
 node docs/tools/screenshots.mjs docs/img
 ```
+
+Con `ONLY=piacere` rifà solo gli screenshot di Piacere!. Il server dello script parte con impostazioni nuove, quindi con lo stile predefinito, Kraft.
 
 Gli screenshot dell'app Android (`docs/img/app-*.png`) vengono dall'emulatore.

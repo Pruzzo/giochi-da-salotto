@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anteprima tracciato</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #b9d6ee; overflow: hidden; font: 15px/1.35 system-ui, sans-serif; color: #1d1d1d; }
+  canvas { display: block; }
+  .hud { position: fixed; left: 12px; top: 12px; background: #fffbe9ee; border-radius: 10px; padding: 10px 14px; max-width: min(360px, calc(100vw - 48px)); box-shadow: 0 2px 10px #0003; }
+  .hud h1 { font-size: 18px; margin: 0 0 4px; }
+  .hud p { margin: 0 0 8px; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; }
+  button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid #0003; background: #fff; cursor: pointer; }
+  button[aria-pressed="true"] { background: #1d1d1d; color: #fff; }
+  input[type=range] { width: 100%; margin: 8px 0 2px; }
+  .cred { position: fixed; right: 8px; bottom: 6px; font-size: 11px; background: #fff9; padding: 2px 6px; border-radius: 4px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "/games/cronoscalata/public/vendor/three.module.min.js"
+} }
+</script>
+</head>
+<body>
+<div class="hud">
+  <h1 id="nome">…</h1>
+  <p id="info">Carico la scena…</p>
+  <div class="row">
+    <button data-v="30">30</button><button data-v="50" aria-pressed="true">50</button><button data-v="80">80 km/h</button><button id="pausa">Pausa</button>
+  </div>
+  <input id="pos" type="range" min="0" max="1000" value="0" aria-label="Punto del percorso">
+</div>
+<div class="cred" id="cred"></div>
+<script type="module">
+// Anteprima di un tracciato: la stessa scena del gioco, con un'auto che lo percorre da sola.
+// Si apre servendo la radice del repository: python3 -m http.server, poi /tools/tracciati/scena.html?t=via-carli
+import * as THREE from 'three';
+import { buildWorld, loadTrack } from '/games/cronoscalata/public/js/scena.js';
+
+const id = new URLSearchParams(location.search).get('t') || 'via-carli';
+const S = await loadTrack(`/games/cronoscalata/public/tracciati/${id}.json`);
+document.getElementById('nome').textContent = S.nome;
+document.getElementById('info').textContent = `${S.citta} · ${(S.lunghezza / 1000).toFixed(1).replace('.', ',')} km · ${S.dislivello} m di dislivello`;
+document.getElementById('cred').textContent = S.crediti;
+const { scene, sun, SUN, route, terrain, inHole } = buildWorld(S, { reach: 400 });
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -90, right: 90, top: 90, bottom: -90, near: 1, far: 400 });
+document.body.prepend(renderer.domElement);
+const camera = new THREE.PerspectiveCamera(62, 1, 0.3, 1500);
+const resize = () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); };
+addEventListener('resize', resize); resize();
+
+const car = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.3, 3.9).translate(0, 0.75, 0), new THREE.MeshLambertMaterial({ color: '#b8322a' }));
+car.castShadow = true; scene.add(car);
+
+let s = +(location.hash.slice(1)) || 4; let speed = 50 / 3.6; let paused = false;
+const slider = document.getElementById('pos');
+slider.oninput = () => { s = slider.value / 1000 * route.total; cam.setLength(0); };
+document.querySelectorAll('[data-v]').forEach((b) => b.onclick = () => {
+  speed = +b.dataset.v / 3.6; paused = false;
+  document.querySelectorAll('[data-v]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+});
+document.getElementById('pausa').onclick = (e) => { paused = !paused; e.target.setAttribute('aria-pressed', String(paused)); };
+
+const cam = new THREE.Vector3(); const look = new THREE.Vector3();
+let last = performance.now();
+renderer.setAnimationLoop((now) => {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (!paused) { s += speed * dt; if (s >= route.total) s = 4; slider.value = Math.round(s / route.total * 1000); }
+  const p = route.at(s); const d = route.dir(s, 3);
+  car.position.set(p.x - d.z * 1.4, p.y + 0.04, p.z + d.x * 1.4);
+  car.rotation.y = Math.atan2(-d.x, -d.z);
+  sun.target.position.copy(car.position); sun.position.copy(car.position).addScaledVector(SUN, 150);
+  const want = new THREE.Vector3(car.position.x - d.x * 8.5, car.position.y + 3.6, car.position.z - d.z * 8.5);
+  const at = new THREE.Vector3(car.position.x + d.x * 7, car.position.y + 1.2, car.position.z + d.z * 7);
+  if (!cam.lengthSq()) { cam.copy(want); look.copy(at); }
+  cam.lerp(want, Math.min(1, dt * 4)); look.lerp(at, Math.min(1, dt * 6));
+  if (!inHole(cam.x, cam.z)) cam.y = Math.max(cam.y, terrain(cam.x, cam.z) + 1.5); else cam.y = Math.min(cam.y, p.y + 3.3);
+  camera.position.copy(cam); camera.lookAt(look);
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

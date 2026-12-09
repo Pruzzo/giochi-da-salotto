@@ -1,0 +1,133 @@
+/* "Cronoscalata": la mappa della strada sulla TV, la guida in 3D sul telefono.
+   La mappa usa solo token: vale per tutti gli stili. */
+
+/* ---------- La mappa della strada ---------- */
+.route-map { display: block; width: 100%; height: 100%; overflow: visible; }
+.route-map__casing { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
+.route-map__road { fill: none; stroke: var(--paper); stroke-linecap: round; stroke-linejoin: round; }
+.route-map__start { fill: var(--ink); stroke: var(--paper); stroke-width: .6; }
+.route-map__flag path { fill: var(--red); }
+.route-map__flag .route-map__pole { fill: none; stroke: var(--ink); stroke-width: .8; stroke-linecap: round; }
+.route-map__dot { stroke: var(--paper); transition: cx .9s linear, cy .9s linear; }
+
+/* ---------- Telefono: la scelta della strada ---------- */
+.tracks { display: flex; flex-direction: column; gap: var(--s2); }
+.track { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s1); min-height: 56px; padding: var(--s3) var(--s4); border: 2px solid var(--ink); border-radius: 6px; background: transparent; color: var(--ink); font: inherit; text-align: left; }
+.track__name { font-weight: 700; }
+.track__meta { font-size: var(--t-small); color: var(--pencil); }
+.track[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.track[aria-pressed="true"] .track__meta { color: inherit; opacity: .8; }
+
+/* ---------- TV: il conto alla rovescia ---------- */
+.countdown { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(var(--q) * 2); align-items: center; padding: var(--q) calc(var(--q) * 2) var(--q) calc(var(--margin) + var(--q)); }
+.countdown__map { height: calc(100vh - var(--q) * 4); min-width: 0; }
+.countdown__side { display: flex; flex-direction: column; gap: var(--q); }
+.countdown__n { font-family: var(--school); font-size: calc(var(--q) * 9); line-height: 1; color: var(--red); }
+.countdown__say { font-size: calc(var(--q) * 1.7); }
+.countdown__note { font-size: calc(var(--q) * .9); }
+
+/* ---------- TV: in salita ---------- */
+.climb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(var(--q) * 2); padding: var(--q) calc(var(--q) * 2) var(--q) calc(var(--margin) + var(--q)); }
+.climb__map { display: flex; align-items: center; justify-content: center; min-width: 0; height: calc(100vh - var(--q) * 2); }
+.climb__side { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--q); min-width: 0; }
+.race-head { display: flex; align-items: center; gap: calc(var(--q) * 1.5); }
+.race-head__text { display: flex; flex-direction: column; gap: calc(var(--q) * .2); min-width: 0; }
+.race-head__say { font-size: calc(var(--q) * 1.5); }
+.race-head__note { font-size: calc(var(--q) * .8); }
+.race-head__clock { margin-left: auto; font-size: calc(var(--q) * 2.6); font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1; }
+.climb-board { display: flex; flex-direction: column; justify-content: center; min-height: 0; --row: min(calc(var(--q) * 2.6), calc((100vh - var(--q) * 7) / var(--n))); }
+.climber { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) calc(var(--q) * 4.5); align-items: center; gap: var(--q); height: var(--row); border-bottom: 2px solid var(--grid); font-size: min(calc(var(--q) * 1.1), calc(var(--row) * .45)); }
+.climber__name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.climber__bar { height: .5em; border: 2px solid var(--ink); border-radius: 99px; background: linear-gradient(90deg, var(--ink) calc(var(--f) * 100%), transparent 0); }
+.climber__time { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+.climber.is-done .climber__time { color: var(--red); }
+.climber.is-done .climber__bar { border-color: var(--red); background: var(--red); }
+.climber.is-away { opacity: .45; }
+.trail-dot { display: inline-block; width: .6em; height: .6em; border-radius: 50%; margin-right: .4em; vertical-align: .05em; }
+
+/* ---------- TV: tempi ---------- */
+.score { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(var(--q) * 2); padding: var(--q) calc(var(--q) * 2) var(--q) calc(var(--margin) + var(--q)); }
+.score__main { display: flex; flex-direction: column; gap: calc(var(--q) * .6); min-width: 0; }
+.score__say { font-size: calc(var(--q) * 1.6); }
+.score__table { display: flex; flex-direction: column; --size: min(calc(var(--q) * .95), calc((100vh - var(--q) * 8) / (var(--n) + 1) * .5)); }
+.score-row { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) 6em 6em; align-items: baseline; gap: .5em; border-bottom: 2px solid var(--grid); padding-block: .2em; font-size: var(--size); font-variant-numeric: tabular-nums; }
+.score-row--head { font-size: calc(var(--q) * .55); font-weight: 700; color: var(--pencil); border-bottom: 3px solid var(--ink); }
+.score-row > :nth-child(n+3) { text-align: right; }
+.score-row .is-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.score__note { font-size: calc(var(--q) * .8); }
+.score__map { display: flex; align-items: center; justify-content: center; min-width: 0; height: calc(100vh - var(--q) * 2); }
+
+/* ---------- Telefono ---------- */
+.watch { align-items: center; justify-content: center; text-align: center; }
+
+/* Al volante: lo schermo diventa la strada, qualunque sia lo stile. */
+.drive { --road: #1c1d1f; --hud: #f4f1ea; color: var(--hud); padding: 0; gap: 0; overflow: hidden; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.drive.page--phone { background: var(--road); }
+[data-style="kraft"] .drive.page--phone { background: linear-gradient(var(--road), var(--road)) padding-box, var(--fibre) border-box, var(--kraft) border-box; }
+.drive__head { display: flex; align-items: baseline; gap: 12px; min-height: 48px; padding: 8px 16px; font-variant-numeric: tabular-nums; border-bottom: 2px solid #c6202c; }
+.drive__clock { font-size: 1.5rem; font-weight: 800; }
+.drive__dist { font-size: .9rem; opacity: .8; }
+.drive__speed { margin-left: auto; font-weight: 800; font-size: 1.05rem; }
+.drive__stage { position: relative; flex: 1 1 auto; min-height: 220px; max-height: 64vh; background: #b9d6ee; }
+.drive__view { display: block; width: 100%; height: 100%; }
+.drive__wait { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; color: #1c1d1f; font-weight: 700; }
+.drive__wait[hidden] { display: none; }
+.drive__count { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; font-size: 7rem; font-weight: 800; color: #fff; text-shadow: 0 4px 0 #c6202c, 0 0 24px rgb(0 0 0 / .5); pointer-events: none; }
+.drive__count[hidden] { display: none; }
+.drive__done { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; text-align: center; background: rgb(28 29 31 / .86); }
+.drive__done[hidden] { display: none; }
+.drive__done-title { font-size: 2.2rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #fff; }
+.drive__done-time { font-size: 2.4rem; font-weight: 800; color: #ff6b5d; font-variant-numeric: tabular-nums; }
+.drive__admin { padding: 12px 16px max(12px, env(safe-area-inset-bottom)); }
+.drive__admin[hidden] { display: none; }
+.drive__admin .btn { background: transparent; color: var(--hud); border-color: var(--hud); }
+
+/* i comandi: tre modi, scelti da ognuno in sala d'attesa (js/comandi.js) */
+.drive-pad { --gas: #7fd17a; --brake: #ff6b5d; position: relative; flex: 1 0 auto; display: flex; gap: 12px; padding: 12px 16px max(16px, env(safe-area-inset-bottom)); touch-action: none; min-height: 150px; }
+.drive-pad[hidden] { display: none; }
+.drive-pad small { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.drive-pad__hint { position: absolute; left: 0; right: 0; bottom: max(4px, env(safe-area-inset-bottom)); margin: 0; text-align: center; font-size: .7rem; letter-spacing: .05em; text-transform: uppercase; opacity: .6; pointer-events: none; }
+.drive-pad__hint[hidden] { display: none; }
+.drive-pad__knob { position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: rgb(244 241 234 / .9); box-shadow: 0 2px 8px rgb(0 0 0 / .5); pointer-events: none; }
+.drive-pad__knob[hidden] { display: none; }
+.drive-pad__gas { color: var(--gas); }
+.drive-pad__brake { color: var(--brake); }
+
+/* gas da solo: mezzo schermo per parte */
+.drive-pad--facile { padding: 0 0 max(18px, env(safe-area-inset-bottom)); gap: 0; }
+.drive-pad__half { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 2rem; line-height: 1; color: rgb(244 241 234 / .6); }
+.drive-pad__half--l { border-right: 2px dashed rgb(255 255 255 / .22); background: linear-gradient(270deg, transparent, rgb(255 255 255 / .08)); }
+.drive-pad__half--r { background: linear-gradient(90deg, transparent, rgb(255 255 255 / .08)); }
+.drive-pad__half.is-on { color: var(--hud); background: rgb(255 255 255 / .18); }
+.drive-pad--facile.is-braking .drive-pad__half { color: var(--brake); background: rgb(255 107 93 / .22); }
+
+/* slitta e pedale */
+.drive-pad__slide { flex: 1.6; position: relative; border: 2px solid rgb(255 255 255 / .25); border-radius: 16px; background: rgb(255 255 255 / .05); }
+.drive-pad__slide::before { content: ""; position: absolute; left: 16px; right: 16px; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: rgb(255 255 255 / .22); }
+.drive-pad__slide::after { content: ""; position: absolute; left: 50%; top: 28%; bottom: 28%; width: 2px; margin-left: -1px; background: rgb(255 255 255 / .3); }
+.drive-pad__slide .drive-pad__knob { z-index: 1; }
+.drive-pad__pedal { flex: 1; position: relative; overflow: hidden; border: 2px solid rgb(255 255 255 / .25); border-radius: 16px; background: linear-gradient(rgb(127 209 122 / .16) 0 50%, rgb(255 107 93 / .16) 50% 100%); }
+.drive-pad__pedal small { position: absolute; left: 0; right: 0; text-align: center; }
+.drive-pad__pedal .drive-pad__gas { top: 8px; }
+.drive-pad__pedal .drive-pad__brake { bottom: 8px; }
+.drive-pad__pedal .drive-pad__knob { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+.drive-pad__pedal.is-gas { border-color: var(--gas); }
+.drive-pad__pedal.is-brake { border-color: var(--brake); }
+
+/* pollice unico: il centro è dove si appoggia il dito */
+.drive-pad--pollice { min-height: 190px; background: rgb(255 255 255 / .04); }
+.drive-pad__ring { position: absolute; width: 112px; height: 112px; margin: -56px 0 0 -56px; border: 2px dashed rgb(255 255 255 / .5); border-radius: 50%; pointer-events: none; }
+.drive-pad__ring[hidden] { display: none; }
+.drive-pad__ring small { position: absolute; left: 0; right: 0; text-align: center; font-size: .65rem; }
+.drive-pad__ring .drive-pad__gas { top: -18px; }
+.drive-pad__ring .drive-pad__brake { bottom: -18px; }
+.drive-pad__dot { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .route-map__dot { transition: none; }
+}
+
+/* sala d'attesa: il motore di prova */
+.engine-toggle { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.engine-toggle input { width: 22px; height: 22px; flex: none; }
+.engine-toggle[hidden] { display: none; }

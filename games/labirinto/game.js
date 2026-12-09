@@ -1,6 +1,6 @@
-// "Labirinto al buio": l'esploratore muove l'omino guardando la TV, che illumina solo la sua casella
-// e metà di quelle accanto; il navigatore ha la mappa intera sul telefono, ma la mappa gira ogni 8 passi
-// e non dice dov'è l'omino. Le regole sono in docs/Giochi-in-arrivo.md, "Labirinto al buio".
+// "Labirinto al buio": l'esploratore muove l'omino con la torcia sul telefono, che illumina solo la sua casella;
+// il navigatore ha la mappa intera sul telefono, ma la mappa gira ogni 8 passi
+// e non dice dov'è l'omino. Le regole sono in docs/Giochi-a-squadre.md, "Labirinto al buio".
 // Le fasi (squadre, ruoli, turni, pausa) sono quelle comuni di games/shared/teams.js.
 import { GameError, MAX_PLAYERS } from '../shared/table.js';
 import { TeamTable } from '../shared/teams.js';
@@ -35,8 +35,6 @@ export const DIRS = {
   W: { dr: 0, dc: -1, bit: 8, back: 'E' },
 };
 const SIDES = Object.keys(DIRS);
-/** Di una casella accanto la torcia illumina la metà vicina: si vedono i due muri di lato. */
-const ACROSS = { N: ['W', 'E'], S: ['W', 'E'], E: ['N', 'S'], W: ['N', 'S'] };
 
 /** Il percorso più corto senza bombe, per ogni grandezza: le squadre dello stesso turno stanno tutte qui. */
 export function pathTarget(n) {
@@ -44,9 +42,8 @@ export function pathTarget(n) {
 }
 export const PATH_TOLERANCE = 1;
 
-/** Come può essere girata la mappa: ruotata (in senso orario) e poi, forse, capovolta. */
-const ORIENTATIONS = [];
-for (const rot of [0, 90, 180, 270]) for (const flip of [null, 'h', 'v']) ORIENTATIONS.push({ rot, flip });
+/** Come può essere girata la mappa: solo capovolta, in orizzontale o in verticale. Mai ruotata. */
+const ORIENTATIONS = [{ rot: 0, flip: 'h' }, { rot: 0, flip: 'v' }];
 
 /** La matrice di una girata, per riconoscere due girate scritte diversamente ma uguali (180° + orizzontale = verticale). */
 export function orientationKey({ rot, flip }) {
@@ -210,7 +207,7 @@ export class Game extends TeamTable {
     this.changed();
   }
 
-  /** La mappa del navigatore si gira: mai dritta, mai uguale a prima. */
+  /** La mappa del navigatore si capovolge: mai dritta, mai uguale a prima. Così si alterna orizzontale e verticale. */
   turnMap(b) {
     const current = orientationKey(b.orientation);
     const choices = ORIENTATIONS.filter((o) => orientationKey(o) !== current && orientationKey(o) !== IDENTITY);
@@ -232,7 +229,8 @@ export class Game extends TeamTable {
     const b = team.board;
     const common = { size: b.n, bombsHit: b.bombsHit };
     if (viewer.role === 'tv') {
-      const view = { ...common, torch: this.torch(b), event: b.event };
+      // La torcia sta sul telefono dell'esploratore: la TV la vede anche il navigatore.
+      const view = { ...common, steps: b.steps };
       // A turno finito la TV svela il labirinto e la strada fatta.
       if (this.phase === 'result' || this.phase === 'final') view.reveal = { ...this.map(b), trail: b.trail, start: b.start };
       return view;
@@ -246,7 +244,7 @@ export class Game extends TeamTable {
         event: { seq: b.event.seq, type: b.event.type },
       };
     }
-    if (viewer.teamRole === 'esploratore') return { ...common, role: 'esploratore', event: b.event };
+    if (viewer.teamRole === 'esploratore') return { ...common, role: 'esploratore', torch: this.torch(b), event: b.event };
     return null;
   }
 
@@ -255,22 +253,10 @@ export class Game extends TeamTable {
     return { n: b.n, open: b.open, deco: b.deco, bombs: b.bombs, exit: b.exit };
   }
 
-  /** La torcia: la casella dell'omino intera, delle quattro accanto solo la metà vicina. Niente coordinate. */
+  /** La torcia: solo la casella dell'omino, con i suoi muri e il suo decoro. Niente coordinate. */
   torch(b) {
-    const n = b.n;
-    const r = Math.floor(b.pos / n);
-    const c = b.pos % n;
-    const side = (i, s) => (b.open[i] & DIRS[s].bit ? 'open' : b.exit.cell === i && b.exit.side === s ? 'door' : 'wall');
-    const here = { deco: b.deco[b.pos], walls: Object.fromEntries(SIDES.map((s) => [s, side(b.pos, s)])) };
-    const around = {};
-    for (const s of SIDES) {
-      const rr = r + DIRS[s].dr;
-      const cc = c + DIRS[s].dc;
-      if (rr < 0 || cc < 0 || rr >= n || cc >= n) { around[s] = null; continue; }
-      const j = rr * n + cc;
-      around[s] = { deco: b.deco[j], bomb: b.bombs.includes(j), walls: Object.fromEntries(ACROSS[s].map((x) => [x, side(j, x)])) };
-    }
-    return { here, around };
+    const side = (s) => (b.open[b.pos] & DIRS[s].bit ? 'open' : b.exit.cell === b.pos && b.exit.side === s ? 'door' : 'wall');
+    return { here: { deco: b.deco[b.pos], walls: Object.fromEntries(SIDES.map((s) => [s, side(s)])) } };
   }
 }
 

@@ -1,0 +1,21 @@
+{
+  "name": "cronoscalata-babylon",
+  "version": "0.1.0",
+  "description": "Prototipo del client 3D di Cronoscalata con Babylon.js e fisica Havok",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@babylonjs/core": "9.36.0",
+    "@babylonjs/havok": "1.3.14",
+    "@babylonjs/loaders": "9.36.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "8.3.8"
+  }
+}

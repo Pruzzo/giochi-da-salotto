@@ -1,5 +1,5 @@
 // Le regole di "Disinnesca la bomba": una bomba per squadra, l'artificiere la smonta, l'esperto legge il manuale.
-// Le regole sono in docs/Giochi-in-arrivo.md, "Disinnesca la bomba". Nessuna dipendenza di rete.
+// Le regole sono in docs/Giochi-a-squadre.md, "Disinnesca la bomba". Nessuna dipendenza di rete.
 // Squadre, ruoli, turni e pause sono di TeamTable (games/shared/teams.js); i moduli sono in modules.js.
 import { GameError } from '../shared/table.js';
 import { TeamTable } from '../shared/teams.js';
@@ -59,7 +59,7 @@ export class Game extends TeamTable {
     const move = type.parse(value, mod.face);
     if (move === null) throw new GameError('Questa mossa non si può fare.');
     const right = isRight(mod.type, mod.face, board.serial, move);
-    type.after?.(mod.face, move);
+    type.after?.(mod.face, move, right);
     if (right) {
       mod.step += 1;
       if (mod.step >= type.steps) mod.solved = true;
@@ -82,7 +82,7 @@ export class Game extends TeamTable {
 
   // ---------- Agganci di TeamTable ----------
 
-  /** Il turno si chiude con la bomba ancora attiva: scoppia allo scadere del tempo, o si ferma se l'ha fermato l'amministratore. */
+  /** Il turno si chiude con la bomba ancora attiva: scoppia allo scadere del tempo, o si ferma se l'ha fermato il master. */
   teamTimeout() {
     return { success: false, reason: (this.remainingMs() ?? 0) > 1000 ? 'stopped' : 'time' };
   }

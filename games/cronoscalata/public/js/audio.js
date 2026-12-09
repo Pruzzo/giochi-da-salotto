@@ -1,0 +1,9 @@
+import { tone } from '/js/kit/audio.js';
+
+export const sounds = {
+  beat: () => tone(660, 120, { type: 'square', gain: 0.04 }),
+  go: () => tone(990, 380, { type: 'square', gain: 0.05 }),
+  bump: () => tone(90, 160, { type: 'sawtooth', gain: 0.07 }),
+  finish: () => [392, 523, 659, 784].forEach((f, i) => tone(f, 160, { type: 'square', gain: 0.05, at: i * 0.09 })),
+  reveal: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 160, { type: 'triangle', gain: 0.1, at: i * 0.11 })),
+};

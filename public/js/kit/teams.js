@@ -16,7 +16,8 @@ const Cap = (text) => text.charAt(0).toUpperCase() + text.slice(1);
  * @param spec.goal      una riga: come si vince
  * @param spec.roles     { roleId: { label, short, brief: [righe] } } istruzioni di ogni ruolo
  * @param spec.settings  [{ key, label, text(value) }] impostazioni del turno, nell'ordine
- * @param spec.phone     { playing(state, ctx, team) } il telefono di chi gioca durante il turno
+ * @param spec.phone     { playing(state, ctx, team), briefing?(state, ctx) -> { el, update(s), destroy? } } il telefono
+ *                       di chi gioca durante il turno; `briefing`, se c'è, aggiunge una parte sotto i ruoli
  * @param spec.tv        { zone(state, team) -> { el, update(s, team), destroy? }, legend?(state) } la zona TV di una squadra
  * @param spec.outcome   (team, state) => testo del risultato della squadra a fine turno
  * @param spec.sounds    { go?, done?, end? } facoltativi
@@ -68,13 +69,13 @@ export function teamViews(spec) {
     const { act, leave } = ctx;
     const list = h('ul', { class: 'roster' });
     const status = h('p', { class: 'note' });
-    const claim = h('button', { class: 'btn btn--ghost btn--wide', onClick: () => act('claimAdmin') }, 'Diventa amministratore');
+    const claim = h('button', { class: 'btn btn--ghost btn--wide', onClick: () => act('claimAdmin') }, 'Diventa master');
     const settings = h('div');
     const go = h('button', { class: 'btn btn--red btn--wide', onClick: () => act('start') }, 'Via: scegliete le squadre');
     const el = page('lobby',
       h('header', { class: 'phone-head' }, h('h1', { class: 'hello' }, `Ciao ${state.you.name}!`), h('button', { class: 'link', onClick: leave }, 'Esci')),
       status, claim,
-      h('section', { class: 'block' }, h('h2', { class: 'heading' }, 'In classe'), list),
+      h('section', { class: 'block' }, h('h2', { class: 'heading' }, 'Giocatori'), list),
       settings,
       switchGame(state, act),
       state.you.isAdmin && h('div', { class: 'dock' }, go));
@@ -87,7 +88,7 @@ export function teamViews(spec) {
         status.textContent = n < 2 ? 'Si gioca a squadre di due: serve almeno un altro giocatore.'
           : odd ? `Siete in ${n}: serve ancora un giocatore per fare squadre da due.`
           : s.you.isAdmin ? `Siete in ${n}: ${n / 2} ${n === 2 ? 'squadra' : 'squadre'}. Quando ci siete tutti, tocca Via.`
-          : s.adminOnline ? `Siete in ${n}. In attesa che ${admin?.name} dia il via.` : 'Manca un amministratore per iniziare.';
+          : s.adminOnline ? `Siete in ${n}. ${admin?.name} dà il via quando ci siete tutti.` : 'Serve un master per partire.';
         claim.hidden = s.you.isAdmin || s.adminOnline;
         fill(list, rosterItems(s, act));
         if (s.you.isAdmin) fill(settings, settingsBlock(s, act));
@@ -145,6 +146,7 @@ export function teamViews(spec) {
     });
     const rolesBox = h('div', { class: 'role-pick' });
     const admin = h('div');
+    const extra = spec.phone.briefing?.(state, ctx) ?? null;
     const go = h('button', { class: 'btn btn--red btn--wide', onClick: () => act('go') }, 'Via!');
     const goNote = h('p', { class: 'note' });
     const el = page('briefing',
@@ -155,6 +157,7 @@ export function teamViews(spec) {
         h('p', {}, spec.goal),
         h('p', { class: 'brief__warn' }, AWAY_WARNING)),
       h('section', { class: 'block' }, h('h2', { class: 'heading' }, team0.played ? 'Il tuo ruolo in questo turno' : 'Scegli il tuo ruolo'), rolesBox),
+      extra?.el,
       admin,
       state.you.isAdmin && h('div', { class: 'dock' }, goNote, go));
     if (nameInput) nameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
@@ -185,6 +188,7 @@ export function teamViews(spec) {
           taken && h('span', { class: 'role-pick__who' }, `l’ha scelto ${mate.name}`),
           mine && h('span', { class: 'role-pick__who' }, 'tu'));
         }));
+        extra?.update(s);
         const myRole = s.you.teamRole && spec.roles[s.you.teamRole];
         if (myRole) {
           rolesBox.append(h('ul', { class: 'brief__list' }, myRole.brief.map((line) => h('li', {}, line))));
@@ -196,6 +200,7 @@ export function teamViews(spec) {
           goNote.textContent = missing ? `Aspettiamo i ruoli di ${missing === 1 ? 'una squadra' : `${missing} squadre`}.` : 'Tutti pronti: si parte quando vuoi.';
         }
       },
+      destroy: () => extra?.destroy?.(),
     };
   }
 
@@ -289,7 +294,7 @@ export function teamViews(spec) {
         sub.textContent = [choosing.length ? `Devono ancora scegliere: ${choosing.join(', ')}` : 'Tutti dentro!', waitingLine(s)].filter(Boolean).join(' · ');
         grid.style.setProperty('--cols', s.teams.length <= 3 ? s.teams.length : s.teams.length === 4 ? 2 : 3);
         fill(grid, s.teams.map((t) => zoneShell(t,
-          h('ul', { class: 'zone__seats' }, [0, 1].map((i) => h('li', { class: t.members[i] ? 'written' : 'is-empty' }, t.members[i]?.name ?? 'posto libero'))),
+          h('ul', { class: 'zone__seats' }, [0, 1].map((i) => h('li', { class: t.members[i] ? 'written is-name' : 'is-empty' }, t.members[i]?.name ?? 'posto libero'))),
           t.fixed && h('p', { class: 'pencil' }, 'Squadra già fatta'))));
       },
     };
@@ -307,7 +312,7 @@ export function teamViews(spec) {
         say.textContent = s.round ? `Turno ${s.round + 1}: ruoli scambiati` : 'Nome della squadra e ruoli';
         sub.textContent = [settingsText(s), waitingLine(s)].filter(Boolean).join(' · ');
         fill(grid, s.teams.map((t) => zoneShell(t,
-          h('ul', { class: 'zone__seats' }, t.members.map((m) => h('li', { class: 'written' }, m.name, ' ',
+          h('ul', { class: 'zone__seats' }, t.members.map((m) => h('li', { class: 'written is-name' }, m.name, ' ',
             h('span', { class: 'red' }, m.role ? roleLabel(m.role) : 'sceglie il ruolo…')))),
           h('p', { class: `zone__ready${t.ready ? ' is-ready' : ''}` }, t.ready ? '✓ pronti' : 'non ancora pronti'))));
       },

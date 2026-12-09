@@ -1,0 +1,58 @@
+/* La pagina del prototipo: la strada a tutto schermo, comandi e numeri sopra. */
+:root { --ink: #1c1d1f; --paper: #f4f1ea; --red: #c6202c; --hud: rgb(20 21 23 / .55); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #b9d6ee; color: var(--paper); font: 16px/1.35 system-ui, -apple-system, 'Segoe UI', sans-serif; touch-action: manipulation; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+#app { position: fixed; inset: 0; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.view { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+.carico { position: fixed; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; color: var(--ink); font-weight: 700; }
+
+/* numeri in alto */
+.hud__top { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 12px; padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left)); background: linear-gradient(rgb(20 21 23 / .7), rgb(20 21 23 / 0)); font-variant-numeric: tabular-nums; pointer-events: none; }
+.hud__meta { display: flex; flex-direction: column; line-height: 1.1; }
+.hud__time { font-size: 1.6rem; font-weight: 800; }
+.hud__dist { font-size: .9rem; opacity: .85; white-space: nowrap; }
+.hud__speed { white-space: nowrap; }
+.hud__speed { margin-left: auto; font-weight: 800; }
+.hud__btn { pointer-events: auto; min-width: 44px; min-height: 44px; border: 2px solid rgb(255 255 255 / .5); border-radius: 10px; background: var(--hud); color: var(--paper); font-size: 1.2rem; }
+.hud__toast { position: absolute; left: 50%; top: 64px; transform: translateX(-50%); margin: 0; padding: 8px 14px; border-radius: 10px; background: var(--hud); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.hud__toast.is-on { opacity: 1; }
+.hud__count { position: absolute; inset: 0; display: none; place-items: center; margin: 0; font-size: 7rem; font-weight: 800; color: #fff; text-shadow: 0 4px 0 var(--red), 0 0 24px rgb(0 0 0 / .5); pointer-events: none; }
+.hud__count.is-on { display: grid; }
+
+/* menu e arrivo */
+.panel { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; background: rgb(20 21 23 / .78); text-align: center; }
+.panel.is-on { display: flex; }
+.panel__title { margin: 0; font-size: 2rem; }
+.panel__time { margin: 0; font-size: 2.6rem; font-weight: 800; color: #ff6b5d; font-variant-numeric: tabular-nums; }
+.panel__medal { margin: 0; font-weight: 800; font-size: 1.2rem; }
+.panel__medal--oro { color: #f2c94c; } .panel__medal--argento { color: #d7dde3; } .panel__medal--bronzo { color: #d39a6a; }
+.panel__note { margin: 0; max-width: 32em; opacity: .85; }
+.panel__btn { min-width: 220px; min-height: 52px; padding: 0 20px; border: 2px solid var(--paper); border-radius: 10px; background: transparent; color: var(--paper); font: inherit; font-weight: 700; }
+.panel__btn--main { background: var(--red); border-color: var(--red); }
+.panel__check { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.panel__check input { width: 22px; height: 22px; }
+
+/* la scelta dell'auto */
+.cars { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 30em; }
+.cars__btn { min-height: 44px; padding: 0 14px; border: 2px solid rgb(255 255 255 / .55); border-radius: 22px; background: transparent; color: var(--paper); font: inherit; font-weight: 700; }
+.cars__btn[aria-pressed="true"] { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.panel__credit { margin: 0; min-height: 1.2em; font-size: .78rem; opacity: .7; }
+.panel__btn:disabled { opacity: .5; }
+
+/* comandi: semitrasparenti, sopra la scena */
+.pad { position: absolute; left: 0; right: 0; bottom: 0; height: min(42%, 260px); display: flex; justify-content: space-between; gap: 12px; padding: 12px max(12px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); touch-action: none; }
+.pad__side { display: flex; gap: 10px; width: min(46%, 260px); }
+.pad__side--pedals { flex-direction: column; }
+.pad__btn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 2px solid rgb(255 255 255 / .45); border-radius: 16px; background: rgb(20 21 23 / .22); color: var(--paper); font-size: 1.8rem; line-height: 1; touch-action: none; }
+.pad__btn small { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.pad__btn--gas { border-color: #7fd17a; color: #7fd17a; flex: 1.3; }
+.pad__btn--brake { border-color: #ff6b5d; color: #ff6b5d; }
+.pad__btn.is-on { background: rgb(255 255 255 / .28); }
+.pad--tilt .pad__side--steer { visibility: hidden; }
+.pad[hidden] { display: none; }
+
+/* diagnostica e numeri dell'auto */
+.diag { position: absolute; left: 8px; top: 64px; margin: 0; padding: 6px 8px; border-radius: 6px; background: rgb(0 0 0 / .55); font: 11px/1.35 ui-monospace, monospace; pointer-events: none; }
+.tuning { position: absolute; right: 8px; top: 64px; max-height: 50%; overflow: auto; padding: 6px 8px; border-radius: 6px; background: rgb(0 0 0 / .7); font-size: 12px; }
+.tuning label { display: grid; grid-template-columns: 9em 1fr 4em; align-items: center; gap: 6px; }
+@media (prefers-reduced-motion: reduce) { .hud__toast { transition: none; } }

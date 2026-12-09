@@ -1,0 +1,120 @@
+/* "Esci dalla città": la mappa su carta, la guida di notte tra i neon. La mappa usa solo token: vale per tutti gli stili. */
+
+/* ---------- La mappa ---------- */
+.city-map { display: block; width: 100%; height: 100%; overflow: visible; }
+.city-map__block { fill: var(--ink-deep); }
+.city-map__road { fill: var(--paper); }
+.city-map__road--out { fill: var(--paper); }
+.city-map__sign-plate { fill: #0b0716; rx: .3; }
+.city-map__sign-text { font: 800 .84px system-ui, sans-serif; }
+.city-map__exit { fill: var(--red); }
+.city-map__exit-text { font: 800 1.5px system-ui, sans-serif; letter-spacing: .1px; fill: var(--red); }
+.city-map__start circle { fill: var(--red); stroke: var(--paper); stroke-width: .2; }
+.city-map__start-arrow { fill: var(--paper); }
+.city-map__barrier-plate { fill: var(--red); }
+.city-map__barrier path { stroke: var(--paper); stroke-width: .3; stroke-linecap: round; fill: none; }
+.city-map__cop-body { fill: #1f3fae; stroke: #fff; stroke-width: .14; }
+.city-map__cop-red { fill: #ff2a3a; }
+.city-map__cop-blue { fill: #29c6ff; }
+.city-map__cop-nose { fill: #fff; }
+.city-map__trail { fill: none; stroke-width: .42; stroke-linejoin: round; stroke-linecap: round; opacity: .9; }
+
+/* ---------- TV: la mappa prima del via ---------- */
+.citymap { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: calc(var(--q) * 2); padding: var(--q) calc(var(--q) * 2) var(--q) calc(var(--margin) + var(--q)); align-items: center; }
+.citymap__map { height: calc(100vh - var(--q) * 2); aspect-ratio: 1; animation: map-in .6s var(--out) both; }
+@keyframes map-in { from { opacity: 0; transform: scale(.96); } }
+.citymap__side { display: flex; flex-direction: column; gap: var(--q); min-width: 0; }
+.citymap__say { font-size: calc(var(--q) * 1.8); }
+.citymap__secs { font-size: calc(var(--q) * 5); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; color: var(--ink); }
+.citymap__secs.is-hurry { color: var(--red); }
+.citymap__legend { display: flex; flex-direction: column; gap: calc(var(--q) * .5); font-size: calc(var(--q) * .95); }
+.citymap__legend li { display: flex; align-items: center; gap: calc(var(--q) * .5); }
+.citymap__note { font-size: calc(var(--q) * .8); }
+.legend-start { flex: none; width: calc(var(--q) * 1); height: calc(var(--q) * 1); border-radius: 50%; background: var(--red); }
+.legend-exit { flex: none; width: 0; height: 0; border-block: calc(var(--q) * .5) solid transparent; border-left: calc(var(--q) * .9) solid var(--red); margin-inline: calc(var(--q) * .05); }
+.legend-cop { flex: none; width: calc(var(--q) * 1.2); height: calc(var(--q) * .75); border-radius: .2em; border: 2px solid #fff; background: linear-gradient(90deg, #1f3fae 35%, #ff2a3a 35% 50%, #29c6ff 50% 65%, #1f3fae 65%); box-shadow: 0 0 0 1px #1f3fae; }
+.legend-sign { flex: none; font: 800 calc(var(--q) * .6) system-ui, sans-serif; color: #29e6ff; background: #0b0716; padding: .15em .4em; border-radius: .25em; }
+
+/* ---------- TV: il conto alla rovescia ---------- */
+.countdown { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--q); padding: var(--q) calc(var(--q) * 4) calc(var(--q) * 3) calc(var(--margin) + var(--q)); text-align: center; }
+.countdown__n { font-family: var(--school); font-size: calc(var(--q) * 10); line-height: 1; color: var(--red); }
+.countdown__say { font-size: calc(var(--q) * 1.8); }
+.countdown__n--phone { font-size: 9rem; }
+
+/* ---------- TV: la fuga ---------- */
+.race { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: var(--q) calc(var(--q) * 2) var(--q) calc(var(--margin) + var(--q)); gap: var(--q); }
+.race-head { display: flex; align-items: center; gap: calc(var(--q) * 1.5); }
+.race-head__say { font-size: calc(var(--q) * 1.6); white-space: nowrap; }
+.race-head__text { display: flex; flex-direction: column; gap: calc(var(--q) * .2); min-width: 0; }
+.race-head__note { font-size: calc(var(--q) * .8); }
+.race-head__clock { margin-left: auto; font-size: calc(var(--q) * 3); font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1; }
+.race-board { display: flex; flex-direction: column; justify-content: center; min-height: 0; --row: min(calc(var(--q) * 3), calc((100vh - var(--q) * 9) / var(--n))); }
+.racer { display: grid; grid-template-columns: calc(var(--q) * 9) minmax(0, 1fr) calc(var(--q) * 5) calc(var(--q) * 3.5); align-items: center; height: var(--row); border-bottom: 2px solid var(--grid); font-size: min(calc(var(--q) * 1.2), calc(var(--row) * .45)); gap: var(--q); }
+.racer__name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.racer__cops { display: flex; gap: calc(var(--q) * .3); }
+/* una sirena per ogni volta che la polizia ti ha fermato */
+.siren { width: min(calc(var(--q) * 1), calc(var(--row) * .4)); aspect-ratio: 1.6; border-radius: 50% 50% 2px 2px; background: linear-gradient(90deg, var(--red) 50%, var(--ink) 50%); }
+.racer__state { color: var(--pencil); font-size: .8em; text-align: right; }
+.racer.is-done .racer__state { color: var(--red); font-family: var(--school); }
+.racer__time { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+.racer.is-away { opacity: .45; }
+.racer.is-done .racer__name { text-decoration: underline wavy var(--red) .08em; text-underline-offset: .2em; }
+.race-signs { display: flex; flex-wrap: wrap; gap: calc(var(--q) * .5); justify-content: center; }
+.race-signs li { font: 800 calc(var(--q) * .7) system-ui, sans-serif; background: #0b0716; padding: .2em .6em; border-radius: .3em; }
+
+/* ---------- TV: risultati ---------- */
+.score { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(var(--q) * 2); padding: var(--q) calc(var(--q) * 2) var(--q) calc(var(--margin) + var(--q)); }
+.score__main { display: flex; flex-direction: column; gap: calc(var(--q) * .6); min-width: 0; }
+.score__say { font-size: calc(var(--q) * 1.6); }
+.score__table { display: flex; flex-direction: column; --size: min(calc(var(--q) * .95), calc((100vh - var(--q) * 8) / (var(--n) + 1) * .5)); }
+.score-row { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) 3.4em 4.2em 2.8em; align-items: baseline; gap: .5em; border-bottom: 2px solid var(--grid); padding-block: .2em; font-size: var(--size); font-variant-numeric: tabular-nums; }
+.score-row--head { font-size: calc(var(--q) * .55); font-weight: 700; color: var(--pencil); border-bottom: 3px solid var(--ink); }
+.score-row > :nth-child(n+3) { text-align: right; }
+.score__note { font-size: calc(var(--q) * .8); }
+.score__map { display: flex; align-items: center; justify-content: center; min-width: 0; height: calc(100vh - var(--q) * 2); }
+.score__map .city-map { max-height: 100%; }
+.score-row .is-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.trail-dot { display: inline-block; width: .6em; height: .6em; border-radius: 50%; margin-right: .4em; vertical-align: .05em; }
+
+/* ---------- Telefono ---------- */
+.watch { align-items: center; justify-content: center; text-align: center; }
+.watch__secs { font-size: 4rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--red); line-height: 1; }
+.reveal-map { width: 100%; aspect-ratio: 1; }
+
+/* Al volante: lo schermo diventa notte, qualunque sia lo stile. */
+.drive { --night: #0b0614; --neon: #ff3fa4; --neon-2: #29e6ff; color: #f4ecff; padding: 0; gap: 0; overflow: hidden; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.drive.page--phone { background: var(--night); }
+[data-style="kraft"] .drive.page--phone { background: linear-gradient(var(--night), var(--night)) padding-box, var(--fibre) border-box, var(--kraft) border-box; }
+.drive__head { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 16px; font-variant-numeric: tabular-nums; border-bottom: 2px solid var(--neon); }
+.drive__clock { font-size: 1.5rem; font-weight: 800; }
+.drive__stops { color: #ff6b7d; font-weight: 700; font-size: .95rem; }
+.drive__speed { margin-left: auto; font-weight: 800; color: var(--neon-2); font-size: 1.05rem; }
+.drive__peek-btn { min-height: 40px; padding: 0 12px; border: 2px solid var(--neon-2); border-radius: 6px; color: var(--neon-2); background: transparent; font: inherit; font-weight: 700; font-size: .9rem; }
+.drive__stage { position: relative; flex: 1 1 auto; min-height: 200px; max-height: 62vh; }
+.drive__view { display: block; width: 100%; height: 100%; image-rendering: pixelated; background: #1a0b2a; }
+.drive__banner { position: absolute; inset: auto 16px 22% 16px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px; background: rgb(11 6 20 / .82); border: 2px solid #ff2a3a; border-radius: 8px; text-align: center; }
+.drive__banner strong { font-size: 1.8rem; color: #ff6b7d; letter-spacing: .04em; text-transform: uppercase; }
+.drive__peek { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 8px; background: var(--paper); color: var(--ink); }
+.drive__peek .city-map { width: auto; height: calc(100% - 32px); max-width: 100%; }
+.drive__peek p { font-weight: 700; }
+.drive__done { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; text-align: center; background: rgb(11 6 20 / .86); }
+.drive__done-title { font-size: 2.4rem; font-weight: 800; color: var(--neon); text-transform: uppercase; letter-spacing: .06em; text-shadow: 0 0 12px var(--neon); }
+.drive__done-time { font-size: 2rem; font-weight: 800; color: var(--neon-2); font-variant-numeric: tabular-nums; }
+.drive__admin { padding: 12px 16px max(12px, env(safe-area-inset-bottom)); }
+.drive__admin .btn { background: transparent; color: #f4ecff; border-color: #f4ecff; }
+
+/* i comandi: a sinistra si sterza, a destra si accelera e si frena */
+.drive-pad { flex: 1 0 auto; display: flex; justify-content: space-between; gap: 16px; padding: 12px 16px max(16px, env(safe-area-inset-bottom)); touch-action: none; min-height: 150px; }
+.drive-pad__side { display: flex; gap: 10px; flex: 1; max-width: 200px; }
+.drive-pad__btn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 96px; border: 2px solid rgb(255 255 255 / .28); border-radius: 14px; background: rgb(255 255 255 / .06); color: #f4ecff; font-size: 1.8rem; line-height: 1; touch-action: none; }
+.drive-pad__btn small { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .8; }
+.drive-pad__btn--gas { border-color: var(--neon-2); color: var(--neon-2); }
+.drive-pad__btn--brake { border-color: #ff6b7d; color: #ff6b7d; }
+.drive-pad__btn.is-on { background: rgb(255 255 255 / .2); transform: scale(.97); }
+.drive-pad__btn--gas.is-on { background: rgb(41 230 255 / .25); }
+.drive-pad__btn--brake.is-on { background: rgb(255 107 125 / .25); }
+.drive-pad[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .citymap__map { animation: none; }
+}

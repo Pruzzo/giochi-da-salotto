@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prova Havok</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>html,body{touch-action:manipulation;background:#b9d6ee;height:100%;margin:0;font:16px system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif}canvas{touch-action:none;width:100%;height:100%;display:block}#esito{background:#ffffffe6;border-radius:8px;padding:10px 14px;position:fixed;top:12px;left:12px;right:12px}</style>
+  <script type="module" crossorigin src="/games/cronoscalata/babylon/assets/havok-BYbmh-_y.js"></script>
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/observable.pure-B5E8yEYx.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/internalTexture-B8Ibc9Oy.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/engineStore-e38OvQA7.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/logger-CuBYPcDK.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/domManagement-BqltO0ki.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/shaderStore-D-XQlhUT.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/tools.functions--UinWotS.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/performanceConfigurator-UtxC_Odd.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/precisionDate-Uyb-ubD0.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/abstractEngine.pure-LvcZCLaW.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/thinEngine.pure-CNCMoTEa.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/webRequest-dqz0dHXK.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/halfFloat-Ce77JD5z.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/typeStore-Cu_sj2zM.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/guid-BXdVC_j_.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/tools.pure-e81GPfK9.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/smartArray-CpKUpzzT.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/math.scalar.functions-B_eaYLVj.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/math.vector.pure-D9r00Oie.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/math.color.pure-DGER5NIx.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/decorators-DI--mtdq.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/decorators.serialization-Chars3lZ.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/lightConstants-C0VC7uBN.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/buffer.pure-CgcqwLk7.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/sceneComponent-ypEPOSIf.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/pointerEvents-FVrWz448.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/keyboardEvents-CGYiptFb.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/math.plane-D0UnEtoT.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/scene.pure-CZQQXc-y.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/drawWrapper-CZDoyJyl.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/material.pure-DBsadbxs.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/node-DvrCNZlE.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/light-IYQWpYRT.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/preload-helper-CKJ3X-Uy.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/math.viewport-Cp0w6PSE.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/sceneLoaderFlags-D4PtOGco.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/compatibilityOptions-LFsOr3TN.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/materialHelper.geometryrendering-CwO_c2tD.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/instancedMesh.pure-IohqEdhV.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/cameraInputsManager-BpEQoPxc.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/sphericalPolynomial.pure-DCMfaNId.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/math.size-BHZaDYSv.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/baseTexture.pure-BM6RcXqk.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/abstractEngine.texture.pure-CyAH04-5.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/imageProcessing-Dn7jr0Gf.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/prepass.defines-CRkR1NIs.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/material.detailMapConfiguration-CHok-9cU.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/physicsBody-9gQN4Z2X.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/math.color-BmFx_BMu.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/easing-RTYCcUQg.js">
+  <link rel="modulepreload" crossorigin href="/games/cronoscalata/babylon/assets/animation.pure-D-gP9lES.js">
+</head>
+<body>
+<canvas id="vista" aria-label="Un cubo che cade su un piano"></canvas>
+<p id="esito" role="status">Carico Havok…</p>
+</body>
+</html>

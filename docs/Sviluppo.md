@@ -28,7 +28,7 @@ games/
     index.js        collegamento alla console
     public/         client del gioco: viste del telefono e della TV
 android/            l'app Android che fa da server (vedi sotto)
-docs/               questa guida, con gli screenshot e lo script che li genera
+docs/               questa guida, con gli screenshot e gli script che li generano
 test/               test di regole e piattaforma
 ```
 
@@ -90,7 +90,7 @@ Le persone sono disegnate dal codice, non da immagini, e ogni turno ne escono di
 
 ## Lavori in corso: i 30 moduli di Disinnesca la bomba
 
-Tutti i 30 moduli descritti nella [guida](Giochi-a-squadre.md#disinnesca-la-bomba) sono scritti: in `games/bomba/modules.js` c'è la logica del server, e ogni modulo ha il suo pannello sul telefono dell'artificiere e la sua pagina nel manuale. Per ognuno, quello che vede l'artificiere e quello che legge l'esperto sono in [questa pagina di revisione](https://claude.ai/artifact/St1Fp2vAgn5Vb6Lgef4YpQ).
+Tutti i 30 moduli descritti nella [guida](Disinnesca-la-bomba.md) sono scritti: in `games/bomba/modules.js` c'è la logica del server, e ogni modulo ha il suo pannello sul telefono dell'artificiere e la sua pagina nel manuale. Per ognuno, quello che vede l'artificiere e quello che legge l'esperto sono in [questa pagina di revisione](https://claude.ai/artifact/St1Fp2vAgn5Vb6Lgef4YpQ).
 
 Mancano ancora:
 
@@ -122,13 +122,19 @@ Servono JDK 17, l'SDK Android con NDK 27.2.12479018 e CMake 3.22.1, Node.js e `p
 
 ## Gli screenshot di questa guida
 
-`docs/tools/screenshots.mjs` accende un server, apre una TV e tre telefoni in Chrome e gioca una partita vera, fotografando ogni passaggio:
+Ogni gioco ha la sua pagina, con gli screenshot di TV e telefoni presi dall'app vera in Chrome, nello stile predefinito (Kraft). Si fanno con due script:
 
 ```bash
 npm i --no-save playwright-core
-node docs/tools/screenshots.mjs docs/img
+node docs/tools/screenshots.mjs docs/img     # console, ingresso, Nomi cose e città, Piacere!
+node docs/tools/partite/gira.mjs             # tutti gli altri giochi
+node docs/tools/partite/gira.mjs rally bomba # solo alcuni
 ```
 
-Con `ONLY=piacere` rifà solo gli screenshot di Piacere!. Il server dello script parte con impostazioni nuove, quindi con lo stile predefinito, Kraft.
+- `docs/tools/screenshots.mjs` accende un server, apre una TV e tre telefoni e gioca una partita vera. Con `ONLY=piacere` rifà solo Piacere!.
+- `docs/tools/partite/gira.mjs` accende il server con una **spia** (`spia.mjs`): un piccolo server accanto a quello vero che dice ai giocatori automatici lo stato segreto (la parola, il codice, la strada per l'uscita) e porta avanti le partite che in Chrome senza schermo andrebbero troppo piano, come la guida o la bomba. Poi lancia uno script per gioco (`babbo-natale`, `parole` per Codice segreto, L'impiccato e Anagrammi, `esci-dalla-citta`, `cronoscalata`, `labirinto`, `bomba`, `rally`), uno alla volta. Con `PAROLE=codice` (o `impiccato`, `anagrammi`) fa solo quel gioco.
+- I nomi seguono `docs/img/<gioco>-tv-*.png` e `docs/img/<gioco>-telefono-*.png`. `OUT=cartella` li salva altrove, per guardarli prima di sostituirli.
+- Le partite cambiano ogni volta (città, parole, percorsi): dopo averle rifatte, conviene riguardare le immagini e il testo che le descrive.
+- Sui PC con poca memoria Chrome può fallire con `ERR_INSUFFICIENT_RESOURCES` se `/tmp` è pieno: meglio un gioco alla volta.
 
 Gli screenshot dell'app Android (`docs/img/app-*.png`) vengono dall'emulatore.

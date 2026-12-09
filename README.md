@@ -21,19 +21,19 @@ Si può usare in **due modi**: con l'**app Android** oppure con un **server su P
 
 ## I giochi
 
-- **Babbo Natale si è perso**: stessa lista di regali per tutti, si compra e si rivende tra le città, poi si cerca Babbo Natale dietro le finestre. Vince chi lo trova presto e con più monete in tasca.
-- **Nomi, cose e città**: la ruota sceglie la lettera, tutti scrivono 5 parole a tempo, il master corregge sulla TV.
-- **Codice segreto**: lo schermo nasconde 4 pastelli e ognuno prova a indovinarli dal telefono, aiutato dai pallini.
-- **L'impiccato**: tutti indovinano la stessa parola, ognuno sul suo telefono; la TV mostra l'omino di ciascuno.
-- **Anagrammi**: 8 lettere estratte, più parole possibile; quella trovata solo da te vale doppio.
-- **Piacere!**: una fila di persone si presenta sulla TV, poi tornano sul telefono con altri vestiti: chi è?
-- **Esci dalla città**: la TV mostra la mappa per pochi secondi, poi si guida in prima persona sul telefono e l'uscita si trova a memoria, tra volanti e posti di blocco.
-- **Cronoscalata** (alpha): una salita vera di Genova, o il Col de Turini, rifatta in 3D da OpenStreetMap e dai rilievi del terreno. Ognuno guida dal suo telefono, con la fisica vera e tre auto tra cui scegliere, e vince il tempo migliore.
-- **Labirinto al buio** (a squadre di due): uno muove l'omino al buio con la torcia sul telefono, l'altro ha la mappa, che ogni tanto si capovolge.
-- **Disinnesca la bomba** (a squadre di due): uno ha la bomba sul telefono, l'altro il manuale per smontarla.
-- **Rally a due** (alpha, a squadre di due): colline piene di bivi, nella nebbia. Il pilota vede il bivio solo quando ci arriva, il navigatore sa dove girare.
+- **[Babbo Natale si è perso](docs/Babbo-Natale-si-e-perso.md)**: stessa lista di regali per tutti, si compra e si rivende tra le città, poi si cerca Babbo Natale dietro le finestre. Vince chi lo trova presto e con più monete in tasca.
+- **[Nomi, cose e città](docs/Nomi-cose-e-citta.md)**: la ruota sceglie la lettera, tutti scrivono 5 parole a tempo, il master corregge sulla TV.
+- **[Codice segreto](docs/Codice-segreto.md)**: lo schermo nasconde 4 pastelli e ognuno prova a indovinarli dal telefono, aiutato dai pallini.
+- **[L'impiccato](docs/L-impiccato.md)**: tutti indovinano la stessa parola, ognuno sul suo telefono; la TV mostra l'omino di ciascuno.
+- **[Anagrammi](docs/Anagrammi.md)**: 8 lettere estratte, più parole possibile; quella trovata solo da te vale doppio.
+- **[Piacere!](docs/Piacere.md)**: una fila di persone si presenta sulla TV, poi tornano sul telefono con altri vestiti: chi è?
+- **[Esci dalla città](docs/Esci-dalla-citta.md)**: la TV mostra la mappa per pochi secondi, poi si guida in prima persona sul telefono e l'uscita si trova a memoria, tra volanti e posti di blocco.
+- **[Cronoscalata](docs/Cronoscalata.md)** (alpha): una salita vera di Genova, o il Col de Turini, rifatta in 3D da OpenStreetMap e dai rilievi del terreno. Ognuno guida dal suo telefono, con la fisica vera e tre auto tra cui scegliere, e vince il tempo migliore.
+- **[Labirinto al buio](docs/Labirinto-al-buio.md)** (a squadre di due): uno muove l'omino al buio con la torcia sul telefono, l'altro ha la mappa, che ogni tanto si capovolge.
+- **[Disinnesca la bomba](docs/Disinnesca-la-bomba.md)** (a squadre di due): uno ha la bomba sul telefono, l'altro il manuale per smontarla.
+- **[Rally a due](docs/Rally-a-due.md)** (alpha, a squadre di due): colline piene di bivi, nella nebbia. Il pilota vede il bivio solo quando ci arriva, il navigatore sa dove girare.
 
-Fino a 12 giocatori; i giochi a squadre vogliono un numero pari. Regole complete in [Come si gioca](docs/Come-si-gioca.md) e [Giochi a squadre](docs/Giochi-a-squadre.md).
+Fino a 12 giocatori; i giochi a squadre vogliono un numero pari. Ogni gioco ha la sua pagina con le regole e le schermate; le regole comuni sono in [Come si gioca](docs/Come-si-gioca.md) e [Giochi a squadre](docs/Giochi-a-squadre.md).
 
 ## Come funziona
 

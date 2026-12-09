@@ -1,6 +1,6 @@
 # ADR 0001: Rally a due va rivisto
 
-- **Stato:** aperta, da rivedere
+- **Stato:** decisa, rifatto il 2026-12-09 (sezione «Come lo si vuole»)
 - **Data:** 2026-12-08
 
 ## Contesto
@@ -25,3 +25,16 @@ Il gioco così com'è **non è quello che si voleva**. La richiesta era una vers
 
 - Chi installa la 1.9.5 trova Rally a due nella console, segnato come in prova.
 - Le parti condivise con Cronoscalata (`stageFor` con il motore forzato, il Col de Turini tra le strade del motore di prova, `setFog`) restano. Non danno fastidio a Cronoscalata.
+
+## Come lo si vuole (2026-12-09)
+
+Deciso con l'utente:
+
+- **Non un rally vero con le note delle curve**, ma un percorso con **tanti bivi**. Il posto può essere inventato: colline con boschi e paesini.
+- Nella nebbia il pilota deve sapere dove andare solo dalle **indicazioni del navigatore**, che è il compagno di squadra (resta un gioco a coppie).
+- Il navigatore ha **solo le indicazioni, senza mappa**: il prossimo bivio disegnato, da che parte, quanti metri mancano.
+- Se il pilota sbaglia strada, **lo schermo lampeggia di rosso** e deve **tornare indietro** fino al bivio.
+
+Cosa si è tenuto: la nebbia del motore di prova (`setFog`), le squadre e i ruoli, auto e comandi di Cronoscalata.
+Cosa si è tolto: le note delle curve (`note.js`) e la mappa della TV. Il Col de Turini resta tra le strade di Cronoscalata, non nel rally.
+Come è fatto: vedi «Rally a due» in `docs/Giochi-a-squadre.md`.

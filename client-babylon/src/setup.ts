@@ -14,12 +14,13 @@ export const PHYSICS_HZ = 60;
 
 export interface Setup { track: { nome: string; citta: string }; engine: Engine; scene: Scene; world: World; times: Record<string, number> }
 
+/** `trackId`: una strada di Cronoscalata, o l'indirizzo di un file strada (i percorsi di Rally a due). */
 export async function setup(canvas: HTMLCanvasElement, trackId: string, opt: WorldOptions & { antialias?: boolean; scaling?: number } = {}): Promise<Setup> {
   const t0 = performance.now();
   const times: Record<string, number> = {};
   const [hk, S] = await Promise.all([
     loadHavok().then((h) => { times.havok = performance.now() - t0; return h; }),
-    loadTrack(`${TRACKS}${trackId}.json`).then((s) => { times.strada = performance.now() - t0; return s; }),
+    loadTrack(trackId.startsWith('/') ? trackId : `${TRACKS}${trackId}.json`).then((s) => { times.strada = performance.now() - t0; return s; }),
   ]);
   const engine = new Engine(canvas, opt.antialias ?? true, { preserveDrawingBuffer: false, stencil: false, powerPreference: 'high-performance' }, false);
   engine.setHardwareScalingLevel(opt.scaling ?? 1 / Math.min(devicePixelRatio, 1.5));

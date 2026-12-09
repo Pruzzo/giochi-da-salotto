@@ -52,11 +52,14 @@ type Bucket = { pos: number[]; uv: number[] };
 export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): World {
   const { reach = 260, aniso = 4, fogFar = 520, physicsReach = 45, filler = true, carShadow = 1024 } = opt;
   const route = new Route(S.route);
+  // Rally a due: anche i rami ciechi vanno disegnati e hanno la fisica; niente che distingua la strada giusta
+  const rally = !!S.rami?.length;
+  const paths = [route, ...(S.rami ?? []).map((r) => new Route(r.p))];
   const terrain = terrainOf(S);
   const inHole = holeOf(S);
   const surface = surfaceOf(S);
-  const near = nearOf(S, route, reach);
-  const nearPhys = nearOf(S, route, physicsReach, 5);
+  const near = nearOf(S, paths, reach);
+  const nearPhys = nearOf(S, paths, physicsReach, 5);
   const NX = S.nx; const NY = S.ny; const ST = S.step;
   const inside = (x: number, z: number) => x > 1 && z > 1 && x < (NX - 1) * ST && z < (NY - 1) * ST;
   const prof: Record<string, number> = {}; let t0 = performance.now();
@@ -255,7 +258,7 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
       if (roadTop[k] !== Infinity) pos[k * 3 + 1] = Math.min(pos[k * 3 + 1], roadTop[k] - 0.15);
     }
     // dettaglio pieno (2 m) vicino alla strada, una maglia da 6 m più in là
-    const fine = nearOf(S, route, 60, 5);
+    const fine = nearOf(S, paths, 60, 5);
     const idx: number[] = [];
     const P = (k: number): V3 => [pos[k * 3], pos[k * 3 + 1], pos[k * 3 + 2]];
     for (let j = 0; j < NY - 1; j++) {
@@ -267,7 +270,7 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
       }
     }
     // per la fisica: maglia da 2 m entro 20 m dal percorso, da 4 m fino a physicsReach; niente sotto l'asfalto
-    const physFine = nearOf(S, route, 20, 5);
+    const physFine = nearOf(S, paths, 20, 5);
     const physCell = (i: number, j: number, K: number) => {
       const a = j * NX + i; const b = a + K; const c = a + K * NX; const d = c + K;
       let holed = false; let road = 0;
@@ -412,7 +415,7 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
         if (r.w >= 6 && Math.floor(s / 3) % 2 === 0) quad(rib.line, off(A, -0.06, lift + 0.01), off(A, 0.06, lift + 0.01), off(Bf, 0.06, lift + 0.01), off(Bf, -0.06, lift + 0.01));
       }
       // cordolo bianco e rosso sul bordo del percorso, dove non c'è marciapiede: si vede dove finisce la strada
-      if (r.k === 'route' && !r.tn) {
+      if (r.k === 'route' && !r.tn && !rally) {
         for (const [k, sg] of [[0, 1], [1, -1]]) {
           if (r.sw && r.sw[i][k] && r.sw[i + 1][k]) continue;
           quad(rib.kerb, off(A, sg * (half - 0.3), lift + 0.02), off(A, sg * half, lift + 0.02), off(Bf, sg * half, lift + 0.02), off(Bf, sg * (half - 0.3), lift + 0.02),
@@ -530,7 +533,7 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
   // Dove OpenStreetMap non ha palazzi ma la zona è abitata, una fila di case lungo la strada
   // invece del prato vuoto. Solo su terreno quasi piano e lontano da strade e altri palazzi.
   const fillers: Building[] = [];
-  if (filler) {
+  if (filler && !rally) {
     const C = 2; const GW = Math.ceil(S.W / C); const GH = Math.ceil(S.H / C);
     const busy = new Uint8Array(GW * GH);
     const mark = (x: number, z: number) => { const i = Math.floor(x / C); const j = Math.floor(z / C); if (i >= 0 && j >= 0 && i < GW && j < GH) busy[j * GW + i] = 1; };
@@ -675,8 +678,8 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
   lap('palazzi');
   // ---------- alberi ----------
   {
-    const close = nearOf(S, route, 70, 10);
-    const mid = nearOf(S, route, 130, 10);
+    const close = nearOf(S, paths, 70, 10);
+    const mid = nearOf(S, paths, 130, 10);
     // al massimo TREE_BUDGET alberi (si disegnano tutti, anche fuori vista): prima quelli vicini alla strada,
     // poi quelli a media distanza, poi i lontani, diradati quanto serve. I lontani sono senza tronco.
     const TREE_BUDGET = 6000;
@@ -717,7 +720,7 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
     ], true)!;
     lamp.name = 'lampioni';
     const ms: Matrix[] = [];
-    for (let s = 10; s < route.total; s += 32) {
+    for (let s = 10; s < route.total && !rally; s += 32) {
       const p = route.at(s); const d = route.dir(s, 1); const side = Math.floor(s / 32) % 2 ? 1 : -1;
       const nx = -d.z * side; const nz = d.x * side; const o = p.w / 2 + 0.6;
       if (inHole(p.x, p.z)) continue;

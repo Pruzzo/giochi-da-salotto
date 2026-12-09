@@ -1,0 +1,816 @@
+[
+ {
+  "id": "val-dei-castagni",
+  "nome": "Val dei Castagni",
+  "citta": "Colline inventate",
+  "lunghezza": 3132,
+  "dislivello": 28,
+  "bivi": [
+   {
+    "n": 1,
+    "s": 139,
+    "uscite": [
+     -72,
+     0
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 2,
+    "s": 281,
+    "uscite": [
+     0,
+     91
+    ],
+    "giusta": 0,
+    "verso": "dritto"
+   },
+   {
+    "n": 3,
+    "s": 410,
+    "uscite": [
+     0,
+     82
+    ],
+    "giusta": 1,
+    "verso": "destra"
+   },
+   {
+    "n": 4,
+    "s": 629,
+    "uscite": [
+     -79,
+     0
+    ],
+    "giusta": 1,
+    "verso": "dritto"
+   },
+   {
+    "n": 5,
+    "s": 797,
+    "uscite": [
+     -78,
+     0,
+     78
+    ],
+    "giusta": 2,
+    "verso": "destra"
+   },
+   {
+    "n": 6,
+    "s": 1007,
+    "uscite": [
+     -92,
+     0
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 7,
+    "s": 1162,
+    "uscite": [
+     -78,
+     0,
+     78
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 8,
+    "s": 1354,
+    "uscite": [
+     0,
+     82
+    ],
+    "giusta": 1,
+    "verso": "destra"
+   },
+   {
+    "n": 9,
+    "s": 1490,
+    "uscite": [
+     -68,
+     0,
+     68
+    ],
+    "giusta": 2,
+    "verso": "destra"
+   },
+   {
+    "n": 10,
+    "s": 1619,
+    "uscite": [
+     0,
+     86
+    ],
+    "giusta": 0,
+    "verso": "dritto"
+   },
+   {
+    "n": 11,
+    "s": 1817,
+    "uscite": [
+     -82,
+     0
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 12,
+    "s": 1991,
+    "uscite": [
+     0,
+     86
+    ],
+    "giusta": 1,
+    "verso": "destra"
+   },
+   {
+    "n": 13,
+    "s": 2182,
+    "uscite": [
+     -84,
+     0
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 14,
+    "s": 2344,
+    "uscite": [
+     -80,
+     0,
+     80
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 15,
+    "s": 2537,
+    "uscite": [
+     -89,
+     0
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 16,
+    "s": 2671,
+    "uscite": [
+     -70,
+     0,
+     70
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   }
+  ]
+ },
+ {
+  "id": "colle-brinato",
+  "nome": "Colle Brinato",
+  "citta": "Colline inventate",
+  "lunghezza": 3612,
+  "dislivello": 32,
+  "bivi": [
+   {
+    "n": 1,
+    "s": 139,
+    "uscite": [
+     -73,
+     0,
+     73
+    ],
+    "giusta": 2,
+    "verso": "destra"
+   },
+   {
+    "n": 2,
+    "s": 347,
+    "uscite": [
+     -72,
+     0
+    ],
+    "giusta": 1,
+    "verso": "dritto"
+   },
+   {
+    "n": 3,
+    "s": 542,
+    "uscite": [
+     -82,
+     0
+    ],
+    "giusta": 1,
+    "verso": "dritto"
+   },
+   {
+    "n": 4,
+    "s": 740,
+    "uscite": [
+     0,
+     83
+    ],
+    "giusta": 0,
+    "verso": "dritto"
+   },
+   {
+    "n": 5,
+    "s": 875,
+    "uscite": [
+     -81,
+     81
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 6,
+    "s": 1044,
+    "uscite": [
+     0,
+     72
+    ],
+    "giusta": 1,
+    "verso": "destra"
+   },
+   {
+    "n": 7,
+    "s": 1198,
+    "uscite": [
+     0,
+     69
+    ],
+    "giusta": 0,
+    "verso": "dritto"
+   },
+   {
+    "n": 8,
+    "s": 1409,
+    "uscite": [
+     -92,
+     0,
+     92
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 9,
+    "s": 1528,
+    "uscite": [
+     -83,
+     0
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 10,
+    "s": 1698,
+    "uscite": [
+     -84,
+     84
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 11,
+    "s": 1851,
+    "uscite": [
+     -85,
+     85
+    ],
+    "giusta": 1,
+    "verso": "destra"
+   },
+   {
+    "n": 12,
+    "s": 1980,
+    "uscite": [
+     -79,
+     0,
+     79
+    ],
+    "giusta": 2,
+    "verso": "destra"
+   },
+   {
+    "n": 13,
+    "s": 2202,
+    "uscite": [
+     -89,
+     89
+    ],
+    "giusta": 1,
+    "verso": "destra"
+   },
+   {
+    "n": 14,
+    "s": 2413,
+    "uscite": [
+     0,
+     69
+    ],
+    "giusta": 1,
+    "verso": "destra"
+   },
+   {
+    "n": 15,
+    "s": 2615,
+    "uscite": [
+     -76,
+     76
+    ],
+    "giusta": 1,
+    "verso": "destra"
+   },
+   {
+    "n": 16,
+    "s": 2791,
+    "uscite": [
+     0,
+     75
+    ],
+    "giusta": 1,
+    "verso": "destra"
+   },
+   {
+    "n": 17,
+    "s": 2973,
+    "uscite": [
+     0,
+     90
+    ],
+    "giusta": 0,
+    "verso": "dritto"
+   },
+   {
+    "n": 18,
+    "s": 3154,
+    "uscite": [
+     0,
+     77
+    ],
+    "giusta": 1,
+    "verso": "destra"
+   }
+  ]
+ },
+ {
+  "id": "poggio-nebbioso",
+  "nome": "Poggio Nebbioso",
+  "citta": "Colline inventate",
+  "lunghezza": 3720,
+  "dislivello": 35,
+  "bivi": [
+   {
+    "n": 1,
+    "s": 156,
+    "uscite": [
+     -76,
+     76
+    ],
+    "giusta": 1,
+    "verso": "destra"
+   },
+   {
+    "n": 2,
+    "s": 318,
+    "uscite": [
+     -82,
+     0,
+     82
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 3,
+    "s": 513,
+    "uscite": [
+     -72,
+     72
+    ],
+    "giusta": 1,
+    "verso": "destra"
+   },
+   {
+    "n": 4,
+    "s": 662,
+    "uscite": [
+     -89,
+     89
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 5,
+    "s": 797,
+    "uscite": [
+     -76,
+     0
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 6,
+    "s": 1009,
+    "uscite": [
+     -80,
+     0
+    ],
+    "giusta": 1,
+    "verso": "dritto"
+   },
+   {
+    "n": 7,
+    "s": 1132,
+    "uscite": [
+     -72,
+     0
+    ],
+    "giusta": 1,
+    "verso": "dritto"
+   },
+   {
+    "n": 8,
+    "s": 1261,
+    "uscite": [
+     0,
+     79
+    ],
+    "giusta": 1,
+    "verso": "destra"
+   },
+   {
+    "n": 9,
+    "s": 1395,
+    "uscite": [
+     -91,
+     0,
+     91
+    ],
+    "giusta": 1,
+    "verso": "dritto"
+   },
+   {
+    "n": 10,
+    "s": 1564,
+    "uscite": [
+     -75,
+     0,
+     75
+    ],
+    "giusta": 2,
+    "verso": "destra"
+   },
+   {
+    "n": 11,
+    "s": 1754,
+    "uscite": [
+     0,
+     85
+    ],
+    "giusta": 1,
+    "verso": "destra"
+   },
+   {
+    "n": 12,
+    "s": 1937,
+    "uscite": [
+     0,
+     70
+    ],
+    "giusta": 0,
+    "verso": "dritto"
+   },
+   {
+    "n": 13,
+    "s": 2141,
+    "uscite": [
+     -88,
+     0,
+     88
+    ],
+    "giusta": 1,
+    "verso": "dritto"
+   },
+   {
+    "n": 14,
+    "s": 2319,
+    "uscite": [
+     -76,
+     0
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 15,
+    "s": 2486,
+    "uscite": [
+     -93,
+     0
+    ],
+    "giusta": 1,
+    "verso": "dritto"
+   },
+   {
+    "n": 16,
+    "s": 2678,
+    "uscite": [
+     -69,
+     0,
+     69
+    ],
+    "giusta": 1,
+    "verso": "dritto"
+   },
+   {
+    "n": 17,
+    "s": 2873,
+    "uscite": [
+     0,
+     69
+    ],
+    "giusta": 0,
+    "verso": "dritto"
+   },
+   {
+    "n": 18,
+    "s": 3035,
+    "uscite": [
+     -72,
+     72
+    ],
+    "giusta": 1,
+    "verso": "destra"
+   },
+   {
+    "n": 19,
+    "s": 3196,
+    "uscite": [
+     0,
+     81
+    ],
+    "giusta": 1,
+    "verso": "destra"
+   },
+   {
+    "n": 20,
+    "s": 3336,
+    "uscite": [
+     -68,
+     0
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   }
+  ]
+ },
+ {
+  "id": "bosco-delle-civette",
+  "nome": "Bosco delle Civette",
+  "citta": "Colline inventate",
+  "lunghezza": 3998,
+  "dislivello": 34,
+  "bivi": [
+   {
+    "n": 1,
+    "s": 162,
+    "uscite": [
+     -85,
+     0,
+     85
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 2,
+    "s": 319,
+    "uscite": [
+     -87,
+     0
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 3,
+    "s": 521,
+    "uscite": [
+     0,
+     77
+    ],
+    "giusta": 0,
+    "verso": "dritto"
+   },
+   {
+    "n": 4,
+    "s": 726,
+    "uscite": [
+     -91,
+     91
+    ],
+    "giusta": 1,
+    "verso": "destra"
+   },
+   {
+    "n": 5,
+    "s": 848,
+    "uscite": [
+     0,
+     80
+    ],
+    "giusta": 0,
+    "verso": "dritto"
+   },
+   {
+    "n": 6,
+    "s": 977,
+    "uscite": [
+     -79,
+     79
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 7,
+    "s": 1151,
+    "uscite": [
+     0,
+     77
+    ],
+    "giusta": 1,
+    "verso": "destra"
+   },
+   {
+    "n": 8,
+    "s": 1310,
+    "uscite": [
+     -91,
+     0,
+     91
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 9,
+    "s": 1495,
+    "uscite": [
+     -84,
+     0,
+     84
+    ],
+    "giusta": 2,
+    "verso": "destra"
+   },
+   {
+    "n": 10,
+    "s": 1671,
+    "uscite": [
+     -85,
+     0,
+     85
+    ],
+    "giusta": 2,
+    "verso": "destra"
+   },
+   {
+    "n": 11,
+    "s": 1891,
+    "uscite": [
+     -89,
+     0
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 12,
+    "s": 2085,
+    "uscite": [
+     0,
+     78
+    ],
+    "giusta": 1,
+    "verso": "destra"
+   },
+   {
+    "n": 13,
+    "s": 2304,
+    "uscite": [
+     -92,
+     0
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 14,
+    "s": 2465,
+    "uscite": [
+     0,
+     83
+    ],
+    "giusta": 0,
+    "verso": "dritto"
+   },
+   {
+    "n": 15,
+    "s": 2640,
+    "uscite": [
+     -89,
+     0,
+     89
+    ],
+    "giusta": 2,
+    "verso": "destra"
+   },
+   {
+    "n": 16,
+    "s": 2768,
+    "uscite": [
+     -84,
+     0
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 17,
+    "s": 2891,
+    "uscite": [
+     -91,
+     91
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 18,
+    "s": 3061,
+    "uscite": [
+     -76,
+     0
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 19,
+    "s": 3183,
+    "uscite": [
+     -93,
+     0
+    ],
+    "giusta": 1,
+    "verso": "dritto"
+   },
+   {
+    "n": 20,
+    "s": 3378,
+    "uscite": [
+     0,
+     82
+    ],
+    "giusta": 0,
+    "verso": "dritto"
+   },
+   {
+    "n": 21,
+    "s": 3529,
+    "uscite": [
+     -76,
+     0
+    ],
+    "giusta": 0,
+    "verso": "sinistra"
+   },
+   {
+    "n": 22,
+    "s": 3648,
+    "uscite": [
+     0,
+     85
+    ],
+    "giusta": 1,
+    "verso": "destra"
+   }
+  ]
+ }
+]

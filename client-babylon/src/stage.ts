@@ -6,10 +6,11 @@ import { Drive } from './drive';
 import { GateView, gatesFor } from './checkpoints';
 import { CarChooser, DISEGNATA, savedCar } from './carChoice';
 import type { View } from './camera';
+import { Route } from './track';
 
 /** I comandi dal telefono: sterzo da -1 (destra) a 1 (sinistra), gas e freno da 0 a 1; auto = il gas va da solo. */
 interface Input { steer: number; gas: number; brake: number; auto: boolean }
-interface Hooks { onFinish?(): void; onBump?(): void; onProgress?(s: number, extra?: { cp: number }): void }
+interface Hooks { onFinish?(): void; onBump?(): void; onProgress?(s: number, extra?: { cp: number }): void; onWrong?(wrong: boolean): void }
 interface Holder { hooks: Hooks }
 
 export async function mountStage(holder: HTMLElement, trackId: string, st: Holder) {
@@ -23,12 +24,36 @@ export async function mountStage(holder: HTMLElement, trackId: string, st: Holde
   const cars = new CarChooser(S.scene, drive.car);
   if (savedCar() !== DISEGNATA) await cars.use(savedCar());
   const fog0 = S.scene.fogColor.clone(); const sky0 = S.scene.clearColor.clone(); const sun0 = S.world.sun.intensity;
-  const gates = gatesFor(drive.route);
+  // Rally a due: i rami ciechi ai bivi. Niente portali (direbbero da che parte si va).
+  const rami = (S.world.S.rami ?? []).map((r) => ({ route: new Route(r.p), s: r.s }));
+  const rally = rami.length > 0;
+  const gates = rally ? [] : gatesFor(drive.route);
   const view = new GateView(S.scene, gates);
   let next = 0; let finished = false; let lastProgress = -1;
   const input: Input = { steer: 0, gas: 0, brake: 0, auto: false };
+  /** Il ramo su cui sta l'auto (at: metri dal bivio), l'ultimo visto, e se si è sbagliato strada. */
+  type OnSpur = { route: Route; s: number; at: number };
+  let spur: OnSpur | null = null; let lastSpur: OnSpur | null = null; let wrong = false;
+  const WRONG_AT = 14; // metri dentro il ramo: lì si è sbagliato
+  const checkSpur = () => {
+    const p = drive.car.position;
+    let best: OnSpur | null = null; let bestD = Infinity;
+    for (const r of rami) {
+      if (Math.abs(r.s - drive.s) > 90 && r.route !== spur?.route) continue;
+      const loc = r.route.locate(p.x, p.z, 0, r.route.p.length);
+      const d = Math.sqrt(loc.dd);
+      if (d < loc.w / 2 + 6 && loc.s > 4 && d < Math.abs(drive.d) && d < bestD) { bestD = d; best = { route: r.route, s: r.s, at: loc.s }; }
+    }
+    spur = best;
+    if (spur) lastSpur = spur;
+    else if (Math.abs(drive.d) < 6) lastSpur = null;
+    const now = wrong ? !!spur && spur.at > WRONG_AT - 6 : !!spur && spur.at > WRONG_AT;
+    if (now !== wrong) { wrong = now; st.hooks.onWrong?.(wrong); }
+  };
 
   const reset = () => {
+    // su un ramo sbagliato si resta lì, girati verso il bivio: la strada per tornare va fatta
+    if (lastSpur) { drive.placeAt(Math.max(5, lastSpur.at), 1, lastSpur.route, true); return; }
     drive.placeAt(next > 0 ? gates[next - 1].s + 3 : Math.max(4, drive.s));
   };
   // un pulsante piccolo per rimettersi in strada: la pagina del telefono non ne ha uno suo
@@ -38,17 +63,18 @@ export async function mountStage(holder: HTMLElement, trackId: string, st: Holde
   again.addEventListener('click', reset);
   holder.append(again);
 
-  drive.hooks.onLost = reset;
+  drive.hooks.onLost = (why) => { if (why === 'lontano' && (spur || lastSpur)) return; reset(); };
   drive.hooks.onBump = () => st.hooks.onBump?.();
   drive.hooks.onFrame = () => {
     const c = drive.car.controls;
     c.steer = Math.max(-1, Math.min(1, input.steer));
     if (input.auto && !input.brake && !input.gas) drive.autoGas();
     else { c.throttle = Math.min(1, input.gas); c.brake = Math.min(1, input.brake); }
+    if (rally) checkSpur();
     if (!drive.running || finished) return;
     const gt = gates[next];
     if (gt && drive.s >= gt.s && Math.abs(drive.d) <= gt.half + 1.5) { next++; view.show(next); }
-    if (!gt && drive.s >= drive.route.total - 3) { finished = true; st.hooks.onFinish?.(); }
+    if (!gt && !spur && drive.s >= drive.route.total - 3) { finished = true; st.hooks.onFinish?.(); }
     if (Math.abs(drive.s - lastProgress) > 10) { lastProgress = drive.s; st.hooks.onProgress?.(drive.s, { cp: next }); }
   };
 
@@ -60,7 +86,8 @@ export async function mountStage(holder: HTMLElement, trackId: string, st: Holde
   return {
     input,
     place(s: number) {
-      finished = false;
+      finished = false; spur = null; lastSpur = null;
+      if (wrong) { wrong = false; st.hooks.onWrong?.(false); }
       next = gates.findIndex((g) => g.s > s); if (next < 0) next = gates.length;
       view.show(next);
       drive.placeAt(s);
@@ -96,6 +123,10 @@ export async function mountStage(holder: HTMLElement, trackId: string, st: Holde
       }
     },
     progress() { return drive.s; },
+    /** Rally a due: l'auto è su una strada sbagliata. */
+    wrong() { return wrong; },
+    /** Per le prove automatiche: la guida e i rami. */
+    debug: { drive, rami },
     destroy() { ro.disconnect(); S.engine.dispose(); canvas.remove(); again.remove(); },
   };
 }

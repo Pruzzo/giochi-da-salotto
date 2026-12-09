@@ -9,6 +9,8 @@ export interface TrackData {
   route: [number, number, number, number][];
   roads: Road[]; buildings: Building[]; trees: [number, number][]; water: { w: number; p: [number, number][] }[];
   lunghezza: number; dislivello: number;
+  /** Rally a due: le strade sbagliate (rami ciechi), ognuna attaccata al bivio al metro `s` della strada giusta. */
+  rami?: { j: number; s: number; p: [number, number, number, number][] }[];
   HG: Int16Array; SURF: Uint8Array; HOLE: Uint8Array;
 }
 
@@ -132,12 +134,12 @@ export function holeOf(S: TrackData) {
   };
 }
 
-/** Una griglia da `cell` m che dice se un punto è entro `reach` m dal percorso. */
-export function nearOf(S: TrackData, route: Route, reach: number, cell = 10) {
+/** Una griglia da `cell` m che dice se un punto è entro `reach` m dal percorso (o da uno dei percorsi). */
+export function nearOf(S: TrackData, routes: Route | Route[], reach: number, cell = 10) {
   const CW = Math.ceil(S.W / cell) + 1; const CH = Math.ceil(S.H / cell) + 1;
   const grid = new Uint8Array(CW * CH);
   const R = Math.ceil(reach / cell);
-  for (let s = 0; s <= route.total; s += cell) {
+  for (const route of Array.isArray(routes) ? routes : [routes]) for (let s = 0; s <= route.total; s += cell) {
     const p = route.at(s);
     const ci = Math.floor(p.x / cell); const cj = Math.floor(p.z / cell);
     for (let dj = -R; dj <= R; dj++) {

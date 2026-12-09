@@ -54,6 +54,8 @@ Nel gioco vero il motore si sceglie per telefono, dalla casella nella sala d'att
 | `src/debug.ts`, `src/quality.ts` | diagnostica, pannello dei numeri, qualità automatica |
 | `src/stage.ts` | l'ingresso usato dal gioco vero (`stage.js`), stessa interfaccia della guida Three.js |
 
+Rally a due usa lo stesso motore con i suoi percorsi (`games/rally/public/percorsi/`): `setup` accetta l'indirizzo di un file strada al posto del nome. Se il file ha `rami` (le strade sbagliate ai bivi), `world.ts` disegna anche quelli con la fisica, toglie quello che distinguerebbe la strada giusta (cordolo, lampioni, facciate di riempimento) e `stage.ts` toglie i portali e avvisa con `onWrong` quando l'auto entra in un ramo.
+
 ## L'aspetto dell'auto
 
 Il riferimento è l'auto del demo [DiStraction](https://www.babylonjs.com/Demos/Distraction/), da cui sono presi l'idea e non i file. Quel modello è una Citroën DS3 da 148 mila triangoli e 11,5 MB, con texture di origine incerta e senza licenza dichiarata.

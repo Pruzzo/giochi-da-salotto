@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { COUNTDOWN_MS, FOG, Game, MIN_RUN_MS, TRACK_ID, loadTracks } from '../games/rally/game.js';
-import { linkText, noteText, paceNotes, resample } from '../games/rally/public/js/note.js';
+import { COUNTDOWN_MS, FOG, Game, MIN_RUN_MS, loadTracks } from '../games/rally/game.js';
+
+const TRACK_ID = 'val-dei-castagni';
 
 function setup(names = ['Anna', 'Bruno', 'Carla', 'Dario']) {
   const clock = { t: 0, timers: [] };
@@ -11,8 +12,8 @@ function setup(names = ['Anna', 'Bruno', 'Carla', 'Dario']) {
     setTimer: (fn, ms) => { clock.timers.push({ fn, at: clock.t + ms }); return clock.timers.length; },
     clearTimer: (id) => { clock.timers[id - 1] = null; },
     tracks: [
-      { id: TRACK_ID, nome: 'Col de Turini', citta: 'Moulinet', lunghezza: 5000, dislivello: 400, traccia: [[0, 0], [0, 5000]] },
-      { id: 'via-carli', nome: 'Via Carli', citta: 'Genova', lunghezza: 2800, dislivello: 150, traccia: [[0, 0], [0, 2800]] },
+      { id: TRACK_ID, nome: 'Val dei Castagni', citta: 'Colline inventate', lunghezza: 5000, dislivello: 100, bivi: [{ n: 1, s: 200, uscite: [-80, 0], giusta: 0, verso: 'sinistra' }] },
+      { id: 'colle-brinato', nome: 'Colle Brinato', citta: 'Colline inventate', lunghezza: 2800, dislivello: 80, bivi: [] },
     ],
   });
   const ps = names.map((name, i) => {
@@ -72,7 +73,7 @@ test('si arriva in cima: tempo dalla partenza dopo il 3, 2, 1, e punti per chi a
   assert.equal(b.rank, 1);
   assert.equal(b.points, 10);
   assert.equal(a.points, 8);
-  assert.deepEqual(a.outcome, { success: true, timeMs: 30000 + MIN_RUN_MS + 5000, bumps: 0 });
+  assert.deepEqual(a.outcome, { success: true, timeMs: 30000 + MIN_RUN_MS + 5000, bumps: 0, errors: 0 });
 });
 
 test('a tempo scaduto conta dove si è arrivati, e al turno dopo i ruoli si scambiano', () => {
@@ -83,16 +84,64 @@ test('a tempo scaduto conta dove si è arrivati, e al turno dopo i ruoli si scam
   game.bump(ps[0]);
   tick(game.settings.durationSec * 1000);
   assert.equal(game.phase, 'result');
-  assert.deepEqual(game.teams[0].outcome, { success: false, s: 1500, bumps: 1 });
+  assert.deepEqual(game.teams[0].outcome, { success: false, s: 1500, bumps: 1, errors: 0 });
   game.nextTurn(ps[0]);
   assert.equal(game.roleOf(game.teams[0], ps[1].id), 'pilota');
 });
 
-test('le strade del rally sono quelle dell\'indice, col Col de Turini per primo', () => {
+test('i percorsi del rally sono quelli dell\'indice, con le indicazioni dei bivi', () => {
   const all = loadTracks();
+  assert.ok(all.length >= 4);
   assert.equal(all[0].id, TRACK_ID);
-  assert.ok(all[0].lunghezza > 4000 && all[0].traccia.length > 10);
-  assert.ok(all.some((t) => t.id === 'via-carli'));
+  for (const t of all) {
+    assert.ok(t.lunghezza > 2500, `${t.id}: ${t.lunghezza} m`);
+    assert.ok(t.bivi.length >= 15, `${t.id}: ${t.bivi.length} bivi`);
+    for (const [i, b] of t.bivi.entries()) {
+      assert.equal(b.n, i + 1);
+      if (i) assert.ok(b.s > t.bivi[i - 1].s, `${t.id}: bivi in ordine`);
+      assert.ok(b.uscite.length >= 2 && b.giusta >= 0 && b.giusta < b.uscite.length);
+      assert.ok(['sinistra', 'dritto', 'destra'].includes(b.verso));
+    }
+  }
+});
+
+test('un percorso: ogni bivio ha i suoi rami ciechi, lontani dalla strada giusta, e chiusi da una casa', () => {
+  const t = JSON.parse(readFileSync(new URL(`../games/rally/public/percorsi/${TRACK_ID}.json`, import.meta.url), 'utf8'));
+  const route = t.route;
+  const near = (x, z) => Math.min(...route.map((p) => Math.hypot(p[0] - x, p[1] - z)));
+  for (const [j, b] of t.bivi.entries()) {
+    const rami = t.rami.filter((r) => r.j === j);
+    assert.equal(rami.length, b.uscite.length - 1, `bivio ${b.n}`);
+    for (const r of rami) {
+      const [x0, z0] = r.p[0]; const [x1, z1] = r.p.at(-1);
+      assert.ok(near(x0, z0) < 6, `il ramo del bivio ${b.n} parte dalla strada`);
+      assert.ok(near(x1, z1) > 30, `il ramo del bivio ${b.n} finisce lontano dalla strada`);
+      assert.ok(t.buildings.some((h) => h.p.some(([x, z]) => Math.hypot(x - x1, z - z1) < 16)), `una casa in fondo al ramo del bivio ${b.n}`);
+    }
+  }
+  // strada giusta e rami hanno la stessa larghezza: dall'auto non si distinguono
+  assert.ok(t.roads.every((r) => r.w === t.roads[0].w));
+});
+
+test('chi imbocca una strada sbagliata fa un errore; tornato sulla strada giusta, il prossimo è un altro errore', () => {
+  const { game, ps, tick } = setup(['Anna', 'Bruno']);
+  play(game, ps);
+  tick(COUNTDOWN_MS + 1000);
+  game.progress(ps[0], 200, 30, true);
+  game.progress(ps[0], 200, 20, true);
+  const team = game.teams[0];
+  assert.equal(team.board.errors, 1);
+  assert.equal(game.view({ role: 'tv' }).teams[0].game.wrong, true);
+  game.progress(ps[0], 205, 25, false);
+  assert.equal(game.view({ role: 'player', player: ps[1] }).teams[0].game.wrong, false);
+  game.progress(ps[0], 600, 25, true);
+  assert.equal(team.board.errors, 2);
+  // senza il campo resta com'era
+  game.progress(ps[0], 600, 25);
+  assert.equal(team.board.wrong, true);
+  tick(MIN_RUN_MS);
+  game.finish(ps[0]);
+  assert.deepEqual(team.outcome, { success: true, timeMs: MIN_RUN_MS + 1000, bumps: 0, errors: 2 });
 });
 
 test('la strada si cambia prima di ogni turno e vale per tutto il turno', () => {
@@ -100,63 +149,17 @@ test('la strada si cambia prima di ogni turno e vale per tutto il turno', () => 
   assert.equal(game.settings.strada, TRACK_ID);
   play(game, ps);
   assert.equal(game.view({ role: 'tv' }).track.id, TRACK_ID);
-  assert.throws(() => game.setSettings(ps[0], { strada: 'via-carli' }), /non è disponibile/);
+  assert.throws(() => game.setSettings(ps[0], { strada: 'colle-brinato' }), /non è disponibile/);
   tick(game.settings.durationSec * 1000 + COUNTDOWN_MS);
-  game.setSettings(ps[0], { strada: 'via-carli' });
+  game.setSettings(ps[0], { strada: 'colle-brinato' });
   // il turno finito resta sulla sua strada; il prossimo parte sull'altra
   assert.equal(game.view({ role: 'tv' }).track.id, TRACK_ID);
   game.nextTurn(ps[0]);
-  assert.equal(game.view({ role: 'tv' }).track.id, 'via-carli');
+  assert.equal(game.view({ role: 'tv' }).track.id, 'colle-brinato');
   assert.throws(() => game.setSettings(ps[0], { strada: 'nessuna' }), /Valore non valido/);
   game.go(ps[0]);
   const team = game.teams[0];
-  assert.equal(game.view({ role: 'player', player: ps[0] }).teams[0].game.trackId, 'via-carli');
-  assert.equal(team.board.trackId, 'via-carli');
+  assert.equal(game.view({ role: 'player', player: ps[0] }).teams[0].game.trackId, 'colle-brinato');
+  assert.equal(team.board.trackId, 'colle-brinato');
 });
 
-// ---------- Le note ----------
-
-/** Un percorso di prova: 200 m dritti, una curva a destra di raggio r e angolo deg, poi 200 m dritti. */
-function road(r, deg, side = 1) {
-  const pts = [];
-  for (let y = 0; y <= 200; y += 5) pts.push([0, -y, 0, 6]); // verso nord (z diminuisce)
-  const a = deg * Math.PI / 180;
-  // centro della curva a destra (est) o a sinistra (ovest) del punto di attacco
-  const cx = side * r; const cz = -200;
-  for (let k = 1; k <= 30; k++) {
-    const t = (a * k) / 30;
-    pts.push([cx - side * r * Math.cos(t), cz - r * Math.sin(t), 0, 6]);
-  }
-  const [ex, ez] = pts.at(-1);
-  const hx = side * Math.sin(a); const hz = -Math.cos(a);
-  for (let d = 5; d <= 200; d += 5) pts.push([ex + hx * d, ez + hz * d, 0, 6]);
-  return pts;
-}
-
-test('una curva a destra larga è un 5 o un 6, una stretta un 2, una inversione stretta un tornante', () => {
-  const wide = paceNotes(road(120, 40));
-  assert.equal(wide.length, 1);
-  assert.equal(wide[0].dir, 'R');
-  assert.ok(wide[0].grade >= 5, `grado ${wide[0].grade}`);
-  const tight = paceNotes(road(18, 70, -1));
-  assert.equal(tight[0].dir, 'L');
-  assert.equal(tight[0].grade, 2);
-  assert.equal(noteText(tight[0]), 'Sinistra 2');
-  const hairpin = paceNotes(road(10, 175));
-  assert.equal(hairpin[0].grade, 'T');
-  assert.equal(noteText(hairpin[0]), 'Tornante destro');
-});
-
-test('le note sul Col de Turini: tante curve, tornanti, legami e metri in ordine', () => {
-  const t = JSON.parse(readFileSync(new URL(`../games/cronoscalata/public/tracciati/${TRACK_ID}.json`, import.meta.url), 'utf8'));
-  const notes = paceNotes(t.route);
-  assert.ok(notes.length > 40, `${notes.length} note`);
-  assert.ok(notes.some((n) => n.grade === 'T'), 'almeno un tornante');
-  for (const [i, n] of notes.entries()) {
-    if (i) assert.ok(n.s >= notes[i - 1].s);
-    if (i < notes.length - 1) assert.ok(n.link === 'e' || typeof n.link === 'number');
-    assert.ok(linkText(n) !== undefined);
-  }
-  const P = resample(t.route);
-  assert.ok(Math.abs(P.at(-1).s - t.lunghezza) < 30);
-});

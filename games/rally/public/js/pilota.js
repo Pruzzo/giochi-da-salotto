@@ -1,6 +1,8 @@
 // Il pilota: guida nella nebbia col motore di prova di Cronoscalata (auto, modi di guidare e visuale sono gli stessi).
-// Nelle istruzioni del turno si scelgono auto, comandi e visuale, e intanto la strada si prepara sul telefono.
+// Nelle istruzioni del turno si scelgono auto, comandi e visuale, e intanto il percorso si prepara sul telefono.
+// Su una strada sbagliata lo schermo lampeggia di rosso finché non si torna al bivio.
 import { h, fill } from '/js/kit/dom.js';
+import { tone } from '/js/kit/audio.js';
 import { page } from '/js/kit/ui.js';
 import { currentStage, stageFor } from '/games/cronoscalata/js/stage.js';
 import { MODES, modeChoice, padFor, setModeChoice } from '/games/cronoscalata/js/comandi.js';
@@ -8,7 +10,10 @@ import { AUTO, VISUALI, autoChoice, setAutoChoice, setVisualeChoice, visualeChoi
 import { sounds } from '/games/cronoscalata/js/audio.js';
 import { clock, km } from '/games/cronoscalata/js/testo.js';
 
-const stage = (trackId) => stageFor(trackId, { motore: 'babylon' });
+/** I percorsi del rally stanno nella cartella del gioco; il motore di prova li apre dall'indirizzo. */
+const stage = (trackId) => stageFor(`/games/rally/percorsi/${trackId}.json`, { motore: 'babylon' });
+/** Due note che scendono: strada sbagliata. */
+const wrongSound = () => [440, 330].forEach((f, i) => tone(f, 200, { type: 'square', gain: 0.06, at: i * 0.2 }));
 
 /** Una scelta a pulsanti, come in sala d'attesa di Cronoscalata. */
 function choices(label, list, current, pick) {
@@ -29,17 +34,17 @@ export function garage() {
   let preparing = null;
   const prepare = (trackId) => {
     preparing = trackId;
-    ready.textContent = 'Preparo la strada sul telefono…';
+    ready.textContent = 'Preparo il percorso sul telefono…';
     const st = stage(trackId);
-    st.ready.then(() => { if (preparing === trackId) ready.textContent = 'Strada pronta.'; })
-      .catch(() => { if (preparing === trackId) ready.textContent = 'Questo telefono non riesce a disegnare la strada in 3D: fai il navigatore.'; });
+    st.ready.then(() => { if (preparing === trackId) ready.textContent = 'Percorso pronto.'; })
+      .catch(() => { if (preparing === trackId) ready.textContent = 'Questo telefono non riesce a disegnare il percorso in 3D: fai il navigatore.'; });
   };
   const pickCar = (id) => {
     setAutoChoice(id);
     const g = currentStage()?.guida;
     if (!g?.setCar) return;
     ready.textContent = 'Carico l’auto…';
-    g.setCar(id).then(() => { ready.textContent = 'Strada pronta.'; }).catch(() => { ready.textContent = 'Questa auto non si carica: resta quella disegnata.'; });
+    g.setCar(id).then(() => { ready.textContent = 'Percorso pronto.'; }).catch(() => { ready.textContent = 'Questa auto non si carica: resta quella disegnata.'; });
   };
   const el = h('div', { class: 'rally-garage' },
     h('h2', { class: 'heading rally-garage__title' }, 'Quando guidi tu'),
@@ -50,7 +55,7 @@ export function garage() {
   return {
     el,
     update(s) {
-      if (s.you.teamRole !== 'pilota') { if (!preparing) ready.textContent = 'La strada si prepara sul telefono di chi guida.'; return; }
+      if (s.you.teamRole !== 'pilota') { if (!preparing) ready.textContent = 'Il percorso si prepara sul telefono di chi guida.'; return; }
       if (preparing !== s.settings.strada) prepare(s.settings.strada);
     },
   };
@@ -67,7 +72,10 @@ export function pilotPhone(state, { act }, team0) {
   const speed = h('span', { class: 'drive__speed' });
   const holder = h('div', { class: 'drive__stage' });
   const count = h('p', { class: 'drive__count', 'aria-live': 'polite', hidden: true });
-  const wait = h('p', { class: 'drive__wait' }, 'Preparo la strada…');
+  const wait = h('p', { class: 'drive__wait' }, 'Preparo il percorso…');
+  const wrongBox = h('div', { class: 'rally-wrong', role: 'alert', hidden: true },
+    h('p', { class: 'rally-wrong__title' }, 'Strada sbagliata'),
+    h('p', { class: 'rally-wrong__line' }, 'Torna indietro fino al bivio'));
   const done = h('div', { class: 'drive__done', hidden: true });
   const keys = new Set();
   let pad = null;
@@ -93,7 +101,7 @@ export function pilotPhone(state, { act }, team0) {
   const onBlur = () => { keys.clear(); pad.release(); press(); };
   addEventListener('keydown', onKey); addEventListener('keyup', onKey); addEventListener('blur', onBlur);
 
-  holder.append(st.canvas, wait, count, done);
+  holder.append(st.canvas, wrongBox, wait, count, done);
   const el = page('drive rally-drive', h('header', { class: 'drive__head' }, watch, dist, speed), holder, pad.el);
 
   let latest = { s: state, team: team0 };
@@ -113,6 +121,12 @@ export function pilotPhone(state, { act }, team0) {
       act('finish', {}, (res) => { if (!res?.ok) sentFinish = false; });
     },
     onBump() { sounds.bump(); navigator.vibrate?.(30); if (running()) act('bump'); },
+    onWrong(w) {
+      wrongBox.hidden = !w;
+      if (w) { wrongSound(); navigator.vibrate?.([120, 80, 120]); }
+      // il navigatore e la TV lo sanno subito, non al prossimo invio
+      if (running()) { lastSent = performance.now(); act('progress', { s: st.guida?.progress() ?? 0, kmh: st.guida?.speedKmh() ?? 0, wrong: w }); }
+    },
     onProgress() {},
   };
   const hooks = st.hooks;
@@ -136,7 +150,7 @@ export function pilotPhone(state, { act }, team0) {
     }
     if (running()) g.start(); else g.hold();
   }
-  st.ready.then(() => { setup(); press(); }).catch(() => { wait.textContent = 'Questo telefono non riesce a disegnare la strada in 3D.'; });
+  st.ready.then(() => { setup(); press(); }).catch(() => { wait.textContent = 'Questo telefono non riesce a disegnare il percorso in 3D.'; });
 
   const tick = setInterval(() => {
     const { s, team } = latest;
@@ -161,7 +175,7 @@ export function pilotPhone(state, { act }, team0) {
     // il navigatore legge le note da qui: tre volte al secondo, se l'auto si muove
     if (running() && now - lastSent > 320 && (Math.abs(at - lastS) >= 1 || kmh !== lastKmh)) {
       lastSent = now; lastS = at; lastKmh = kmh;
-      act('progress', { s: at, kmh });
+      act('progress', { s: at, kmh, wrong: !!g.wrong?.() });
     }
   }, 100);
 
@@ -171,11 +185,12 @@ export function pilotPhone(state, { act }, team0) {
     if (!game) return;
     if (game.doneMs === null && !team.done) return;
     st.guida?.hold();
+    wrongBox.hidden = true;
     if (game.doneMs !== null) watch.textContent = clock(game.doneMs);
     fill(done,
-      h('p', { class: 'drive__done-title' }, game.doneMs !== null ? 'In cima!' : 'Tempo scaduto'),
+      h('p', { class: 'drive__done-title' }, game.doneMs !== null ? 'Arrivati!' : 'Tempo scaduto'),
       game.doneMs !== null && h('p', { class: 'drive__done-time' }, clock(game.doneMs)),
-      h('p', {}, s.teams.filter((t) => t.playing && !t.done).length ? 'Le altre squadre stanno ancora salendo. Guarda la TV.' : 'Guarda la TV.'));
+      h('p', {}, s.teams.filter((t) => t.playing && !t.done).length ? 'Le altre squadre sono ancora nella nebbia. Guarda la TV.' : 'Guarda la TV.'));
     done.hidden = false;
     pad.el.hidden = true;
   }

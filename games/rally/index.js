@@ -11,7 +11,7 @@ const PHASES = {
   lobby: 'in attesa dei giocatori',
   teams: 'si scelgono le squadre',
   briefing: 'nome della squadra e ruoli',
-  playing: 'in salita nella nebbia',
+  playing: 'nella nebbia, tra i bivi',
   result: 'turno finito',
   final: 'partita finita',
 };
@@ -28,7 +28,7 @@ function start(nsp, ctx) {
 
   const actions = {
     ...teamActions(game),
-    progress: (p, a) => game.progress(p, a.s, a.kmh),
+    progress: (p, a) => game.progress(p, a.s, a.kmh, a.wrong),
     bump: (p) => game.bump(p),
     finish: (p) => game.finish(p),
   };
@@ -39,8 +39,8 @@ function start(nsp, ctx) {
 export default {
   id: 'rally',
   title: 'Rally a due',
-  tagline: 'Uno guida nella nebbia, l’altro legge le note.',
-  description: 'Il Col de Turini del Rally di Montecarlo o una salita di Genova, nella nebbia. Il pilota vede la strada solo da vicino; il navigatore ha le note e gli dice le curve prima che arrivino.',
+  tagline: 'Uno guida nella nebbia, l’altro sa dove girare.',
+  description: 'Colline piene di bivi, nella nebbia. Il pilota vede il bivio solo quando ci arriva; il navigatore ha le indicazioni e gli dice dove girare. Chi sbaglia strada torna indietro.',
   meta: ['2–12 giocatori', 'A coppie'],
   alpha: true,
   page: join(here, 'public', 'index.html'),

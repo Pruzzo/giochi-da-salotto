@@ -6,6 +6,7 @@ import { carConfig } from './carConfig';
 import { ChaseCamera } from './camera';
 import { Vehicle } from './vehicle';
 import type { Setup } from './setup';
+import type { Route } from './track';
 
 export interface DriveHooks {
   onFrame?(dt: number): void;
@@ -62,21 +63,28 @@ export class Drive {
     this.car.model.shadow.setEnabled(!on);
   }
 
-  /** Ferma l'auto al metro s, sulla destra della carreggiata, rivolta verso dove va la strada. */
-  placeAt(s: number, lane = 1) {
-    const route = this.route;
+  /**
+   * Ferma l'auto al metro s, sulla destra della carreggiata, rivolta verso dove va la strada.
+   * Con `on` un'altra strada (un ramo di Rally a due); con `back` rivolta all'indietro.
+   */
+  placeAt(s: number, lane = 1, on?: Route, back = false) {
+    const route = on ?? this.route;
     s = Math.max(3, Math.min(route.total - 5, s));
     const p = route.at(s);
     this.setup.world.ensurePhysics(p.x, p.z);
-    const q = route.at(s + 8);
+    const q = route.at(s + (back ? -8 : 8));
     const L = Math.hypot(q.x - p.x, q.z - p.z) || 1;
     const dx = (q.x - p.x) / L; const dz = (q.z - p.z) / L;
     // destra rispetto alla marcia: (-dz, dx)
     const side = lane * Math.max(0, Math.min(1.3, p.w / 2 - carConfig.width / 2 - 0.3));
     // la pendenza lungo l'auto: in salita il muso sta più in alto
     const a = route.at(s - 2); const b = route.at(s + 2);
-    this.car.place(p.x - dz * side, p.y, p.z + dx * side, new Vector3(dx, (b.y - a.y) / 4, dz));
-    this.s = s; this.idx = p.i; this.d = side;
+    this.car.place(p.x - dz * side, p.y, p.z + dx * side, new Vector3(dx, (b.y - a.y) / 4 * (back ? -1 : 1), dz));
+    if (!on) { this.s = s; this.idx = p.i; this.d = side; } else {
+      // su un'altra strada: dove si è rispetto al percorso, cercato su tutto il percorso
+      const loc = this.route.locate(p.x, p.z, 0, this.route.p.length);
+      this.s = loc.s; this.idx = loc.i; this.d = loc.d;
+    }
     this.chase.snap();
   }
 

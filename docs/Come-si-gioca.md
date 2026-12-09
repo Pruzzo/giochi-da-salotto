@@ -224,16 +224,17 @@ Chi entra a turno iniziato aspetta il turno dopo. Chi perde la connessione duran
 
 È in **versione alpha**: si gioca dall'inizio alla fine, ma va ancora provato a fondo sui telefoni veri.
 
-Ognuno per sé, su una strada che esiste davvero: una salita di Genova ricostruita in 3D, con le sue curve, i tornanti, i palazzi, le gallerie e i ponti. Si guida dal telefono. Conta solo il tempo.
+Ognuno per sé, su una strada che esiste davvero: una salita di Genova, o un colle delle Alpi, ricostruita in 3D, con le sue curve, i tornanti, i palazzi, le gallerie e i ponti. Si guida dal telefono. Conta solo il tempo.
 
 1. In sala d'attesa il master sceglie **la strada**:
 
    | Strada | Lunghezza | Salita |
    | --- | --- | --- |
-   | *Via Gramsci – Castelletto*: da Via Gramsci, sotto la Sopraelevata, su per Corso Carbonara fino alla Spianata | 1,9 km | 62 m |
-   | *Salita a Begato*: da Via Rivarolo su per Via Tofane e Via Negrotto Cambiaso | 2,5 km | 137 m |
-   | *Via Carli*: da Pontedecimo, sotto la ferrovia e su per i tornanti di Via Val d'Astico e Via Carli | 2,8 km | 148 m |
-   | *Via del Peralto – Righi*: da Porta delle Chiappe su lungo le mura fino al Righi | 2,4 km | 170 m |
+   | *Via Gramsci – Castelletto*: da Via Gramsci, sotto la Sopraelevata, su per Corso Carbonara fino alla Spianata | 1,9 km | 67 m |
+   | *Via del Peralto – Righi*: da Porta delle Chiappe su lungo le mura fino al Righi | 2,4 km | 162 m |
+   | *Salita a Begato*: da Via Rivarolo su per Via Tofane e Via Negrotto Cambiaso | 2,5 km | 154 m |
+   | *Via Carli*: da Pontedecimo, sotto la ferrovia e su per i tornanti di Via Val d'Astico e Via Carli | 2,8 km | 162 m |
+   | *Col de Turini*: in Francia, sulle Alpi Marittime, i tornanti del Rally di Monte Carlo fino al colle | 5,0 km | 402 m |
 
    La strada vale per tutta la partita: per cambiarla si fa una partita nuova. Mentre si aspetta, ogni telefono prepara la strada: quando c'è scritto *Strada pronta*, è pronto anche lui.
 2. Il master tocca **Fai partire il giro**. Sulla TV compare la mappa della strada, sul telefono l'auto alla partenza, sotto il portale a scacchi. Conto alla rovescia **3, 2, 1**, e si parte tutti insieme.
@@ -243,7 +244,7 @@ Ognuno per sé, su una strada che esiste davvero: una salita di Genova ricostrui
    - **Pollice unico**: si appoggia il pollice dove si vuole e quel punto diventa il centro. Di lato si sterza, in su si dà gas, in giù si frena.
 
    Tenendo il freno da fermi si va in retromarcia. Chi tiene il gas durante il conto alla rovescia parte al via.
-4. L'auto resta sulla strada del percorso. Chi tocca il bordo striscia e rallenta. In salita si perde velocità, in discesa se ne prende, e nei tornanti bisogna frenare prima.
+4. L'auto non è chiusa sulla strada: i limiti sono palazzi, muri, guardrail, marciapiedi e cordoli bianchi e rossi, e i portali a strisce segnano il percorso. Chi finisce fuori tocca **↺** in alto a destra e torna in strada. In salita si perde velocità, in discesa se ne prende, e nei tornanti bisogna frenare prima.
 5. Sulla TV la mappa mostra dove è ognuno, con un pallino del suo colore, e accanto quanta strada ha fatto. Chi passa sotto il portale d'arrivo ha il suo tempo. Il tempo massimo è 8 minuti. Chi è arrivato, se è il master, può **fermare il tempo per tutti**.
 6. A fine giro la TV mostra il tempo di ognuno e la classifica dei **tempi migliori**. Poi il master tocca **Un altro giro**, sulla stessa strada, oppure **Fine partita**. Si fanno quanti giri si vuole: in classifica conta il giro migliore di ognuno.
 7. Vince chi ha il tempo migliore. Per le vittorie della serata i posti valgono come punti: 10, 8, 6, 5, 4, 3, 2, poi 1. Chi non è mai arrivato in cima prende 0.
@@ -252,15 +253,13 @@ Chi entra a giro iniziato aspetta il giro dopo. Chi perde la connessione durante
 
 ### Il motore
 
-Si guida con un motore grafico con la fisica vera. Chi ha un telefono lento può accendere, in sala d'attesa, la casella **Motore leggero**: l'auto resta chiusa sulla strada e non si scelgono auto e visuale. La scelta vale per quel telefono e resta ricordata.
+Si guida con un motore grafico con la fisica vera. Chi ha un telefono lento può accendere, in sala d'attesa, la casella **Motore leggero**: è più semplice, l'auto resta chiusa sulla strada (chi tocca il bordo striscia e rallenta) e non si scelgono auto e visuale. La scelta vale per quel telefono e resta ricordata.
 
-- L'auto non è più chiusa sulla strada: i limiti sono palazzi, guardrail, marciapiedi e cordoli bianchi e rossi. Chi finisce fuori tocca **↺** in alto a destra e torna in strada.
-- Lungo la salita i portali a strisce segnano la strada.
 - L'auto si sceglie in sala d'attesa, sotto **La tua auto**, che c'è quando il motore leggero è spento: la **Fiesta ST**, la più leggera (quella di partenza), la **Polo GTI**, pesante ma con gli interni, e la **Trueno AE86**, che ha la trazione dietro e **derapa**: sterzando forte in velocità si mette di traverso e controsterza da sola. Se un'auto non si carica, si guida con una più semplice disegnata dal gioco.
 - Sotto, in **La visuale**, si sceglie se guidare **da dietro** o **dal cruscotto**, al posto di guida col volante che gira. La Trueno non ha l'interno: dal cruscotto si guarda dal cofano.
 - Per guidare da soli, su una delle strade e con le medaglie, si apre dal browser del telefono l'indirizzo del gioco con `/games/cronoscalata/babylon/` in fondo (per esempio `http://192.168.1.20:3000/games/cronoscalata/babylon/`). Anche lì si sceglie l'auto, e la scelta vale anche in partita.
 
 Su un telefono lento la grafica si abbassa da sola; se non basta, c'è il motore leggero.
 
-Le strade vengono da OpenStreetMap: forma e posizione dei palazzi sono quelle vere, i colori delle facciate e il numero di piani sono ancora stimati.
+Le strade vengono da OpenStreetMap: forma e posizione dei palazzi sono quelle vere. Le quote del terreno vengono da un rilievo a 10 m, quindi le salite e le pendenze sono quelle vere; dove il pendio è ripido la strada ha il suo muro in pietra o il parapetto. Su Via Carli e Via del Peralto l'altezza dei palazzi e gli alberi vengono dal rilievo laser del Ministero dell'Ambiente; altrove l'altezza dei palazzi viene da OpenStreetMap o è stimata. I colori delle facciate sono ancora stimati.
 

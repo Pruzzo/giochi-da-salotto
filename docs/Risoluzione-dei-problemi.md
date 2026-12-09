@@ -74,6 +74,10 @@ Il sito [dontkillmyapp.com](https://dontkillmyapp.com/) ha le istruzioni per qua
 
 Apri il **Registro** dell'app (menu **⋮**): spiega cosa è successo. Vedi [Se il server non parte](App-Android.md#se-il-server-non-parte-il-registro).
 
+## Cronoscalata va a scatti
+
+Il telefono abbassa la grafica da solo quando non ce la fa. Se non basta, in sala d'attesa accendi **Motore leggero**: è più semplice, l'auto resta chiusa sulla strada e non si scelgono auto e visuale. Tra le auto, la Fiesta ST è la più leggera da caricare. La scelta vale solo per quel telefono.
+
 ## La partita è sparita
 
 La partita vive in memoria: si cancella se il server si riavvia, se dalla console si chiude o si cambia gioco, o se nell'app si tocca **Spegni il server**. I telefoni lo dicono ("La partita è ricominciata: rientra con il tuo nome").

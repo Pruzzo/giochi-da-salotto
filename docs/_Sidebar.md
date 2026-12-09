@@ -15,6 +15,7 @@
 - [Giochi a squadre](Giochi-a-squadre.md)
   - [Labirinto al buio](Giochi-a-squadre.md#labirinto-al-buio)
   - [Disinnesca la bomba](Giochi-a-squadre.md#disinnesca-la-bomba)
+  - [Rally a due](Giochi-a-squadre.md#rally-a-due)
 - [Risoluzione dei problemi](Risoluzione-dei-problemi.md)
 - [Sviluppo](Sviluppo.md)
 - [Guida di stile](Guida-di-stile.md)

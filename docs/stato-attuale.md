@@ -1,6 +1,8 @@
 # Cronoscalata: stato attuale (client Three.js)
 
 Fotografia del gioco prima del prototipo Babylon.js, dicembre 2026, app Android 1.8.1.
+
+> Dalla 1.15.0 il motore di partenza è Babylon (`client-babylon/`) e il client Three.js descritto qui è il *Motore leggero*. I file strada sono cambiati poco: c'è il campo `walls` (muri a mezza costa), gli alberi possono avere un terzo valore (l'altezza misurata dal LiDAR) e le quote vengono da TINITALY. Le tabelle qui sotto sono aggiornate; i numeri di esempio sono quelli di allora.
 Serve a chi porta il client 3D su un altro motore senza toccare script Python, file strada e server.
 
 ## 1. I file strada
@@ -30,8 +32,9 @@ Li scrive `tools/tracciati/genera.py`, uno per strada, in `games/cronoscalata/pu
 | `hole` | `Uint8`, gzip + base64: 1 dove il terreno va bucato perché sotto passa una galleria |
 | `route` | il percorso di gara, dalla partenza all'arrivo: `[x, z, y, w]` con `w` larghezza della carreggiata in metri. Un punto ogni pochi metri; la quota è quella della strada (anche in galleria e sui ponti) |
 | `roads` | tutte le strade del riquadro: `{ k, w, p, sw, tn, br }`. `k` è `route`, `car`, `foot` o `steps`; `w` larghezza (da OSM `width`, altrimenti `lanes × 3`, altrimenti per tipo di strada); `p` punti `[x, z, y]`; `sw` per ogni punto `[sinistra, destra]` = c'è un marciapiede (solo strade carrabili ≥ 4 m fuori da ponti e gallerie); `tn` galleria, `br` ponte |
-| `buildings` | palazzi: `{ p, h, c, r, st }`. `p` impronta OSM chiusa `[x, z]` (l'ultimo punto ripete il primo), `h` altezza in metri (da OSM o stimata), `c` colore della facciata, `r` colore del tetto, `st` stile delle finestre 0–3 |
-| `trees` | alberi `[x, z]`: quelli di OSM più quelli sparsi nei boschi e nei prati |
+| `buildings` | palazzi: `{ p, h, c, r, st }`. `p` impronta OSM chiusa `[x, z]` (l'ultimo punto ripete il primo), `h` altezza in metri (dal LiDAR dove c'è, se no da OSM o stimata), `c` colore della facciata, `r` colore del tetto, `st` stile delle finestre 0–3 |
+| `trees` | alberi `[x, z]` o `[x, z, h]`: dove c'è il LiDAR uno per ogni chioma vera, con `h` l'altezza della cima in metri; altrove quelli di OSM più quelli sparsi nei boschi e nei prati |
+| `walls` | muri a mezza costa: `{ t, p }`, `t` è `su` (regge il monte) o `giu` (regge la strada, col parapetto), `p` punti `[x, z, piede, cima]` |
 | `water` | corsi d'acqua: `{ w, p: [[x, z]] }` |
 | `lunghezza`, `dislivello` | metri |
 

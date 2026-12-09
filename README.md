@@ -28,9 +28,10 @@ Si può usare in **due modi**: con l'**app Android** oppure con un **server su P
 - **Anagrammi**: 8 lettere estratte, più parole possibile; quella trovata solo da te vale doppio.
 - **Piacere!**: una fila di persone si presenta sulla TV, poi tornano sul telefono con altri vestiti: chi è?
 - **Esci dalla città**: la TV mostra la mappa per pochi secondi, poi si guida in prima persona sul telefono e l'uscita si trova a memoria, tra volanti e posti di blocco.
-- **Cronoscalata** (alpha): una salita vera di Genova, rifatta in 3D da OpenStreetMap. Ognuno guida dal suo telefono e vince il tempo migliore.
+- **Cronoscalata** (alpha): una salita vera di Genova, o il Col de Turini, rifatta in 3D da OpenStreetMap e dai rilievi del terreno. Ognuno guida dal suo telefono, con la fisica vera e tre auto tra cui scegliere, e vince il tempo migliore.
 - **Labirinto al buio** (a squadre di due): uno muove l'omino al buio con la torcia sul telefono, l'altro ha la mappa, che ogni tanto si capovolge.
 - **Disinnesca la bomba** (a squadre di due): uno ha la bomba sul telefono, l'altro il manuale per smontarla.
+- **Rally a due** (alpha, a squadre di due): colline piene di bivi, nella nebbia. Il pilota vede il bivio solo quando ci arriva, il navigatore sa dove girare.
 
 Fino a 12 giocatori; i giochi a squadre vogliono un numero pari. Regole complete in [Come si gioca](docs/Come-si-gioca.md) e [Giochi a squadre](docs/Giochi-a-squadre.md).
 

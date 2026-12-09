@@ -25,7 +25,7 @@ Dopo ogni modifica al client va rifatto `npm run build` e committata la cartella
 | --- | --- |
 | `/games/cronoscalata/babylon/index.html` | il prototipo: gara a tempo coi portali e guida libera, su una delle strade del gioco |
 | `/games/cronoscalata/babylon/havok.html` | M0: un cubo che cade, per vedere se Havok si carica |
-| nel gioco vero, sala d'attesa | casella "Motore di prova": quel telefono guida con Babylon; sotto "La tua auto" si sceglie l'auto (elenco in `games/cronoscalata/public/js/auto.js`, da tenere uguale a `CARS`: lo controlla un test) |
+| nel gioco vero, sala d'attesa | Babylon è il motore di partenza; la casella "Motore leggero" riporta quel telefono a Three.js. Sotto "La tua auto" si sceglie l'auto (elenco in `games/cronoscalata/public/js/auto.js`, da tenere uguale a `CARS`: lo controlla un test) |
 
 Parametri della pagina del prototipo:
 
@@ -67,7 +67,7 @@ Il riferimento è l'auto del demo [DiStraction](https://www.babylonjs.com/Demos/
 
 ## Le auto tra cui scegliere
 
-Nel menu del prototipo si sceglie tra tre auto. La scelta resta ricordata e vale anche nel gioco vero col motore di prova. La fisica è la stessa per tutte tranne la Trueno, che derapa (sotto). I crediti sono in `public/auto/CREDITI.md` e nel menu.
+Nel menu del prototipo si sceglie tra tre auto. La scelta resta ricordata e vale anche nel gioco vero. La fisica è la stessa per tutte tranne la Trueno, che derapa (sotto). I crediti sono in `public/auto/CREDITI.md` e nel menu.
 
 | Auto | Modello | Peso |
 | --- | --- | --- |

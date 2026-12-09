@@ -1,6 +1,6 @@
 /* Stile "Kraft": il materiale di un gioco in scatola. Fondo di cartone, cartoncini color crema,
    titoli su nastro Dymo, testo a macchina da scrivere, parole a pennarello, voti a timbro.
-   Vale solo con <html data-style="kraft">, che platform.js mette quando la console lo sceglie. */
+   Vale con <html data-style="kraft">: è lo stile predefinito, scritto così in ogni pagina; platform.js lo cambia se la console ne sceglie un altro. */
 
 @font-face { font-family: "Special Elite"; src: url(/fonts/special-elite.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Permanent Marker"; src: url(/fonts/permanent-marker.woff2) format("woff2"); font-display: swap; }

@@ -8,7 +8,7 @@
     document.documentElement.dataset.style = style;
     try { localStorage.setItem(KEY, style); } catch { /* storage bloccato */ }
   };
-  // L'ultimo stile visto, prima che il server risponda: evita il lampo del quaderno.
+  // L'ultimo stile visto, prima che il server risponda. Senza niente di salvato resta Kraft, già scritto nell'<html>.
   try { apply(localStorage.getItem(KEY) ?? 'kraft'); } catch { /* storage bloccato */ }
 
   const shown = document.querySelector('meta[name="platform-game"]')?.content ?? '';

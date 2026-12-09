@@ -19,7 +19,7 @@ Si usa in **due modi**, a scelta: con l'**app Android** su un telefono oppure co
 ```
 
 - **Server**: tiene la partita in memoria e parla con tutti in tempo reale. È l'app Android su un telefono o un box TV, oppure un PC con `npm start`. Non serve internet: basta che tutti siano sulla **stessa rete**.
-- **Console** (`/console`): da qui si accende un gioco, si cambia gioco o si chiude la partita. La apri da un telefono o dal PC. Non ha password: chiunque sia sulla rete può aprirla.
+- **Console** (`/console`): da qui si accende un gioco, si cambia gioco o si chiude la partita, e si sceglie l'aspetto (Kraft, il predefinito, Quaderno o Enigmistica). La apri da un telefono o dal PC. Non ha password: chiunque sia sulla rete può aprirla.
 - **TV** (`/tv`): lo schermo che tutti guardano. Mostra il QR code per entrare, la ruota, il tempo, le risposte da correggere e la classifica. Va bene il browser della smart TV, un PC collegato alla TV in HDMI, un Chromecast con browser, o l'app Android installata su un box TV.
 - **Telefoni** (`/`): ogni giocatore entra inquadrando il QR code sulla TV e scrive il suo nome. Il telefono è privato: le risposte restano segrete finché la TV non le svela.
 

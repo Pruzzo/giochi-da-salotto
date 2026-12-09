@@ -13,6 +13,8 @@ Apri la **console** (`game.local:3000/console`; nell'app Android è già aperta)
 
 Per cambiare gioco tocca un altro gioco e conferma con **Passa a…**: chi è dentro ci arriva da solo. Per chiudere senza cambiare, **Chiudi la partita**.
 
+Il gioco si presenta in stile **Kraft**: cartone, cartoncini e timbri. Sotto **Aspetto**, nella console, si passa a **Quaderno** o **Enigmistica**: TV e telefoni cambiano subito, e la scelta resta anche spegnendo il server.
+
 Più comodo: il master può cambiare gioco dal suo telefono, senza aprire la console. In sala d'attesa, o a fine partita, tocca **Cambia gioco** e sceglie il gioco nuovo. Tutti ci rientrano da soli con lo stesso nome, e il master resta master. Le stelle della serata restano, i punti della partita lasciata si perdono.
 
 ## 2. Entrate dal telefono

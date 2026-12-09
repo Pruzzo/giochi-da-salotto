@@ -19,21 +19,24 @@ Si può usare in **due modi**: con l'**app Android** oppure con un **server su P
 
 ## I giochi
 
-| Gioco | In breve |
-| --- | --- |
-| **Babbo Natale si è perso** | Stessa lista di regali per tutti: si compra e si rivende tra le città, poi si cerca Babbo Natale dietro le finestre. Vince chi lo trova presto e con più monete in tasca. |
-| **Nomi, cose e città** | La ruota sceglie la lettera, tutti scrivono 5 parole a tempo, il master corregge sulla TV. |
-| **Codice segreto** | Lo schermo nasconde 4 pastelli; ognuno prova a indovinarli dal telefono con l'aiuto dei pallini. |
-| **L'impiccato** | Ognuno indovina la stessa parola sul suo telefono, la TV mostra l'omino di tutti. |
-| **Anagrammi** | 8 lettere estratte, più parole possibile in tempo; vale doppio quella trovata solo da te. |
-| **Piacere!** | Una fila di persone si presenta sulla TV, poi tornano sul telefono con altri vestiti: chi è? Ogni errore costa 5 secondi. |
-| **Esci dalla città** | La TV mostra la città per pochi secondi, poi si guida dal telefono e l'uscita si trova a memoria. Occhio alle volanti e ai posti di blocco. |
-| **Cronoscalata** (alpha) | Una salita vera di Genova, o il Col de Turini, curva per curva. Si guida dal telefono, con la fisica vera, e conta il tempo migliore. |
-| **Labirinto al buio** | A squadre di due: uno muove l'omino al buio con la torcia sul telefono, l'altro ha la mappa, che ogni tanto si capovolge. |
-| **Disinnesca la bomba** | A squadre di due: uno ha la bomba sul telefono, l'altro il manuale per smontarla. |
-| **Rally a due** (alpha) | A squadre di due: colline piene di bivi, nella nebbia. Il pilota vede il bivio solo quando ci arriva, il navigatore sa dove girare. |
+Ognuno per sé:
 
-Fino a 12 giocatori per partita. Regole complete in [Come si gioca](Come-si-gioca.md). I giochi a squadre vogliono un numero pari di giocatori: regole in [Giochi a squadre](Giochi-a-squadre.md).
+- **[Babbo Natale si è perso](Babbo-Natale-si-e-perso.md)**: stessa lista di regali per tutti. Si compra e si rivende tra le città, poi si cerca Babbo Natale dietro le finestre. Vince chi lo trova presto e con più monete in tasca.
+- **[Nomi, cose e città](Nomi-cose-e-citta.md)**: la ruota sceglie la lettera, tutti scrivono 5 parole a tempo, il master corregge sulla TV.
+- **[Codice segreto](Codice-segreto.md)**: lo schermo nasconde 4 pastelli e ognuno prova a indovinarli dal telefono, con l'aiuto dei pallini.
+- **[L'impiccato](L-impiccato.md)**: tutti indovinano la stessa parola, ognuno sul suo telefono. La TV mostra l'omino di tutti.
+- **[Anagrammi](Anagrammi.md)**: 8 lettere estratte, più parole possibile a tempo. Quella trovata solo da te vale doppio.
+- **[Piacere!](Piacere.md)**: una fila di persone si presenta sulla TV, poi tornano sul telefono con altri vestiti: chi è? Ogni errore costa 5 secondi.
+- **[Esci dalla città](Esci-dalla-citta.md)**: la TV mostra la città per pochi secondi, poi si guida dal telefono e l'uscita si trova a memoria. Occhio alle volanti e ai posti di blocco.
+- **[Cronoscalata](Cronoscalata.md)** (alpha): una salita vera di Genova, o il Col de Turini, curva per curva. Si guida dal telefono e conta il tempo migliore.
+
+A squadre di due, solo in numero pari ([regole comuni](Giochi-a-squadre.md)):
+
+- **[Labirinto al buio](Labirinto-al-buio.md)**: uno muove l'omino al buio con la torcia sul telefono, l'altro ha la mappa, che ogni tanto si capovolge.
+- **[Disinnesca la bomba](Disinnesca-la-bomba.md)**: uno ha la bomba sul telefono, l'altro il manuale per smontarla.
+- **[Rally a due](Rally-a-due.md)** (alpha): colline piene di bivi, nella nebbia. Il pilota vede il bivio solo quando ci arriva, il navigatore sa dove girare.
+
+Fino a 12 giocatori per partita. Come si accende un gioco, come si entra e come si vincono le stelle della serata è in [Come si gioca](Come-si-gioca.md).
 
 ## Chi fa da server
 
@@ -53,7 +56,7 @@ In tutti e due i casi i giochi sono gli stessi e TV e telefoni li aprono nel bro
 1. [Come funziona](Come-funziona.md): server, console, TV e telefoni, e cosa serve in rete.
 2. [App Android](App-Android.md): un telefono o un box TV fa da server, anche senza Wi-Fi di casa.
 3. [Installazione sul PC](Installazione-sul-PC.md): Windows, macOS e Linux, passo per passo.
-4. [Come si gioca](Come-si-gioca.md): dall'accensione alla classifica, con le regole di ogni gioco.
-5. [Giochi a squadre](Giochi-a-squadre.md): Labirinto al buio e Disinnesca la bomba, con il manuale della bomba.
+4. [Come si gioca](Come-si-gioca.md): dall'accensione alla classifica, le regole comuni e una pagina per ogni gioco.
+5. [Giochi a squadre](Giochi-a-squadre.md): come si formano le squadre e si scelgono i ruoli.
 6. [Risoluzione dei problemi](Risoluzione-dei-problemi.md): i telefoni non entrano, il QR porta altrove, il server si spegne.
 7. [Sviluppo](Sviluppo.md): com'è fatto il codice, come aggiungere un gioco, come compilare l'APK.

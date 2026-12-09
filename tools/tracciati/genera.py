@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from percorso import Proiezione, carica, grafo, percorso, carrabile, tratti_veri, DRIVABLE
+from lidar import Lidar
 
 D = sys.argv[1]
 cfg = json.load(open(os.path.join(D, 'tracciato.json')))
@@ -263,6 +264,45 @@ hs = gs[::STEP, ::STEP]; ms = mat[::STEP, ::STEP]
 allb = img(); dr = ImageDraw.Draw(allb)
 for b in blds: dr.polygon(b['poly'], fill=1)
 allb = arr(allb) > 0
+
+# ---------- LiDAR a 1 m (lidar.py): altezze vere dei palazzi e alberi veri ----------
+# Dove ci sono i riquadri del rilievo laser, la superficie (tetti, chiome) meno il terreno dà l'altezza
+# di ogni palazzo e la posizione e l'altezza di ogni albero. Il rilievo è del 2008-2010: un palazzo che
+# lì non c'è (più basso di 2,5 m) tiene l'altezza stimata.
+LID = Lidar()
+chm = None; lidar_ok = np.zeros((H, W), bool); n_lidar = 0
+if LID:
+    rows_, cols_ = np.mgrid[0:H, 0:W]
+    LAT = (Y1 - rows_ - .5) / KY; LON = (X0 + cols_ + .5) / KX
+    dtm_px = LID.quote('DTM', LAT, LON); dsm_px = LID.quote('DSMFIRST', LAT, LON)
+    del rows_, cols_, LAT, LON
+    lidar_ok = ~np.isnan(dtm_px) & ~np.isnan(dsm_px)
+    chm = np.where(lidar_ok, dsm_px - dtm_px, np.nan)
+    if lidar_ok.any():
+        lab = Image.new('I', (W, H), 0); dl = ImageDraw.Draw(lab)
+        for k, b in enumerate(blds): dl.polygon(b['poly'], fill=k + 1)
+        lab = np.array(lab)
+        inner = (lab > 0) & lidar_ok
+        for dy_, dx_ in ((1, 0), (-1, 0), (0, 1), (0, -1)):   # lontano dal bordo: niente grondaie e alberi vicini
+            inner &= np.roll(lab, (dy_, dx_), (0, 1)) == lab
+        idx_ = np.flatnonzero(inner); lk = lab.ravel()[idx_]; order = np.argsort(lk, kind='stable')
+        idx_, lk = idx_[order], lk[order]
+        starts = np.searchsorted(lk, np.arange(1, len(blds) + 2))
+        dsm_flat = dsm_px.ravel()
+        for k, b in enumerate(blds):
+            a_, z_ = starts[k], starts[k + 1]
+            if z_ - a_ < 6: continue
+            roof = float(np.percentile(dsm_flat[idx_[a_:z_]], 50))
+            P_ = np.array(b['poly'], dtype=np.float64)
+            g_ = LID.quote('DTM', (Y1 - P_[:, 1]) / KY, (X0 + P_[:, 0]) / KX)
+            if np.isnan(g_).any(): continue
+            ref_ = (g_.max() + np.median(g_)) / 2   # come in world.ts / scena.js: la cima sta h sopra questa quota
+            area_ = 0.5 * abs(sum(a[0]*c[1] - c[0]*a[1] for a, c in zip(b['poly'], b['poly'][1:])))
+            perim_ = sum(math.dist(a, c) for a, c in zip(b['poly'], b['poly'][1:])) or 1
+            rise_ = (4 * area_ / perim_) / 2 * 0.42     # il tetto a padiglione che il client aggiunge sopra
+            hh = roof - ref_ - 0.4 * rise_
+            if 2.5 <= hh <= 90: b['h'] = int(round(hh)); n_lidar += 1
+    print(f'LiDAR: palazzi con altezza misurata {n_lidar} su {len(blds)}, riquadri coperti {100*lidar_ok.mean():.0f}%', file=sys.stderr)
 # in città il suolo non è un prato: dove i palazzi sono fitti e OSM non dice altro, è pavimentato
 def box_mean(a, r):
     c = np.pad(a.astype(np.float32), ((1, 0), (1, 0))).cumsum(0).cumsum(1)
@@ -437,9 +477,22 @@ stree = []
 for nid, t in ntags.items():
     if t.get('natural') == 'tree':
         c, r_ = px(nodes[nid])
-        if 0 <= c < W and 0 <= r_ < H: stree.append([round(c, 1), round(r_, 1)])
+        if 0 <= c < W and 0 <= r_ < H and not lidar_ok[int(r_), int(c)]: stree.append([round(c, 1), round(r_, 1)])
 free = (dist > 2) & ~allb & ~water
-for m_, dens in (((mat == M_WOOD) & free, 1 / 28), ((mat == M_GRASS) & free & (dist > 4), 1 / 260)):
+# col LiDAR: un albero per ogni cima di chioma (massimo locale entro 2 m, più alto di 4 m), con la sua altezza;
+# niente alberi dentro la carreggiata (le chiome sopra la strada restano, il tronco no)
+if chm is not None and lidar_ok.any():
+    c0 = np.nan_to_num(chm, nan=-1.0); mx = c0.copy()
+    for dy_ in range(-2, 3):
+        for dx_ in range(-2, 3):
+            if dy_ or dx_: mx = np.maximum(mx, np.roll(c0, (dy_, dx_), (0, 1)))
+    near_b = allb.copy()
+    for dy_, dx_ in ((1, 0), (-1, 0), (0, 1), (0, -1)): near_b |= np.roll(allb, (dy_, dx_), (0, 1))
+    tops = (c0 >= mx) & (c0 > 4) & (c0 < 45) & (dist > 1) & ~near_b & ~water
+    for r_, c in np.argwhere(tops):
+        stree.append([int(c) + .5, int(r_) + .5, round(float(c0[r_, c]), 1)])
+    print(f'LiDAR: alberi dalle chiome {int(tops.sum())}', file=sys.stderr)
+for m_, dens in (((mat == M_WOOD) & free & ~lidar_ok, 1 / 28), ((mat == M_GRASS) & free & (dist > 4) & ~lidar_ok, 1 / 260)):
     cand = np.argwhere(m_)
     pick = cand[rng2.random(len(cand)) < dens]
     stree += [[int(c) + round(float(rng2.random()), 2), int(r_) + round(float(rng2.random()), 2)] for r_, c in pick]
@@ -464,7 +517,8 @@ scena = {
     'lunghezza': round(sum(math.dist(a, b) for a, b in zip(route, route[1:]))),
     'dislivello': round(sroute[-1][2] - sroute[0][2]),
     'crediti': '© contributori OpenStreetMap (ODbL) · quote ' + (
-        'TINITALY/1.1 INGV (CC BY 4.0)' if dem.get('source', '').startswith('TINITALY') else 'EU-DEM 25 m Copernicus'),
+        'TINITALY/1.1 INGV (CC BY 4.0)' if dem.get('source', '').startswith('TINITALY') else 'EU-DEM 25 m Copernicus') + (
+        ' · LiDAR MASE Piano Straordinario di Telerilevamento (CC BY 4.0)' if n_lidar else ''),
 }
 # ---------- uscita: il tracciato per il gioco e l'indice dei tracciati ----------
 TID = os.path.basename(os.path.normpath(D))

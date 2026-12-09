@@ -582,11 +582,15 @@ export function buildWorld(S, { reach = 260, aniso = 4, fogFar = 650 } = {}) {
     const crowns = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshLambertMaterial({ flatShading: true }), n);
     const q = new THREE.Quaternion(); const e = new THREE.Euler(); const col = new THREE.Color();
     const greens = ['#4d7a35', '#5b8a3c', '#3f6a30', '#6b8f45', '#46703a'].map((c) => new THREE.Color(c));
-    trees.forEach(([x, z], k) => {
-      const y = terrain(x, z); const h = 3 + ((k * 37) % 40) / 10; const r = 1.6 + ((k * 53) % 20) / 10;
+    trees.forEach(([x, z, H], k) => {
+      // H: altezza misurata dal LiDAR (cima della chioma), se c'è; altrimenti a caso
+      let h = 3 + ((k * 37) % 40) / 10; let r = 1.6 + ((k * 53) % 20) / 10; let rv = r * 1.15; let cy = h + r * 0.55;
+      // chioma lunga circa due terzi dell'albero, larga un quarto dell'altezza; la cima è a H
+      if (H) { rv = H * 0.32; r = Math.max(1.4, Math.min(5, H * 0.26)); h = Math.max(1, H - 1.5 * rv); cy = h + 0.5 * rv; }
+      const y = terrain(x, z);
       m4.compose(new THREE.Vector3(x, y, z), q.identity(), new THREE.Vector3(1, h, 1)); trunks.setMatrixAt(k, m4);
       e.set(0, k, 0); q.setFromEuler(e);
-      m4.compose(new THREE.Vector3(x, y + h + r * 0.55, z), q, new THREE.Vector3(r, r * 1.15, r)); crowns.setMatrixAt(k, m4);
+      m4.compose(new THREE.Vector3(x, y + cy, z), q, new THREE.Vector3(r, rv, r)); crowns.setMatrixAt(k, m4);
       crowns.setColorAt(k, col.copy(greens[k % greens.length]));
     });
     trunks.castShadow = crowns.castShadow = true; crowns.receiveShadow = true;

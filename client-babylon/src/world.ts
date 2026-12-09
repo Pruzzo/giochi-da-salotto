@@ -718,10 +718,14 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
     const tm: Matrix[] = []; const cm: Matrix[] = [];
     const colors = new Float32Array(trees.length * 4);
     const greens = ['#4d7a35', '#5b8a3c', '#3f6a30', '#6b8f45', '#46703a'].map(hexToRgb);
-    trees.forEach(([x, z], k) => {
-      const y = terrain(x, z); const h = 3 + ((k * 37) % 40) / 10; const r = 1.6 + ((k * 53) % 20) / 10;
+    trees.forEach(([x, z, H], k) => {
+      // H: altezza misurata dal LiDAR (cima della chioma), se c'è; altrimenti a caso
+      let h = 3 + ((k * 37) % 40) / 10; let r = 1.6 + ((k * 53) % 20) / 10; let rv = r * 1.15; let cy = h + r * 0.55;
+      // chioma lunga circa due terzi dell'albero, larga un quarto dell'altezza; la cima è a H
+      if (H) { rv = H * 0.32; r = Math.max(1.4, Math.min(5, H * 0.26)); h = Math.max(1, H - 1.5 * rv); cy = h + 0.5 * rv; }
+      const y = terrain(x, z);
       if (close(x, z)) tm.push(Matrix.Scaling(1, h, 1).multiply(Matrix.Translation(x, y + h / 2, z)));
-      cm.push(Matrix.Scaling(r, r * 1.15, r).multiply(Matrix.RotationY(k)).multiply(Matrix.Translation(x, y + h + r * 0.55, z)));
+      cm.push(Matrix.Scaling(r, rv, r).multiply(Matrix.RotationY(k)).multiply(Matrix.Translation(x, y + cy, z)));
       const c = greens[k % greens.length]; colors.set([c[0], c[1], c[2], 1], k * 4);
     });
     thin(trunk, tm, '#5b4330');

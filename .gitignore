@@ -6,3 +6,4 @@ tools/tracciati/**/osm.xml
 tools/tracciati/**/report.json
 tools/tracciati/**/mondo.js
 __pycache__/
+/lidar/

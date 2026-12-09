@@ -9,7 +9,9 @@ export interface TrackData {
   route: [number, number, number, number][];
   roads: Road[]; buildings: Building[];
   /** Muri a mezza costa: x, z, piede, cima. 'su' regge il monte, 'giu' regge la strada (col parapetto). */
-  walls?: { t: 'su' | 'giu'; p: [number, number, number, number][] }[]; trees: [number, number][]; water: { w: number; p: [number, number][] }[];
+  walls?: { t: 'su' | 'giu'; p: [number, number, number, number][] }[];
+  /** x, z e, dove c'è il LiDAR, l'altezza vera dell'albero (cima della chioma). */
+  trees: ([number, number] | [number, number, number])[]; water: { w: number; p: [number, number][] }[];
   lunghezza: number; dislivello: number;
   /** Rally a due: le strade sbagliate (rami ciechi), ognuna attaccata al bivio al metro `s` della strada giusta. */
   rami?: { j: number; s: number; p: [number, number, number, number][] }[];

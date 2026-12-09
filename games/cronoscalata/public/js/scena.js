@@ -448,6 +448,26 @@ export function buildWorld(S, { reach = 260, aniso = 4, fogFar = 650 } = {}) {
   add(geom(...rib.bridge), lambert({ color: '#b9b4aa' }), true);
   add(geom(...rib.tunnel), lambert({ map: T.stone, color: '#d8d4cc', emissive: '#3a3833' }), true);
   add(geom(...rib.ballast), lambert({ map: T.ground, color: '#8d8478' }), false);
+
+  // ---------- muri a mezza costa (tools/tracciati/genera.py) ----------
+  // 'su' regge il monte sopra la strada, 'giu' regge la strada e finisce in un parapetto
+  {
+    const face = B(); const cap = B();
+    for (const w of S.walls || []) {
+      let u = 0;
+      for (let i = 0; i < w.p.length - 1; i++) {
+        const [x0, z0, f0, t0] = w.p[i]; const [x1, z1, f1, t1] = w.p[i + 1];
+        const L = Math.hypot(x1 - x0, z1 - z0); if (L < 0.05) continue;
+        if (!near(x0, z0)) { u += L; continue; }
+        const nx = -(z1 - z0) / L * 0.22; const nz = (x1 - x0) / L * 0.22;
+        quad(face, [x0, f0, z0], [x1, f1, z1], [x1, t1, z1], [x0, t0, z0], [u / 3, f0 / 3], [(u + L) / 3, f1 / 3], [(u + L) / 3, t1 / 3], [u / 3, t0 / 3]);
+        quad(cap, [x0 - nx, t0, z0 - nz], [x1 - nx, t1, z1 - nz], [x1 + nx, t1, z1 + nz], [x0 + nx, t0, z0 + nz]);
+        u += L;
+      }
+    }
+    add(geom(...face), lambert({ map: T.stone, color: '#cfc8bb' }), true);
+    add(geom(...cap), lambert({ color: '#b3ada2' }), false);
+  }
   const m4 = new THREE.Matrix4();
   if (rib.post.length) {
     const im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.8, 0.12).translate(0, 0.4, 0), lambert({ color: '#8e9296' }), rib.post.length);

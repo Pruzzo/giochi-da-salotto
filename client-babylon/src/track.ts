@@ -7,7 +7,9 @@ export interface TrackData {
   nome: string; citta: string; crediti: string;
   W: number; H: number; base: number; step: number; nx: number; ny: number;
   route: [number, number, number, number][];
-  roads: Road[]; buildings: Building[]; trees: [number, number][]; water: { w: number; p: [number, number][] }[];
+  roads: Road[]; buildings: Building[];
+  /** Muri a mezza costa: x, z, piede, cima. 'su' regge il monte, 'giu' regge la strada (col parapetto). */
+  walls?: { t: 'su' | 'giu'; p: [number, number, number, number][] }[]; trees: [number, number][]; water: { w: number; p: [number, number][] }[];
   lunghezza: number; dislivello: number;
   /** Rally a due: le strade sbagliate (rami ciechi), ognuna attaccata al bivio al metro `s` della strada giusta. */
   rami?: { j: number; s: number; p: [number, number, number, number][] }[];
@@ -229,6 +231,8 @@ export function smoothTrack(S: TrackData, sigma = 25, reach = 28) {
       if (onRoute) { const loc = route.locate(p[0], p[1], 0, n); p[2] += deltaAt(loc.s); } else p[2] += lift(p[0], p[1]);
     }
   }
+  // muri: si spostano con la strada che li ha
+  for (const w of S.walls ?? []) for (const p of w.p) { const dy = lift(p[0], p[1]); p[2] += dy; p[3] += dy; }
   // percorso
   for (let i = 0; i < n; i++) S.route[i][2] = smoothAt(route.cum[i]);
   let maxSlope = 0;

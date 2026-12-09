@@ -500,6 +500,26 @@ export function buildWorld(scene: Scene, S: TrackData, opt: WorldOptions = {}): 
   meshFrom('ponti', rib.bridge, material('ponti', { color: '#b9b4aa' }));
   meshFrom('gallerie', rib.tunnel, material('gallerie', { tex: T.stone, color: '#d8d4cc', emissive: '#3a3833' }));
   meshFrom('massicciata', rib.ballast, material('massicciata', { tex: T.ground, color: '#8d8478' }));
+  // ---------- muri a mezza costa (tools/tracciati/genera.py) ----------
+  // 'su' regge il monte sopra la strada, 'giu' regge la strada e finisce in un parapetto
+  {
+    const face = B(); const cap = B();
+    for (const w of S.walls ?? []) {
+      let u = 0;
+      for (let i = 0; i < w.p.length - 1; i++) {
+        const [x0, z0, f0, t0] = w.p[i]; const [x1, z1, f1, t1] = w.p[i + 1];
+        const L = Math.hypot(x1 - x0, z1 - z0); if (L < 0.05) continue;
+        if (!near(x0, z0)) { u += L; continue; }
+        const nx = -(z1 - z0) / L * 0.22; const nz = (x1 - x0) / L * 0.22;
+        quad(face, [x0, f0, z0], [x1, f1, z1], [x1, t1, z1], [x0, t0, z0], [u / 3, f0 / 3], [(u + L) / 3, f1 / 3], [(u + L) / 3, t1 / 3], [u / 3, t0 / 3]);
+        quad(cap, [x0 - nx, t0, z0 - nz], [x1 - nx, t1, z1 - nz], [x1 + nx, t1, z1 + nz], [x0 + nx, t0, z0 + nz]);
+        if (nearPhys(x0, z0) || nearPhys(x1, z1)) wallBox(x0, z0, x1, z1, Math.min(f0, f1), Math.max(t0, t1), 0.44);
+        u += L;
+      }
+    }
+    meshFrom('muri', face, material('muri', { tex: T.stone, color: '#cfc8bb' }));
+    meshFrom('cimase', cap, material('cimase', { color: '#b3ada2' }));
+  }
   const thin = (proto: Mesh, mats4: Matrix[], color?: string) => {
     if (!mats4.length) { proto.dispose(); return; }
     const buf = new Float32Array(mats4.length * 16);

@@ -120,10 +120,11 @@ for wid, t, refs in ways:
         pass  # strade private: si disegnano comunque, ma non entrano nel percorso
     pts = [nodes[r] for r in refs]
     # punti ogni ~2 m
-    dense = [pts[0]]
+    dense = [pts[0]]; ki = [0]
     for a, b in zip(pts, pts[1:]):
         n = max(1, int(math.dist(a, b) / 2))
         dense += [(a[0] + (b[0]-a[0]) * k / n, a[1] + (b[1]-a[1]) * k / n) for k in range(1, n + 1)]
+        ki.append(len(dense) - 1)
     P = np.array([px(p) for p in dense])
     z = dem_at(P[:, 0], P[:, 1])
     # lisciatura lungo la strada, estremi fissi (così le strade si incontrano alla stessa quota)
@@ -151,10 +152,29 @@ for wid, t, refs in ways:
         ramp = np.minimum(np.arange(len(z)), np.arange(len(z))[::-1]) / k
         a = np.clip(ramp, 0, 1); z = z * (1 - a) + zs * a
     on_route = any(frozenset(e) in route_edges for e in zip(refs, refs[1:]))
-    roads.append({'P': P, 'z': z, 'w': width_of(t), 'hw': hw, 'route': on_route,
+    roads.append({'P': P, 'z': z, 'refs': refs, 'ki': ki, 'w': width_of(t), 'hw': hw, 'route': on_route,
                   'foot': hw in FOOT, 'steps': hw == 'steps',
                   'walk': t.get('sidewalk') in ('both', 'left', 'right') and hw in DRIVABLE,
                   'bridge': bridge, 'tunnel': tunnel})
+# Ogni strada è lisciata da sola: dove due strade si incontrano il nodo comune avrebbe due quote,
+# e con un modello del terreno dettagliato la differenza diventa uno scalino. Una quota sola per nodo:
+# quella di ponti e gallerie, se ci sono, poi quella del percorso, altrimenti la media; ogni strada
+# si corregge interpolando la differenza tra i suoi incroci.
+uses = defaultdict(list)
+for r in roads:
+    for k, n_ in enumerate(r['refs']): uses[n_].append((r, k))
+target = {}
+for n_, us in uses.items():
+    if len(us) < 2: continue
+    rank = lambda u: 2 if (u[0]['tunnel'] or u[0]['bridge']) else 1 if u[0]['route'] else 0
+    best = max(rank(u) for u in us)
+    vals = [float(u[0]['z'][u[0]['ki'][u[1]]]) for u in us if rank(u) == best]
+    target[n_] = sum(vals) / len(vals)
+for r in roads:
+    ks = [k for k, n_ in enumerate(r['refs']) if n_ in target]
+    if not ks: continue
+    at = [r['ki'][k] for k in ks]; dz_ = [target[r['refs'][k]] - float(r['z'][r['ki'][k]]) for k in ks]
+    r['z'] = r['z'] + np.interp(np.arange(len(r['z'])), at, dz_)
 tunnels = [r for r in roads if r['tunnel']]
 bridges = [r for r in roads if r['bridge'] and not r['tunnel']]
 roads = [r for r in roads if not r['tunnel'] and not r['bridge']]
@@ -280,13 +300,126 @@ def side_flags(r):
             out[i][k] = sum(win) >= 3
     return out
 
+# ---------- muri a mezza costa ----------
+# Dove il terreno di fianco alla strada è molto più alto (o più basso) della carreggiata, a Genova c'è un
+# muro: la strada è un ripiano scavato nel pendio. Qui la carreggiata resta in piano fino al muro e il
+# pendio riparte subito dietro, invece della rampa erbosa di BLEND metri. I muri vanno nel file strada
+# ('walls'): una linea con, per ogni punto, x, z, piede e cima. 'su' = sostiene il monte, 'giu' = la strada.
+WALL_UP, WALL_DOWN, WALL_MAX = 1.2, 1.5, 9.0
+TRENCH = 2.9   # oltre il muro il terreno resta al piano della strada per una cella e mezza della griglia (2 m)
+walls = []
+def onpix(p):
+    c, r_ = int(p[0]), int(p[1]); return (c, r_) if 0 <= c < W and 0 <= r_ < H else None
+flat_lo = img('F', 1e6); flat_hi = img('F', -1e6); natural = img()
+d_lo, d_hi, d_nat = ImageDraw.Draw(flat_lo), ImageDraw.Draw(flat_hi), ImageDraw.Draw(natural)
+# attorno al percorso, 1,8 m oltre il bordo, niente muri delle altre strade (incroci, tornanti a V)
+corr = img(); dc = ImageDraw.Draw(corr)
+for r in roads:
+    if r['route']:
+        for i in range(len(r['P']) - 1):
+            dc.line([tuple(r['P'][i]), tuple(r['P'][i+1])], fill=1, width=int(round(r['w'] + 3.6)))
+            rad_ = r['w'] / 2 + 1.8; b = r['P'][i+1]
+            dc.ellipse((b[0]-rad_, b[1]-rad_, b[0]+rad_, b[1]+rad_), fill=1)
+corr = arr(corr) > 0
+# i tornanti del percorso (raggio sotto 15 m), misurati sul percorso intero: spesso la V è fatta da due
+# vie OSM diverse e nessuna delle due, da sola, curva. Niente muri entro 22 m dalla punta.
+RPX = np.array([px(p) for p in route]); rc = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(RPX, axis=0).T))])
+ss = np.arange(0, rc[-1], 2.0); RX = np.interp(ss, rc, RPX[:, 0]); RY = np.interp(ss, rc, RPX[:, 1])
+hz = img(); dz_h = ImageDraw.Draw(hz)
+for i in range(6, len(ss) - 6):
+    u1 = (RX[i]-RX[i-6], RY[i]-RY[i-6]); u2 = (RX[i+6]-RX[i], RY[i+6]-RY[i])
+    tr = abs(math.atan2(u1[0]*u2[1] - u1[1]*u2[0], u1[0]*u2[0] + u1[1]*u2[1]))
+    if tr > 1e-3 and 12.0 / tr < 15: dz_h.ellipse((RX[i]-22, RY[i]-22, RX[i]+22, RY[i]+22), fill=1)
+hz = arr(hz) > 0
+for r in roads:
+    if r['foot'] or r['w'] < 4: continue
+    P, Z_ = r['P'], r['z']; n = len(P)
+    if n < 4: continue
+    fl = side_flags(r)
+    for si, s in enumerate((1, -1)):
+        kind, h = [None] * n, [0.0] * n
+        nrm = []
+        # curvatura: raggio e verso a ogni punto; i tornanti (raggio sotto 15 m) contano per 20 m prima e dopo
+        rad, tsign = [], []
+        for i in range(n):
+            a3 = P[max(0, i-6)]; b3 = P[i]; c3 = P[min(n-1, i+6)]
+            u1 = (b3[0]-a3[0], b3[1]-a3[1]); u2 = (c3[0]-b3[0], c3[1]-b3[1])
+            turn = math.atan2(u1[0]*u2[1] - u1[1]*u2[0], u1[0]*u2[0] + u1[1]*u2[1])
+            arc = (math.hypot(*u1) + math.hypot(*u2)) / 2
+            rad.append(arc / abs(turn) if abs(turn) > 1e-3 else 1e9); tsign.append(turn)
+        hairpin = [min(rad[max(0, i-10):i+11]) < 15 for i in range(n)]
+        for i in range(n):
+            a = P[max(0, i-1)]; b = P[min(n-1, i+1)]
+            dx, dy = b[0]-a[0], b[1]-a[1]; L = math.hypot(dx, dy) or 1
+            nrm.append((-dy / L * s, dx / L * s))
+            # all'interno di una curva stretta niente muro: chi taglia la curva ci resterebbe incastrato;
+            # nei tornanti nemmeno all'esterno
+            if hairpin[i] or (rad[i] < 30 and tsign[i] * s > 0): continue   # nei tornanti la carreggiata si allarga
+            walk = fl[i][si]
+            off = max(2.8, r['w'] / 2 + (1.9 if walk else 0.5))
+            at = lambda d: onpix((P[i][0] + nrm[i][0] * d, P[i][1] + nrm[i][1] * d))
+            near_px = [at(off + d) for d in (0.3, 1.2, 2.2)]
+            far_px = [at(off + d) for d in (2.5, 3.5, 4.5, 5.5)]
+            if any(q is None for q in near_px + far_px): continue
+            # un'altra strada, una scala o un palazzo dove andrebbe il muro: niente muro (incroci, creuze)
+            if any(dist[q[1], q[0]] == 0 or allb[q[1], q[0]] for q in near_px + far_px[:2]): continue
+            if not r['route'] and any(corr[q[1], q[0]] for q in near_px[:1]): continue
+            if hz[near_px[0][1], near_px[0][0]]: continue
+            dh = float(np.median([dem0[q[1], q[0]] for q in far_px])) - Z_[i]
+            if dh > WALL_UP: kind[i] = 'su'
+            elif dh < -WALL_DOWN: kind[i] = 'giu'
+            h[i] = dh
+        # tratti consecutivi dello stesso tipo, almeno 8 m
+        i = 0
+        while i < n:
+            if kind[i] is None: i += 1; continue
+            j = i
+            while j + 1 < n and kind[j + 1] == kind[i]: j += 1
+            if j - i >= 4:
+                k_ = kind[i]; idx = list(range(i, j + 1))
+                hs_ = np.convolve(np.pad([h[t] for t in idx], 2, mode='edge'), np.ones(5) / 5, mode='valid')
+                pts = []
+                for t, hh in zip(idx, hs_):
+                    walk = fl[t][si]; off = max(2.8, r['w'] / 2 + (1.9 if walk else 0.5))
+                    x, y_ = P[t][0] + nrm[t][0] * off, P[t][1] + nrm[t][1] * off
+                    y0 = float(Z_[t])
+                    if k_ == 'su': foot, top = y0 - 0.3, y0 + min(WALL_MAX, hh)
+                    else: foot, top = y0 + max(-WALL_MAX, hh) - 0.5, y0 + 0.7   # con il parapetto
+                    pts.append([round(x, 2), round(y_, 2), round(foot - SB, 2), round(top - SB, 2)])
+                walls.append({'t': k_, 'p': pts})
+                # il terreno: in piano fino a TRENCH oltre il muro, poi il pendio vero senza raccordo
+                for t in range(i, j):
+                    q = []
+                    for u in (t, t + 1):
+                        walk = fl[u][si]; off = max(2.8, r['w'] / 2 + (1.9 if walk else 0.5))
+                        q.append((P[u], nrm[u], off, float(Z_[u])))
+                    def band(d0, d1):
+                        return [tuple(p_ + nn * d) for (p_, nn_, o, _) in q for p_, nn, d in [(np.array(p_), np.array(nn_), o + d0)]] + \
+                               [tuple(np.array(p_) + np.array(nn_) * (o + d1)) for (p_, nn_, o, _) in q[::-1]]
+                    yseg = (q[0][3] + q[1][3]) / 2
+                    inner = [tuple(np.array(p_) + np.array(nn_) * (r['w'] / 2)) for (p_, nn_, o, _) in q] + \
+                            [tuple(np.array(p_) + np.array(nn_) * (o + TRENCH)) for (p_, nn_, o, _) in q[::-1]]
+                    if k_ == 'su': d_lo.polygon(inner, fill=yseg - 0.06)
+                    else: d_hi.polygon(inner, fill=yseg - 0.06)
+                    d_nat.polygon(band(TRENCH, TRENCH + BLEND + 2), fill=1)
+            i = j + 1
+flat_lo, flat_hi, natural = arr(flat_lo), arr(flat_hi), arr(natural) > 0
+free_ = dist > 0
+gs = np.where(natural & free_ & (flat_lo > 1e5) & (flat_hi < -1e5), dem0, gs)
+gs = np.where(free_ & (flat_lo < 1e5), np.minimum(gs, flat_lo), gs)
+gs = np.where(free_ & (flat_hi > -1e5), np.maximum(gs, flat_hi), gs)
+hs = gs[::STEP, ::STEP]
+print('muri:', sum(1 for w_ in walls if w_['t'] == 'su'), 'a monte,', sum(1 for w_ in walls if w_['t'] == 'giu'), 'a valle,',
+      round(sum(math.dist(a[:2], b[:2]) for w_ in walls for a, b in zip(w_['p'], w_['p'][1:]))), 'm', file=sys.stderr)
+
+# 'sw': i client contano i due lati al contrario di side_flags (il loro lato 0 è il lato 1 qui): si scambiano
 sroads = []
 for r in roads + tunnels + bridges:
     kind = 'route' if r['route'] else 'steps' if r['steps'] else 'foot' if r['foot'] else 'car'
     fl = side_flags(r) if kind in ('route', 'car') and r['w'] >= 4 and not r['tunnel'] and not r['bridge'] else None
     sroads.append({'k': kind, 'w': r['w'],
                    'p': [[round(float(x), 2), round(float(y), 2), round(float(z) - SB, 2)] for (x, y), z in zip(r['P'], r['z'])],
-                   'sw': [[int(a), int(b)] for a, b in fl] if fl else None, 'tn': int(r['tunnel']), 'br': int(r['bridge'])})
+                   'sw': [[int(b), int(a)] for a, b in fl] if fl else None, 'tn': int(r['tunnel']), 'br': int(r['bridge'])})
 
 # buco nel terreno dove passano le gallerie (lo copre il tunnel)
 im = img(); dr = ImageDraw.Draw(im)
@@ -326,11 +459,12 @@ scena = {
     'nome': cfg['nome'], 'citta': cfg.get('citta', ''), 'W': W, 'H': H, 'base': SB, 'step': STEP,
     'nx': hs.shape[1], 'ny': hs.shape[0],
     'hgt': pack16(np.round((hs - SB) * 10).astype(np.int16)), 'surf': pack16(ms.astype(np.uint8)), 'hole': pack16(hole.astype(np.uint8)),
-    'roads': sroads, 'water': swater, 'trees': stree, 'route': sroute,
+    'roads': sroads, 'walls': walls, 'water': swater, 'trees': stree, 'route': sroute,
     'buildings': [{'p': [[round(x, 2), round(y, 2)] for x, y in b['poly']], 'h': b['h'], 'c': b['c'], 'r': b['r'], 'st': b['st']} for b in blds],
     'lunghezza': round(sum(math.dist(a, b) for a, b in zip(route, route[1:]))),
     'dislivello': round(sroute[-1][2] - sroute[0][2]),
-    'crediti': '© contributori OpenStreetMap (ODbL) · quote EU-DEM 25 m Copernicus',
+    'crediti': '© contributori OpenStreetMap (ODbL) · quote ' + (
+        'TINITALY/1.1 INGV (CC BY 4.0)' if dem.get('source', '').startswith('TINITALY') else 'EU-DEM 25 m Copernicus'),
 }
 # ---------- uscita: il tracciato per il gioco e l'indice dei tracciati ----------
 TID = os.path.basename(os.path.normpath(D))

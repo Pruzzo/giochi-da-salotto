@@ -80,7 +80,7 @@ Le persone sono disegnate dal codice, non da immagini, e ogni turno ne escono di
 
 ## Le strade di Cronoscalata
 
-- Le strade si costruiscono fuori dall'app, con gli script in `tools/tracciati/` (vedi il suo [README](https://github.com/Pruzzo/giochi-da-salotto/blob/main/tools/tracciati/README.md)): da pochi punti GPS a un file JSON con terreno, strade, ponti, gallerie, palazzi, alberi e percorso. I dati sono di OpenStreetMap, le quote di EU-DEM 25 m. Il percorso rispetta i sensi unici.
+- Le strade si costruiscono fuori dall'app, con gli script in `tools/tracciati/` (vedi il suo [README](https://github.com/Pruzzo/giochi-da-salotto/blob/main/tools/tracciati/README.md)): da pochi punti GPS a un file JSON con terreno, strade, ponti, gallerie, palazzi, alberi e percorso. I dati sono di OpenStreetMap, le quote di TINITALY 10 m (INGV). Il percorso rispetta i sensi unici.
 - `genera.py` scrive il tracciato in `games/cronoscalata/public/tracciati/<id>.json` e aggiorna `indice.json`: nome, lunghezza, dislivello e una traccia semplificata per la mappa sulla TV. Il server legge solo l'indice; ogni telefono scarica il tracciato intero, circa 2 MB.
 - `scena.js` costruisce la scena con Three.js 0.160, che sta in `public/vendor/` perché l'app funziona senza internet. Le texture sono disegnate su canvas. Il telefono costruisce solo quello che sta a 220-280 metri dal percorso; oltre c'è la nebbia.
 - `guida.js` è la fisica: una sala giochi, non una simulazione. L'auto resta nella carreggiata del percorso, la pendenza toglie o dà velocità, il passo di calcolo è di 20 ms anche se i fotogrammi sono pochi, così un telefono lento non va più piano.

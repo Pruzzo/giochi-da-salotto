@@ -4,7 +4,7 @@
   "nome": "Via Gramsci – Castelletto",
   "citta": "Genova",
   "lunghezza": 1878,
-  "dislivello": 62,
+  "dislivello": 67,
   "traccia": [
    [
     45.0,
@@ -185,7 +185,7 @@
   "nome": "Via del Peralto – Righi",
   "citta": "Genova",
   "lunghezza": 2367,
-  "dislivello": 170,
+  "dislivello": 162,
   "traccia": [
    [
     797.0,
@@ -442,7 +442,7 @@
   "nome": "Salita a Begato",
   "citta": "Genova",
   "lunghezza": 2549,
-  "dislivello": 137,
+  "dislivello": 154,
   "traccia": [
    [
     90.2,
@@ -703,7 +703,7 @@
   "nome": "Via Carli",
   "citta": "Genova Pontedecimo",
   "lunghezza": 2810,
-  "dislivello": 148,
+  "dislivello": 162,
   "traccia": [
    [
     45.0,
@@ -1160,7 +1160,7 @@
   "nome": "Passo dei Giovi",
   "citta": "Mignanego",
   "lunghezza": 3904,
-  "dislivello": 210,
+  "dislivello": 220,
   "traccia": [
    [
     289.2,

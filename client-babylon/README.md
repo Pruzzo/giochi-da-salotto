@@ -42,7 +42,7 @@ Nel gioco vero il motore si sceglie per telefono, dalla casella nella sala d'att
 | File | Cosa fa |
 | --- | --- |
 | `src/track.ts` | legge il file strada, il percorso (`Route`), quote e superfici; leviga il profilo del percorso (`smoothTrack`) |
-| `src/world.ts` | la scena: terreno, strade, cordoli, marciapiedi, ponti, gallerie, palazzi, facciate di riempimento, alberi, lampioni; i collisori per Havok |
+| `src/world.ts` | la scena: terreno, strade, cordoli, marciapiedi, muri a mezza costa, ponti, gallerie, palazzi, facciate di riempimento, alberi, lampioni; i collisori per Havok |
 | `src/textures.ts` | le texture disegnate su canvas (facciate genovesi, asfalto, tetti) |
 | `src/carConfig.ts` | **tutti i numeri dell'auto** |
 | `src/carModel.ts` | il modello dell'auto e lo slot per un GLB (`carConfig.modelUrl`) |

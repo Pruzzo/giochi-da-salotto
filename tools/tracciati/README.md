@@ -1,7 +1,8 @@
 # Tracciati
 
 Strumenti per ricostruire in 3D tratti di strade vere, per il gioco *Cronoscalata*.
-I dati vengono da OpenStreetMap (strade, palazzi, verde) e dal modello del terreno EU-DEM 25 m.
+I dati vengono da OpenStreetMap (strade, palazzi, verde) e dal modello del terreno TINITALY 10 m di INGV
+(fuori dall'Italia, o con `--eudem`, EU-DEM 25 m: sulle strade a mezza costa sbaglia di parecchi metri).
 Servono Python 3 con `numpy` e `Pillow`.
 
 ## Aggiungere una strada
@@ -9,7 +10,8 @@ Servono Python 3 con `numpy` e `Pillow`.
 1. Crea una cartella con `tracciato.json`: nome, città e i punti GPS in ordine, partenza e arrivo
    più eventuali punti intermedi se il percorso è ambiguo.
 2. `python3 scarica.py <cartella> 600` scarica OpenStreetMap attorno ai punti (`osm.xml`).
-3. `python3 quote.py <cartella>` scarica le quote del terreno (`dem.json`). Ci mette qualche minuto.
+3. `python3 quote.py <cartella>` scrive le quote del terreno (`dem.json`). La prima volta scarica la tessera
+   TINITALY che serve (~65 MB) in `~/.cache/tinitaly`.
 4. `python3 mappa.py <cartella> mappa.png` disegna il percorso calcolato, con i sensi unici, per controllarlo.
 5. `python3 copertura.py <cartella>` dice quanto Mapillary copre la strada e le facciate.
    Vuole la chiave in `~/.config/mapillary/token`.
@@ -20,4 +22,8 @@ Servono Python 3 con `numpy` e `Pillow`.
    `http://localhost:8000/tools/tracciati/scena.html?t=<cartella>`. Un'auto percorre il tracciato.
 
 Il percorso rispetta i sensi unici e sceglie da solo la carreggiata giusta (`percorso.py`).
+Dove il terreno di fianco a una strada è più alto o più basso di oltre un metro e mezzo, `genera.py` mette un muro
+(`walls` nel file strada): la carreggiata resta in piano e il pendio riparte dietro il muro, come a Genova.
+Niente muri nei tornanti, all'interno delle curve strette, agli incroci, davanti ai palazzi e vicino al percorso
+se il muro è di un'altra strada: l'auto ci resterebbe incastrata.
 `osm.xml` e `report.json` non sono nel repository: si rigenerano con i passi 2 e 5.

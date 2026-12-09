@@ -256,8 +256,8 @@ Si guida con un motore grafico con la fisica vera. Chi ha un telefono lento può
 
 - L'auto non è più chiusa sulla strada: i limiti sono palazzi, guardrail, marciapiedi e cordoli bianchi e rossi. Chi finisce fuori tocca **↺** in alto a destra e torna in strada.
 - Lungo la salita i portali a strisce segnano la strada.
-- L'auto si sceglie in sala d'attesa, sotto **La tua auto**, che c'è quando il motore leggero è spento: l'utilitaria in tre colori, la Concept in tre colori, la **Trueno AE86**, la Polo GTI, la Fiesta ST e l'auto disegnata, la più leggera. La Trueno ha la trazione dietro e **derapa**: sterzando forte in velocità si mette di traverso e controsterza da sola. Concept e Polo sono pesanti: sui telefoni lenti conviene l'utilitaria o l'auto disegnata.
-- Sotto, in **La visuale**, si sceglie se guidare **da dietro** o **dal cruscotto**, al posto di guida col volante che gira. Trueno e auto disegnata non hanno l'interno: dal cruscotto si guarda dal cofano.
+- L'auto si sceglie in sala d'attesa, sotto **La tua auto**, che c'è quando il motore leggero è spento: la **Fiesta ST**, la più leggera (quella di partenza), la **Polo GTI**, pesante ma con gli interni, e la **Trueno AE86**, che ha la trazione dietro e **derapa**: sterzando forte in velocità si mette di traverso e controsterza da sola. Se un'auto non si carica, si guida con una più semplice disegnata dal gioco.
+- Sotto, in **La visuale**, si sceglie se guidare **da dietro** o **dal cruscotto**, al posto di guida col volante che gira. La Trueno non ha l'interno: dal cruscotto si guarda dal cofano.
 - Per guidare da soli, su una delle strade e con le medaglie, si apre dal browser del telefono l'indirizzo del gioco con `/games/cronoscalata/babylon/` in fondo (per esempio `http://192.168.1.20:3000/games/cronoscalata/babylon/`). Anche lì si sceglie l'auto, e la scelta vale anche in partita.
 
 Su un telefono lento la grafica si abbassa da sola; se non basta, c'è il motore leggero.

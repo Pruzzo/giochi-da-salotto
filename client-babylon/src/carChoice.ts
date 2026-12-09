@@ -1,6 +1,6 @@
-// Le auto tra cui scegliere: l'utilitaria di tevy.dev (CC0) in tre colori, la "Car Concept" dei modelli
-// di esempio Khronos (Eric Chadwick, CC BY 4.0) in tre colori, la Toyota Trueno AE86 di Flamestroke (CC BY 4.0),
-// la Polo GTI e la Fiesta ST di Ddiaz Design (CC BY-NC-SA 4.0) o l'auto disegnata dal gioco. Crediti in public/auto/CREDITI.md.
+// Le auto tra cui scegliere: la Toyota Trueno AE86 di Flamestroke (CC BY 4.0), la Polo GTI e la Fiesta ST di
+// Ddiaz Design (CC BY-NC-SA 4.0). L'auto disegnata dal gioco resta solo come ripiego se un modello non si carica.
+// Crediti in public/auto/CREDITI.md.
 // La fisica è la stessa per tutte tranne la Trueno, che ha la trazione dietro e derapa (`physics`).
 // Le ruote del modello seguono sospensioni, rotazione e sterzo calcolati da vehicle.ts.
 import type { Scene } from '@babylonjs/core/scene';
@@ -11,7 +11,6 @@ import { VertexBuffer } from '@babylonjs/core/Buffers/buffer';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
-import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTexture';
 import { CubeTexture } from '@babylonjs/core/Materials/Textures/cubeTexture';
 import '@babylonjs/core/Materials/Textures/Loaders/envTextureLoader';
 import type { Vehicle } from './vehicle';
@@ -38,30 +37,22 @@ interface GlbDef { file: string; wheels: [string, string, string, string] | Whee
 interface CabinDef { wheel?: RegExp; eye?: [number, number, number]; hood?: boolean; hub?: RegExp; axis?: [number, number, number] }
 export interface CarDef { id: string; name: string; glb?: GlbDef; physics?: Partial<CarConfig> }
 
-const CONCEPT = { file: 'car-concept.glb', wheels: ['WheelFrontL', 'WheelFrontR', 'WheelRearL', 'WheelRearR'] as [string, string, string, string], credit: 'Auto Concept: Eric Chadwick, Darmstadt Graphics Group, CC BY 4.0', cabin: { wheel: /^InteriorSteering(Wheel|Emblem|Handle)/, hub: /^InteriorSteeringEmblem/, axis: [0, 0.35, -0.94], eye: [0, 0.36, -0.5] } as CabinDef, fix: fixConcept };
 // la Trueno resta com'è nel modello originale, scritte e targa comprese
 const TRUENO = { file: 'trueno.glb', wheels: ['fl', 'fr', 'rl', 'rr'] as [string, string, string, string], credit: 'Toyota Trueno AE86 (Initial D): Flamestroke, CC BY 4.0', cabin: { hood: true, eye: [0, 1.2, 0.8] } as CabinDef };
 /** La Trueno derapa: trazione dietro, retrotreno che si alleggerisce sterzando forte, controsterzo che aiuta. */
 const DRIFT: Partial<CarConfig> = { rearDrive: true, drift: 0.42, driftSpeed: 9, driftAngle: 0.6, counterSteer: 0.7, stability: 0.35 };
-// Polo e Fiesta: modelli di Ddiaz Design, CC BY-NC-SA 4.0 (il gioco è gratuito), così come sono
+// Polo e Fiesta: modelli di Ddiaz Design, CC BY-NC-SA 4.0 (il gioco è gratuito). Nella Fiesta il volante è staccato
+// dall'interno in un pezzo suo e la vernice è blu notte (tools/auto/prepara_fiesta.py).
 const POLO = { file: 'polo.glb', wheels: { parts: /lod0_wheel_|tire_map/, front: /headlightL/ }, credit: 'Volkswagen Polo GTI 2011: Ddiaz Design, CC BY-NC-SA 4.0', cabin: { wheel: /cockpit_steering_wheel/ } };
-const FIESTA = { file: 'fiesta.glb', wheels: { parts: /^fiesta:w\d/, front: /Grille/ }, credit: 'Ford Fiesta ST 2013: Ddiaz Design, CC BY-NC-SA 4.0', cabin: { eye: [0.37, 1.2, -0.2] } as CabinDef };
-const TEVY = { file: 'utilitaria.glb', wheels: ['wheel_FL', 'wheel_FR', 'wheel_RL', 'wheel_RR'] as [string, string, string, string], credit: 'Utilitaria: tevy.dev, CC0', cabin: { wheel: /^steering_wheel/ } };
+const FIESTA = { file: 'fiesta.glb', wheels: { parts: /^fiesta:w\d/, front: /Grille/ }, credit: 'Ford Fiesta ST 2013: Ddiaz Design, CC BY-NC-SA 4.0', cabin: { wheel: /^fiesta_volante/ } };
 export const CARS: CarDef[] = [
-  { id: 'utilitaria-rossa', name: 'Utilitaria rossa', glb: { ...TEVY, fix: civile('#a3141b') } },
-  { id: 'utilitaria-bianca', name: 'Utilitaria bianca', glb: { ...TEVY, fix: civile('#e8e8e4') } },
-  { id: 'utilitaria-blu', name: 'Utilitaria blu', glb: { ...TEVY, fix: civile('#1d3a6e') } },
-  { id: 'concept-rossa', name: 'Concept rossa', glb: { ...CONCEPT, variant: 'Carmine Candy' } },
-  { id: 'concept-perla', name: 'Concept perla', glb: { ...CONCEPT, variant: 'Pearly Swirly' } },
-  { id: 'concept-grafite', name: 'Concept grafite', glb: { ...CONCEPT, variant: 'Torched Graphite' } },
   { id: 'trueno', name: 'Trueno AE86 (derapa)', glb: TRUENO, physics: DRIFT },
   { id: 'polo', name: 'Polo GTI', glb: POLO },
   { id: 'fiesta', name: 'Fiesta ST', glb: FIESTA },
-  { id: 'disegnata', name: 'Disegnata (leggera)' },
 ];
-/** L'auto disegnata dal gioco: c'è sempre, si usa anche se un modello non si carica. */
+/** L'auto disegnata dal gioco: non si sceglie, si usa se un modello non si carica. */
 export const DISEGNATA = 'disegnata';
-const DEFAULT_CAR = 'utilitaria-rossa';
+const DEFAULT_CAR = 'fiesta';
 export type CarId = string;
 export const creditOf = (id: string) => CARS.find((c) => c.id === id)?.glb?.credit ?? '';
 const KEY = 'cronoscalata-babylon:auto';
@@ -71,8 +62,6 @@ export function savedCar(): CarId {
 function saveCar(id: CarId) { try { localStorage.setItem(KEY, id); } catch { /* pazienza */ } }
 
 const BASE = import.meta.env.BASE_URL;
-// I loghi Khronos e 3D Commerce sono marchi esclusi dalla licenza: via dai materiali che li usano.
-const LOGO_EMISSIVE = ['Hardware', 'Mirror', 'Brake', 'Rim1', 'Rim2'];
 
 /** Quello che si butta quando si cambia auto: il contenitore e ciò che sta sotto la radice dell'auto. */
 interface Loaded { container: TransformNode; extra: TransformNode[] }
@@ -422,42 +411,5 @@ function mergeInto(list: Mesh[], toLocal: Matrix, name: string, scene: Scene): M
   // il glTF ha i triangoli in senso antiorario: si tiene lo stesso verso degli originali, se no la luce va sul lato sbagliato
   mesh.overrideMaterialSideOrientation = list[0].overrideMaterialSideOrientation;
   return mesh;
-}
-
-/** Una targa italiana col testo dato, da mettere al posto di quella del modello. */
-function targa(scene: Scene, text: string) {
-  const plate = new DynamicTexture(`targa-${text}`, { width: 512, height: 128 }, scene, true);
-  const g = plate.getContext() as unknown as CanvasRenderingContext2D;
-  g.fillStyle = '#f4f4f0'; g.fillRect(0, 0, 512, 128);
-  g.fillStyle = '#1d3d8f'; g.fillRect(0, 0, 54, 128); g.fillRect(458, 0, 54, 128);
-  g.fillStyle = '#1c1d1f'; g.font = 'bold 76px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText(text, 256, 68);
-  plate.update(true);
-  return plate;
-}
-
-/** Concept: via i loghi Khronos e 3D Commerce (targa nostra, spalle delle gomme scure, niente texture luminose col logo). */
-function fixConcept(mats: any[]) {
-  const plate = targa(mats[0].getScene(), 'GE 2810');
-  for (const mat of mats) {
-    if (LOGO_EMISSIVE.includes(mat.name) || !mat.name) { mat.emissiveTexture = null; }
-    if (mat.name === 'License') { mat.albedoTexture = plate; mat.emissiveTexture = null; }
-    if (mat.name === 'Tireside') { mat.albedoTexture = null; mat.bumpTexture = null; mat.albedoColor = new Color3(0.03, 0.03, 0.03); }
-  }
-}
-
-/** L'auto da rally di tevy.dev (rally-car v1, LOD0) resa da strada: via fari supplementari, fango, roll-bar, presa d'aria e livrea; vernice in tinta unita. */
-function civile(hex: string) {
-  return (mats: any[], res: any) => {
-    const paint = Color3.FromHexString(hex).toLinearSpace();
-    for (const m of res.meshes as AbstractMesh[]) if (['light_pod', 'mud_flaps', 'roll_cage', 'roof_scoop'].includes(m.name)) m.setEnabled(false);
-    for (const t of res.transformNodes as TransformNode[]) if (['light_pod', 'mud_flaps', 'roll_cage', 'roof_scoop'].includes(t.name)) t.setEnabled(false);
-    for (const mat of mats) {
-      if (['paint_body', 'livery_blue_body', 'livery_blue', 'mud_body', 'mud_light_body', 'mud'].includes(mat.name)) {
-        mat.albedoColor = paint.clone(); mat.roughness = 0.25; mat.metallic = 0;
-        if (mat.clearCoat) { mat.clearCoat.isEnabled = true; mat.clearCoat.intensity = 1; }
-      }
-    }
-  };
 }
 

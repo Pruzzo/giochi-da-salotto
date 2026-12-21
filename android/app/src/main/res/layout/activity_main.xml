@@ -46,13 +46,30 @@
             android:text="@string/home"
             android:visibility="gone" />
 
-        <ImageButton
-            android:id="@+id/menu"
+        <!-- Il pallino rosso sul menu: c'è un aggiornamento. -->
+        <FrameLayout
             android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?android:attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/menu"
-            android:src="@drawable/ic_more" />
+            android:layout_height="48dp">
+
+            <ImageButton
+                android:id="@+id/menu"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/menu"
+                android:src="@drawable/ic_more" />
+
+            <View
+                android:id="@+id/menu_badge"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/dot"
+                android:backgroundTint="@color/red"
+                android:visibility="gone" />
+        </FrameLayout>
     </LinearLayout>
 
     <FrameLayout

@@ -21,4 +21,20 @@
     <string name="log_copied">Registro copiato</string>
     <string name="log_empty">Ancora niente. Accendi il server: qui compare quello che fa.</string>
     <string name="share_text">Si gioca! Dal telefono: %1$s · Sulla TV: %2$s</string>
+    <string name="update_menu">Aggiorna alla %1$s</string>
+    <string name="update_check">Cerca aggiornamenti</string>
+    <string name="update_checking">Cerco aggiornamenti…</string>
+    <string name="update_none">Hai già l\'ultima versione, la %1$s</string>
+    <string name="update_offline">Per cercare aggiornamenti serve internet</string>
+    <string name="update_title">È uscita la %1$s</string>
+    <string name="update_message">Scarico %1$d MB, poi Android chiede di installarla.</string>
+    <string name="update_message_running">Il server si spegne e la partita in corso finisce.</string>
+    <string name="update_message_reopen">L\'app si chiude: riaprila quando ha finito.</string>
+    <string name="update_go">Aggiorna</string>
+    <string name="update_later">Non ora</string>
+    <string name="update_allow">Attiva «Consenti da questa fonte», poi torna indietro</string>
+    <string name="status_download">Scarico l\'aggiornamento · %1$d%%</string>
+    <string name="update_corrupt">Il file scaricato è rovinato. Riprova.</string>
+    <string name="update_failed">L\'aggiornamento non è andato. Dettagli nel Registro.</string>
+    <string name="update_aborted">Aggiornamento annullato</string>
 </resources>

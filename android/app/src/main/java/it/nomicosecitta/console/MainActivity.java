@@ -44,7 +44,8 @@ public class MainActivity extends Activity {
 
     private static final long START_TIMEOUT_MS = 30_000;
     private static final String SHELL = "file:///android_asset/shell/index.html";
-    private static final int MENU_SHARE = 1, MENU_LOG = 2, MENU_TOGGLE = 3;
+    private static final String ADDRESSES = "file:///android_asset/shell/indirizzi.html";
+    private static final int MENU_SHARE = 1, MENU_LOG = 2, MENU_TOGGLE = 3, MENU_QR = 4;
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService io = Executors.newSingleThreadExecutor();
@@ -229,11 +230,13 @@ public class MainActivity extends Activity {
     private void showMenu(View anchor) {
         PopupMenu menu = new PopupMenu(this, anchor);
         boolean running = state == State.UP || state == State.STARTING;
+        if (state == State.UP) menu.getMenu().add(Menu.NONE, MENU_QR, 0, R.string.qr);
         if (state == State.UP) menu.getMenu().add(Menu.NONE, MENU_SHARE, 0, R.string.share);
         menu.getMenu().add(Menu.NONE, MENU_LOG, 1, R.string.log);
         if (state != State.STOPPING) menu.getMenu().add(Menu.NONE, MENU_TOGGLE, 2, running ? R.string.stop : R.string.start);
         menu.setOnMenuItemClickListener(item -> {
             switch (item.getItemId()) {
+                case MENU_QR: showAddresses(); break;
                 case MENU_SHARE: shareUrl(); break;
                 case MENU_LOG: showLog(true); break;
                 default: toggle();
@@ -241,6 +244,20 @@ public class MainActivity extends Activity {
             return true;
         });
         menu.show();
+    }
+
+    /**
+     * I due QR code, col nome e col numero, con gli indirizzi scritti sotto:
+     * il numero serve alle TV che non riconoscono game.local, e lì va scritto a mano.
+     */
+    private void showAddresses() {
+        String url = NodeService.publicUrl;
+        if (url == null) {
+            String ip = Net.lanAddress();
+            if (ip != null) url = Net.joinUrl(ip);
+        }
+        String host = url == null ? "" : Uri.parse(url).getHost();
+        web.loadUrl(ADDRESSES + "#" + (host == null ? "" : host) + "," + Net.PORT + (isTv ? ",tv" : ""));
     }
 
     private void toggle() {
@@ -303,12 +320,13 @@ public class MainActivity extends Activity {
                 if (page.startsWith(SHELL) && shellState != null) view.evaluateJavascript("setState('" + shellState + "')", null);
             }
 
-            /** I bottoni della pagina di stato: salotto://start e salotto://log. */
+            /** I bottoni delle pagine dell'app: salotto://start, salotto://log e salotto://console. */
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 if (!"salotto".equals(uri.getScheme())) return false;
                 if ("log".equals(uri.getHost())) showLog(true);
+                else if ("console".equals(uri.getHost())) { if (state == State.UP) view.loadUrl(Net.LOCAL + (isTv ? "/tv" : "/console")); }
                 else if (state == State.STOPPED) start();
                 return true;
             }

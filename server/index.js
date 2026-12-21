@@ -35,13 +35,16 @@ function lanAddress() {
   return candidates[0] ?? 'localhost';
 }
 
-// L'indirizzo numerico finisce solo nel QR code, dove non si legge: è l'unico che aprono tutti i telefoni.
-// Ovunque si legga un indirizzo c'è il nome locale, e alle pagine il numero non arriva proprio.
+// L'indirizzo numerico finisce nel QR code, dove non si legge: è l'unico che aprono tutti i telefoni.
+// Alle pagine il numero non arriva: lo scrive per intero solo l'app Android, nella pagina dei due QR code.
 const qrUrl = process.env.PUBLIC_URL || `http://${lanAddress()}:${PORT}`;
 const { hostname, port: qrPort } = new URL(qrUrl);
 const isIp = /^\d+\.\d+\.\d+\.\d+$/.test(hostname);
 const joinUrl = isIp ? `http://${LOCAL_NAME}${qrPort ? `:${qrPort}` : ''}` : qrUrl;
-const qrSvg = await QRCode.toString(qrUrl, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#16307f', light: '#0000' } });
+const qrOptions = { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#16307f', light: '#0000' } };
+const qrSvg = await QRCode.toString(qrUrl, qrOptions);
+// Il QR code col nome: lo mostra l'app Android accanto a quello col numero, per chi riconosce game.local.
+const qrNameSvg = await QRCode.toString(joinUrl, qrOptions);
 
 const app = express();
 const server = createServer(app);
@@ -84,6 +87,7 @@ app.get('/', sendActive);
 app.get('/tv', sendActive);
 app.get('/console', (_req, res) => res.sendFile(join(root, 'console.html')));
 app.get('/qr.svg', (_req, res) => res.type('image/svg+xml').send(qrSvg));
+app.get('/qr-nome.svg', (_req, res) => res.type('image/svg+xml').send(qrNameSvg));
 app.use(express.static(root, { index: false }));
 
 io.on('connection', (socket) => {

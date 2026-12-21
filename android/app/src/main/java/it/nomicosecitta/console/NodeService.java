@@ -39,6 +39,8 @@ public class NodeService extends Service {
     private static native int startNode(String[] args, String logPath);
 
     private static boolean started;
+    /** L'indirizzo numerico con cui è partito il server: lo stesso del QR code. Null finché non parte. */
+    static volatile String publicUrl;
     private PowerManager.WakeLock wakeLock;
     private WifiManager.WifiLock wifiLock;
     private WifiManager.MulticastLock multicastLock;
@@ -79,9 +81,10 @@ public class NodeService extends Service {
         if (!started) {
             started = true;
             acquireLocks();
-            final String publicUrl = url;
+            publicUrl = url;
+            final String nodeUrl = url;
             // Stack ampio: quello predefinito dei thread Java (~1 MB) è al limite per V8.
-            new Thread(null, () -> runNode(publicUrl), "node", 8L * 1024 * 1024).start();
+            new Thread(null, () -> runNode(nodeUrl), "node", 8L * 1024 * 1024).start();
         }
         return START_REDELIVER_INTENT;
     }

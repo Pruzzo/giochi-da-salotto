@@ -24,7 +24,7 @@ Sul PC la pagina si apre, dai telefoni no.
 Alcuni telefoni Android e alcune smart TV non riconoscono i nomi che finiscono con `.local`: il browser dice che il sito non esiste.
 
 - **Telefoni**: inquadrate il QR code sulla TV, che funziona anche su questi dispositivi.
-- **TV**: se il suo browser non trova il nome, collega alla TV un PC in HDMI o usa un box Android TV con l'[app](App-Android.md#su-android-tv). In alternativa inquadra il QR code con un dispositivo collegato alla TV e scegli il ruolo **TV**.
+- **TV**: se il suo browser non trova il nome, scrivi l'indirizzo col numero. Con l'app Android lo trovi nel menu **⋮** → **Mostra i QR code**, sotto *Col numero* (per esempio `192.168.1.42:3000/tv`). Con il server sul PC, il numero del PC si trova come spiegato [qui sotto](#il-qr-code-porta-a-un-indirizzo-sbagliato), e sulla TV si scrive seguito da `:3000/tv`. Se nemmeno così si apre, collega alla TV un PC in HDMI o usa un box Android TV con l'[app](App-Android.md#su-android-tv). In alternativa inquadra il QR code con un dispositivo collegato alla TV e scegli il ruolo **TV**.
 - **Link mandato con Condividi l'indirizzo**: contiene `game.local`, quindi su questi telefoni non si apre. Usate il QR code.
 
 ## Il QR code porta a un indirizzo sbagliato

@@ -8,7 +8,7 @@
 .city-map__sign-plate { fill: #0b0716; rx: .3; }
 .city-map__sign-text { font: 800 .84px system-ui, sans-serif; }
 .city-map__exit { fill: var(--red); }
-.city-map__exit-text { font: 800 1.5px system-ui, sans-serif; letter-spacing: .1px; fill: var(--red); }
+.city-map__exit-text { font: 800 1.5px system-ui, sans-serif; letter-spacing: .1px; fill: var(--red); paint-order: stroke; stroke: var(--paper); stroke-width: .3px; stroke-linejoin: round; }
 .city-map__start circle { fill: var(--red); stroke: var(--paper); stroke-width: .2; }
 .city-map__start-arrow { fill: var(--paper); }
 .city-map__barrier-plate { fill: var(--red); }

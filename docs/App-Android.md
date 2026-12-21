@@ -59,6 +59,7 @@ Durante la partita sulla barra compare **Console**, per tornare alla scelta dei 
 
 | Voce | Cosa fa |
 | --- | --- |
+| **Mostra i QR code** | Mostra i due indirizzi, ognuno col suo QR code: quello col nome (`game.local:3000`) e quello col numero (per esempio `192.168.1.42:3000`). Il numero serve alle TV che non trovano il nome: va scritto nel loro browser seguito da `/tv`. |
 | **Condividi l'indirizzo** | Manda gli indirizzi per telefoni e TV su WhatsApp, Telegram o dove vuoi. Si aprono solo sui dispositivi che riconoscono `game.local`: agli altri serve il QR code. |
 | **Registro** | Mostra cosa sta facendo il server. Serve se qualcosa non va: vedi sotto. |
 | **Spegni il server** / **Accendi il server** | Spegne o riaccende il server. Spegnere cancella la partita in corso. |
@@ -66,7 +67,7 @@ Durante la partita sulla barra compare **Console**, per tornare alla scelta dei 
 ## 4. Collega TV e giocatori
 
 1. Nella console dell'app tocca il gioco che vuoi e conferma con **Gioca a…** in basso.
-2. Sulla **TV** apri `http://game.local:3000/tv`. Compare il QR code. Se la TV non trova il nome, vedi [Risoluzione dei problemi](Risoluzione-dei-problemi.md#il-nome-gamelocal-non-si-apre).
+2. Sulla **TV** apri `http://game.local:3000/tv`. Compare il QR code. Se la TV non trova il nome, apri il menu **⋮**, tocca **Mostra i QR code** e scrivi sulla TV l'indirizzo col numero, quello che finisce con `/tv`.
 3. I **giocatori** inquadrano il QR code e scrivono il loro nome. Si gioca come sempre: vedi [Come si gioca](Come-si-gioca.md).
 
 Anche chi tiene il telefono server può giocare: nella console tocca **Entra a giocare** ed entra con il suo nome. Per tornare alla console c'è **Console** sulla barra, o il tasto Indietro.

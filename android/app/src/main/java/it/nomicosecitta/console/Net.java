@@ -11,7 +11,7 @@ import java.util.Collections;
 final class Net {
     static final int PORT = 3000;
     static final String LOCAL = "http://127.0.0.1:" + PORT;
-    /** L'unico indirizzo che si legge sullo schermo: quello numerico resta nascosto nel QR code. */
+    /** L'indirizzo sulla barra. Quello numerico sta nel QR code e, a richiesta, nella pagina Mostra i QR code. */
     static final String DISPLAY = "game.local:" + PORT;
 
     private Net() {}

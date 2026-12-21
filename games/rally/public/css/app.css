@@ -10,9 +10,9 @@
 .nav-card { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; column-gap: var(--s4); padding: var(--s4); border: 3px solid var(--ink); border-radius: 10px; background: var(--paper); transition: background .2s, color .2s, border-color .2s; }
 .nav-card.is-hot { background: var(--ink); color: var(--paper); }
 .nav-card.is-wrong { background: var(--red); border-color: var(--red); color: #fff; animation: rally-blink .8s steps(2, jump-none) infinite; }
-.nav-card__words { min-width: 0; }
+.nav-card__words { min-width: 0; container-type: inline-size; }
 .nav-card__n { margin: 0 0 var(--s1); font-size: var(--t-label); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
-.nav-card__text { margin: 0; font-size: 2rem; font-weight: 800; line-height: 1.1; }
+.nav-card__text { margin: 0; font-size: min(2rem, 18cqi); font-weight: 800; line-height: 1.1; }
 .nav-card__sub { margin: var(--s1) 0 0; font-size: 1.1rem; font-weight: 700; opacity: .9; }
 .nav-card__dist { grid-column: 1 / -1; margin: var(--s3) 0 0; font-size: 2.4rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
 .nav-then { margin: var(--s2) 0 0; font-size: var(--t-label); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--pencil); }

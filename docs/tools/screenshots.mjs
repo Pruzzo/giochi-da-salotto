@@ -8,6 +8,7 @@
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
+import { audit } from './audit.mjs';
 
 const ROOT = new URL('../..', import.meta.url).pathname;
 const OUT = process.argv[2];
@@ -28,13 +29,14 @@ for (let i = 0; i < 50; i++) {
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome' });
 const phoneCtx = () => browser.newContext({
-  viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'it-IT',
+  viewport: { width: Number(process.env.PHONE_W ?? 390), height: Number(process.env.PHONE_H ?? 844) }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'it-IT',
   reducedMotion: 'reduce',
 });
 const tvCtx = () => browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5, locale: 'it-IT', reducedMotion: 'reduce' });
 const shot = async (page, name, settle = 600) => {
   await wait(settle);
   await page.screenshot({ path: `${OUT}/${name}.png` });
+  await audit(page, name);
   console.log('📸', name);
 };
 

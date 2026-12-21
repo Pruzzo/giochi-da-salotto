@@ -8,7 +8,7 @@ import { Game } from './game.js';
 const here = dirname(fileURLToPath(import.meta.url));
 
 const PHASES = {
-  lobby: 'in attesa dei giocatori',
+  lobby: 'sala d’attesa',
   teams: 'si scelgono le squadre',
   briefing: 'nome della squadra e ruoli',
   playing: 'al buio nel labirinto',

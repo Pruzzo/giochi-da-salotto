@@ -248,6 +248,8 @@ function drive(state, { act }) {
       h('p', { class: 'drive__done-time' }, clock(me.doneMs)),
       h('p', {}, me.caught ? `Fermate della polizia: ${me.caught}.` : 'La polizia non ti ha mai fermato.'),
       h('p', {}, others ? `${others === 1 ? 'Manca ancora una persona' : `Mancano ancora ${others} persone`}. Guarda la TV.` : 'Guarda la TV.'));
+    clearTimeout(bannerTimer);
+    banner.hidden = true;
     done.hidden = false;
     pad.hidden = true;
     el.querySelector('.drive__admin')?.removeAttribute('hidden');

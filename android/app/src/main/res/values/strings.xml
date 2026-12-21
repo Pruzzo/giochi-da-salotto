@@ -7,6 +7,7 @@
     <string name="start">Accendi il server</string>
     <string name="stop">Spegni il server</string>
     <string name="stop_short">Spegni</string>
+    <string name="qr">Mostra i QR code</string>
     <string name="share">Condividi l\'indirizzo</string>
     <string name="home">Console</string>
     <string name="menu">Altro</string>

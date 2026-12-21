@@ -7,7 +7,7 @@ import { Game, MAX_PLAYERS } from './game.js';
 const here = dirname(fileURLToPath(import.meta.url));
 
 const PHASES = {
-  lobby: 'in attesa dei giocatori',
+  lobby: 'sala d’attesa',
   hiding: 'lo schermo sceglie il codice',
   playing: 'si indovina',
   reveal: 'codice svelato',

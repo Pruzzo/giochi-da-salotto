@@ -86,6 +86,7 @@
 /* Il giallo dice "questo ti serve": un regalo della lista che non hai ancora. */
 .offer.is-wanted { margin-inline: calc(var(--s2) * -1); padding-inline: var(--s2); background: color-mix(in srgb, var(--marker) 55%, var(--paper)); }
 .offer__name { display: flex; flex-direction: column; min-width: 0; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.offer__meta > span { white-space: nowrap; }
 .offer__meta { font-weight: 400; font-size: var(--t-label); color: var(--red); letter-spacing: .02em; }
 .offer__price { font-family: var(--school); font-size: var(--t-lead); color: var(--ink); text-align: right; white-space: nowrap; min-width: 2.4em; }
 .offer__price.is-alto { color: var(--red); }

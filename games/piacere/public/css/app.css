@@ -59,8 +59,9 @@
 .score__main { display: flex; flex-direction: column; gap: calc(var(--q) * .6); min-width: 0; }
 .score__say { font-size: calc(var(--q) * 1.6); }
 .score__table { display: flex; flex-direction: column; --size: min(calc(var(--q) * 1.1), calc((100vh - var(--q) * 9) / (var(--n) + 1) * .5)); }
-.score-row { display: grid; grid-template-columns: 1.8em minmax(5em, 1fr) 3em 4.2em 3.2em 2.6em; align-items: baseline; gap: .5em; border-bottom: 2px solid var(--grid); padding-block: .2em; font-size: var(--size); font-variant-numeric: tabular-nums; }
-.score-row--head { font-size: calc(var(--q) * .55); font-weight: 700; color: var(--pencil); border-bottom: 3px solid var(--ink); }
+.score-row { display: grid; grid-template-columns: 1.8em minmax(3em, 1fr) 3em 4.2em 3.2em 2.6em; align-items: baseline; gap: .5em; border-bottom: 2px solid var(--grid); padding-block: .2em; font-size: var(--size); font-variant-numeric: tabular-nums; }
+.score-row--head { font-weight: 700; color: var(--pencil); border-bottom: 3px solid var(--ink); }
+.score-row--head > span { font-size: calc(var(--q) * .55); }
 .score-row > :nth-child(n+3) { text-align: right; }
 .score-row .red { font-family: var(--school); }
 .score__note .red { font-family: inherit; }
@@ -85,9 +86,9 @@
 .meet__clock { margin-left: auto; }
 .meet__stage .person.is-new { animation: step-in .35s var(--out) both; }
 @keyframes step-in { from { transform: translateX(30%); opacity: 0; } }
-.meet__stage { position: relative; flex: 1; min-height: 220px; display: flex; justify-content: center; align-items: flex-end; }
+.meet__stage { position: relative; flex: 1; min-height: 220px; display: flex; justify-content: center; align-items: flex-end; padding-top: 56px; }
 .meet__stage .person { height: 100%; width: auto; max-width: 70%; }
-.bubble { position: absolute; top: 4px; right: 0; max-width: 46%; padding: 8px 12px; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 18px 18px 18px 4px; font-family: var(--school); font-size: 1.05rem; line-height: 1.5; color: var(--ink-deep); }
+.bubble { position: absolute; top: 0; right: 0; max-width: 100%; padding: 8px 12px; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 18px 18px 18px 4px; font-family: var(--school); font-size: 1.05rem; line-height: 1.5; color: var(--ink-deep); }
 .bubble--hello { color: var(--red); border-color: var(--red); }
 .answers { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 6px; }
 .answers .choice__item { min-height: 52px; font-size: 1.05rem; }

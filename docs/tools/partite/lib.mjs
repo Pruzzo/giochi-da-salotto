@@ -1,6 +1,7 @@
 import { chromium } from 'playwright-core';
 import { mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { audit } from '../audit.mjs';
 export const OUT = process.env.OUT ?? 'docs/img';
 mkdirSync(OUT, { recursive: true });
 export const BASE = process.env.REMOTE ?? 'http://127.0.0.1:3200';
@@ -9,7 +10,7 @@ export let browser;
 const DPR = Number(process.env.DPR ?? 1);
 export async function start() { browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', args: ['--disable-gpu', '--disable-extensions', '--disable-background-networking', '--disable-component-update', '--no-first-run'] }); }
 export async function stop() { await browser?.close(); }
-const phoneOpts = { viewport: { width: 390, height: 844 }, deviceScaleFactor: DPR * 2, isMobile: true, hasTouch: true, locale: 'it-IT', reducedMotion: 'reduce' };
+const phoneOpts = { viewport: { width: Number(process.env.PHONE_W ?? 390), height: Number(process.env.PHONE_H ?? 844) }, deviceScaleFactor: DPR * 2, isMobile: true, hasTouch: true, locale: 'it-IT', reducedMotion: 'reduce' };
 const tvOpts = { viewport: { width: 1280, height: 720 }, deviceScaleFactor: DPR * 1.5, locale: 'it-IT', reducedMotion: 'reduce' };
 /** Un dispositivo: contesto persistente, pagina aperta solo quando serve. */
 export function device(kind, path) {
@@ -38,6 +39,7 @@ export async function shot(page, name, settle = 600) {
   await wait(settle);
   const dir = name.startsWith('err-') ? tmpdir() : OUT;
   await page.screenshot({ path: `${dir}/${name}.png` });
+  await audit(page, name);
   console.log('📸', name, dir === OUT ? '' : `(${dir})`);
 }
 export async function join(page, name, { admin = false, shotName } = {}) {

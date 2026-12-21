@@ -57,9 +57,9 @@ function drawTable() {
   fill(table,
     art(game.id, 'table__art'),
     h('div', { class: 'table__body' },
+      h('p', { class: 'stamp table__stamp' }, 'In corso'),
       h('h2', { class: 'table__title', id: 'table-title' }, game.title),
       h('p', { class: 'table__status' }, capital(game.status ?? ''))),
-    h('p', { class: 'stamp table__stamp' }, 'In corso'),
     h('div', { class: 'table__actions' }, actions));
 }
 

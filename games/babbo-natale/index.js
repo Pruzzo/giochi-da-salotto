@@ -12,7 +12,7 @@ function start(nsp, ctx) {
   const status = () => {
     const players = game.players.size;
     const who = players === 1 ? '1 giocatore' : `${players} giocatori`;
-    if (game.phase === 'lobby') return `in attesa dei giocatori, ${who}`;
+    if (game.phase === 'lobby') return `sala d’attesa, ${who}`;
     if (game.phase === 'final') return `partita finita, ${who}`;
     const done = [...game.boards.values()].filter((b) => b.stage === 'done').length;
     return done ? `turno ${game.turn}, ${done} su ${game.boards.size} hanno trovato Babbo Natale` : `turno ${game.turn}, si cercano i regali, ${who}`;

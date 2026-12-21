@@ -7,7 +7,7 @@ import { Game, MAX_PLAYERS, NONE } from './game.js';
 const here = dirname(fileURLToPath(import.meta.url));
 
 const PHASES = {
-  lobby: 'in attesa dei giocatori',
+  lobby: 'sala d’attesa',
   intro: 'si presentano sulla TV',
   countdown: 'conto alla rovescia',
   quiz: 'chi è?',

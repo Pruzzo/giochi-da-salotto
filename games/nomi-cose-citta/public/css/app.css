@@ -106,7 +106,7 @@
 .table__sum { text-align: center; font-size: 1.25em; display: grid; place-items: center; min-width: 0; }
 .marks--scored .table__row:not(.table__row--head) .table__sum { font-size: calc(var(--q) * 1.3); }
 .table__row--head .table__sum { font-size: calc(var(--q) * .72); font-family: var(--hand); color: var(--red); font-weight: 700; }
-.cell { display: flex; align-items: center; gap: calc(var(--q) * .15); min-width: 0; justify-content: space-between; padding-inline: calc(var(--q) * .3) calc(var(--q) * .15); overflow: hidden; }
+.cell { display: flex; align-items: center; gap: calc(var(--q) * .15); min-width: 0; justify-content: space-between; padding-inline: calc(var(--q) * .45) calc(var(--q) * .3); overflow: hidden; }
 .word-wrap { min-width: 0; flex: 1; overflow: hidden; padding-inline: .2em; margin-inline: -.2em; }
 .word.word--wrap { white-space: normal; overflow-wrap: anywhere; line-height: 1.02; display: block; }
 .word { font-weight: 500; display: inline-block; white-space: nowrap; font-size: calc(1em * var(--fit, 1)); line-height: 1.2; }

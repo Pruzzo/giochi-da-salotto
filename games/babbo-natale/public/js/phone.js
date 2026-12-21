@@ -65,7 +65,7 @@ function lobby(state, { act, leave }) {
   };
 }
 
-/** Le regole in cinque righe, per chi aspetta in sala d'attesa. */
+/** Le regole in cinque righe, per chi aspetta in sala d’attesa. */
 export const HOW_TO = [
   'Tutti hanno la stessa lista di regali e le stesse monete.',
   'In ogni città entri nelle bancarelle: compri dove costa poco, rivendi dove costa tanto.',
@@ -227,7 +227,7 @@ function board(state, { act }) {
       h('span', { class: 'offer__name' },
         h('span', {}, o.name),
         (wanted.has(o.id) || have[o.id]) && h('small', { class: 'offer__meta' },
-          [wanted.has(o.id) && 'in lista', have[o.id] && `ne hai ${have[o.id]}`].filter(Boolean).join(' · '))),
+          [wanted.has(o.id) && 'in lista', have[o.id] && `ne hai ${have[o.id]}`].filter(Boolean).flatMap((t, i) => [i ? ' · ' : '', h('span', {}, t)]))),
       h('span', {
         class: `offer__price${o.price > o.value ? ' is-alto' : o.price < o.value ? ' is-basso' : ''}`,
         'aria-label': o.price > o.value ? `${o.price}, più caro del solito` : o.price < o.value ? `${o.price}, in sconto` : String(o.price),

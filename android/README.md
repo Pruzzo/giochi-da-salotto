@@ -55,10 +55,23 @@ keyPassword=...
 
 Chiave e file delle password non vanno nel repo. **Tienine una copia a parte**: senza la stessa chiave Android non installa gli aggiornamenti sopra l'app già installata e bisogna disinstallarla prima. Se `keystore.properties` manca, l'APK release viene firmato con la chiave di debug.
 
+## Pubblicare una versione
+
+L'app si aggiorna da sola dall'ultima release del repo, quindi ogni release deve avere:
+
+- il tag `v` seguito da `versionName`, per esempio `v1.17.0`: l'app confronta quel numero con il suo;
+- un `versionCode` più alto della release precedente, altrimenti Android rifiuta l'aggiornamento;
+- gli APK chiamati `giochi-da-salotto-<versione>-<architettura>.apk`, più `-universal.apk`;
+- `SHA256SUMS.txt` con gli hash di tutti gli APK. Senza, l'app non propone l'aggiornamento;
+- la firma con la stessa chiave di sempre.
+
+Una release segnata come *pre-release* o *bozza* non arriva alle app: GitHub non la considera l'ultima.
+
 ## Com'è fatta
 
 - `MainActivity`: accende e spegne il server, mostra l'indirizzo e la console in una WebView.
 - `NodeService`: servizio in primo piano, in un processo a parte (`:node`), che scompatta il server e avvia Node. Node si può avviare una volta sola per processo, quindi spegnere vuol dire chiudere quel processo. Tiene acceso il Wi-Fi a bassa latenza anche a schermo spento.
 - `Net`: sceglie la rete locale (Wi-Fi, cavo o hotspot) e ne passa l'indirizzo al server come `PUBLIC_URL`, perché su Android Node non sempre riesce a leggere le interfacce di rete. Il server lo usa solo nel QR code e per annunciare `game.local`: ovunque si legga, l'indirizzo è il nome.
 - `cpp/nodebridge.cpp`: chiama `node::Start` e manda l'output di Node su logcat (`adb logcat -s NodeServer`) e nel Registro dell'app (`ServerLog`, file `server.log`).
+- `Updater`: cerca gli aggiornamenti nell'ultima release su GitHub, sceglie l'APK per l'architettura del dispositivo, lo scarica direttamente in una sessione di `PackageInstaller` controllandone l'hash, e chiede ad Android di installarlo. `MainActivity` lo chiama all'avvio, mette il pallino rosso sul menu e riceve l'esito dell'installazione (`onNewIntent`).
 - `scripts/boot.mjs`: primo file che Node esegue; scrive versione e ICU nel registro e carica `server/index.js`.

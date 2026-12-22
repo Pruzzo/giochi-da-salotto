@@ -40,7 +40,7 @@ L'app non viene dal Play Store, quindi Android chiede qualche conferma in più:
 3. Tocca **Installa**.
 4. Se **Play Protect** avvisa che l'app è sconosciuta, tocca **Altri dettagli → Installa comunque**. L'avviso compare per tutte le app che non passano dal Play Store.
 
-Gli aggiornamenti si installano allo stesso modo, sopra la versione già presente.
+Gli aggiornamenti poi li cerca l'app da sola: vedi [Aggiornare l'app](#aggiornare-lapp).
 
 ## 3. Accendi il server
 
@@ -105,6 +105,35 @@ Se cambi rete con il server acceso (da Wi-Fi a hotspot o viceversa), spegnilo e 
 L'app si installa anche su televisori e box Android TV e compare tra le app della TV. Lì mostra direttamente lo **schermo della TV** invece della console, e tiene lo schermo acceso durante la partita. La console si apre da un telefono, all'indirizzo `/console`.
 
 Per installare un APK su una TV di solito serve un'app per gestire i file (come *File Commander* o *Downloader*) e il permesso di installare app sconosciute per quell'app, dalle impostazioni di sicurezza della TV.
+
+## Aggiornare l'app
+
+L'app controlla da sola se è uscita una versione nuova. Lo fa ogni volta che si apre, solo se il telefono ha internet: in hotspot senza dati non ci prova nemmeno, e la partita non si ferma mai per questo.
+
+Quando c'è una versione nuova, sul menu **⋮** compare un **pallino rosso**.
+
+<p align="center">
+  <img src="img/app-aggiornamento-menu.png" width="230" alt="Il pallino rosso sul menu e la voce Aggiorna alla 1.16.0">
+  <img src="img/app-aggiornamento-conferma.png" width="230" alt="L'app dice quanto pesa l'aggiornamento e che la partita in corso finisce">
+</p>
+
+1. Apri il menu **⋮** e tocca **Aggiorna alla …**.
+2. L'app dice quanto pesa il file e, se il server è acceso, che la partita in corso finisce. Tocca **Aggiorna**.
+3. La prima volta Android chiede di permettere all'app di installare aggiornamenti. Si apre **Installa app sconosciute**: attiva **Giochi da salotto** (su alcuni telefoni, come i Samsung, va cercata nell'elenco) e torna indietro.
+4. Sulla barra in alto si vede quanto manca al download. Puoi anche uscire dall'app: il download continua.
+5. Android chiede **Vuoi aggiornare questa app?**: tocca **Aggiorna**. Se **Play Protect** avvisa che l'app è sconosciuta, scegli di installarla comunque, come la prima volta.
+6. L'app si chiude. Quando Android ha finito, riaprila.
+
+<p align="center">
+  <img src="img/app-aggiornamento-download.png" width="230" alt="Sulla barra la percentuale del download">
+  <img src="img/app-aggiornamento-android.png" width="230" alt="Android chiede Vuoi aggiornare questa app?">
+</p>
+
+Per controllare a mano c'è **Cerca aggiornamenti** nel menu **⋮**.
+
+L'app scarica l'APK adatto al telefono e lo installa solo se coincide con quello di `SHA256SUMS.txt`. Se il file arriva rovinato, l'app lo scarta e chiede di riprovare.
+
+Puoi sempre aggiornare anche a mano: scarica l'APK dalle [release](https://github.com/Pruzzo/giochi-da-salotto/releases/latest) e installalo sopra quello che hai, come la prima volta.
 
 ## Se il server non parte: il Registro
 

@@ -2,10 +2,13 @@ package it.nomicosecitta.console;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.UiModeManager;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageInstaller;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
@@ -17,6 +20,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.provider.Settings;
 import android.view.Menu;
 import android.view.View;
 import android.view.WindowInsets;
@@ -45,7 +49,7 @@ public class MainActivity extends Activity {
     private static final long START_TIMEOUT_MS = 30_000;
     private static final String SHELL = "file:///android_asset/shell/index.html";
     private static final String ADDRESSES = "file:///android_asset/shell/indirizzi.html";
-    private static final int MENU_SHARE = 1, MENU_LOG = 2, MENU_TOGGLE = 3, MENU_QR = 4;
+    private static final int MENU_SHARE = 1, MENU_LOG = 2, MENU_TOGGLE = 3, MENU_QR = 4, MENU_UPDATE = 5;
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService io = Executors.newSingleThreadExecutor();
@@ -60,6 +64,16 @@ public class MainActivity extends Activity {
     private View logPanel;
     private ScrollView logScroll;
     private TextView logText;
+    private View badge;
+
+    /** La release più recente trovata su GitHub, se ce n'è una; null altrimenti. */
+    private Updater.Release update;
+    private boolean checking;
+    /** Mentre scarica l'aggiornamento: la percentuale sulla barra al posto dello stato. */
+    private Thread downloading;
+    private int downloadPercent;
+    /** Si è aperta l'impostazione "Consenti da questa fonte": al ritorno si riprende da qui. */
+    private boolean waitingInstallPermission;
 
     private State state = State.STOPPED;
     /** Perché il server non è acceso: "no_network", "failed" o null. */
@@ -81,6 +95,7 @@ public class MainActivity extends Activity {
         logPanel = findViewById(R.id.log_panel);
         logScroll = findViewById(R.id.log_scroll);
         logText = findViewById(R.id.log_text);
+        badge = findViewById(R.id.menu_badge);
 
         UiModeManager ui = (UiModeManager) getSystemService(UI_MODE_SERVICE);
         isTv = ui != null && ui.getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION;
@@ -105,12 +120,26 @@ public class MainActivity extends Activity {
             requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, 1);
         }
         render();
+        // Una volta per avvio, in silenzio: senza internet (hotspot, Wi-Fi senza uscita) non succede niente.
+        if (Updater.ACTION_STATUS.equals(getIntent().getAction())) handleInstallStatus(getIntent());
+        else if (savedInstanceState == null) checkForUpdate(false);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleInstallStatus(intent);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         resumed = true;
+        if (waitingInstallPermission) {
+            waitingInstallPermission = false;
+            if (update != null && canInstall()) download();
+        }
         main.removeCallbacks(poll);
         poll();
         if (logPanel.getVisibility() == View.VISIBLE) refreshLog();
@@ -128,6 +157,7 @@ public class MainActivity extends Activity {
     protected void onDestroy() {
         super.onDestroy();
         io.shutdownNow();
+        // Un download in corso continua anche se si esce dall'app: alla fine Android chiede comunque conferma.
         web.destroy();
     }
 
@@ -201,7 +231,8 @@ public class MainActivity extends Activity {
 
     private void render() {
         boolean up = state == State.UP;
-        switch (state) {
+        if (downloading != null) status.setText(getString(R.string.status_download, downloadPercent));
+        else switch (state) {
             case UP: status.setText(getString(R.string.status_up, Net.DISPLAY)); break;
             case STARTING: status.setText(R.string.status_starting); break;
             case STOPPING: status.setText(R.string.status_stopping); break;
@@ -211,6 +242,7 @@ public class MainActivity extends Activity {
         dot.setBackgroundTintList(ColorStateList.valueOf(getColor(dotColor)));
         // Durante la partita la barra offre solo il ritorno alla console; su una TV non c'è console.
         home.setVisibility(up && !onHome && !isTv ? View.VISIBLE : View.GONE);
+        badge.setVisibility(update != null && downloading == null ? View.VISIBLE : View.GONE);
         if (!up) showShell(state == State.STARTING || autoStart ? "starting" : state == State.STOPPING ? "stopping" : error != null ? error : "stopped");
         else shellState = null;
         // Su una TV lo schermo non deve spegnersi né passare al salvaschermo durante la partita.
@@ -230,15 +262,18 @@ public class MainActivity extends Activity {
     private void showMenu(View anchor) {
         PopupMenu menu = new PopupMenu(this, anchor);
         boolean running = state == State.UP || state == State.STARTING;
+        if (update != null && downloading == null) menu.getMenu().add(Menu.NONE, MENU_UPDATE, 0, getString(R.string.update_menu, update.version));
         if (state == State.UP) menu.getMenu().add(Menu.NONE, MENU_QR, 0, R.string.qr);
         if (state == State.UP) menu.getMenu().add(Menu.NONE, MENU_SHARE, 0, R.string.share);
         menu.getMenu().add(Menu.NONE, MENU_LOG, 1, R.string.log);
         if (state != State.STOPPING) menu.getMenu().add(Menu.NONE, MENU_TOGGLE, 2, running ? R.string.stop : R.string.start);
+        if (update == null && downloading == null) menu.getMenu().add(Menu.NONE, MENU_UPDATE, 3, R.string.update_check);
         menu.setOnMenuItemClickListener(item -> {
             switch (item.getItemId()) {
                 case MENU_QR: showAddresses(); break;
                 case MENU_SHARE: shareUrl(); break;
                 case MENU_LOG: showLog(true); break;
+                case MENU_UPDATE: if (update != null) confirmUpdate(); else checkForUpdate(true); break;
                 default: toggle();
             }
             return true;
@@ -258,6 +293,121 @@ public class MainActivity extends Activity {
         }
         String host = url == null ? "" : Uri.parse(url).getHost();
         web.loadUrl(ADDRESSES + "#" + (host == null ? "" : host) + "," + Net.PORT + (isTv ? ",tv" : ""));
+    }
+
+    /** Chiede a GitHub l'ultima release. Con loud=true dice com'è andata anche se non c'è niente di nuovo. */
+    private void checkForUpdate(boolean loud) {
+        if (checking) return;
+        checking = true;
+        if (loud) Toast.makeText(this, R.string.update_checking, Toast.LENGTH_SHORT).show();
+        new Thread(() -> {
+            Updater.Release found = null;
+            Exception failure = null;
+            try {
+                found = Updater.latest();
+            } catch (Exception e) {
+                failure = e;
+            }
+            Updater.Release result = found;
+            Exception error = failure;
+            main.post(() -> {
+                checking = false;
+                if (isFinishing() || isDestroyed()) return;
+                if (error != null) {
+                    if (loud) {
+                        ServerLog.add(this, "Aggiornamenti: " + error);
+                        Toast.makeText(this, R.string.update_offline, Toast.LENGTH_LONG).show();
+                    }
+                    return;
+                }
+                update = result;
+                render();
+                if (result != null) ServerLog.add(this, "Aggiornamenti: c'è la " + result.version + " (" + result.apkName + ")");
+                if (loud && result != null) confirmUpdate();
+                else if (loud) Toast.makeText(this, getString(R.string.update_none, BuildConfig.VERSION_NAME), Toast.LENGTH_LONG).show();
+            });
+        }, "updater").start();
+    }
+
+    /** Prima di scaricare dice quanto pesa e che la partita in corso finisce. */
+    private void confirmUpdate() {
+        boolean running = state == State.UP || state == State.STARTING;
+        String message = getString(R.string.update_message, update.megabytes())
+                + (running ? " " + getString(R.string.update_message_running) : "")
+                + " " + getString(R.string.update_message_reopen);
+        new AlertDialog.Builder(this)
+                .setTitle(getString(R.string.update_title, update.version))
+                .setMessage(message)
+                .setPositiveButton(R.string.update_go, (d, w) -> {
+                    if (canInstall()) download();
+                    else askInstallPermission();
+                })
+                .setNegativeButton(R.string.update_later, null)
+                .show();
+    }
+
+    /** Da Android 8 ogni app che installa altre app va autorizzata a parte: qui, per sé stessa. */
+    private boolean canInstall() {
+        return Build.VERSION.SDK_INT < 26 || getPackageManager().canRequestPackageInstalls();
+    }
+
+    private void askInstallPermission() {
+        try {
+            startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName())));
+            waitingInstallPermission = true;
+            Toast.makeText(this, R.string.update_allow, Toast.LENGTH_LONG).show();
+        } catch (ActivityNotFoundException e) {
+            // Alcune TV non hanno questa schermata: ci prova lo stesso, chiederà Android.
+            download();
+        }
+    }
+
+    private void download() {
+        if (downloading != null || update == null) return;
+        Updater.Release release = update;
+        downloadPercent = 0;
+        ServerLog.add(this, "Aggiornamenti: scarico " + release.apkName);
+        downloading = new Thread(() -> {
+            Exception failure = null;
+            try {
+                Updater.install(getApplicationContext(), release, percent -> main.post(() -> {
+                    if (isDestroyed()) return;
+                    downloadPercent = percent;
+                    render();
+                }));
+            } catch (Exception e) {
+                failure = e;
+            }
+            Exception error = failure;
+            main.post(() -> {
+                downloading = null;
+                if (error != null) ServerLog.add(getApplicationContext(), "Aggiornamenti: non riuscito, " + error);
+                if (isDestroyed()) return;
+                render();
+                if (error == null || isFinishing()) return;
+                Toast.makeText(this, error instanceof Updater.CorruptException ? R.string.update_corrupt : R.string.update_failed,
+                        Toast.LENGTH_LONG).show();
+            });
+        }, "download");
+        downloading.start();
+        render();
+    }
+
+    /** L'esito della sessione di installazione: di solito Android vuole prima la conferma dell'utente. */
+    private void handleInstallStatus(Intent intent) {
+        if (intent == null || !Updater.ACTION_STATUS.equals(intent.getAction())) return;
+        int code = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
+        intent.setAction(null); // non va ripetuto se l'activity si ricrea
+        if (code == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+            Intent confirm = intent.getParcelableExtra(Intent.EXTRA_INTENT);
+            if (confirm != null) startActivity(confirm);
+        } else if (code == PackageInstaller.STATUS_FAILURE_ABORTED) {
+            Toast.makeText(this, R.string.update_aborted, Toast.LENGTH_SHORT).show();
+        } else if (code != PackageInstaller.STATUS_SUCCESS) {
+            ServerLog.add(this, "Aggiornamenti: installazione non riuscita (" + code + ") "
+                    + intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE));
+            Toast.makeText(this, R.string.update_failed, Toast.LENGTH_LONG).show();
+        }
     }
 
     private void toggle() {

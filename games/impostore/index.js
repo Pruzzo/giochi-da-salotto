@@ -2,7 +2,7 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openRoom } from '../shared/room.js';
-import { Game, MAX_PLAYERS, MIN_PLAYERS } from './game.js';
+import { Game, MIN_PLAYERS } from './game.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -48,7 +48,9 @@ export default {
   title: "L'impostore",
   tagline: 'Tutti sanno la parola. Tranne uno.',
   description: 'Un indizio a testa, a voce, poi si vota. L’impostore fa finta di sapere, gli altri lo smascherano.',
-  meta: [`${MIN_PLAYERS}–${MAX_PLAYERS} giocatori`, 'Individuale'],
+  min: MIN_PLAYERS,
+  shelf: 'parole',
+  testa: 1,
   page: join(here, 'public', 'index.html'),
   publicDir: join(here, 'public'),
   start,

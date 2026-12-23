@@ -2,7 +2,7 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openRoom } from '../shared/room.js';
-import { Game, MAX_PLAYERS } from './game.js';
+import { Game } from './game.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -39,7 +39,8 @@ export default {
   title: 'Babbo Natale si è perso',
   tagline: 'I regali sono sparsi per mezza Italia. Lui pure.',
   description: 'Compra e rivendi tra le città finché non hai tutti i regali della lista, poi apri le finestre giuste. Vince chi lo trova presto e con più monete.',
-  meta: [`1–${MAX_PLAYERS} giocatori`, 'Individuale'],
+  shelf: 'memoria',
+  testa: 3,
   page: join(here, 'public', 'index.html'),
   publicDir: join(here, 'public'),
   start,

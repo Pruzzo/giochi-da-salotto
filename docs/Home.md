@@ -19,23 +19,31 @@ Si può usare in **due modi**: con l'**app Android** oppure con un **server su P
 
 ## I giochi
 
-Ognuno per sé:
+I giochi stanno in quattro scaffali. Accanto a ognuno c'è quanto impegna: **al volo**, **serve attenzione** o **teste fumanti**. In ogni scaffale si parte dai più leggeri, con le alpha in fondo. Se non sapete decidere, [scegliete insieme](Come-si-gioca.md#oppure-scegliete-insieme): ognuno vota dal suo telefono.
 
-- **[Babbo Natale si è perso](Babbo-Natale-si-e-perso.md)**: stessa lista di regali per tutti. Si compra e si rivende tra le città, poi si cerca Babbo Natale dietro le finestre. Vince chi lo trova presto e con più monete in tasca.
-- **[Nomi, cose e città](Nomi-cose-e-citta.md)**: la ruota sceglie la lettera, tutti scrivono 5 parole a tempo, il master corregge sulla TV.
-- **[L'impostore](L-impostore.md)**: tutti hanno la stessa parola, tranne uno. Un indizio a testa, a voce, poi si vota chi stava fingendo.
-- **[Codice segreto](Codice-segreto.md)**: lo schermo nasconde 4 pastelli e ognuno prova a indovinarli dal telefono, con l'aiuto dei pallini.
-- **[L'impiccato](L-impiccato.md)**: tutti indovinano la stessa parola, ognuno sul suo telefono. La TV mostra l'omino di tutti.
-- **[Anagrammi](Anagrammi.md)**: 8 lettere estratte, più parole possibile a tempo. Quella trovata solo da te vale doppio.
-- **[Piacere!](Piacere.md)**: una fila di persone si presenta sulla TV, poi tornano sul telefono con altri vestiti: chi è? Ogni errore costa 5 secondi.
-- **[Esci dalla città](Esci-dalla-citta.md)**: la TV mostra la città per pochi secondi, poi si guida dal telefono e l'uscita si trova a memoria. Occhio alle volanti e ai posti di blocco.
-- **[Cronoscalata](Cronoscalata.md)** (alpha): una salita vera di Genova, o il Col de Turini, curva per curva. Si guida dal telefono e conta il tempo migliore.
+Parole:
 
-A squadre di due, solo in numero pari ([regole comuni](Giochi-a-squadre.md)):
+- **[Nomi, cose e città](Nomi-cose-e-citta.md)**: la ruota sceglie la lettera, tutti scrivono 5 parole a tempo, il master corregge sulla TV. *Al volo.*
+- **[L'impostore](L-impostore.md)**: tutti hanno la stessa parola, tranne uno. Un indizio a testa, a voce, poi si vota chi stava fingendo. *Al volo.*
+- **[L'impiccato](L-impiccato.md)**: tutti indovinano la stessa parola, ognuno sul suo telefono. La TV mostra l'omino di tutti. *Al volo.*
+- **[Anagrammi](Anagrammi.md)**: 8 lettere estratte, più parole possibile a tempo. Quella trovata solo da te vale doppio. *Serve attenzione.*
 
-- **[Labirinto al buio](Labirinto-al-buio.md)**: uno muove l'omino al buio con la torcia sul telefono, l'altro ha la mappa, che ogni tanto si capovolge.
-- **[Disinnesca la bomba](Disinnesca-la-bomba.md)**: uno ha la bomba sul telefono, l'altro il manuale per smontarla.
-- **[Rally a due](Rally-a-due.md)** (alpha): colline piene di bivi, nella nebbia. Il pilota vede il bivio solo quando ci arriva, il navigatore sa dove girare.
+Occhio e memoria:
+
+- **[Piacere!](Piacere.md)**: una fila di persone si presenta sulla TV, poi tornano sul telefono con altri vestiti: chi è? Ogni errore costa 5 secondi. *Al volo.*
+- **[Babbo Natale si è perso](Babbo-Natale-si-e-perso.md)**: stessa lista di regali per tutti. Si compra e si rivende tra le città, poi si cerca Babbo Natale dietro le finestre. Vince chi lo trova presto e con più monete in tasca. *Teste fumanti.*
+- **[Codice segreto](Codice-segreto.md)**: lo schermo nasconde 4 pastelli e ognuno prova a indovinarli dal telefono, con l'aiuto dei pallini. *Teste fumanti.*
+
+Al volante:
+
+- **[Esci dalla città](Esci-dalla-citta.md)**: la TV mostra la città per pochi secondi, poi si guida dal telefono e l'uscita si trova a memoria. Occhio alle volanti e ai posti di blocco. *Serve attenzione.*
+- **[Cronoscalata](Cronoscalata.md)** (alpha): una salita vera di Genova, o il Col de Turini, curva per curva. Si guida dal telefono e conta il tempo migliore. *Al volo.*
+
+In coppia, a squadre di due, solo in numero pari ([regole comuni](Giochi-a-squadre.md)):
+
+- **[Labirinto al buio](Labirinto-al-buio.md)**: uno muove l'omino al buio con la torcia sul telefono, l'altro ha la mappa, che ogni tanto si capovolge. *Teste fumanti.*
+- **[Disinnesca la bomba](Disinnesca-la-bomba.md)**: uno ha la bomba sul telefono, l'altro il manuale per smontarla. *Teste fumanti.*
+- **[Rally a due](Rally-a-due.md)** (alpha): colline piene di bivi, nella nebbia. Il pilota vede il bivio solo quando ci arriva, il navigatore sa dove girare. *Serve attenzione.*
 
 Fino a 12 giocatori per partita. Come si accende un gioco, come si entra e come si vincono le stelle della serata è in [Come si gioca](Come-si-gioca.md).
 

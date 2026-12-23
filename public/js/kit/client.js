@@ -89,6 +89,7 @@ export function startClient({ namespace, storage, views }) {
       : `p:${state.phase}:${state.round}:${state.you?.isAdmin ? 'a' : 'g'}:${state.you?.slot ?? ''}`;
     if (key !== viewKey) mount((state.role === 'tv' ? views.tv : views.phone)(state, ctx), key);
     view.update(state);
+    for (const el of view.el.querySelectorAll('.switch')) el.refresh?.(state);
   }
 
   function hello() {

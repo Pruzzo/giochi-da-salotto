@@ -2,7 +2,7 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openRoom } from '../shared/room.js';
-import { Game, MAX_PLAYERS } from './game.js';
+import { Game } from './game.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -42,7 +42,8 @@ export default {
   title: 'Anagrammi',
   tagline: "Otto lettere, tutte le parole che trovi.",
   description: "Le parole lunghe valgono di più. Quelle che trovi solo tu valgono doppio.",
-  meta: [`1–${MAX_PLAYERS} giocatori`, 'Individuale'],
+  shelf: 'parole',
+  testa: 2,
   page: join(here, 'public', 'index.html'),
   publicDir: join(here, 'public'),
   start,

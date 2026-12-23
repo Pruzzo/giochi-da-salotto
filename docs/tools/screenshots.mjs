@@ -3,7 +3,7 @@
 //   npm i --no-save playwright-core
 //   node docs/tools/screenshots.mjs docs/img
 // CHROME=/percorso/di/chrome se non è in /usr/bin/google-chrome.
-// ONLY=piacere per rifare solo gli screenshot di Piacere!
+// ONLY=piacere per rifare solo gli screenshot di Piacere!, ONLY=scelta per quelli di Scegliete insieme
 // Il server parte con impostazioni nuove, quindi con lo stile predefinito.
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
@@ -127,6 +127,13 @@ try {
   await shot(giulia, 'ncc-telefono-sala-admin');
   await shot(marco, 'ncc-telefono-sala');
   await shot(tv, 'ncc-tv-sala');
+  // In tre: i giochi in coppia sono spenti, in console e in Cambia gioco
+  await consolePhone.locator('.game:disabled').first().evaluate((el) => scrollTo(0, el.getBoundingClientRect().top + scrollY - 330));
+  await shot(consolePhone, 'console-spenti');
+  await giulia.getByRole('button', { name: 'Cambia gioco' }).click();
+  await giulia.locator('.switch').evaluate((el) => el.scrollIntoView());
+  await shot(giulia, 'telefono-cambia-gioco');
+  await giulia.getByRole('button', { name: 'Annulla' }).click();
 
   await giulia.getByRole('button', { name: 'Fai girare la ruota' }).click();
   await shot(tv, 'ncc-tv-ruota', 1200);
@@ -182,6 +189,31 @@ try {
     await b.context().close();
   }
   await closeGame(consolePhone);
+  }
+
+  // ---------- Scegliete insieme ----------
+  if (!ONLY || ONLY === 'scelta') {
+    await consolePhone.locator('.game--vote').click();
+    await shot(consolePhone, 'scelta-console');
+    await consolePhone.getByRole('button', { name: 'Fate scegliere a tutti' }).click();
+    await tv.locator('.vote-grid').waitFor();
+    const people = [];
+    for (const name of ['Giulia', 'Marco', 'Sara', 'Luca']) {
+      const p = await open(phoneCtx(), '/');
+      await join(p, name, { admin: name === 'Giulia' });
+      people.push(p);
+    }
+    for (const [i, title] of ['Anagrammi', 'Anagrammi', 'Piacere!'].entries()) await people[i].locator('.pick', { hasText: title }).click();
+    await shot(people[0], 'scelta-telefono-master');
+    await shot(people[3], 'scelta-telefono');
+    await shot(tv, 'scelta-tv-voti');
+    await people[3].locator('.pick', { hasText: "L'impiccato" }).click();
+    await people[0].getByRole('button', { name: 'Gioca al più votato' }).click();
+    await shot(tv, 'scelta-tv-esito');
+    await tv.waitForFunction(() => document.title === 'Anagrammi', null, { timeout: 15000 });
+    await wait(1000);
+    for (const p of people) await p.context().close();
+    await closeGame(consolePhone);
   }
 
   // ---------- Piacere! ----------

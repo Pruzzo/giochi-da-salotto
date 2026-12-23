@@ -103,3 +103,20 @@ test('uno stile salvato che non esiste più torna al predefinito', () => {
   const { platform } = setup({ style: 'neon' });
   assert.equal(platform.view().style, 'kraft');
 });
+
+test('chi non basta per un gioco lo trova spento, e non ci si passa', () => {
+  let players = 0;
+  const games = [{ id: 'a', title: 'A' }, { id: 'b', title: 'B', shelf: 'coppia' }, { id: 'c', title: 'C', min: 3 }];
+  const platform = new Platform(games, { launch: () => ({ status: () => '', players: () => players, destroy() {} }) });
+  const blocked = () => platform.view().games.map((g) => Boolean(g.blocked));
+  platform.select('a');
+  assert.deepEqual(blocked(), [false, false, false]);
+  players = 5;
+  assert.deepEqual(blocked(), [false, true, false]);
+  assert.throws(() => platform.switchTo('b'), /numero pari/);
+  assert.equal(platform.activeId, 'a');
+  players = 2;
+  assert.deepEqual(blocked(), [false, false, true]);
+  platform.switchTo('b');
+  assert.equal(platform.activeId, 'b');
+});

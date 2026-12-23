@@ -105,9 +105,9 @@ public class MainActivity extends Activity {
         setupWebView();
 
         // Il carattere del nastro Dymo, lo stesso del gioco.
-        Typeface elite = Typeface.createFromAsset(getAssets(), "fonts/special_elite.ttf");
+        Typeface fredoka = Typeface.createFromAsset(getAssets(), "fonts/fredoka.ttf");
         for (int id : new int[] {R.id.status, R.id.home, R.id.log_title, R.id.log_copy, R.id.log_close}) {
-            ((TextView) findViewById(id)).setTypeface(elite);
+            ((TextView) findViewById(id)).setTypeface(fredoka);
         }
 
         home.setOnClickListener(v -> web.loadUrl(Net.LOCAL + "/console"));

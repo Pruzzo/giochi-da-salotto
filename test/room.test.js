@@ -17,6 +17,7 @@ function setup() {
   const platform = {
     list: () => [{ id: 'codice-segreto', title: 'Codice segreto' }, { id: 'impiccato', title: "L'impiccato" }],
     switchTo: (id) => switched.push(id),
+    vote: 'scelta',
   };
   const game = new Game();
   openRoom(nsp, { game, actions: {}, status: () => '', joinUrl: 'http://x', onStatus() {}, platform });
@@ -66,4 +67,22 @@ test('solo l\'master, solo verso un altro gioco, mai a metà turno', async () =>
   assert.equal((await anna.act('switchGame', { gameId: 'impiccato' })).ok, true);
   await flush();
   assert.deepEqual(switched, ['impiccato']);
+});
+
+test('il master fa scegliere a tutti, mai a metà turno', async () => {
+  const { game, phone, switched } = setup();
+  const anna = phone({ role: 'player', name: 'Anna', admin: true });
+  const bruno = phone({ role: 'player', name: 'Bruno' });
+  await anna.ready;
+  await bruno.ready;
+  await flush();
+  assert.equal(anna.socket.sent.canVote, true);
+  assert.match((await bruno.act('voteGame')).error, /Solo il master/);
+  game.code = [1, 2, 3, 4];
+  game.phase = 'playing';
+  assert.equal((await anna.act('voteGame')).ok, false);
+  game.phase = 'lobby';
+  assert.equal((await anna.act('voteGame')).ok, true);
+  await flush();
+  assert.deepEqual(switched, ['scelta']);
 });

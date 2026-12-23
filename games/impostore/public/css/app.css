@@ -74,7 +74,7 @@
 .imp-votes { font-weight: 600; }
 
 /* ---------- Kraft: un peso solo, parole a pennarello ---------- */
-[data-style="kraft"] :is(.secret__say, .imp-cat b, .imp-play .side-note, .imp-votes) { font-weight: 400; }
+[data-style="kraft"] :is(.secret__say, .imp-cat b, .imp-play .side-note, .imp-votes) { font-weight: 700; }
 [data-style="kraft"] .secret { border-radius: 4px; box-shadow: 0 2px 6px rgb(60 35 10 / .3); }
 [data-style="kraft"] .secret__word { font-family: var(--word); font-weight: 400; color: var(--felt); }
 [data-style="kraft"] .imp-speaker { font-family: var(--word); }

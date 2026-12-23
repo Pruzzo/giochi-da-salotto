@@ -8,13 +8,14 @@ import { GameError } from './table.js';
  * @param actions   { nome: (player, msg) => void } azioni dei giocatori
  * @param status    () => string  stato breve mostrato in console
  * @param session   le vittorie della serata (server/session.js), facoltativo
- * @param platform  { list(), switchTo(id) } la console, per cambiare gioco dalla sala d'attesa; facoltativo
+ * @param platform  { list(), switchTo(id), vote } la console, per cambiare gioco o sceglierlo insieme; facoltativo
  */
 export function openRoom(nsp, { game, actions, status, joinUrl, onStatus, session = null, platform = null }) {
   const gameId = nsp.name?.slice(1);
   let pending = false;
   let lastStatus = status();
   let lastPhase = game.phase;
+  let lastPlayers = game.players.size;
   let awarded = new Set(); // chi ha appena vinto una stellina, finché resta la schermata finale
 
   /** Ogni partita che arriva alla fine assegna le vittorie della serata, una volta sola. */
@@ -39,8 +40,10 @@ export function openRoom(nsp, { game, actions, status, joinUrl, onStatus, sessio
       trackFinal();
       for (const socket of nsp.sockets.values()) sendState(socket);
       const next = status();
-      if (next !== lastStatus) {
+      // Anche solo quanti siete conta: la console spegne i giochi che non si possono giocare.
+      if (next !== lastStatus || game.players.size !== lastPlayers) {
         lastStatus = next;
+        lastPlayers = game.players.size;
         onStatus();
       }
     });
@@ -53,12 +56,15 @@ export function openRoom(nsp, { game, actions, status, joinUrl, onStatus, sessio
 
   /** Accanto a ogni nome le sue vittorie della serata; a fine partita, chi ne ha appena presa una. */
   function withSession(state) {
-    const games = platform ? platform.list().filter((g) => g.id !== gameId) : [];
-    if (!session) return { ...state, joinUrl, games };
+    // Regole e frasi dei giochi servono solo dove si sceglie insieme, che le aggiunge da sé.
+    const games = platform ? platform.list().filter((g) => g.id !== gameId).map(({ tagline, description, ...g }) => g) : [];
+    const canVote = Boolean(platform?.vote) && platform.vote !== gameId;
+    if (!session) return { ...state, joinUrl, games, canVote };
     return {
       ...state,
       joinUrl,
       games,
+      canVote,
       players: state.players.map((p) => ({ ...p, wins: session.winsOf(p.name), wonNow: awarded.has(p.id) })),
       session: session.view(),
     };
@@ -80,9 +86,18 @@ export function openRoom(nsp, { game, actions, status, joinUrl, onStatus, sessio
     switchGame: (p, a) => {
       game.requireAdmin(p);
       game.requirePhase('lobby', 'final');
-      if (!platform?.list().some((g) => g.id === a.gameId && g.id !== gameId)) throw new GameError('Questo gioco non c\'è.');
+      const next = platform?.list().find((g) => g.id === a.gameId && g.id !== gameId);
+      if (!next) throw new GameError('Questo gioco non c\'è.');
+      if (next.blocked) throw new GameError(next.blocked);
       // Dopo la risposta: il cambio chiude questa stanza e tutte le sue connessioni.
       setImmediate(() => platform.switchTo(a.gameId));
+    },
+    // Il master fa scegliere a tutti: ognuno vota dal suo telefono, poi si passa al gioco più votato.
+    voteGame: (p) => {
+      game.requireAdmin(p);
+      game.requirePhase('lobby', 'final');
+      if (!platform?.vote || platform.vote === gameId) throw new GameError('Questa azione non è disponibile adesso.');
+      setImmediate(() => platform.switchTo(platform.vote));
     },
     removePlayer: (p, a) => {
       const removed = game.removePlayer(p, a.playerId);
@@ -140,6 +155,7 @@ export function openRoom(nsp, { game, actions, status, joinUrl, onStatus, sessio
 
   return {
     status,
+    players: () => game.players.size,
     destroy() {
       nsp.off('connection', onConnection);
       game.clearPhaseTimer();

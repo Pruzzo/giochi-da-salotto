@@ -1,0 +1,60 @@
+/* Scegliete insieme: le righe dei giochi sono quelle di "Cambia gioco" (kit.css), con i voti. */
+
+/* ---------- Telefono ---------- */
+.picks { display: flex; flex-direction: column; gap: var(--s4); }
+.pick { align-items: flex-start; padding-block: 10px; }
+.pick .art { margin-top: 2px; }
+.pick__desc { display: none; margin-top: var(--s1); font-size: .9375rem; line-height: 1.4; }
+.pick[aria-pressed="true"] .pick__desc { display: block; }
+.pick__votes { color: var(--art-spot); font-size: .9375rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.pick__side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: var(--s2); }
+.pick[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--red), inset 0 0 0 5px var(--art-white); }
+.pick__mark { display: none; padding: 3px 7px 2px; border-radius: 4px; background: var(--art-white); color: var(--red); font-size: var(--t-label); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; line-height: 1.3; transform: rotate(-5deg); }
+.pick[aria-pressed="true"] .pick__mark { display: block; }
+.pick__mine strong { display: block; }
+.pick__mine { line-height: 1.4; text-wrap: pretty; }
+.dock .btn:disabled { cursor: not-allowed; }
+
+/* ---------- Il gioco scelto ---------- */
+.chosen { --u: 16px; display: flex; flex-direction: column; align-items: center; gap: var(--u); text-align: center; }
+.chosen__lead { font-size: calc(var(--u) * 1.25); font-weight: 700; }
+.chosen__art { display: grid; place-items: center; width: calc(var(--u) * 9); height: calc(var(--u) * 9); border-radius: calc(var(--u) * 1.4); background: var(--shelf); }
+.chosen__art .art { width: 74%; height: 74%; }
+.chosen__title { text-wrap: balance; }
+.chosen__why { font-size: calc(var(--u) * 1.1); text-wrap: balance; }
+
+/* ---------- TV ---------- */
+.vote {
+  display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--q) * 9.5); grid-template-rows: auto minmax(0, 1fr);
+  column-gap: calc(var(--q) * 1.4); row-gap: calc(var(--q) * .9);
+  padding: var(--q) calc(var(--q) * 1.4) var(--q) calc(var(--margin) + var(--q) * .2);
+}
+.vote-head { display: flex; flex-direction: column; gap: calc(var(--q) * .2); min-width: 0; }
+.vote-head__title { font-family: var(--school); font-weight: 400; font-size: calc(var(--q) * 1.9); line-height: 1.25; color: var(--ink-deep); }
+.vote-head__say { font-size: calc(var(--q) * .95); line-height: 1.35; }
+.vote-grid { grid-row: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: calc(var(--q) * .6); }
+.tile-vote {
+  display: grid; grid-template-columns: calc(var(--q) * 2.1) minmax(0, 1fr); grid-template-rows: calc(var(--q) * 2.1) auto minmax(0, 1fr);
+  column-gap: calc(var(--q) * .4); align-items: center;
+  padding: calc(var(--q) * .4) calc(var(--q) * .5); border-radius: calc(var(--q) * .6); background: var(--shelf); color: var(--art-white);
+}
+.tile-vote .art { width: 100%; height: 100%; }
+.tile-vote__title { grid-area: 2 / 1 / auto / -1; margin-top: calc(var(--q) * .2); font-family: var(--display, var(--hand)); font-size: calc(var(--q) * .84); font-weight: 700; line-height: 1.12; }
+.tile-vote__who { grid-area: 3 / 1 / auto / -1; align-self: start; font-size: calc(var(--q) * .72); font-weight: 600; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile-vote__count { grid-area: 1 / 2; justify-self: end; }
+.tile-vote__n { display: grid; place-items: center; min-width: calc(var(--q) * 1.8); height: calc(var(--q) * 1.8); padding-inline: calc(var(--q) * .3); border-radius: calc(var(--q) * .9); background: var(--art-spot); color: #17181b; font-size: calc(var(--q) * 1.2); font-weight: 800; line-height: 1; animation: vote-in .35s var(--out); }
+@keyframes vote-in { from { transform: scale(1.6); opacity: 0; } }
+.tile-vote.is-top { box-shadow: 0 0 0 calc(var(--q) * .14) var(--paper), 0 0 0 calc(var(--q) * .36) var(--red); }
+.tile-vote.is-off { background: var(--paper); box-shadow: inset 0 0 0 2px var(--grid); color: var(--pencil); }
+.tile-vote.is-off .art { padding: 8%; border-radius: 18%; background: var(--shelf); filter: grayscale(1); opacity: .45; }
+.tile-vote.is-off .tile-vote__who { grid-area: 1 / 2; align-self: center; font-size: calc(var(--q) * .62); line-height: 1.2; white-space: normal; color: var(--ink); }
+.vote-side { grid-column: 2; grid-row: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: calc(var(--q) * .5); min-width: 0; text-align: center; }
+.vote-side .qr { width: calc(var(--q) * 9); }
+.vote-side .cover__url { font-size: calc(var(--q) * .85); }
+.vote-side__title { margin-top: calc(var(--q) * .8); font-size: calc(var(--q) * .9); font-weight: 800; line-height: 1.3; }
+.vote-side__names { font-size: calc(var(--q) * .9); font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.vote-chosen { display: grid; place-items: center; }
+.vote-chosen .chosen { --u: calc(var(--q) * 1.1); }
+.vote-chosen .chosen__title { font-size: calc(var(--q) * 3); line-height: 1.2; }
+
+[data-style="enigmistica"] :is(.tile-vote, .tile-vote__n, .chosen__art, .pick__mark) { border-radius: 0; }

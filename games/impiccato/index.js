@@ -2,7 +2,7 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openRoom } from '../shared/room.js';
-import { Game, MAX_PLAYERS } from './game.js';
+import { Game } from './game.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -42,7 +42,8 @@ export default {
   title: "L'impiccato",
   tagline: "Una parola per tutti, un omino a testa.",
   description: "Si vedono solo la prima e l’ultima lettera. Vince chi la trova in fretta e sbaglia meno.",
-  meta: [`1–${MAX_PLAYERS} giocatori`, 'Individuale'],
+  shelf: 'parole',
+  testa: 1,
   page: join(here, 'public', 'index.html'),
   publicDir: join(here, 'public'),
   start,

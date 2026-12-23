@@ -23,6 +23,7 @@ Ognuno per sé:
 
 - **[Babbo Natale si è perso](Babbo-Natale-si-e-perso.md)**: stessa lista di regali per tutti. Si compra e si rivende tra le città, poi si cerca Babbo Natale dietro le finestre. Vince chi lo trova presto e con più monete in tasca.
 - **[Nomi, cose e città](Nomi-cose-e-citta.md)**: la ruota sceglie la lettera, tutti scrivono 5 parole a tempo, il master corregge sulla TV.
+- **[L'impostore](L-impostore.md)**: tutti hanno la stessa parola, tranne uno. Un indizio a testa, a voce, poi si vota chi stava fingendo.
 - **[Codice segreto](Codice-segreto.md)**: lo schermo nasconde 4 pastelli e ognuno prova a indovinarli dal telefono, con l'aiuto dei pallini.
 - **[L'impiccato](L-impiccato.md)**: tutti indovinano la stessa parola, ognuno sul suo telefono. La TV mostra l'omino di tutti.
 - **[Anagrammi](Anagrammi.md)**: 8 lettere estratte, più parole possibile a tempo. Quella trovata solo da te vale doppio.

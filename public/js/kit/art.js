@@ -22,6 +22,11 @@ const ART = {
     p('M7 43h22M13 43V6h19v6M13 14l8-8'),
     dot(32, 16.5, 4.5, 'art__red'), p('M32 21v11M26.5 25.5h11M32 32l-4.5 7M32 32l4.5 7', 'art__red'),
   ],
+  // tre persone uguali: quella in mezzo, in rosso, non sa la parola
+  impostore: () => [
+    dot(10, 20, 4), p('M3.5 39v-5q0-6.5 6.5-6.5 2.5 0 4 1'), dot(38, 20, 4), p('M44.5 39v-5q0-6.5-6.5-6.5-2.5 0-4 1'),
+    dot(24, 14, 5.5, 'art__red'), p('M14.5 41v-7q0-9.5 9.5-9.5t9.5 9.5v7', 'art__red'),
+  ],
   // tre tessere, una fuori posto
   anagrammi: () => [
     p('M3 19h13v13H3zM31.5 21h13v13h-13z'), p('M17.5 13.5l12.8-2.2 2.2 12.8-12.8 2.2z', 'art__red'),

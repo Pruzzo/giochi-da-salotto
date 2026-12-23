@@ -6,6 +6,7 @@
 - [Come si gioca](Come-si-gioca.md)
   - [Babbo Natale si è perso](Babbo-Natale-si-e-perso.md)
   - [Nomi, cose e città](Nomi-cose-e-citta.md)
+  - [L'impostore](L-impostore.md)
   - [Codice segreto](Codice-segreto.md)
   - [L'impiccato](L-impiccato.md)
   - [Anagrammi](Anagrammi.md)

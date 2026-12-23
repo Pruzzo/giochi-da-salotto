@@ -23,6 +23,7 @@ Si può usare in **due modi**: con l'**app Android** oppure con un **server su P
 
 - **[Babbo Natale si è perso](docs/Babbo-Natale-si-e-perso.md)**: stessa lista di regali per tutti, si compra e si rivende tra le città, poi si cerca Babbo Natale dietro le finestre. Vince chi lo trova presto e con più monete in tasca.
 - **[Nomi, cose e città](docs/Nomi-cose-e-citta.md)**: la ruota sceglie la lettera, tutti scrivono 5 parole a tempo, il master corregge sulla TV.
+- **[L'impostore](docs/L-impostore.md)**: tutti hanno la stessa parola, tranne uno. Un indizio a testa, a voce, poi si vota chi stava fingendo.
 - **[Codice segreto](docs/Codice-segreto.md)**: lo schermo nasconde 4 pastelli e ognuno prova a indovinarli dal telefono, aiutato dai pallini.
 - **[L'impiccato](docs/L-impiccato.md)**: tutti indovinano la stessa parola, ognuno sul suo telefono; la TV mostra l'omino di ciascuno.
 - **[Anagrammi](docs/Anagrammi.md)**: 8 lettere estratte, più parole possibile; quella trovata solo da te vale doppio.

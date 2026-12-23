@@ -326,6 +326,9 @@ La risposta a un tentativo è un quadrato di quattro segni in Penna Rossa: palli
 ### La Forca (L'impiccato)
 La forca è a matita (`pencil`, tratto 3), l'omino a Penna Rossa (tratto 4): ogni errore è un giudizio e aggiunge un tratto, nell'ordine testa, corpo, braccia, gambe, disegnato con `stroke-dashoffset` in .5s. I tratti già presenti compaiono senza animazione quando la pagina si ridisegna.
 
+### La Carta Segreta (L'impostore)
+Una carta grande bordata a inchiostro. Coperta mostra un retro a righe diagonali color quadretto, con un punto interrogativo; tenendo il dito premuto mostra categoria (a matita) e parola. La carta dell'impostore ha gli stessi colori, corpi e righe delle altre: niente rosso, niente vibrazione, perché chi sbircia non deve distinguerla. Sulla TV le carte in piccolo diventano piene d'inchiostro quando il giocatore ha fatto la sua parte.
+
 ### Le Caselle della Parola
 Ogni lettera è una casella sopra una riga in Biro Blu; le caselle vuote sono solo la riga. Sulla TV le caselle si tracciano una dopo l'altra (.18s l'una) mentre lo schermo sceglie la parola. Le lettere sbagliate, sul telefono e nella tabella finale, sono cancellate in Penna Rossa; sulla tastiera le lettere già nella parola diventano tratteggiate color quadretto.
 

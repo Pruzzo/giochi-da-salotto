@@ -5,6 +5,7 @@
 import codiceSegreto from './codice-segreto/index.js';
 import anagrammi from './anagrammi/index.js';
 import impiccato from './impiccato/index.js';
+import impostore from './impostore/index.js';
 import nomiCoseCitta from './nomi-cose-citta/index.js';
 import labirinto from './labirinto/index.js';
 import bomba from './bomba/index.js';
@@ -14,4 +15,4 @@ import cronoscalata from './cronoscalata/index.js';
 import rally from './rally/index.js';
 import babboNatale from './babbo-natale/index.js';
 
-export default [babboNatale, nomiCoseCitta, codiceSegreto, impiccato, anagrammi, piacere, esciDallaCitta, cronoscalata, rally, labirinto, bomba];
+export default [babboNatale, nomiCoseCitta, impostore, codiceSegreto, impiccato, anagrammi, piacere, esciDallaCitta, cronoscalata, rally, labirinto, bomba];

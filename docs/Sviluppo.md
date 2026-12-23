@@ -59,6 +59,12 @@ Per un gioco a squadre da due c'è già tutta la parte comune: scelta del colore
 - Piazza, interno dei posti, scelta della città e viaggio sono la stessa pagina del telefono: cambia solo cosa si disegna, in base a `inside`, `picking` e `you.acted`.
 - Il test `con un po' di commercio la lista si finisce` fa giocare 40 partite per difficoltà a un giocatore automatico: se i numeri dell'economia cambiano e lui non finisce più, il test fallisce.
 
+## Le carte de L'impostore
+
+- `games/impostore/words.js` ha le parole divise per categoria, con gli altri modi di dirle dopo `|` (`Frigorifero|frigo`). Per aggiungerne basta scriverle lì: un test controlla che nella stessa categoria una parola non valga come risposta per un'altra.
+- `view()` manda a ogni telefono solo la sua carta (`you.card`) e alla TV nessuna. Parola, impostore e voti escono a turno finito; l'impostore scoperto esce nella fase `guess`. Un campo nuovo nello stato deve rispettare questa regola: c'è un test che cerca la parola in ogni vista.
+- Chi si disconnette tiene il posto, perché mentre si parla i telefoni si bloccano. Il posto lo perde solo chi esce con `leave` (oggi il telefono lo offre solo in sala d'attesa e a fine partita): se era l'impostore, il turno si annulla. Il master può andare avanti senza aspettare (`advance`).
+
 ## Le persone di Piacere!
 
 Le persone sono disegnate dal codice, non da immagini, e ogni turno ne escono di nuove.
@@ -132,7 +138,7 @@ node docs/tools/partite/gira.mjs rally bomba # solo alcuni
 ```
 
 - `docs/tools/screenshots.mjs` accende un server, apre una TV e tre telefoni e gioca una partita vera. Con `ONLY=piacere` rifà solo Piacere!.
-- `docs/tools/partite/gira.mjs` accende il server con una **spia** (`spia.mjs`): un piccolo server accanto a quello vero che dice ai giocatori automatici lo stato segreto (la parola, il codice, la strada per l'uscita) e porta avanti le partite che in Chrome senza schermo andrebbero troppo piano, come la guida o la bomba. Poi lancia uno script per gioco (`babbo-natale`, `parole` per Codice segreto, L'impiccato e Anagrammi, `esci-dalla-citta`, `cronoscalata`, `labirinto`, `bomba`, `rally`), uno alla volta. Con `PAROLE=codice` (o `impiccato`, `anagrammi`) fa solo quel gioco.
+- `docs/tools/partite/gira.mjs` accende il server con una **spia** (`spia.mjs`): un piccolo server accanto a quello vero che dice ai giocatori automatici lo stato segreto (la parola, il codice, la strada per l'uscita) e porta avanti le partite che in Chrome senza schermo andrebbero troppo piano, come la guida o la bomba. Poi lancia uno script per gioco (`babbo-natale`, `parole` per Codice segreto, L'impiccato e Anagrammi, `impostore`, `esci-dalla-citta`, `cronoscalata`, `labirinto`, `bomba`, `rally`), uno alla volta. Con `PAROLE=codice` (o `impiccato`, `anagrammi`) fa solo quel gioco.
 - I nomi seguono `docs/img/<gioco>-tv-*.png` e `docs/img/<gioco>-telefono-*.png`. `OUT=cartella` li salva altrove, per guardarli prima di sostituirli.
 - Le partite cambiano ogni volta (città, parole, percorsi): dopo averle rifatte, conviene riguardare le immagini e il testo che le descrive.
 - Sui PC con poca memoria Chrome può fallire con `ERR_INSUFFICIENT_RESOURCES` se `/tmp` è pieno: meglio un gioco alla volta.

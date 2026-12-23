@@ -160,8 +160,14 @@ export function switchGame(state, act) {
   if (!state.you?.isAdmin || !state.games?.length) return null;
   const open = h('button', { class: 'btn btn--ghost btn--wide', onClick: () => show(true) }, 'Cambia gioco');
   const list = h('div', { class: 'switch__list' });
+  const vote = state.canVote && h('button', {
+    class: 'btn btn--ink btn--wide',
+    onClick: (e) => { const b = e.currentTarget; b.disabled = true; act('voteGame', {}, (res) => { b.disabled = Boolean(res?.ok); }); },
+  }, 'Fate scegliere a tutti');
   const picker = h('div', { class: 'switch__list', hidden: true },
     h('p', { class: 'note' }, 'Passate tutti al nuovo gioco. I punti di questa partita si perdono, le vittorie della serata restano.'),
+    vote,
+    vote && h('p', { class: 'note switch__or' }, 'Oppure scegli tu:'),
     list,
     h('button', { class: 'link', onClick: () => show(false) }, 'Annulla'));
 

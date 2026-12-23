@@ -111,6 +111,10 @@ button { font: inherit; }
 @keyframes stamp-down { from { transform: rotate(-6deg) scale(1.8); opacity: 0; } to { transform: rotate(-6deg) scale(1); opacity: 1; } }
 @media (hover: hover) { .game:hover:not(:disabled) { transform: translateY(-2px); } }
 
+/* Scegliete insieme: larga quanto gli scaffali, senza tagliando */
+.game--vote .game__stamp { align-self: center; margin: 0 var(--s4) 0 var(--s2); display: none; }
+.game--vote[aria-pressed="true"] .game__stamp { display: inline-block; }
+
 /* Il dock: la conferma, sempre a portata di pollice */
 .confirm {
   position: fixed; inset: auto 0 0; z-index: 4; display: flex; flex-direction: column; gap: var(--s2);

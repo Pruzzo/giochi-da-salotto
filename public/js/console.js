@@ -38,7 +38,9 @@ const send = (event, payload) => {
 
 const button = (cls, text, onClick) => h('button', { class: `pen-btn ${cls}`, type: 'button', onClick }, text);
 const capital = (text) => text.charAt(0).toUpperCase() + text.slice(1);
-const active = () => view.games.find((g) => g.id === view.activeId) ?? null;
+const find = (id) => [view.vote, ...view.games].find((g) => g && g.id === id) ?? null;
+const active = () => find(view.activeId);
+const voting = () => Boolean(view.vote) && view.activeId === view.vote.id;
 
 // ---------- Sul tavolo: il gioco acceso ----------
 
@@ -46,15 +48,16 @@ function drawTable() {
   const game = active();
   table.hidden = !game;
   if (!game) return;
+  const stop = voting() ? 'Annulla la votazione' : 'Chiudi la partita';
   const actions = closing
     ? [
-      h('p', { class: 'table__warn' }, 'I punti di questa partita si perdono. Le vittorie della serata restano.'),
-      button('pen-btn--red', 'Chiudi la partita', () => { closing = false; send('close'); }),
-      button('', 'Continua a giocare', () => { closing = false; drawTable(); }),
+      h('p', { class: 'table__warn' }, voting() ? 'I voti dati finora si perdono. Le vittorie della serata restano.' : 'I punti di questa partita si perdono. Le vittorie della serata restano.'),
+      button('pen-btn--red', stop, () => { closing = false; send('close'); }),
+      button('', voting() ? 'Continua a votare' : 'Continua a giocare', () => { closing = false; drawTable(); }),
     ]
     : [
-      h('a', { class: 'pen-btn pen-btn--ink', href: '/' }, 'Entra a giocare'),
-      button('', 'Chiudi la partita', () => { closing = true; drawTable(); }),
+      h('a', { class: 'pen-btn pen-btn--ink', href: '/' }, voting() ? 'Entra a votare' : 'Entra a giocare'),
+      button('', stop, () => { closing = true; drawTable(); }),
     ];
   fill(table,
     h('div', { class: 'table__art', 'data-shelf': game.shelf }, art(game.id)),
@@ -88,6 +91,21 @@ function card(game) {
     game.blocked && h('span', { class: 'game__blocked' }, game.blocked)));
 }
 
+/** La scheda per far votare tutti: sopra gli scaffali, si sceglie e si conferma come un gioco. */
+function voteCard({ id, title, tagline, description, shelf: colour }) {
+  return h('button', {
+    class: 'game game--vote', type: 'button', 'aria-pressed': String(id === picked), 'data-game': id, 'data-shelf': colour,
+    onClick: () => pick(id === picked ? null : id),
+  },
+  h('span', { class: 'game__top' },
+    h('span', { class: 'game__art' }, art(id)),
+    h('span', { class: 'game__text' },
+      h('span', { class: 'game__title' }, title),
+      h('span', { class: 'game__tagline' }, tagline),
+      h('span', { class: 'game__more' }, h('span', { class: 'game__desc' }, description))),
+    h('span', { class: 'stamp game__stamp', 'aria-hidden': 'true' }, 'Scelto')));
+}
+
 /** Toccare una scatola la sceglie soltanto: si parte dal dock, così non si accende un gioco per sbaglio. */
 function pick(id) {
   picked = id;
@@ -100,13 +118,15 @@ function pick(id) {
 }
 
 function drawDock() {
-  const game = view.games.find((g) => g.id === picked);
+  const game = find(picked);
   dock.hidden = !game;
   if (!game) return;
   const now = active();
+  const go = game === view.vote ? 'Fate scegliere a tutti' : now ? `Passa a ${game.title}` : `Gioca a ${game.title}`;
   fill(dock,
-    now && h('p', { class: 'confirm__warn' }, `La partita a ${now.title} finisce qui. Chi è dentro passa al nuovo gioco.`),
-    button(now ? 'pen-btn--red' : 'pen-btn--ink', now ? `Passa a ${game.title}` : `Gioca a ${game.title}`, (e) => {
+    now && h('p', { class: 'confirm__warn' }, voting() ? 'La votazione finisce qui. Chi è dentro passa al nuovo gioco.'
+      : `La partita a ${now.title} finisce qui. Chi è dentro passa ${game === view.vote ? 'a votare' : 'al nuovo gioco'}.`),
+    button(now ? 'pen-btn--red' : 'pen-btn--ink', go, (e) => {
       e.currentTarget.disabled = true;
       send(now ? 'switch' : 'select', game.id);
     }));
@@ -125,12 +145,12 @@ function draw() {
   if (!view) return;
   applyStyle(view.style);
   // Anche un gioco già scelto si lascia, se intanto è entrato o uscito qualcuno e non si può più giocare.
-  if (picked === view.activeId || view.games.find((g) => g.id === picked)?.blocked) picked = null;
+  if (picked === view.activeId || find(picked)?.blocked) picked = null;
   if (!view.activeId) closing = false;
   drawTable();
-  lead.textContent = view.activeId ? 'Cambiare gioco?' : 'Cosa si gioca stasera?';
+  lead.textContent = voting() ? 'Oppure scegli tu' : view.activeId ? 'Cambiare gioco?' : 'Cosa si gioca stasera?';
   leadNote.hidden = Boolean(view.activeId);
-  fill(shelf, shelves(view.games.filter((g) => g.id !== view.activeId)).map((s) => h('section', { class: 'shelf-group', 'data-shelf': s.id },
+  fill(shelf, view.vote && !voting() && voteCard(view.vote), shelves(view.games.filter((g) => g.id !== view.activeId)).map((s) => h('section', { class: 'shelf-group', 'data-shelf': s.id },
     h('div', { class: 'shelf-head' },
       h('h3', { class: 'shelf-title' }, s.title),
       s.note && h('p', { class: 'shelf-note' }, folk(2), s.note)),

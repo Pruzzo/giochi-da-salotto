@@ -26,6 +26,27 @@ Il gioco si presenta in stile **Kraft**: cartone, cartoncini e timbri. Sotto **A
 
 Più comodo: il master può cambiare gioco dal suo telefono, senza aprire la console. In sala d'attesa, o a fine partita, tocca **Cambia gioco** e sceglie il gioco nuovo; anche qui quelli che non si possono giocare sono spenti. Tutti ci rientrano da soli con lo stesso nome, e il master resta master. Le stelle della serata restano, i punti della partita lasciata si perdono.
 
+### Oppure scegliete insieme
+
+Non sapete a cosa giocare? Nella console tocca **Scegliete insieme**, in cima agli scaffali, e conferma con **Fate scegliere a tutti**. A serata iniziata lo fa il master dal suo telefono: **Cambia gioco**, poi **Fate scegliere a tutti**.
+
+1. Ognuno entra col suo nome (chi era già dentro ci passa da solo) e tocca il gioco che vuole. Si può cambiare idea fino all'ultimo: conta l'ultima scelta.
+2. La TV mostra tutti i giochi con i voti in diretta, e chi manca. I voti non sono segreti.
+3. Quando avete scelto tutti, il master tocca **Gioca al più votato**. Può farlo anche se qualcuno non ha ancora scelto.
+4. La TV svela il gioco e dopo 5 secondi ci arrivate tutti, con lo stesso nome e lo stesso master. Se due giochi finiscono pari, tra quelli decide la sorte.
+
+<p align="center">
+  <img src="img/scelta-console.png" width="230" alt="Scegliete insieme, nella console">
+  <img src="img/scelta-telefono-master.png" width="230" alt="Il telefono del master: la sua scelta e il comando per partire">
+  <img src="img/scelta-telefono.png" width="230" alt="Il telefono di chi non ha ancora scelto">
+</p>
+<p align="center">
+  <img src="img/scelta-tv-voti.png" width="420" alt="La TV con i voti in diretta">
+  <img src="img/scelta-tv-esito.png" width="420" alt="La TV svela il gioco scelto">
+</p>
+
+I giochi che non si possono fare in tanti quanti siete restano spenti anche qui. Se entra o esce qualcuno e un gioco si spegne, i suoi voti non contano più: tornano validi se si riaccende.
+
 ## 2. Entrate dal telefono
 
 I giocatori **non devono installare niente**. La TV mostra il QR code: ognuno lo inquadra con la fotocamera, sceglie il ruolo, scrive il nome e tocca **Entra**.

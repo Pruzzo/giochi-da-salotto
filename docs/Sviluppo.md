@@ -45,6 +45,10 @@ test/               test di regole e piattaforma
 
 La strada più corta è copiare `games/codice-segreto/`: le regole estendono `Table`, `start` chiama `openRoom` di `games/shared/room.js` con le azioni del gioco, e il client chiama `startClient` di `/js/kit/client.js` con le sue viste di telefono e TV.
 
+### Scegliete insieme
+
+`games/scelta/` è la votazione. Per la console è una stanza come i giochi (stesso `Table`, stesso `openRoom`), ma non sta in `games/index.js`: `server/index.js` la passa a `Platform` come `vote`, e `platform.view()` la dà a parte. Il master ci porta tutti con l'azione `voteGame`; alla fine la stanza chiama `platform.switchTo` e il client fa rientrare tutti, come per **Cambia gioco**.
+
 ### Giochi a squadre
 
 Per un gioco a squadre da due c'è già tutta la parte comune: scelta del colore, nome della squadra, ruoli che si scambiano, impostazioni prima di ogni turno, pausa in due, chi arriva a metà che aspetta la fine del turno.

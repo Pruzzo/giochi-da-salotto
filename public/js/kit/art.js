@@ -26,6 +26,11 @@ const bystander = (x) => [dot(x, 25, 6, 't'), p(`M${x - 10} 48v-5a10 10 0 0 1 20
 const windows = (xs, ys) => xs.flatMap((x) => ys.map((y) => box(x, y, 4, 5, 1, 'd')));
 
 const ART = {
+  // l'urna, con la scheda già segnata
+  scelta: () => [
+    p('M19 7h26a3 3 0 0 1 3 3v26H16V10a3 3 0 0 1 3-3z', 'w'), line('M24 20l6 6 11-12', 'd', 5),
+    p('M12 30h40l6 8v18a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V38z', 'y'), box(13, 34, 38, 5, 2.5, 'd'), box(18, 47, 28, 5, 2.5, 't'),
+  ],
   // la ruota a spicchi e la sua lancetta
   'nomi-cose-citta': () => [
     dot(32, 36, 24, 'w'), [0, 1, 2, 3, 4, 5, 6, 7].map((n) => p(wedge(n * 45), n % 2 ? 't' : 'd')), dot(32, 36, 6, 'w'),

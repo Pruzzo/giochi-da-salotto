@@ -5,6 +5,7 @@
   --shelf-memoria: #1f5c46; --tint-memoria: #86c7a8;
   --shelf-volante: #17181b; --tint-volante: #8d929c;
   --shelf-coppia: #74285a; --tint-coppia: #dd97c2;
+  --shelf-scelta: #6b4316; --tint-scelta: #d9a766;
   --art-white: #fbfaf5; --art-spot: #ffe45c; --art-red: #e8474e;
   --stub: #e3ecf6; --stub-line: #9db4d2;
 }
@@ -12,6 +13,7 @@
 [data-shelf="memoria"] { --shelf: var(--shelf-memoria); --tint: var(--tint-memoria); }
 [data-shelf="volante"] { --shelf: var(--shelf-volante); --tint: var(--tint-volante); }
 [data-shelf="coppia"] { --shelf: var(--shelf-coppia); --tint: var(--tint-coppia); }
+[data-shelf="scelta"] { --shelf: var(--shelf-scelta); --tint: var(--tint-scelta); }
 
 .art { display: block; flex: none; overflow: visible; stroke-linecap: round; stroke-linejoin: round; font-family: var(--hand); font-weight: 700; }
 .art__w { fill: var(--art-white); }

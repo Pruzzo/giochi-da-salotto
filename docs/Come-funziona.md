@@ -54,6 +54,7 @@ Entrando dal telefono si sceglie un ruolo:
 
 - **Un telefono va in standby o perde il Wi-Fi**: quando si riaccende ritrova posto, parole e punti. Il telefono ricorda chi sei finché non tocchi *Esci*.
 - **Si cambia gioco dalla console**: la partita in corso si cancella e tutti passano al nuovo gioco, dove rientrano con il nome.
+- **Non sapete cosa scegliere**: con [Scegliete insieme](Come-si-gioca.md#oppure-scegliete-insieme) ognuno vota dal suo telefono e si passa al gioco più votato.
 - **Il server si riavvia**: la partita riparte da zero (tutto è in memoria), e i telefoni chiedono di rientrare col nome.
 - **Arriva qualcuno a partita iniziata**: può entrare dal QR code in qualsiasi momento.
 - **Un giocatore cambia telefono** (batteria scarica…): rientra dal nuovo telefono con lo stesso nome e ritrova i suoi punti.

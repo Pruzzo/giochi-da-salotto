@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import QRCode from 'qrcode';
 import { Server } from 'socket.io';
 import games from '../games/index.js';
+import vote from '../games/scelta/index.js';
 import { announce, LOCAL_NAME } from './mdns.js';
 import { Platform, PlatformError } from './platform.js';
 import { Session } from './session.js';
@@ -58,20 +59,22 @@ const session = new Session({ onChange: broadcast });
 // Lo stile scelto dalla console resta anche dopo un riavvio del server o dell'app.
 const settings = loadSettings();
 const platform = new Platform(games, {
+  vote,
   onChange: broadcast,
   style: settings.style,
   onStyle: (style) => saveSettings({ ...settings, style }),
   launch: (game) => game.start(io.of(`/${game.id}`), { joinUrl, onStatus: broadcast, session, platform: shelf }),
 });
 
-// Cosa vede un gioco della console: l'elenco dei giochi e il modo di passare a un altro.
+// Cosa vede un gioco della console: l'elenco dei giochi, il modo di passare a un altro e quello di sceglierlo insieme.
 const shelf = {
-  list: () => platform.view().games.map(({ id, title, shelf, testa, min, alpha, blocked }) => ({ id, title, shelf, testa, min, alpha, blocked })),
+  vote: vote.id,
+  list: () => platform.list(),
   switchTo: (id) => platform.switchTo(id),
 };
 
 // Un gioco spento non accetta connessioni.
-for (const game of games) {
+for (const game of [...games, vote]) {
   io.of(`/${game.id}`).use((_socket, next) => {
     next(platform.activeId === game.id ? undefined : new Error('Gioco non acceso'));
   });

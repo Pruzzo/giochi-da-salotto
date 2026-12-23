@@ -19,7 +19,7 @@ Si può usare in **due modi**: con l'**app Android** oppure con un **server su P
 
 ## I giochi
 
-I giochi stanno in quattro scaffali. Accanto a ognuno c'è quanto impegna: **al volo**, **serve attenzione** o **teste fumanti**. In ogni scaffale si parte dai più leggeri, con le alpha in fondo.
+I giochi stanno in quattro scaffali. Accanto a ognuno c'è quanto impegna: **al volo**, **serve attenzione** o **teste fumanti**. In ogni scaffale si parte dai più leggeri, con le alpha in fondo. Se non sapete decidere, [scegliete insieme](Come-si-gioca.md#oppure-scegliete-insieme): ognuno vota dal suo telefono.
 
 Parole:
 

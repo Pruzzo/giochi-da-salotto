@@ -20,8 +20,10 @@ export function blockedBy({ min = 1, shelf }, players) {
 }
 
 export class Platform {
-  constructor(games, { launch, onChange = () => {}, style, onStyle = () => {} }) {
-    this.games = new Map(games.map((game) => [game.id, game]));
+  /** @param vote  la stanza dove si sceglie insieme: si accende come un gioco, ma non sta tra i giochi */
+  constructor(games, { vote = null, launch, onChange = () => {}, style, onStyle = () => {} }) {
+    this.games = new Map([...games, ...(vote ? [vote] : [])].map((game) => [game.id, game]));
+    this.vote = vote;
     this.launch = launch;
     this.onChange = onChange;
     this.activeId = null;
@@ -76,23 +78,27 @@ export class Platform {
     this.onChange();
   }
 
+  /** I giochi degli scaffali. Senza lo stato: la votazione legge questo elenco proprio per dire il suo. */
+  list() {
+    const { players } = this;
+    return [...this.games.values()].filter((g) => g !== this.vote)
+      .map(({ id, title, tagline = '', description, shelf = null, testa = null, min = 1, alpha = false }) => ({
+        id, title, alpha, tagline, description, shelf, testa, min,
+        blocked: id === this.activeId ? null : blockedBy({ min, shelf }, players),
+      }));
+  }
+
   view() {
+    const { vote } = this;
     return {
       activeId: this.activeId,
       style: this.style,
       styles: STYLES,
-      games: [...this.games.values()].map(({ id, title, tagline = '', description, shelf = null, testa = null, min = 1, alpha = false }) => ({
-        id,
-        title,
-        alpha,
-        tagline,
-        description,
-        shelf,
-        testa,
-        min,
-        blocked: id === this.activeId ? null : blockedBy({ min, shelf }, this.players),
-        status: id === this.activeId ? this.session.status() : null,
-      })),
+      vote: vote && {
+        id: vote.id, title: vote.title, tagline: vote.tagline, description: vote.description, shelf: vote.shelf,
+        status: vote.id === this.activeId ? this.session.status() : null,
+      },
+      games: this.list().map((game) => ({ ...game, status: game.id === this.activeId ? this.session.status() : null })),
     };
   }
 }

@@ -1,0 +1,81 @@
+/* Solo "L'impostore": la carta segreta, i sospettati, chi parla. Il resto è in /css/kit.css. */
+
+/* ---------- Telefono ---------- */
+.imp { gap: var(--s4); }
+.imp:not(:has(.sheet-head)) { padding-top: var(--s4); }
+.imp .shout--small { overflow-wrap: anywhere; line-height: 1.3; }
+.imp > .word-form { display: flex; flex-direction: column; gap: var(--s4); }
+.imp > .word-form[hidden] { display: none; }
+
+/* La carta: coperta è un retro a righe, tenendo premuto mostra il davanti. Uguale per tutti. */
+.secret {
+  position: relative; flex: none; display: grid; place-items: center; width: 100%; height: min(46vh, 320px); padding: 0; overflow: hidden;
+  border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); color: var(--ink);
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.secret--small { height: 168px; }
+.secret__back, .secret__front { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s3); width: 100%; height: 100%; padding: var(--s4); text-align: center; }
+.secret__back { background: repeating-linear-gradient(-45deg, var(--grid) 0 2px, transparent 2px 10px); }
+.secret__front { visibility: hidden; }
+.secret.is-open .secret__back { visibility: hidden; }
+.secret.is-open .secret__front { visibility: visible; }
+.secret__mark { display: grid; place-items: center; width: 1.6em; height: 1.6em; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); font-size: 2.6rem; line-height: 1; }
+.secret--small .secret__mark { font-size: 1.6rem; }
+.secret__say { padding: var(--s1) var(--s3); background: var(--paper); font-weight: 600; }
+.secret__cat { color: var(--pencil); font-size: var(--t-body); }
+.secret__word { font-size: clamp(1.7rem, 8.5vw, 2.4rem); line-height: 1.2; font-weight: 700; overflow-wrap: anywhere; }
+
+.suspects { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+.suspect { min-height: 60px; min-width: 0; padding: var(--s2) var(--s3); border: 2px solid var(--grid); border-radius: 6px; background: var(--paper); font-size: 1.05rem; hyphens: auto; }
+.suspect[aria-pressed="true"] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+.suspect[aria-pressed="true"] .written { color: var(--red); }
+
+.imp-word { font-size: 2.2rem; line-height: 1.2; }
+.imp-who { font-size: 1.6rem; line-height: 1.3; margin-bottom: var(--s2); }
+.imp-word + .note { margin-top: var(--s4); }
+
+/* ---------- TV ---------- */
+.imp-top { font-size: calc(var(--q) * 1.7); }
+.imp-play .side-note { font-size: calc(var(--q) * 1.05); font-weight: 600; line-height: 1.35; }
+.imp-cat { font-size: calc(var(--q) * 1.1); line-height: 1.35; }
+.imp-count { margin-top: auto; font-size: calc(var(--q) * 1.1); }
+
+.imp-seats { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: min(calc(var(--q) * 4), calc((100vh - var(--q) * 6.5) / var(--rows, 1))); column-gap: calc(var(--q) * 1.5); }
+.imp-seat { display: flex; align-items: center; gap: calc(var(--q) * .8); min-width: 0; border-bottom: 2px solid var(--grid); font-size: min(calc(var(--q) * 1.3), calc(var(--q) * 15 / var(--len, 8))); }
+.imp-seat .written { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.imp-seat.is-away { opacity: .5; }
+.mini { flex: none; display: grid; place-items: center; width: calc(var(--q) * 1.7); height: calc(var(--q) * 2.3); border: 2px solid var(--ink); border-radius: calc(var(--q) * .2); background: repeating-linear-gradient(-45deg, var(--grid) 0 2px, transparent 2px 7px); font-size: calc(var(--q) * 1.1); line-height: 1; }
+.mini.is-done { background: var(--ink); color: var(--paper); }
+
+.imp-now { display: flex; flex-direction: column; justify-content: center; gap: var(--q); min-width: 0; padding: var(--q) var(--q) calc(var(--q) * 3); }
+.imp-play:has(.imp-now) { grid-template-columns: minmax(0, 1fr) calc(var(--q) * 13); }
+.imp-lap { font-size: calc(var(--q) * 1.5); }
+.imp-speaker { margin: 0; font-family: var(--school); font-weight: 400; color: var(--red); line-height: 1.3; white-space: nowrap; font-size: min(calc(var(--q) * 5), calc(var(--q) * 38 / var(--len, 8))); }
+.imp-queue { padding: var(--q); border-left: 2px solid var(--grid); min-width: 0; }
+.imp-queue__title { font-size: calc(var(--q) * .9); font-weight: 600; color: var(--pencil); }
+.imp-next li { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 1.6; font-size: min(calc(var(--q) * 1.5), calc((100vh - var(--q) * 8) / var(--n, 6) / 1.7)); }
+
+.imp-guess { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--q); padding: calc(var(--q) * 3) calc(var(--q) * 2) var(--q) calc(var(--margin) + var(--q)); text-align: center; }
+.imp-guess .choose__under { text-wrap: balance; }
+.imp-guess__time { position: absolute; top: calc(var(--q) * .8); left: calc(var(--margin) + var(--q)); right: calc(var(--q) * 2); display: flex; }
+.imp-guess .timer__secs { font-size: calc(var(--q) * 2.4); min-width: 2.4em; text-align: right; }
+
+.imp-open__head { display: grid; grid-template-columns: 2fr 3fr; gap: calc(var(--q) * 2); flex: none; }
+.imp-open__label { font-size: calc(var(--q) * .95); color: var(--pencil); }
+.imp-open__word, .imp-open__who { line-height: calc(var(--q) * 2.5); white-space: nowrap; }
+.imp-open__word { font-size: min(calc(var(--q) * 2), calc(var(--q) * 22 / var(--len, 8))); }
+.imp-open__who { font-size: min(calc(var(--q) * 2), calc(var(--q) * 36 / var(--len, 8))); }
+.imp-open__who { font-weight: 400; color: var(--red); }
+.imp-open__end { flex: none; font-size: calc(var(--q) * 1.05); line-height: 1.35; }
+/* Le righe si dividono lo spazio che resta sotto l'intestazione, fino a 12 giocatori. */
+.imp-open .results { container-type: size; --row: min(calc(var(--q) * 2.4), calc((100cqh - var(--q) * 1.3) / var(--n))); }
+.imp-open .results__row { grid-template-columns: calc(var(--q) * 9) minmax(0, 1fr) calc(var(--q) * 5) calc(var(--q) * 4) calc(var(--q) * 4); column-gap: calc(var(--q) * .5); }
+.imp-open .results__tries { overflow: hidden; text-overflow: ellipsis; }
+.imp-votes { font-weight: 600; }
+
+/* ---------- Kraft: un peso solo, parole a pennarello ---------- */
+[data-style="kraft"] :is(.secret__say, .imp-cat b, .imp-play .side-note, .imp-votes) { font-weight: 400; }
+[data-style="kraft"] .secret { border-radius: 4px; box-shadow: 0 2px 6px rgb(60 35 10 / .3); }
+[data-style="kraft"] .secret__word { font-family: var(--word); font-weight: 400; color: var(--felt); }
+[data-style="kraft"] .imp-speaker { font-family: var(--word); }
+[data-style="kraft"] .suspect { border-radius: 3px; }

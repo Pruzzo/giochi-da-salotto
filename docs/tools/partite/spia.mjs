@@ -66,10 +66,12 @@ CRONO.Game.prototype.progress = function (actor, ...a) { if (this.sheets.get(act
 const idOf = (g, who) => [...g.players.values()].find((p) => p.name === who).id;
 const CODICE = await import(`${R}/games/codice-segreto/game.js`);
 const IMP = await import(`${R}/games/impiccato/game.js`);
+const IMPOSTORE = await import(`${R}/games/impostore/game.js`);
 const ANA = await import(`${R}/games/anagrammi/game.js`);
 const spies = {
   codice: (g) => ({ code: g.code }),
   impiccato: (g) => ({ word: g.word }),
+  impostore: (g) => ({ phase: g.phase, word: g.secret?.word, impostors: [...g.impostors].map((id) => name(g, id)), speaker: name(g, g.turns[g.turn]) ?? null }),
   anagrammi: (g) => ({ seed: g.seed, possible: [...g.possible].sort((a, b) => b.length - a.length) }),
   crono: (g, q) => {
     for (const [k, v] of q) {
@@ -112,7 +114,7 @@ const spies = {
     return { done: t.done, team: t.name || t.color.name, names: t.members.map((id) => name(g, id)), next, dist: dist[b.pos] };
   }),
 };
-const classes = { babbo: BN.Game, labirinto: LAB.Game, bomba: BOMBA.Game, esci: ESCI.Game, crono: CRONO.Game, rally: RALLY.Game, codice: CODICE.Game, impiccato: IMP.Game, anagrammi: ANA.Game };
+const classes = { babbo: BN.Game, labirinto: LAB.Game, bomba: BOMBA.Game, esci: ESCI.Game, crono: CRONO.Game, rally: RALLY.Game, codice: CODICE.Game, impiccato: IMP.Game, impostore: IMPOSTORE.Game, anagrammi: ANA.Game };
 createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
   const id = u.pathname.slice(1);

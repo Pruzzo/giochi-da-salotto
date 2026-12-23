@@ -7,3 +7,4 @@ tools/tracciati/**/report.json
 tools/tracciati/**/mondo.js
 __pycache__/
 /lidar/
+/cars/

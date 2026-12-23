@@ -3,6 +3,7 @@
 <resources>
     <color name="paper">#fbfaf5</color>
     <color name="ink">#17181b</color>
+    <color name="pencil">#6b6457</color>
     <color name="red">#c62c33</color>
     <color name="kraft">#c29a6b</color>
     <!-- Sul nastro nero: lettere in rilievo, testo secondario, filetti -->

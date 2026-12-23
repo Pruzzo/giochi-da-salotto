@@ -63,6 +63,8 @@ Durante la partita sulla barra compare **Console**, per tornare alla scelta dei 
 | **Condividi l'indirizzo** | Manda gli indirizzi per telefoni e TV su WhatsApp, Telegram o dove vuoi. Si aprono solo sui dispositivi che riconoscono `game.local`: agli altri serve il QR code. |
 | **Registro** | Mostra cosa sta facendo il server. Serve se qualcosa non va: vedi sotto. |
 | **Spegni il server** / **Accendi il server** | Spegne o riaccende il server. Spegnere cancella la partita in corso. |
+| **Cerca aggiornamenti** | Controlla subito se è uscita una versione nuova. Se l'app l'ha già trovata, al suo posto c'è **Aggiorna alla …**, in cima al menu. |
+| **Versione …** | L'ultima riga dice quale versione dell'app hai. |
 
 ## 4. Collega TV e giocatori
 
@@ -129,7 +131,7 @@ Quando c'è una versione nuova, sul menu **⋮** compare un **pallino rosso**.
   <img src="img/app-aggiornamento-android.png" width="230" alt="Android chiede Vuoi aggiornare questa app?">
 </p>
 
-Per controllare a mano c'è **Cerca aggiornamenti** nel menu **⋮**.
+Per controllare a mano c'è **Cerca aggiornamenti** nel menu **⋮**. Subito sotto è scritta la versione che hai.
 
 L'app scarica l'APK adatto al telefono e lo installa solo se coincide con quello di `SHA256SUMS.txt`. Se il file arriva rovinato, l'app lo scarta e chiede di riprovare.
 

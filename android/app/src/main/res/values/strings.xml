@@ -21,6 +21,7 @@
     <string name="log_copied">Registro copiato</string>
     <string name="log_empty">Ancora niente. Accendi il server: qui compare quello che fa.</string>
     <string name="share_text">Si gioca! Dal telefono: %1$s · Sulla TV: %2$s</string>
+    <string name="version">Versione %1$s</string>
     <string name="update_menu">Aggiorna alla %1$s</string>
     <string name="update_check">Cerca aggiornamenti</string>
     <string name="update_checking">Cerco aggiornamenti…</string>

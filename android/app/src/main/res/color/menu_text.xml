@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Le voci del menu in inchiostro; quella della versione, che non si tocca, più tenue. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false" android:color="@color/pencil" />
+    <item android:color="@color/ink" />
+</selector>

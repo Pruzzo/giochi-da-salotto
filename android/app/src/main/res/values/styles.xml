@@ -28,7 +28,7 @@
     </style>
 
     <style name="MenuText" parent="android:TextAppearance.Material.Widget.PopupMenu.Large">
-        <item name="android:textColor">@color/ink</item>
+        <item name="android:textColor">@color/menu_text</item>
         <item name="android:textSize">16sp</item>
     </style>
 </resources>

@@ -268,6 +268,8 @@ public class MainActivity extends Activity {
         menu.getMenu().add(Menu.NONE, MENU_LOG, 1, R.string.log);
         if (state != State.STOPPING) menu.getMenu().add(Menu.NONE, MENU_TOGGLE, 2, running ? R.string.stop : R.string.start);
         if (update == null && downloading == null) menu.getMenu().add(Menu.NONE, MENU_UPDATE, 3, R.string.update_check);
+        // La versione installata: si legge e basta.
+        menu.getMenu().add(Menu.NONE, Menu.NONE, 4, getString(R.string.version, BuildConfig.VERSION_NAME)).setEnabled(false);
         menu.setOnMenuItemClickListener(item -> {
             switch (item.getItemId()) {
                 case MENU_QR: showAddresses(); break;

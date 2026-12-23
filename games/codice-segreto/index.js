@@ -2,7 +2,7 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openRoom } from '../shared/room.js';
-import { Game, MAX_PLAYERS } from './game.js';
+import { Game } from './game.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -41,7 +41,8 @@ export default {
   title: 'Codice segreto',
   tagline: "Quattro pastelli nascosti. Trovali prima degli altri.",
   description: "A ogni tentativo rispondono i pallini: pieno se colore e posto sono giusti, vuoto se è giusto solo il colore.",
-  meta: [`1–${MAX_PLAYERS} giocatori`, 'Individuale'],
+  shelf: 'memoria',
+  testa: 3,
   page: join(here, 'public', 'index.html'),
   publicDir: join(here, 'public'),
   start,

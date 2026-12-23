@@ -38,8 +38,9 @@ test/               test di regole e piattaforma
 
 ## Aggiungere un gioco
 
-1. Crea una cartella in `games/` che esporta `{ id, title, tagline, description, meta, page, publicDir, start }`, aggiungila a `games/index.js` e disegna il suo pittogramma in `public/js/kit/art.js`. Per testi e aspetto segui la [Guida di stile](Guida-di-stile.md); la pagina del gioco apre con `<html lang="it" data-style="kraft">` e carica `/js/platform.js`, come le altre.
+1. Crea una cartella in `games/` che esporta `{ id, title, tagline, description, shelf, testa, page, publicDir, start }` (`shelf`: lo scaffale, `parole`, `memoria`, `volante` o `coppia`; `testa`: quanto impegna, 1 al volo, 2 serve attenzione, 3 teste fumanti; `min`: quanti giocatori servono, se più di uno), aggiungila a `games/index.js` e fai il suo disegno in `public/js/kit/art.js`. Per testi e aspetto segui la [Guida di stile](Guida-di-stile.md); la pagina del gioco apre con `<html lang="it" data-style="kraft">` e carica `/js/platform.js`, come le altre.
 2. `start(nsp, ctx)` riceve un namespace Socket.IO riservato e restituisce `{ status, destroy }`. Passa tutto `ctx` a `openRoom` (`{ joinUrl, onStatus, session, platform }`): con `session`, quando la fase diventa `'final'` chi ha più punti in `totals()` prende una vittoria della serata; con `platform`, il master può usare **Cambia gioco** (azione `switchGame`, in sala d'attesa e a fine partita). Nella sala d'attesa del telefono metti `switchGame(state, act)` di `/js/kit/ui.js`.
+   `blockedBy` in `server/platform.js` decide se un gioco si può giocare in tanti quanti siete: guarda `min` e, per lo scaffale `coppia`, il numero pari. Console e **Cambia gioco** spengono quelli che non si possono giocare, e il server rifiuta comunque il passaggio.
 3. La pagina del gioco deve avere `<meta name="platform-game" content="<id>">` e caricare `/js/platform.js`.
 
 La strada più corta è copiare `games/codice-segreto/`: le regole estendono `Table`, `start` chiama `openRoom` di `games/shared/room.js` con le azioni del gioco, e il client chiama `startClient` di `/js/kit/client.js` con le sue viste di telefono e TV.

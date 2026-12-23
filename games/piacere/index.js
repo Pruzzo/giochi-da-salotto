@@ -2,7 +2,7 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openRoom } from '../shared/room.js';
-import { Game, MAX_PLAYERS, NONE } from './game.js';
+import { Game, NONE } from './game.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -42,7 +42,8 @@ export default {
   title: 'Piacere!',
   tagline: "Li hai appena conosciuti. Li riconosci?",
   description: "Una fila di persone si presenta sulla TV, poi torna sul telefono con altri vestiti e qualche sconosciuto in mezzo. Ogni errore costa 5 secondi.",
-  meta: [`1–${MAX_PLAYERS} giocatori`, 'Individuale'],
+  shelf: 'memoria',
+  testa: 1,
   page: join(here, 'public', 'index.html'),
   publicDir: join(here, 'public'),
   start,

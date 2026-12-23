@@ -2,7 +2,7 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openRoom } from '../shared/room.js';
-import { Game, MAX_PLAYERS } from './game.js';
+import { Game } from './game.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -42,7 +42,8 @@ export default {
   title: 'Cronoscalata',
   tagline: 'Una salita vera di Genova. Vince il tempo.',
   description: 'Ognuno guida dal suo telefono su una strada che esiste davvero, curva per curva. Si fanno quanti giri si vuole: conta il tempo migliore.',
-  meta: [`1–${MAX_PLAYERS} giocatori`, 'Individuale'],
+  shelf: 'volante',
+  testa: 1,
   alpha: true, // ancora da provare a fondo: la console lo dice
   page: join(here, 'public', 'index.html'),
   publicDir: join(here, 'public'),

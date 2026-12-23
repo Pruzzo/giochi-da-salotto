@@ -1,0 +1,41 @@
+/* Gli scaffali dei giochi: un colore per scaffale, i disegni pieni, le facce dell'impegno.
+   Li usano la console e "Cambia gioco" (public/js/kit/shelves.js, art.js). Ogni stile può ridefinire i colori. */
+:root {
+  --shelf-parole: #1f3a9c; --tint-parole: #8ea4ee;
+  --shelf-memoria: #1f5c46; --tint-memoria: #86c7a8;
+  --shelf-volante: #17181b; --tint-volante: #8d929c;
+  --shelf-coppia: #74285a; --tint-coppia: #dd97c2;
+  --art-white: #fbfaf5; --art-spot: #ffe45c; --art-red: #e8474e;
+  --stub: #e3ecf6; --stub-line: #9db4d2;
+}
+[data-shelf="parole"] { --shelf: var(--shelf-parole); --tint: var(--tint-parole); }
+[data-shelf="memoria"] { --shelf: var(--shelf-memoria); --tint: var(--tint-memoria); }
+[data-shelf="volante"] { --shelf: var(--shelf-volante); --tint: var(--tint-volante); }
+[data-shelf="coppia"] { --shelf: var(--shelf-coppia); --tint: var(--tint-coppia); }
+
+.art { display: block; flex: none; overflow: visible; stroke-linecap: round; stroke-linejoin: round; font-family: var(--hand); font-weight: 700; }
+.art__w { fill: var(--art-white); }
+.art__y { fill: var(--art-spot); }
+.art__t { fill: var(--tint); }
+.art__d { fill: var(--shelf); }
+.art__r { fill: var(--art-red); }
+.art__cut { stroke: var(--shelf); }
+.art__line { fill: none; }
+.art__line--w { stroke: var(--art-white); }
+.art__line--y { stroke: var(--art-spot); }
+.art__line--t { stroke: var(--tint); }
+.art__line--d { stroke: var(--shelf); }
+
+.face { --skin: #ffd34d; --ear: #eba52c; display: block; flex: none; width: 40px; height: 40px; stroke-linecap: round; stroke-linejoin: round; }
+.face--hot { --skin: #ee5a45; --ear: #b8322b; }
+.face__skin { fill: var(--skin); }
+.face__ear { fill: var(--ear); }
+.face__hair { fill: #7b4a22; }
+.face__ink { fill: #17181b; }
+.face__white { fill: #fbfaf5; }
+.face__tongue { fill: #e8474e; }
+.face__drop { fill: #3f7fc4; }
+.face__flame { fill: #f08a1d; }
+.face__spark { fill: #ffe45c; }
+.face__line { fill: none; stroke: #17181b; }
+.folk { display: block; flex: none; height: 21px; width: auto; fill: currentColor; }

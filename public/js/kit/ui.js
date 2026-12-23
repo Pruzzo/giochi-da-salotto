@@ -1,6 +1,8 @@
 // Le pagine che ogni gioco della console ha uguali: ingresso, copertina TV, elenco della classe, fine partita.
 import { h, fill, icon } from './dom.js';
 import { isMuted, toggleMute, unlockAudio } from './audio.js';
+import { art } from './art.js';
+import { face, levelName, limitName, shelves } from './shelves.js';
 import { stars, starsWidth, tally } from './stars.js';
 
 export const rankOf = (players, id) => {
@@ -157,19 +159,41 @@ export function coverTv({ title, subject, cta }) {
 export function switchGame(state, act) {
   if (!state.you?.isAdmin || !state.games?.length) return null;
   const open = h('button', { class: 'btn btn--ghost btn--wide', onClick: () => show(true) }, 'Cambia gioco');
+  const list = h('div', { class: 'switch__list' });
   const picker = h('div', { class: 'switch__list', hidden: true },
     h('p', { class: 'note' }, 'Passate tutti al nuovo gioco. I punti di questa partita si perdono, le vittorie della serata restano.'),
-    state.games.map((g) => h('button', {
-      class: 'btn btn--ink btn--wide',
-      onClick: (e) => { e.currentTarget.disabled = true; act('switchGame', { gameId: g.id }, (res) => { if (!res?.ok) show(false); }); },
-    }, g.title)),
+    list,
     h('button', { class: 'link', onClick: () => show(false) }, 'Annulla'));
+
+  const row = (g) => h('button', {
+    class: 'switch__game', disabled: Boolean(g.blocked),
+    onClick: (e) => { e.currentTarget.disabled = true; act('switchGame', { gameId: g.id }, (res) => { if (!res?.ok) { drawn = ''; draw(); } }); },
+  },
+  art(g.id),
+  h('span', { class: 'switch__text' },
+    h('span', { class: 'switch__title' }, g.title),
+    h('span', { class: 'switch__info' }, g.blocked ?? [levelName(g.testa), limitName(g), g.alpha && 'Alpha'].filter(Boolean).join(' · '))),
+  h('span', { class: 'switch__face' }, face(g.testa)));
+
+  let games = state.games;
+  let drawn = '';
+  /** Si ridisegna solo se cambia qualcosa: chi entra o esce accende e spegne i giochi. */
+  function draw() {
+    const next = JSON.stringify(games);
+    if (next === drawn) return;
+    drawn = next;
+    fill(list, shelves(games).map((s) => h('section', { class: 'switch__list', 'data-shelf': s.id },
+      h('h3', { class: 'switch__shelf' }, s.title, s.note && h('small', {}, ` (${s.note.toLowerCase()})`)),
+      s.games.map(row))));
+  }
   function show(on) {
     open.hidden = on;
     picker.hidden = !on;
-    for (const b of picker.querySelectorAll('button')) b.disabled = false;
   }
-  return h('section', { class: 'switch' }, open, picker);
+  draw();
+  const el = h('section', { class: 'switch' }, open, picker);
+  el.refresh = (s) => { games = s.games ?? games; draw(); }; // lo chiama client.js a ogni aggiornamento
+  return el;
 }
 
 // ---------- Fine partita ----------

@@ -1,11 +1,13 @@
 import { h, fill } from './kit/dom.js';
 import { art } from './kit/art.js';
+import { face, folk, levelName, limitName, shelves } from './kit/shelves.js';
 import { tally } from './kit/stars.js';
 
 const socket = io('/');
 const $ = (id) => document.getElementById(id);
 const shelf = $('shelf');
 const lead = $('lead');
+const leadNote = $('lead-note');
 const table = $('table');
 const dock = $('dock');
 const errorEl = $('error');
@@ -55,7 +57,7 @@ function drawTable() {
       button('', 'Chiudi la partita', () => { closing = true; drawTable(); }),
     ];
   fill(table,
-    art(game.id, 'table__art'),
+    h('div', { class: 'table__art', 'data-shelf': game.shelf }, art(game.id)),
     h('div', { class: 'table__body' },
       h('p', { class: 'stamp table__stamp' }, 'In corso'),
       h('h2', { class: 'table__title', id: 'table-title' }, game.title),
@@ -67,17 +69,23 @@ function drawTable() {
 
 function card(game) {
   const on = game.id === picked;
+  const limit = limitName(game);
   return h('li', {},
     h('button', {
-      class: 'game', type: 'button', 'aria-pressed': String(on), 'data-game': game.id,
+      class: 'game', type: 'button', 'aria-pressed': String(on), 'data-game': game.id, disabled: Boolean(game.blocked),
       onClick: () => pick(game.id === picked ? null : game.id),
     },
-    art(game.id, 'game__art'),
-    h('span', { class: 'game__title' }, game.title, game.alpha && h('span', { class: 'game__alpha' }, 'Alpha')),
-    h('span', { class: 'game__tagline' }, game.tagline),
-    h('span', { class: 'game__more' }, h('span', { class: 'game__desc' }, game.description)),
-    h('span', { class: 'game__meta' }, game.meta.map((m) => h('span', {}, m))),
-    h('span', { class: 'stamp game__stamp', 'aria-hidden': 'true' }, 'Scelto')));
+    h('span', { class: 'game__top' },
+      h('span', { class: 'game__art' }, art(game.id)),
+      h('span', { class: 'game__text' },
+        h('span', { class: 'game__title' }, game.title, game.alpha && h('span', { class: 'game__alpha' }, 'Alpha')),
+        h('span', { class: 'game__tagline' }, game.tagline),
+        h('span', { class: 'game__more' }, h('span', { class: 'game__desc' }, game.description)))),
+    h('span', { class: 'game__stub' },
+      h('span', { class: 'game__level' }, face(game.testa), levelName(game.testa)),
+      limit && h('span', { class: 'game__limit' }, folk(3), limit),
+      h('span', { class: 'stamp game__stamp', 'aria-hidden': 'true' }, 'Scelto')),
+    game.blocked && h('span', { class: 'game__blocked' }, game.blocked)));
 }
 
 /** Toccare una scatola la sceglie soltanto: si parte dal dock, così non si accende un gioco per sbaglio. */
@@ -116,11 +124,17 @@ function looks() {
 function draw() {
   if (!view) return;
   applyStyle(view.style);
-  if (picked === view.activeId) picked = null;
+  // Anche un gioco già scelto si lascia, se intanto è entrato o uscito qualcuno e non si può più giocare.
+  if (picked === view.activeId || view.games.find((g) => g.id === picked)?.blocked) picked = null;
   if (!view.activeId) closing = false;
   drawTable();
   lead.textContent = view.activeId ? 'Cambiare gioco?' : 'Cosa si gioca stasera?';
-  fill(shelf, view.games.filter((g) => g.id !== view.activeId).map(card));
+  leadNote.hidden = Boolean(view.activeId);
+  fill(shelf, shelves(view.games.filter((g) => g.id !== view.activeId)).map((s) => h('section', { class: 'shelf-group', 'data-shelf': s.id },
+    h('div', { class: 'shelf-head' },
+      h('h3', { class: 'shelf-title' }, s.title),
+      s.note && h('p', { class: 'shelf-note' }, folk(2), s.note)),
+    h('ul', { class: 'shelf' }, s.games.map(card)))));
   drawDock();
   fill(looksEl, looks());
   tallyEl.hidden = !view.session?.players.length;

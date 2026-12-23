@@ -1,4 +1,5 @@
 /* Gli stili ridefiniscono questi token sotto :root[data-style="…"]. Ogni pagina parte con data-style="kraft" su <html>, lo stile predefinito; questi valori di base sono il Quaderno. */
+@import url(/css/shelves.css);
 @import url(/css/styles/enigmistica.css);
 @import url(/css/styles/kraft.css);
 @font-face { font-family: "Playwrite IT"; src: url(/fonts/playwrite-it.woff2) format("woff2"); font-display: swap; }

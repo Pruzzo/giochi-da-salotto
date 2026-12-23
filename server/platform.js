@@ -10,6 +10,15 @@ export const STYLES = [
 /** Lo stile con cui si parte la prima volta, prima che qualcuno ne scelga un altro dalla console. */
 export const DEFAULT_STYLE = 'kraft';
 
+/** Perché un gioco non si può giocare adesso, con chi è già dentro; null se si può, o se non c'è ancora nessuno. */
+export function blockedBy({ min = 1, shelf }, players) {
+  const need = shelf === 'coppia' ? Math.max(2, min) : min;
+  if (!players) return null;
+  if (players < need) return `${players === 1 ? 'Sei da solo' : `Siete in ${players}`}: servono almeno ${need} giocatori.`;
+  if (shelf === 'coppia' && players % 2) return `Siete in ${players}: serve un numero pari.`;
+  return null;
+}
+
 export class Platform {
   constructor(games, { launch, onChange = () => {}, style, onStyle = () => {} }) {
     this.games = new Map(games.map((game) => [game.id, game]));
@@ -36,10 +45,17 @@ export class Platform {
     this.onChange();
   }
 
+  /** Quanti giocatori sono dentro il gioco acceso. */
+  get players() {
+    return this.session?.players?.() ?? 0;
+  }
+
   /** Dalla sala d'attesa: chiude il gioco acceso e accende l'altro in un colpo solo. */
   switchTo(id) {
     if (!this.games.has(id)) throw new PlatformError('Questo gioco non esiste.');
     if (this.activeId === id) throw new PlatformError('Questo gioco è già acceso.');
+    const blocked = blockedBy(this.games.get(id), this.players);
+    if (blocked) throw new PlatformError(blocked);
     this.close();
     this.select(id);
   }
@@ -65,13 +81,16 @@ export class Platform {
       activeId: this.activeId,
       style: this.style,
       styles: STYLES,
-      games: [...this.games.values()].map(({ id, title, tagline = '', description, meta = [], alpha = false }) => ({
+      games: [...this.games.values()].map(({ id, title, tagline = '', description, shelf = null, testa = null, min = 1, alpha = false }) => ({
         id,
         title,
         alpha,
         tagline,
         description,
-        meta,
+        shelf,
+        testa,
+        min,
+        blocked: id === this.activeId ? null : blockedBy({ min, shelf }, this.players),
         status: id === this.activeId ? this.session.status() : null,
       })),
     };

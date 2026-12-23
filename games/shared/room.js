@@ -15,6 +15,7 @@ export function openRoom(nsp, { game, actions, status, joinUrl, onStatus, sessio
   let pending = false;
   let lastStatus = status();
   let lastPhase = game.phase;
+  let lastPlayers = game.players.size;
   let awarded = new Set(); // chi ha appena vinto una stellina, finché resta la schermata finale
 
   /** Ogni partita che arriva alla fine assegna le vittorie della serata, una volta sola. */
@@ -39,8 +40,10 @@ export function openRoom(nsp, { game, actions, status, joinUrl, onStatus, sessio
       trackFinal();
       for (const socket of nsp.sockets.values()) sendState(socket);
       const next = status();
-      if (next !== lastStatus) {
+      // Anche solo quanti siete conta: la console spegne i giochi che non si possono giocare.
+      if (next !== lastStatus || game.players.size !== lastPlayers) {
         lastStatus = next;
+        lastPlayers = game.players.size;
         onStatus();
       }
     });
@@ -80,7 +83,9 @@ export function openRoom(nsp, { game, actions, status, joinUrl, onStatus, sessio
     switchGame: (p, a) => {
       game.requireAdmin(p);
       game.requirePhase('lobby', 'final');
-      if (!platform?.list().some((g) => g.id === a.gameId && g.id !== gameId)) throw new GameError('Questo gioco non c\'è.');
+      const next = platform?.list().find((g) => g.id === a.gameId && g.id !== gameId);
+      if (!next) throw new GameError('Questo gioco non c\'è.');
+      if (next.blocked) throw new GameError(next.blocked);
       // Dopo la risposta: il cambio chiude questa stanza e tutte le sue connessioni.
       setImmediate(() => platform.switchTo(a.gameId));
     },
@@ -140,6 +145,7 @@ export function openRoom(nsp, { game, actions, status, joinUrl, onStatus, sessio
 
   return {
     status,
+    players: () => game.players.size,
     destroy() {
       nsp.off('connection', onConnection);
       game.clearPhaseTimer();

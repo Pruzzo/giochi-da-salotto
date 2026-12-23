@@ -8,7 +8,7 @@ Le squadre sono **sempre da due**: né una persona di più né una di meno. Ognu
 
 ### Solo in numero pari
 
-- Nella console il gioco compare come gli altri, con l'etichetta *A squadre · numero pari*.
+- Nella console questi giochi stanno insieme, nello scaffale **In coppia**. Se la partita aperta ha un numero dispari di giocatori, lì e in **Cambia gioco** restano spenti.
 - In sala d'attesa il master vede quanti ne mancano (*Siete in 5: serve ancora un giocatore*). Finché i giocatori sono dispari **Via** resta spento.
 - Con **Cambia gioco** i giocatori arrivano già dentro dal gioco precedente, così la sala d'attesa sa subito quanti sono.
 - **In due** si gioca lo stesso, ma senza punti: c'è una sola squadra e non c'è nessuno da battere. La TV mostra solo com'è andata (es. *Disinnescata con 1:12 di anticipo*) e non si vincono stelle.

@@ -2,7 +2,7 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openRoom } from '../shared/room.js';
-import { Game, MAX_PLAYERS } from './game.js';
+import { Game } from './game.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -45,7 +45,8 @@ export default {
   title: 'Esci dalla città',
   tagline: 'Hai visto la mappa. Ora guidi tu.',
   description: 'La TV mostra la città per pochi secondi, poi sei al volante e l’uscita la trovi a memoria. Occhio alle volanti e ai posti di blocco.',
-  meta: [`1–${MAX_PLAYERS} giocatori`, 'Individuale'],
+  shelf: 'volante',
+  testa: 2,
   page: join(here, 'public', 'index.html'),
   publicDir: join(here, 'public'),
   start,

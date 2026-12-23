@@ -127,6 +127,13 @@ try {
   await shot(giulia, 'ncc-telefono-sala-admin');
   await shot(marco, 'ncc-telefono-sala');
   await shot(tv, 'ncc-tv-sala');
+  // In tre: i giochi in coppia sono spenti, in console e in Cambia gioco
+  await consolePhone.locator('.game:disabled').first().evaluate((el) => scrollTo(0, el.getBoundingClientRect().top + scrollY - 330));
+  await shot(consolePhone, 'console-spenti');
+  await giulia.getByRole('button', { name: 'Cambia gioco' }).click();
+  await giulia.locator('.switch').evaluate((el) => el.scrollIntoView());
+  await shot(giulia, 'telefono-cambia-gioco');
+  await giulia.getByRole('button', { name: 'Annulla' }).click();
 
   await giulia.getByRole('button', { name: 'Fai girare la ruota' }).click();
   await shot(tv, 'ncc-tv-ruota', 1200);

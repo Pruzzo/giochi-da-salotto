@@ -1,6 +1,8 @@
 // I giochi disponibili sulla console. Per aggiungerne uno: una cartella in games/
-// che esporta { id, title, tagline, description, meta, page, publicDir, start }, poi una riga qui
+// che esporta { id, title, tagline, description, shelf, testa, page, publicDir, start }, poi una riga qui
 // e un disegno in public/js/kit/art.js. Come scrivere tagline e descrizione: docs/Guida-di-stile.md.
+// shelf: lo scaffale ('parole', 'memoria', 'volante', 'coppia'; in coppia si gioca solo in numero pari).
+// testa: quanto impegna (1 al volo, 2 serve attenzione, 3 teste fumanti). min: quanti giocatori servono, se più di uno.
 // Le parti comuni sono in games/shared (server) e public/js/kit, public/css/kit.css (client).
 import codiceSegreto from './codice-segreto/index.js';
 import anagrammi from './anagrammi/index.js';
@@ -15,4 +17,10 @@ import cronoscalata from './cronoscalata/index.js';
 import rally from './rally/index.js';
 import babboNatale from './babbo-natale/index.js';
 
-export default [babboNatale, nomiCoseCitta, impostore, codiceSegreto, impiccato, anagrammi, piacere, esciDallaCitta, cronoscalata, rally, labirinto, bomba];
+const games = [babboNatale, nomiCoseCitta, impostore, codiceSegreto, impiccato, anagrammi, piacere, esciDallaCitta, cronoscalata, rally, labirinto, bomba];
+
+// Scaffale per scaffale; dentro ognuno dal più leggero al più impegnativo, con le alpha in fondo.
+// Console, "Cambia gioco" e guida seguono quest'ordine.
+const SHELVES = ['parole', 'memoria', 'volante', 'coppia'];
+export default games.sort((a, b) => SHELVES.indexOf(a.shelf) - SHELVES.indexOf(b.shelf)
+  || Boolean(a.alpha) - Boolean(b.alpha) || a.testa - b.testa);

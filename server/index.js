@@ -66,7 +66,7 @@ const platform = new Platform(games, {
 
 // Cosa vede un gioco della console: l'elenco dei giochi e il modo di passare a un altro.
 const shelf = {
-  list: () => games.map(({ id, title }) => ({ id, title })),
+  list: () => platform.view().games.map(({ id, title, shelf, testa, min, alpha, blocked }) => ({ id, title, shelf, testa, min, alpha, blocked })),
   switchTo: (id) => platform.switchTo(id),
 };
 

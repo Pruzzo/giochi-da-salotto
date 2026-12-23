@@ -2,7 +2,7 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openRoom } from '../shared/room.js';
-import { Game, MAX_PLAYERS } from './game.js';
+import { Game } from './game.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -47,7 +47,8 @@ export default {
   title: 'Nomi, cose e città',
   tagline: "Una lettera, cinque categorie, poco tempo.",
   description: "La ruota estrae la lettera. Cinque parole a testa, poi si corregge insieme sulla TV.",
-  meta: [`1–${MAX_PLAYERS} giocatori`, 'Individuale'],
+  shelf: 'parole',
+  testa: 1,
   page: join(here, 'public', 'index.html'),
   publicDir: join(here, 'public'),
   start,

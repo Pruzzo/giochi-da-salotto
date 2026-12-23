@@ -2,7 +2,7 @@
 
 Le regole per far sembrare ogni schermata parte dello stesso prodotto. Valgono per la console, l'ingresso, le sale d'attesa e l'app Android; i giochi le ereditano dai token comuni. Il mondo visivo completo (materiali, colori, componenti dei giochi) è in [`DESIGN.md`](../DESIGN.md).
 
-Lo stile di riferimento, e quello con cui il gioco si presenta, è **Kraft**: cartone sotto, cartoncini crema sopra, titoli su nastro Dymo, testo a macchina da scrivere, timbri rossi. Quaderno ed Enigmistica si scelgono dalla console e seguono le stesse regole di spazio, gerarchia e voce.
+Lo stile di riferimento, e quello con cui il gioco si presenta, è **Kraft**: cartone sotto, cartoncini crema sopra, titoli su nastro Dymo, titoli tondi in Fredoka e testo in Nunito, timbri rossi. Quaderno ed Enigmistica si scelgono dalla console e seguono le stesse regole di spazio, gerarchia e voce.
 
 Kraft è scritto in ogni pagina (`<html lang="it" data-style="kraft">`), così non c'è un attimo di Quaderno prima che arrivi il server. Se dalla console si sceglie un altro stile, `public/js/platform.js` lo applica subito a TV e telefoni e il server lo ricorda in `~/.giochi-da-salotto/impostazioni.json` anche dopo un riavvio. Una pagina nuova parte con lo stesso attributo.
 
@@ -37,9 +37,9 @@ Una schermata ha **una** cosa principale. Si riconosce perché è l'unica con qu
 | --- | --- | --- | --- |
 | Insegna | — | Nastro Dymo: bianco su nero, maiuscolo, storto di 1° | Una |
 | Scaffale | `--t-lead` 1.125rem | Nastro Dymo del colore dello scaffale | Una per scaffale, solo in console |
-| Titolo | `--t-display` 1.75rem | Macchina da scrivere, inchiostro | Una |
-| Titolo di scheda | `--t-title` 1.25rem | Macchina da scrivere, inchiostro | Una per scheda |
-| Testo | `--t-body` 1rem, interlinea 1.45 | Inchiostro; matita se è di contorno | — |
+| Titolo | `--t-display` 1.75rem | Fredoka, inchiostro | Una |
+| Titolo di scheda | `--t-title` 1.25rem | Fredoka, inchiostro | Una per scheda |
+| Testo | `--t-body` 1rem, interlinea 1.45 | Nunito, inchiostro; matita se è di contorno | — |
 | Nota | `--t-small` .875rem | Matita | Poche |
 | Etichetta | `--t-label` .75rem, maiuscolo, spaziato .08–.12em | Matita | Solo per dati brevi |
 

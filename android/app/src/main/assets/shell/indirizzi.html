@@ -7,7 +7,8 @@
 <style>
 /* I due indirizzi del server, col nome e col numero, ognuno col suo QR code.
    Stessi materiali di index.html e dello stile Kraft: vedi docs/Guida-di-stile.md. */
-@font-face { font-family: "Special Elite"; src: url(../fonts/special_elite.ttf) format("truetype"); }
+@font-face { font-family: "Fredoka"; src: url(../fonts/fredoka.ttf) format("truetype"); }
+@font-face { font-family: "Nunito"; src: url(../fonts/nunito.ttf) format("truetype"); font-weight: 400 800; }
 :root {
   --paper: #fbfaf5; --ink: #17181b; --red: #c62c33; --pencil: #6b6457; --grid: #ddd6c6;
   --kraft: #c29a6b;
@@ -22,7 +23,7 @@ body {
   padding: var(--s5) var(--s4) var(--s6);
   background-color: var(--kraft);
   background-image: repeating-linear-gradient(83deg, rgb(255 255 255 / .06) 0 1px, transparent 1px 7px), repeating-linear-gradient(-7deg, rgb(80 50 20 / .07) 0 1px, transparent 1px 5px);
-  color: var(--ink); font-family: "Special Elite", "Courier New", monospace; font-size: 1rem; line-height: 1.5; font-synthesis: none;
+  color: var(--ink); font-family: "Nunito", system-ui, sans-serif; font-size: 1rem; line-height: 1.5; font-synthesis: none;
   -webkit-tap-highlight-color: transparent;
 }
 h1, h2, p { margin: 0; }
@@ -30,7 +31,7 @@ h1, h2, p { margin: 0; }
 
 .dymo {
   background: var(--ink); color: #f2f2f2; padding: .26em .6em .2em; border-radius: .12em;
-  font-size: 1.15rem; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; line-height: 1.25;
+  font-family: "Fredoka", "Nunito", sans-serif; font-size: 1.15rem; font-weight: 400; letter-spacing: .05em; text-transform: uppercase; line-height: 1.25;
   text-shadow: 0 -.04em 0 rgb(255 255 255 / .35); box-shadow: 0 .06em .14em rgb(0 0 0 / .3); transform: rotate(-1deg);
 }
 .cards { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s5); width: 100%; }
@@ -43,15 +44,15 @@ h1, h2, p { margin: 0; }
 .card + .card { transform: rotate(.5deg); }
 .card__title { font-size: .85rem; font-weight: 400; line-height: 1.25; letter-spacing: .14em; text-transform: uppercase; color: var(--pencil); }
 .qr { width: min(100%, 220px); aspect-ratio: 1; display: block; margin: var(--s2) 0; }
-.address { font-size: 1.5rem; line-height: 1.2; letter-spacing: .02em; overflow-wrap: anywhere; }
+.address { font-family: "Fredoka", "Nunito", sans-serif; font-size: 1.5rem; line-height: 1.2; letter-spacing: .02em; overflow-wrap: anywhere; }
 .say { color: var(--pencil); text-wrap: pretty; }
 .tv { width: 100%; padding-top: var(--s3); border-top: 1px solid var(--grid); }
-.tv b { font-weight: 400; color: var(--red); }
+.tv b { font-weight: 800; color: var(--red); }
 
 .btn {
   display: flex; align-items: center; justify-content: center; min-height: 56px; width: min(100%, 340px); padding: 10px var(--s4);
   border: 2px solid var(--ink); border-radius: 4px; background: var(--ink); color: #f2f2f2;
-  font: inherit; font-size: 1.05rem; letter-spacing: .16em; text-transform: uppercase; text-decoration: none;
+  font-family: "Fredoka", "Nunito", sans-serif; font-size: 1.1rem; letter-spacing: .04em; text-transform: uppercase; text-decoration: none;
   text-shadow: 0 -1px 0 rgb(255 255 255 / .3); box-shadow: 0 2px 4px rgb(0 0 0 / .25);
   transition: transform .12s var(--out);
 }

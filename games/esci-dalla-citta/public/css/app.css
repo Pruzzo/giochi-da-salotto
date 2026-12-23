@@ -21,11 +21,11 @@
 
 /* ---------- TV: la mappa prima del via ---------- */
 .citymap { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: calc(var(--q) * 2); padding: var(--q) calc(var(--q) * 2) var(--q) calc(var(--margin) + var(--q)); align-items: center; }
-.citymap__map { height: calc(100vh - var(--q) * 2); aspect-ratio: 1; animation: map-in .6s var(--out) both; }
+.citymap__map { height: calc(100vh - var(--q) * 3); aspect-ratio: 1; animation: map-in .6s var(--out) both; }
 @keyframes map-in { from { opacity: 0; transform: scale(.96); } }
-.citymap__side { display: flex; flex-direction: column; gap: var(--q); min-width: 0; }
-.citymap__say { font-size: calc(var(--q) * 1.8); }
-.citymap__secs { font-size: calc(var(--q) * 5); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; color: var(--ink); }
+.citymap__side { display: flex; flex-direction: column; gap: calc(var(--q) * .7); min-width: 0; }
+.citymap__say { font-size: calc(var(--q) * 1.6); }
+.citymap__secs { font-size: calc(var(--q) * 3.8); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; color: var(--ink); }
 .citymap__secs.is-hurry { color: var(--red); }
 .citymap__legend { display: flex; flex-direction: column; gap: calc(var(--q) * .5); font-size: calc(var(--q) * .95); }
 .citymap__legend li { display: flex; align-items: center; gap: calc(var(--q) * .5); }

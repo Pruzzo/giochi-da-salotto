@@ -111,3 +111,5 @@ Struttura del codice, come aggiungere un gioco e come compilare l'APK: [Sviluppo
 ## Licenze
 
 Il dizionario di Anagrammi deriva da *morph-it!* (CC BY-SA 2.0 e LGPL): dettagli in [`games/anagrammi/data/README.md`](games/anagrammi/data/README.md).
+
+I caratteri dello stile Kraft sono [Fredoka](https://fonts.google.com/specimen/Fredoka) e [Nunito](https://fonts.google.com/specimen/Nunito), con licenza SIL Open Font License 1.1. I file in `public/fonts/` hanno solo i pesi che servono.

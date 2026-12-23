@@ -257,16 +257,16 @@
 /* ---------- Kraft ---------- */
 [data-style="kraft"] :is(.door, .ticket) { border-radius: 2px; }
 [data-style="kraft"] .door { border: 0; box-shadow: 0 1px 2px rgb(60 35 10 / .3), 0 6px 16px rgb(60 35 10 / .22); }
-[data-style="kraft"] .door__name { font-weight: 400; text-transform: uppercase; letter-spacing: .06em; }
+[data-style="kraft"] .door__name { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .06em; }
 [data-style="kraft"] .stall { border: 0; border-radius: 2px; box-shadow: 0 1px 2px rgb(60 35 10 / .3), 0 6px 16px rgb(60 35 10 / .22); }
 [data-style="kraft"] .stall__name { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .08em; font-size: var(--t-lead); }
-[data-style="kraft"] .offer__name { font-weight: 400; }
+[data-style="kraft"] .offer__name { font-weight: 700; }
 [data-style="kraft"] :is(.mini, .banner, .window) { border-radius: 2px; }
-[data-style="kraft"] .mini { font-weight: 400; letter-spacing: .04em; }
-[data-style="kraft"] .tb__stat b { font-weight: 400; }
-[data-style="kraft"] .pricenews__name { font-weight: 400; }
-[data-style="kraft"] .hunt__row--head { font-weight: 400; }
-[data-style="kraft"] :is(.hunt__money, .hunt__turn, .wish__box) { font-weight: 400; }
+[data-style="kraft"] .mini { font-weight: 700; letter-spacing: .04em; }
+[data-style="kraft"] .tb__stat b { font-weight: 700; }
+[data-style="kraft"] .pricenews__name { font-weight: 700; }
+[data-style="kraft"] .hunt__row--head { font-weight: 700; font-size: calc(var(--q) * .7); letter-spacing: .01em; }
+[data-style="kraft"] :is(.hunt__money, .hunt__turn, .wish__box) { font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) {
   .gift.is-got, .news__card, .peek__babbo, .peek__shutter, .deals.is-new { animation: none; }

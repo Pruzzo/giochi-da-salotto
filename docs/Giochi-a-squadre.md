@@ -57,3 +57,5 @@ Una schermata sola, sul telefono di ognuno:
 - [Labirinto al buio](Labirinto-al-buio.md): uno muove l'omino al buio, l'altro ha la mappa che si capovolge.
 - [Disinnesca la bomba](Disinnesca-la-bomba.md): uno ha la bomba, l'altro il manuale. Il manuale completo è nella sua pagina.
 - [Rally a due](Rally-a-due.md): il pilota guida nella nebbia, il navigatore sa dove girare.
+
+[Non dirlo!](Non-dirlo.md) si gioca a due squadre grandi, anche in numero dispari, con regole sue: sta nello scaffale Parole.

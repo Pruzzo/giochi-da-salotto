@@ -43,6 +43,11 @@ const ART = {
     p('M20.5 16.5q5.5-2 11.5 1 6-3 11.5-1v5q-1.5 5-6 5-4 0-5.5-3.5-1.5 3.5-5.5 3.5-4.5 0-6-5z', 'y'),
     dot(26.5, 20.5, 2, 'd'), dot(37.5, 20.5, 2, 'd'),
   ],
+  // un fumetto con la parola coperta da una croce
+  'non-dirlo': () => [
+    p('M10 6h44a7 7 0 0 1 7 7v26a7 7 0 0 1-7 7H34L20 59a2 2 0 0 1-3.3-1.5V46H10a7 7 0 0 1-7-7V13a7 7 0 0 1 7-7z', 'w'),
+    box(11, 15, 42, 6, 3, 't'), box(11, 31, 26, 6, 3, 't'), cut(line('M22 14l20 24M42 14L22 38', 'y', 7), 7),
+  ],
   // la forca, e l'omino in giallo
   impiccato: () => [
     line('M8 58h30M16 58V8h28v7M16 21L29 8', 'w', 5),

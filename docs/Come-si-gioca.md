@@ -87,6 +87,7 @@ Parole:
 
 - [Nomi, cose e città](Nomi-cose-e-citta.md): la ruota sceglie la lettera, 5 parole a tempo, il master corregge. *Al volo.*
 - [L'impostore](L-impostore.md): una parola per tutti tranne uno, un indizio a testa e poi si vota. *Al volo.*
+- [Non dirlo!](Non-dirlo.md): due squadre, si spiega una parola senza dire le cinque vietate. *Al volo.*
 - [L'impiccato](L-impiccato.md): la stessa parola per tutti, ognuno col suo omino. *Al volo.*
 - [Anagrammi](Anagrammi.md): 8 lettere, più parole possibile; quella solo tua vale doppio. *Serve attenzione.*
 

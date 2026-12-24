@@ -13,7 +13,7 @@ import { join } from 'node:path';
 
 const HERE = new URL('.', import.meta.url).pathname;
 const ROOT = new URL('../../..', import.meta.url).pathname;
-const ALL = ['babbo-natale', 'parole', 'impostore', 'esci-dalla-citta', 'cronoscalata', 'labirinto', 'bomba', 'rally'];
+const ALL = ['babbo-natale', 'parole', 'impostore', 'non-dirlo', 'esci-dalla-citta', 'cronoscalata', 'labirinto', 'bomba', 'rally'];
 const games = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
 const PORT = 3200;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));

@@ -1,0 +1,75 @@
+/* Solo "Non dirlo!": la carta con le parole vietate, i punti delle squadre, le carte chiuse. Il resto è in /css/kit.css e /css/teams.css. */
+
+/* ---------- Comuni ---------- */
+.nd-scores { display: flex; gap: var(--s2); }
+.nd-score { flex: 1; display: flex; align-items: baseline; justify-content: space-between; gap: .6em; min-width: 0; padding: .35em .7em; border: 2px solid var(--team); border-radius: 6px; font-weight: 700; }
+.nd-score.is-on { background: var(--team); color: #fff; }
+.nd-score__pts { font-size: 1.3em; line-height: 1; }
+.nd-row { display: flex; align-items: center; gap: .6em; border-bottom: 2px solid var(--grid); }
+.nd-row__how { color: var(--pencil); }
+.nd-row__pts { min-width: 1.6em; text-align: right; }
+.nd-row.is-caught .nd-row__how { color: var(--red); }
+.nd-row.is-undone .written { text-decoration: line-through; opacity: .6; }
+
+/* ---------- Telefono ---------- */
+.nd { gap: var(--s4); }
+.nd:not(:has(.sheet-head)) { padding-top: var(--s4); }
+.nd .shout--small { overflow-wrap: anywhere; line-height: 1.3; }
+.nd .nd-score { font-size: var(--t-small); }
+
+.nd-card { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s2); padding: var(--s4); border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); text-align: center; }
+.nd-card__word { font-size: min(2.7rem, calc(120vw / var(--len, 8))); line-height: 1.15; }
+.nd-card__no { width: 100%; margin-top: var(--s3); padding-top: var(--s3); border-top: 2px solid var(--ink); color: var(--red); font-weight: 700; }
+.nd-card__list li { font-size: clamp(1.25rem, 6vw, 1.6rem); line-height: 1.5; font-weight: 700; }
+.nd-last { min-height: 1.4em; color: var(--pencil); text-align: center; }
+.nd-last.is-caught { color: var(--red); font-weight: 700; }
+.nd-pair { display: grid; grid-template-columns: 2fr 3fr; gap: var(--s2); }
+.nd-pair .btn { min-height: 76px; padding-inline: var(--s2); }
+.nd-buzz { min-height: 92px; }
+.nd-play .btn:disabled { cursor: default; }
+.nd-listen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s2); text-align: center; }
+
+.page--phone .nd-row { min-height: 56px; }
+.page--phone .nd-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-block: var(--s1); }
+.page--phone .nd-row__text .written { font-size: 1.2rem; line-height: 1.3; }
+.page--phone .nd-row__how { font-size: var(--t-small); }
+.page--phone .nd-row .link { min-height: 48px; }
+.page--phone .nd-row__pts { font-size: 1.3rem; }
+.nd-final { gap: var(--s3); }
+
+/* ---------- TV ---------- */
+.nd-tv .nd-score { font-size: calc(var(--q) * 1); padding: .3em .7em; border-width: 3px; }
+.nd-tv:not(.play) { display: flex; flex-direction: column; gap: calc(var(--q) * .8); padding: calc(var(--q) * .8) calc(var(--q) * 2) var(--q) calc(var(--margin) + var(--q)); }
+.nd-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--q); }
+.nd-top .nd-scores { gap: calc(var(--q) * .5); }
+.nd-top .nd-score { flex: none; gap: 1em; }
+.nd-turn { font-size: calc(var(--q) * 1.2); font-weight: 600; color: var(--pencil); }
+.nd-say { font-size: calc(var(--q) * 2); }
+.nd-label { font-size: calc(var(--q) * 1.2); font-weight: 600; }
+.nd-now { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--q); padding-bottom: calc(var(--q) * 2); text-align: center; }
+.nd-now .nd-label { font-size: calc(var(--q) * 1.6); }
+.nd-who { font-family: var(--school); font-weight: 400; color: var(--red); line-height: 1.25; white-space: nowrap; font-size: min(calc(var(--q) * 5), calc(var(--q) * 50 / var(--len, 8))); }
+.nd-who--side { font-size: min(calc(var(--q) * 2.4), calc(var(--q) * 20 / var(--len, 8))); }
+.nd-note { max-width: calc(var(--q) * 32); font-size: calc(var(--q) * 1.25); font-weight: 600; line-height: 1.4; text-wrap: balance; }
+.nd-tv--play .play-side { gap: calc(var(--q) * .5); }
+.nd-tv--play .nd-who--side { margin-bottom: calc(var(--q) * .8); }
+.nd-tv--play .nd-scores { flex-direction: column; margin-top: auto; margin-bottom: var(--q); gap: calc(var(--q) * .4); }
+.nd-points { font-size: calc(var(--q) * 3.4); line-height: 1; }
+.page--tv .nd-row { height: calc(var(--q) * 2.4); font-size: calc(var(--q) * 1.1); }
+.page--tv .nd-row__word { flex: none; white-space: nowrap; font-size: 1.15em; }
+.page--tv .nd-row__how { flex: 1; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+.nd-tv--play .nd-row:first-child .nd-row__how { font-size: .75em; }
+/* Parola lunga e nome lungo: chi ha beccato va su due righe, il nome si legge sempre. */
+.page--tv .nd-row.is-caught .nd-row__how { white-space: normal; font-size: .85em; line-height: 1.15; }
+.nd-tv--play .nd-row:first-child { height: calc(var(--q) * 4); font-size: calc(var(--q) * 1.5); }
+.nd-empty { padding-top: var(--q); font-size: calc(var(--q) * 1.2); }
+.nd-list--two { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(var(--rows), minmax(0, calc(var(--q) * 2.6))); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: calc(var(--q) * 2); }
+.page--tv .nd-list--two .nd-row { height: auto; font-size: min(calc(var(--q) * .95), calc((100vh - var(--q) * 9) / var(--rows) * .42)); }
+.nd-seats { font-size: calc(var(--q) * 1.4); }
+.nd-end { flex: none; width: 100%; min-height: calc(var(--q) * 13); }
+.nd-end__pts { font-size: calc(var(--q) * 3.6); line-height: 1.1; }
+.nd-end .nd-seats { display: flex; flex-flow: row wrap; justify-content: center; gap: 0 1em; font-size: calc(var(--q) * 1); }
+
+/* ---------- Kraft: un cartoncino, la parola a pennarello ---------- */
+[data-style="kraft"] .nd-card { border-radius: 4px; box-shadow: 0 2px 6px rgb(60 35 10 / .3); }
+[data-style="kraft"] .nd-score { border-radius: 3px; }

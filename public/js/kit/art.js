@@ -23,6 +23,10 @@ const crayon = (x, fill) => [
   box(x, 25, 11, 3, 0, 'd'), box(x, 37, 11, 3, 0, 'd'),
 ];
 const bystander = (x) => [dot(x, 25, 6, 't'), p(`M${x - 10} 48v-5a10 10 0 0 1 20 0v5z`, 't')];
+/** Un anello di catena, col filo di fondo che lo stacca da quello sotto. */
+const ring = (transform, x, y, color) => group(transform,
+  fig('rect', { x: x - 14, y: y - 8, width: 28, height: 16, rx: 8 }, 'art__line--d', 11),
+  fig('rect', { x: x - 14, y: y - 8, width: 28, height: 16, rx: 8 }, `art__line--${color}`, 6));
 const windows = (xs, ys) => xs.flatMap((x) => ys.map((y) => box(x, y, 4, 5, 1, 'd')));
 
 const ART = {
@@ -47,6 +51,10 @@ const ART = {
   'non-dirlo': () => [
     p('M10 6h44a7 7 0 0 1 7 7v26a7 7 0 0 1-7 7H34L20 59a2 2 0 0 1-3.3-1.5V46H10a7 7 0 0 1-7-7V13a7 7 0 0 1 7-7z', 'w'),
     box(11, 15, 42, 6, 3, 't'), box(11, 31, 26, 6, 3, 't'), cut(line('M22 14l20 24M42 14L22 38', 'y', 7), 7),
+  ],
+  // tre anelli di catena: quello in mezzo è la parola da trovare
+  catena: () => [
+    ring('rotate(45 17 17)', 17, 17, 'w'), ring('rotate(45 47 47)', 47, 47, 'w'), ring('rotate(45 32 32)', 32, 32, 'y'),
   ],
   // la forca, e l'omino in giallo
   impiccato: () => [

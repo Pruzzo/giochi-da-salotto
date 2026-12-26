@@ -13,9 +13,9 @@ import { join } from 'node:path';
 
 const HERE = new URL('.', import.meta.url).pathname;
 const ROOT = new URL('../../..', import.meta.url).pathname;
-const ALL = ['babbo-natale', 'parole', 'impostore', 'non-dirlo', 'esci-dalla-citta', 'cronoscalata', 'labirinto', 'bomba', 'rally'];
+const ALL = ['babbo-natale', 'parole', 'impostore', 'non-dirlo', 'catena', 'esci-dalla-citta', 'cronoscalata', 'labirinto', 'bomba', 'rally'];
 const games = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
-const PORT = 3200;
+const PORT = Number(process.env.GIRA_PORT) || 3200; // e la spia su quella dopo
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Il server parte con impostazioni nuove, quindi con lo stile predefinito, Kraft.

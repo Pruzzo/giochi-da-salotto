@@ -12,7 +12,7 @@ test('ogni gioco ha il suo scaffale e dice quanto impegna', () => {
 
 test('scaffale per scaffale, dal più leggero al più impegnativo, con le alpha in fondo', () => {
   assert.deepEqual(games.map((g) => g.id), [
-    'nomi-cose-citta', 'impostore', 'non-dirlo', 'impiccato', 'anagrammi',
+    'nomi-cose-citta', 'impostore', 'non-dirlo', 'catena', 'impiccato', 'anagrammi',
     'piacere', 'babbo-natale', 'codice-segreto',
     'esci-dalla-citta', 'cronoscalata',
     'labirinto', 'bomba', 'rally',

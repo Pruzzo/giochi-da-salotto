@@ -23,6 +23,7 @@ try {
       const s = await until((x) => x.round === round && x.current === k && x.stage === 'guess');
       const word = s.chain[k];
       const first = round === 1 && k === 2;
+      if (round > 1) { await Promise.all(who.map((_, i) => (i + k) % 3 && write(i, word))); await L.spy(P, `?a=${k}r`); continue; }
       await write(1, word);
       if (first) { await write(2, 'FISARMONICA'); await L.shot(sara, `${P}-telefono-sbagliata`); await L.shot(marco, `${P}-telefono-presa`); }
       if (first) { await until((x) => x.shown >= Math.min(3, word.length - 2) || x.stage !== 'guess'); await L.shot(boss, `${P}-telefono-gioco`); await L.shot(t, `${P}-tv-gioco`); }

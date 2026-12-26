@@ -7,6 +7,7 @@
   - [Nomi, cose e città](Nomi-cose-e-citta.md)
   - [L'impostore](L-impostore.md)
   - [Non dirlo!](Non-dirlo.md)
+  - [Parole in catena](Parole-in-catena.md)
   - [L'impiccato](L-impiccato.md)
   - [Anagrammi](Anagrammi.md)
   - [Piacere!](Piacere.md)

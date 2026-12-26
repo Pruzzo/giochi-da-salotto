@@ -28,6 +28,7 @@ Parole:
 - **[Nomi, cose e città](docs/Nomi-cose-e-citta.md)**: la ruota sceglie la lettera, tutti scrivono 5 parole a tempo, il master corregge sulla TV. *Al volo.*
 - **[L'impostore](docs/L-impostore.md)**: tutti hanno la stessa parola, tranne uno. Un indizio a testa, a voce, poi si vota chi stava fingendo. *Al volo.*
 - **[Non dirlo!](docs/Non-dirlo.md)**: due squadre, una parola da spiegare e cinque che non si possono dire. Gli avversari controllano, col dito sul tasto **Beccato!** *Al volo.*
+- **[Parole in catena](docs/Parole-in-catena.md)**: sette parole legate una all'altra, si vedono la prima e l'ultima. Tutti scrivono insieme quelle in mezzo: prima si risponde, più si prende. *Al volo.*
 - **[L'impiccato](docs/L-impiccato.md)**: tutti indovinano la stessa parola, ognuno sul suo telefono; la TV mostra l'omino di ciascuno. *Al volo.*
 - **[Anagrammi](docs/Anagrammi.md)**: 8 lettere estratte, più parole possibile; quella trovata solo da te vale doppio. *Serve attenzione.*
 

@@ -8,6 +8,7 @@
   - [L'impostore](L-impostore.md)
   - [Non dirlo!](Non-dirlo.md)
   - [Parole in catena](Parole-in-catena.md)
+  - [Disegna e indovina](Disegna-e-indovina.md)
   - [L'impiccato](L-impiccato.md)
   - [Chi è il lupo?](Lupo.md)
   - [Anagrammi](Anagrammi.md)

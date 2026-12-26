@@ -27,6 +27,7 @@ Parole:
 - **[L'impostore](L-impostore.md)**: tutti hanno la stessa parola, tranne uno. Un indizio a testa, a voce, poi si vota chi stava fingendo. *Al volo.*
 - **[Non dirlo!](Non-dirlo.md)**: due squadre, una parola da spiegare e cinque che non si possono dire. Gli avversari controllano, col dito sul tasto **Beccato!** *Al volo.*
 - **[Parole in catena](Parole-in-catena.md)**: sette parole legate una all'altra, si vedono la prima e l'ultima. Tutti scrivono insieme quelle in mezzo: prima si risponde, più si prende. *Al volo.*
+- **[Disegna e indovina](Disegna-e-indovina.md)**: a turno uno disegna col dito e il disegno nasce sulla TV. Gli altri scrivono cos'è, e chi fa prima prende di più. *Al volo.*
 - **[L'impiccato](L-impiccato.md)**: tutti indovinano la stessa parola, ognuno sul suo telefono. La TV mostra l'omino di tutti. *Al volo.*
 - **[Chi è il lupo?](Lupo.md)**: umani contro lupi, con un narratore. Di notte sparisce qualcuno, di giorno se ne parla e si vota chi mandare via. *Serve attenzione.*
 - **[Anagrammi](Anagrammi.md)**: 8 lettere estratte, più parole possibile a tempo. Quella trovata solo da te vale doppio. *Serve attenzione.*

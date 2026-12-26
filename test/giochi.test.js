@@ -12,7 +12,7 @@ test('ogni gioco ha il suo scaffale e dice quanto impegna', () => {
 
 test('scaffale per scaffale, dal più leggero al più impegnativo, con le alpha in fondo', () => {
   assert.deepEqual(games.map((g) => g.id), [
-    'nomi-cose-citta', 'impostore', 'non-dirlo', 'catena', 'impiccato', 'lupo', 'anagrammi',
+    'nomi-cose-citta', 'impostore', 'non-dirlo', 'catena', 'disegno', 'impiccato', 'lupo', 'anagrammi',
     'piacere', 'babbo-natale', 'codice-segreto',
     'esci-dalla-citta', 'cronoscalata',
     'labirinto', 'bomba', 'rally',
@@ -29,5 +29,6 @@ test('un gioco che non si può giocare in tanti quanti siete dice perché', () =
   assert.equal(by('impostore', 3), null);
   assert.match(by('lupo', 6), /almeno 7/); // sei più il narratore
   assert.equal(by('lupo', 7), null);
+  assert.match(by('disegno', 2), /almeno 3/);
   assert.equal(by('anagrammi', 1), null);
 });

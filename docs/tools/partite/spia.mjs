@@ -70,6 +70,7 @@ const IMPOSTORE = await import(`${R}/games/impostore/game.js`);
 const NONDIRLO = await import(`${R}/games/non-dirlo/game.js`);
 const LUPO = await import(`${R}/games/lupo/game.js`);
 const CATENA = await import(`${R}/games/catena/game.js`);
+const DISEGNO = await import(`${R}/games/disegno/game.js`);
 const ANA = await import(`${R}/games/anagrammi/game.js`);
 const spies = {
   codice: (g) => ({ code: g.code }),
@@ -84,6 +85,12 @@ const spies = {
     const there = () => g.phase !== 'play' || g.current > parseInt(to, 10) || `${g.current}${g.stage === 'reveal' ? 'r' : ''}` === to;
     while (to && !there()) { if (g.stage === 'guess') g.reveal(); else if (g.current < 5) g.startWord(); else g.endChain(); }
     return { phase: g.phase, stage: g.stage, round: g.round, current: g.current, chain: g.chain, shown: g.shown };
+  },
+  disegno: (g, q) => { // ?scelte=Gatto,Faro decide le parole proposte, ?aiuto=1 anticipa l'aiuto, ?fine=1 chiude il disegno
+    if (q.has('scelte') && g.phase === 'pick') { g.choices = q.get('scelte').split(',').map((w) => g.words.find((x) => x.word === w)); g.changed(); }
+    if (q.has('fine') && g.phase === 'draw') { g.finishTurn(); g.changed(); }
+    if (q.has('aiuto') && g.phase === 'draw') { g.hinted = true; g.changed(); }
+    return { phase: g.phase, word: g.secret?.word, drawer: name(g, g.drawer), seq: g.sheet.seq, points: g.sheet.points };
   },
   anagrammi: (g) => ({ seed: g.seed, possible: [...g.possible].sort((a, b) => b.length - a.length) }),
   crono: (g, q) => {
@@ -127,7 +134,7 @@ const spies = {
     return { done: t.done, team: t.name || t.color.name, names: t.members.map((id) => name(g, id)), next, dist: dist[b.pos] };
   }),
 };
-const classes = { babbo: BN.Game, labirinto: LAB.Game, bomba: BOMBA.Game, esci: ESCI.Game, crono: CRONO.Game, rally: RALLY.Game, codice: CODICE.Game, impiccato: IMP.Game, impostore: IMPOSTORE.Game, 'non-dirlo': NONDIRLO.Game, catena: CATENA.Game, lupo: LUPO.Game, anagrammi: ANA.Game };
+const classes = { babbo: BN.Game, labirinto: LAB.Game, bomba: BOMBA.Game, esci: ESCI.Game, crono: CRONO.Game, rally: RALLY.Game, codice: CODICE.Game, impiccato: IMP.Game, impostore: IMPOSTORE.Game, 'non-dirlo': NONDIRLO.Game, catena: CATENA.Game, disegno: DISEGNO.Game, lupo: LUPO.Game, anagrammi: ANA.Game };
 createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
   const id = u.pathname.slice(1);

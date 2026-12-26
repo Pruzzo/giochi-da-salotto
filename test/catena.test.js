@@ -35,6 +35,8 @@ test('ogni catena ha 7 parole, senza vuoti né ripetizioni, e non esce due volte
     assert.equal(c.length, LENGTH, c.join(' '));
     assert.ok(c.every((w) => /^[A-ZÀÈÉÌÒÙ]{2,}$/.test(w)), c.join(' '));
     assert.equal(new Set(c.map(plain)).size, LENGTH, c.join(' '));
+    // Nemmeno singolare e plurale, o maschile e femminile, della stessa parola.
+    assert.equal(new Set(c.map((w) => plain(w).replace(/[AEIOU]$/, ''))).size, LENGTH, c.join(' '));
   }
   // Nemmeno al contrario.
   const keys = all.map((c) => [c.join(' '), [...c].reverse().join(' ')].sort()[0]);

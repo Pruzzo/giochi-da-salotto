@@ -48,6 +48,11 @@ const ART = {
     p('M10 6h44a7 7 0 0 1 7 7v26a7 7 0 0 1-7 7H34L20 59a2 2 0 0 1-3.3-1.5V46H10a7 7 0 0 1-7-7V13a7 7 0 0 1 7-7z', 'w'),
     box(11, 15, 42, 6, 3, 't'), box(11, 31, 26, 6, 3, 't'), cut(line('M22 14l20 24M42 14L22 38', 'y', 7), 7),
   ],
+  // un foglio con un sole scarabocchiato, e la matita che lo sta finendo
+  disegno: () => [
+    box(6, 8, 46, 50, 4, 'w'), dot(24, 28, 7.5, 't'), line('M24 14v3M24 39v3M10 28h3M35 28h3M14 18l2 2M34 18l-2 2M14 38l2-2', 't', 3), line('M13 50q5-5 10 0t9-1', 'd', 3.5),
+    cut(p('M55 12l7 7-24 24-10 3 3-10z', 'y'), 3), p('M31 36l7 7-10 3z', 'd'),
+  ],
   // la forca, e l'omino in giallo
   impiccato: () => [
     line('M8 58h30M16 58V8h28v7M16 21L29 8', 'w', 5),

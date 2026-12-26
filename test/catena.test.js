@@ -30,7 +30,7 @@ const views = (game) => [game.view({ role: 'tv' }), ...[...game.players.values()
 
 test('ogni catena ha 7 parole, senza vuoti né ripetizioni, e non esce due volte', () => {
   const all = Object.values(CHAINS).flat();
-  for (const level of ['facile', 'media', 'difficile']) assert.ok(CHAINS[level].length >= 15, level);
+  for (const level of ['facile', 'media', 'difficile']) assert.ok(CHAINS[level].length >= 90, level);
   for (const c of all) {
     assert.equal(c.length, LENGTH, c.join(' '));
     assert.ok(c.every((w) => /^[A-ZÀÈÉÌÒÙ]{2,}$/.test(w)), c.join(' '));
@@ -39,6 +39,17 @@ test('ogni catena ha 7 parole, senza vuoti né ripetizioni, e non esce due volte
   // Nemmeno al contrario.
   const keys = all.map((c) => [c.join(' '), [...c].reverse().join(' ')].sort()[0]);
   assert.equal(new Set(keys).size, all.length);
+});
+
+test('le stesse parole non tornano troppo spesso: al massimo 6 catene, e 2 per la stessa coppia', () => {
+  const words = new Map();
+  const pairs = new Map();
+  const count = (map, key) => map.set(key, (map.get(key) ?? 0) + 1);
+  for (const c of Object.values(CHAINS).flat()) {
+    c.forEach((w, i) => { count(words, w); if (i) count(pairs, [c[i - 1], w].sort().join(' ')); });
+  }
+  assert.deepEqual([...words].filter(([, n]) => n > 6), []);
+  assert.deepEqual([...pairs].filter(([, n]) => n > 2), []);
 });
 
 test('i punti calano da 10 a 3', () => {

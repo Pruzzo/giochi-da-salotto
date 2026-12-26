@@ -37,6 +37,7 @@
 .link-row.is-covered:not(.is-now) { border-style: dashed; }
 .link-row__blank { font-weight: 700; color: var(--pencil); }
 .link-row.is-now { border: 4px solid var(--ink); font-size: calc(var(--q) * 1.6); }
+.link-row.is-now .letters { font-size: min(1em, calc(var(--q) * 25 / var(--len) / 1.22)); }
 .link-row.is-now .letter { width: 1.1em; border-color: var(--ink); background: var(--paper); }
 .link-row.is-now .letter.is-hidden { border-color: var(--pencil); }
 .link-row.is-fresh { background: var(--marker); }

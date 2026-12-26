@@ -13,9 +13,9 @@ try {
   const t = await L.device('tv', '/tv').page();
   for (const [i, n] of NAMES.entries()) { who[i] = await L.device('phone', '/').page(); await L.join(who[i], n, { admin: i === 0 }); }
   const [boss, marco, sara] = who;
-  await btn(boss, process.env.COUNT ?? '1').click(); await L.wait(300);
+  await btn(boss, process.env.COUNT ?? '3').click(); await L.wait(300);
   await L.shot(boss, `${P}-telefono-sala-admin`); await L.shot(sara, `${P}-telefono-sala`); await L.shot(t, `${P}-tv-sala`);
-  for (let round = 1; round <= Number(process.env.COUNT ?? 1); round++) {
+  for (let round = 1; round <= Number(process.env.COUNT ?? 3); round++) {
     await btn(boss, round === 1 ? 'Fai partire la catena' : 'Prossima catena').click();
     if (round === 1) { await L.shot(t, `${P}-tv-inizio`, 1500); await L.shot(marco, `${P}-telefono-inizio`); }
     for (let k = 1; k <= 5; k++) {

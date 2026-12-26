@@ -55,6 +55,7 @@ try {
     const [word, choices] = turn === 2 ? ['Pupazzo di neve', 'Lampadina,Pupazzo di neve,Arcobaleno'] : turn === 1 ? ['Casa', 'Casa,Faro,Pesce fuor d\'acqua'] : [null, null];
     const { drawer } = await L.spy(P, choices ? `?scelte=${encodeURIComponent(choices)}` : ''); await L.wait(300);
     const d = who.get(drawer);
+    if (choices) { await d.reload(); await d.locator('.dis-word').first().waitFor(); } // le parole decise dalla spia
     const others = NAMES.filter((n) => n !== drawer);
     if (turn === 1) { await L.shot(d, `${P}-telefono-scegli`); await L.shot(t, `${P}-tv-scegli`); }
     await (word ? d.locator('.dis-word', { has: d.getByText(word, { exact: true }) }) : d.locator('.dis-word').first()).click(); await L.wait(900);

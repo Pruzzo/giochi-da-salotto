@@ -101,7 +101,7 @@ function waitPick(state, { act }) {
   return {
     el,
     update(s) {
-      say.textContent = drawerAway(s) ? `${nameOf(s, s.drawer)} si è scollegato. Aspettiamo che torni.` : 'Sta scegliendo la parola. Tu preparati a indovinare.';
+      say.textContent = drawerAway(s) ? `${nameOf(s, s.drawer)} ha perso la connessione. Aspettiamo che torni.` : 'Sta scegliendo la parola. Tu preparati a indovinare.';
       skip.update(s);
       claim.hidden = !claimable(s);
     },
@@ -208,7 +208,7 @@ function guess(state, { act }) {
       }
       was = right;
       form.hidden = right;
-      if (!right && drawerAway(s)) hint.textContent = `${nameOf(s, s.drawer)} si è scollegato. Il disegno resta sulla TV.`;
+      if (!right && drawerAway(s)) hint.textContent = `${nameOf(s, s.drawer)} ha perso la connessione. Il disegno resta sulla TV.`;
       else fill(hint, !right && s.hint ? ['Aiuto: ', blanks(s.hint)] : !right && !say.textContent ? 'Guarda la TV. Puoi provare quante volte vuoi.' : '');
       skip.update(s);
       claim.hidden = !claimable(s);

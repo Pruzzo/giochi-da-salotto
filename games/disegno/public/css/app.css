@@ -66,15 +66,17 @@
 .dis-tv__side > * { flex: none; }
 .dis-tv .timer__secs { font-size: calc(var(--q) * 2.4); min-width: 1.8em; text-align: right; }
 .dis-tv__say { font-size: calc(var(--q) * 1.6); overflow-wrap: anywhere; }
-.dis-tvhint { font-size: calc(var(--q) * 1.8); line-height: 1.2; }
+.dis-tvhint { font-size: calc(var(--q) * 1.6); line-height: 1.2; margin-bottom: calc(var(--q) * .5); }
 .dis-tv .side-note { font-size: calc(var(--q) * 1.05); line-height: 1.35; }
 .dis-tv__was { font-size: calc(var(--q) * 1.1); color: var(--pencil); margin-bottom: calc(var(--q) * -.6); }
-.dis-tv__word { line-height: 1.15; font-size: min(calc(var(--q) * 2.8), calc(var(--q) * 24 / var(--len)), calc(var(--q) * 62 / var(--all))); }
+.dis-tv__word { line-height: 1.15; font-size: min(calc(var(--q) * 2.8), calc(var(--q) * 24 / var(--len)), calc(var(--q) * 56 / var(--all))); }
 .dis-tv__next { font-size: calc(var(--q) * 1.15); font-weight: 700; }
 /* Le righe si dividono lo spazio che resta, fino a 12 giocatori. */
 .dis-tv__side > .dis-list { flex: 1 1 0; min-height: 0; container-type: size; --row: min(calc(var(--q) * 2.4), calc(100cqh / var(--n))); }
 .dis-list__row { display: flex; align-items: center; gap: calc(var(--q) * .6); height: var(--row); border-bottom: 1px solid var(--grid); font-size: min(calc(var(--q) * 1.35), calc(var(--row) * .62), calc(var(--q) * 20 / var(--len))); }
 .dis-list--points .dis-list__row { font-size: min(calc(var(--q) * 1.35), calc(var(--row) * .62), calc(var(--q) * 14 / var(--len))); }
+.dis-list--two { display: grid; grid-template-columns: 1fr 1fr; align-content: start; column-gap: var(--q); }
+.dis-list--two .dis-list__row { min-width: 0; gap: calc(var(--q) * .4); font-size: min(calc(var(--q) * 1.35), calc(var(--row) * .62), calc(var(--q) * 9.2 / var(--len))); }
 .dis-list__row .written { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dis-tick { flex: none; display: grid; place-items: center; width: 1.35em; height: 1.35em; border: 2px solid var(--grid); border-radius: 50%; line-height: 1; font-weight: 800; }
 .dis-list__row.is-right .dis-tick { background: #1e8a45; border-color: #1e8a45; color: #fff; }

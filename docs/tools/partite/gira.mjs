@@ -18,6 +18,14 @@ const games = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
 const PORT = Number(process.env.PORT) || 3200; // la spia sta su PORT + 1
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Se la porta è già di un altro server i giocatori automatici entrerebbero nella sua partita, e la chiuderebbero.
+for (const port of [PORT, PORT + 1]) {
+  if (await fetch(`http://127.0.0.1:${port}/`).then(() => true, () => false)) {
+    console.error(`La porta ${port} è occupata. Scegline un'altra: PORT=3400 node docs/tools/partite/gira.mjs`);
+    process.exit(1);
+  }
+}
+
 // Il server parte con impostazioni nuove, quindi con lo stile predefinito, Kraft.
 const settings = join(mkdtempSync(join(tmpdir(), 'screenshot-')), 'impostazioni.json');
 const server = spawn('node', [join(HERE, 'spia.mjs')], {

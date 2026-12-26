@@ -2,65 +2,72 @@
 import { h } from '/js/kit/dom.js';
 import { COLORS, Sheet, SIDE, SIZES } from './ink.js';
 
-/** Il disegno sullo schermo. `paint(what)` ridisegna tutto ('all') o aggiunge solo l'ultimo pezzo ('stroke'). */
+/**
+ * Il disegno sullo schermo. I tratti finiti stanno su un canvas nascosto; a ogni fotogramma si rifà solo l'ultimo,
+ * per intero: così la linea è la stessa su telefono e TV, comunque siano arrivati i punti.
+ */
 export function createPaper(label) {
   const canvas = h('canvas', { class: 'paper', role: 'img', 'aria-label': label });
   const g = canvas.getContext('2d');
+  const back = document.createElement('canvas');
+  const under = back.getContext('2d');
   let sheet = new Sheet();
-  let done = 0; // quanti punti dell'ultimo tratto sono già sullo schermo
+  let settled = 0; // quanti tratti sono già sul canvas nascosto
   let unit = 1;
+  let frame = 0;
 
-  /** Curva morbida tra i punti, a pezzi: ogni pezzo va da una metà alla successiva. */
-  function line({ color, size, xy }, from) {
-    const n = xy.length / 2;
-    const at = (i) => [xy[i * 2] * unit, xy[i * 2 + 1] * unit];
-    const half = (i) => { const [a, b] = at(i); const [c, d] = at(i + 1); return [(a + c) / 2, (b + d) / 2]; };
-    g.strokeStyle = COLORS[color];
-    g.fillStyle = COLORS[color];
-    g.lineWidth = SIZES[size] * unit;
-    g.lineCap = 'round';
-    g.lineJoin = 'round';
-    if (n === 1) {
-      g.beginPath();
-      g.arc(...at(0), g.lineWidth / 2, 0, Math.PI * 2);
-      g.fill();
-      return;
+  /** Una curva morbida: passa a metà tra un punto e il successivo. */
+  function line(c, { color, size, xy }) {
+    const last = xy.length - 2;
+    c.strokeStyle = COLORS[color];
+    c.lineWidth = SIZES[size] * unit;
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    c.beginPath();
+    c.moveTo(xy[0] * unit, xy[1] * unit);
+    for (let i = 2; i < last; i += 2) {
+      c.quadraticCurveTo(xy[i] * unit, xy[i + 1] * unit, ((xy[i] + xy[i + 2]) / 2) * unit, ((xy[i + 1] + xy[i + 3]) / 2) * unit);
     }
-    const start = Math.max(0, from - 2);
-    g.beginPath();
-    g.moveTo(...(start === 0 ? at(0) : half(start)));
-    for (let i = start + 1; i < n - 1; i += 1) g.quadraticCurveTo(...at(i), ...half(i));
-    g.lineTo(...at(n - 1));
-    g.stroke();
+    c.lineTo(xy[last] * unit, xy[last + 1] * unit); // un tocco solo lascia un punto tondo
+    c.stroke();
   }
 
-  function paint(what = 'all') {
-    if (!what) return;
-    const last = sheet.strokes[sheet.strokes.length - 1];
-    if (what === 'stroke' && last) line(last, done < last.xy.length / 2 ? done : 0);
-    else {
-      g.clearRect(0, 0, canvas.width, canvas.height);
-      for (const s of sheet.strokes) line(s, 0);
-    }
-    done = last ? last.xy.length / 2 : 0;
+  function paint() {
+    frame = 0;
+    const { strokes } = sheet;
+    for (; settled < strokes.length - 1; settled += 1) line(under, strokes[settled]);
+    g.clearRect(0, 0, canvas.width, canvas.height);
+    if (!strokes.length) return;
+    g.drawImage(back, 0, 0);
+    line(g, strokes[strokes.length - 1]);
+  }
+  const soon = () => { frame ||= requestAnimationFrame(paint); };
+  /** Annullato, cancellato o cambiato misura: si riparte dal foglio bianco. */
+  function redraw() {
+    under.clearRect(0, 0, back.width, back.height);
+    settled = 0;
+    soon();
   }
 
   const watch = new ResizeObserver(() => {
     const px = Math.round(canvas.clientWidth * Math.min(3, window.devicePixelRatio || 1));
     if (!px || px === canvas.width) return;
-    canvas.width = px;
-    canvas.height = px;
+    for (const c of [canvas, back]) { c.width = px; c.height = px; }
     unit = px / SIDE;
-    paint();
+    redraw();
   });
   watch.observe(canvas);
 
   return {
     canvas,
     get sheet() { return sheet; },
-    load(data) { sheet = new Sheet(data); paint(); },
-    apply(op) { if (op[0] === 's') done = 0; paint(sheet.apply(op)); },
-    destroy: () => watch.disconnect(),
+    load(data) { sheet = new Sheet(data); redraw(); },
+    apply(op) {
+      const what = sheet.apply(op);
+      if (what === 'all') redraw();
+      else if (what) soon();
+    },
+    destroy() { watch.disconnect(); cancelAnimationFrame(frame); },
   };
 }
 

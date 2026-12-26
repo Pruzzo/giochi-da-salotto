@@ -19,7 +19,7 @@ function lobby() {
 }
 
 const lapLine = (s) => (s.laps > 1 ? `Giro ${s.lap} di ${s.laps}` : null);
-const awayLine = (s) => (drawerAway(s) ? `${nameOf(s, s.drawer)} si è scollegato. Il master può saltarlo.` : '');
+const awayLine = (s) => (drawerAway(s) ? `${nameOf(s, s.drawer)} ha perso la connessione. Il master può saltare il turno.` : '');
 
 // ---------- Si sceglie la parola ----------
 
@@ -75,7 +75,9 @@ function draw(state, { socket }) {
       hint.hidden = !s.hint;
       away.textContent = awayLine(s);
       away.hidden = !away.textContent;
-      list.style.setProperty('--n', Math.max(5, others.length));
+      const two = others.length > 6; // in tanti su due colonne, se no i nomi non si leggono dal divano
+      list.classList.toggle('dis-list--two', two);
+      list.style.setProperty('--n', two ? Math.ceil(others.length / 2) : Math.max(5, others.length));
       list.style.setProperty('--len', Math.max(8, ...others.map((p) => p.name.length)));
       fill(list, others.map((p) => h('li', { class: `dis-list__row${p.guessed ? ' is-right' : ''}` },
         h('span', { class: 'dis-tick', 'aria-label': p.guessed ? 'ha indovinato' : 'ci sta pensando' }, p.guessed ? '✓' : ''),

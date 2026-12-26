@@ -5,6 +5,7 @@
 //   node docs/tools/partite/gira.mjs rally bomba     solo questi
 // Gli screenshot vanno in docs/img (OUT=cartella per cambiarla). CHROME=/percorso/di/chrome se serve.
 // Con PAROLE=codice (o impiccato, anagrammi) parole.mjs fa solo quel gioco.
+// PORT per cambiare porta (la spia prende quella dopo).
 // I giochi vanno uno alla volta: il server ne tiene acceso uno solo.
 import { spawn } from 'node:child_process';
 import { mkdtempSync } from 'node:fs';
@@ -13,9 +14,9 @@ import { join } from 'node:path';
 
 const HERE = new URL('.', import.meta.url).pathname;
 const ROOT = new URL('../../..', import.meta.url).pathname;
-const ALL = ['babbo-natale', 'parole', 'impostore', 'non-dirlo', 'esci-dalla-citta', 'cronoscalata', 'labirinto', 'bomba', 'rally'];
+const ALL = ['babbo-natale', 'parole', 'impostore', 'non-dirlo', 'lupo', 'esci-dalla-citta', 'cronoscalata', 'labirinto', 'bomba', 'rally'];
 const games = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
-const PORT = 3200;
+const PORT = Number(process.env.PORT) || 3200;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Il server parte con impostazioni nuove, quindi con lo stile predefinito, Kraft.

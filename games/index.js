@@ -8,6 +8,7 @@ import codiceSegreto from './codice-segreto/index.js';
 import anagrammi from './anagrammi/index.js';
 import impiccato from './impiccato/index.js';
 import impostore from './impostore/index.js';
+import lupo from './lupo/index.js';
 import nomiCoseCitta from './nomi-cose-citta/index.js';
 import nonDirlo from './non-dirlo/index.js';
 import labirinto from './labirinto/index.js';
@@ -18,7 +19,7 @@ import cronoscalata from './cronoscalata/index.js';
 import rally from './rally/index.js';
 import babboNatale from './babbo-natale/index.js';
 
-const games = [babboNatale, nomiCoseCitta, impostore, nonDirlo, codiceSegreto, impiccato, anagrammi, piacere, esciDallaCitta, cronoscalata, rally, labirinto, bomba];
+const games = [babboNatale, nomiCoseCitta, impostore, nonDirlo, codiceSegreto, impiccato, lupo, anagrammi, piacere, esciDallaCitta, cronoscalata, rally, labirinto, bomba];
 
 // Scaffale per scaffale; dentro ognuno dal più leggero al più impegnativo, con le alpha in fondo.
 // Console, "Cambia gioco" e guida seguono quest'ordine.

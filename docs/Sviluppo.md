@@ -77,6 +77,14 @@ Per un gioco a squadre da due c'è già tutta la parte comune: scelta del colore
 - La carta in gioco (`you.card`) va solo a chi spiega e agli avversari. TV e compagni ricevono solo le parole già chiuse: c'è un test che cerca la parola in ogni vista.
 - Ogni tocco porta il numero della carta che si stava guardando (`n`). Se intanto la carta è cambiata non succede niente: due **Beccato!** insieme ne bruciano una sola.
 
+## I segreti di `lupo`
+
+- `games/lupo/game.js` non fa partire niente da solo: ogni fase la chiude `advance`, che accetta il narratore o, se non è collegato, il master. L'unico timer è quello della discussione.
+- `view()` manda a ogni telefono solo la sua carta (`you.card`) e alla TV nessuna. I ruoli di tutti e chi manca stanno in `you.desk`, solo per il narratore. Le carte si aprono nella fase `final`. Un campo nuovo nello stato deve rispettare questa regola: un test cerca i nomi dei ruoli in ogni vista e in ogni fase.
+- Di notte lo stato pubblico non cambia quando qualcuno sceglie, e la schermata è la stessa per tutti: le differenze stanno scritte sulla carta. Un'indicazione visibile che vale per un ruolo solo lo tradirebbe.
+- Il nome del gioco è scritto solo in `games/lupo/public/js/title.js`. Fuori dal codice sta in `docs/Lupo.md` e negli elenchi dei giochi.
+- `lineup(n)` dice quanti lupi, veggenti, guardie e villici ci sono.
+
 ## Le persone di Piacere!
 
 Le persone sono disegnate dal codice, non da immagini, e ogni turno ne escono di nuove.
@@ -150,7 +158,7 @@ node docs/tools/partite/gira.mjs rally bomba # solo alcuni
 ```
 
 - `docs/tools/screenshots.mjs` accende un server, apre una TV e tre telefoni e gioca una partita vera. Con `ONLY=piacere` rifà solo Piacere!.
-- `docs/tools/partite/gira.mjs` accende il server con una **spia** (`spia.mjs`): un piccolo server accanto a quello vero che dice ai giocatori automatici lo stato segreto (la parola, il codice, la strada per l'uscita) e porta avanti le partite che in Chrome senza schermo andrebbero troppo piano, come la guida o la bomba. Poi lancia uno script per gioco (`babbo-natale`, `parole` per Codice segreto, L'impiccato e Anagrammi, `impostore`, `non-dirlo`, `esci-dalla-citta`, `cronoscalata`, `labirinto`, `bomba`, `rally`), uno alla volta. Con `PAROLE=codice` (o `impiccato`, `anagrammi`) fa solo quel gioco.
+- `docs/tools/partite/gira.mjs` accende il server con una **spia** (`spia.mjs`): un piccolo server accanto a quello vero che dice ai giocatori automatici lo stato segreto (la parola, il codice, la strada per l'uscita) e porta avanti le partite che in Chrome senza schermo andrebbero troppo piano, come la guida o la bomba. Poi lancia uno script per gioco (`babbo-natale`, `parole` per Codice segreto, L'impiccato e Anagrammi, `impostore`, `non-dirlo`, `lupo`, `esci-dalla-citta`, `cronoscalata`, `labirinto`, `bomba`, `rally`), uno alla volta. Con `PAROLE=codice` (o `impiccato`, `anagrammi`) fa solo quel gioco.
 - I nomi seguono `docs/img/<gioco>-tv-*.png` e `docs/img/<gioco>-telefono-*.png`. `OUT=cartella` li salva altrove, per guardarli prima di sostituirli.
 - Le partite cambiano ogni volta (città, parole, percorsi): dopo averle rifatte, conviene riguardare le immagini e il testo che le descrive.
 - Sui PC con poca memoria Chrome può fallire con `ERR_INSUFFICIENT_RESOURCES` se `/tmp` è pieno: meglio un gioco alla volta.

@@ -8,6 +8,7 @@
   - [L'impostore](L-impostore.md)
   - [Non dirlo!](Non-dirlo.md)
   - [L'impiccato](L-impiccato.md)
+  - [Chi è il lupo?](Lupo.md)
   - [Anagrammi](Anagrammi.md)
   - [Piacere!](Piacere.md)
   - [Babbo Natale si è perso](Babbo-Natale-si-e-perso.md)

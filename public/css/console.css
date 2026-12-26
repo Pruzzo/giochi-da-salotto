@@ -97,12 +97,12 @@ button { font: inherit; }
 .game__desc { overflow: hidden; min-height: 0; font-size: var(--t-small); line-height: 1.5; }
 .game__desc::before { content: ""; display: block; height: var(--s3); }
 .game[aria-pressed="true"] .game__more { grid-template-rows: 1fr; }
-.game__stub { display: flex; align-items: center; gap: var(--s4); width: 100%; min-height: 48px; padding: 3px var(--s3) 3px 14px; border-top: 2px dashed var(--stub-line); background: var(--stub); line-height: 1.2; }
+.game__stub { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s1) var(--s4); width: 100%; min-height: 48px; padding: 3px var(--s3) 3px 14px; border-top: 2px dashed var(--stub-line); background: var(--stub); line-height: 1.2; }
 .game__level { display: flex; align-items: center; gap: var(--s2); white-space: nowrap; }
 .game__limit { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-.game__stamp { margin-left: auto; visibility: hidden; }
+.game__stamp { margin-left: auto; display: none; }
 .game[aria-pressed="true"] { outline: 3px solid var(--red); }
-.game[aria-pressed="true"] .game__stamp { visibility: visible; }
+.game[aria-pressed="true"] .game__stamp { display: inline-block; }
 /* Non si può giocare adesso: la scheda si spegne, il perché resta leggibile */
 .game:disabled { cursor: not-allowed; box-shadow: none; }
 .game:disabled :is(.game__top, .game__stub) { filter: grayscale(1); opacity: .5; }

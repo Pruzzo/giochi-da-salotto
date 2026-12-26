@@ -69,6 +69,7 @@ const IMP = await import(`${R}/games/impiccato/game.js`);
 const IMPOSTORE = await import(`${R}/games/impostore/game.js`);
 const NONDIRLO = await import(`${R}/games/non-dirlo/game.js`);
 const LUPO = await import(`${R}/games/lupo/game.js`);
+const CATENA = await import(`${R}/games/catena/game.js`);
 const ANA = await import(`${R}/games/anagrammi/game.js`);
 const spies = {
   codice: (g) => ({ code: g.code }),
@@ -76,6 +77,14 @@ const spies = {
   impostore: (g) => ({ phase: g.phase, word: g.secret?.word, impostors: [...g.impostors].map((id) => name(g, id)), speaker: name(g, g.turns[g.turn]) ?? null }),
   'non-dirlo': (g, q) => { if (q.has('end') && g.phase === 'play') { g.finishTurn(); g.changed(); } return { phase: g.phase, word: g.card?.word, explainer: name(g, g.explainer), mates: g.playing().members.filter((id) => id !== g.explainer).map((id) => name(g, id)), rivals: g.rivals().members.map((id) => name(g, id)) }; },
   lupo: (g) => ({ phase: g.phase, round: g.round, alive: g.alive().map((id) => name(g, id)), roles: Object.fromEntries([...g.roles].map(([id, r]) => [name(g, id), r])), nominees: g.nominees.map((n) => name(g, n.id)) }),
+  catena: (g, q) => {
+    // Le attese le chiude la spia: catena da guardare, tempo della parola, soluzione.
+    // ?a=3 va alla terza parola, ?a=3r alla sua soluzione, ?a=fine alla fine della catena. Se ci siamo già, non fa niente.
+    const to = q.get('a');
+    const there = () => g.phase !== 'play' || g.current > parseInt(to, 10) || `${g.current}${g.stage === 'reveal' ? 'r' : ''}` === to;
+    while (to && !there()) { if (g.stage === 'guess') g.reveal(); else if (g.current < 5) g.startWord(); else g.endChain(); }
+    return { phase: g.phase, stage: g.stage, round: g.round, current: g.current, chain: g.chain, shown: g.shown };
+  },
   anagrammi: (g) => ({ seed: g.seed, possible: [...g.possible].sort((a, b) => b.length - a.length) }),
   crono: (g, q) => {
     for (const [k, v] of q) {
@@ -118,7 +127,7 @@ const spies = {
     return { done: t.done, team: t.name || t.color.name, names: t.members.map((id) => name(g, id)), next, dist: dist[b.pos] };
   }),
 };
-const classes = { babbo: BN.Game, labirinto: LAB.Game, bomba: BOMBA.Game, esci: ESCI.Game, crono: CRONO.Game, rally: RALLY.Game, codice: CODICE.Game, impiccato: IMP.Game, impostore: IMPOSTORE.Game, 'non-dirlo': NONDIRLO.Game, lupo: LUPO.Game, anagrammi: ANA.Game };
+const classes = { babbo: BN.Game, labirinto: LAB.Game, bomba: BOMBA.Game, esci: ESCI.Game, crono: CRONO.Game, rally: RALLY.Game, codice: CODICE.Game, impiccato: IMP.Game, impostore: IMPOSTORE.Game, 'non-dirlo': NONDIRLO.Game, catena: CATENA.Game, lupo: LUPO.Game, anagrammi: ANA.Game };
 createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
   const id = u.pathname.slice(1);

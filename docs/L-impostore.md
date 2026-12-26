@@ -30,7 +30,7 @@ Ognuno per sé. Tutti hanno la stessa parola sul telefono, tranne uno: l'imposto
      <img src="img/impostore-tv-carte.png" width="560" alt="La TV con la categoria e chi ha già guardato la sua carta">
    </p>
 
-3. La TV dice a chi tocca. Chi parla dice **una parola sola**, ad alta voce, legata a quella segreta, poi tocca **L'ho detto**. L'ordine è a caso: può cominciare anche l'impostore.
+3. La TV dice a chi tocca. Chi parla dice **una parola sola**, ad alta voce, legata a quella segreta, poi tocca **L'ho detto**. L'ordine è a caso.
 
    <p align="center">
      <img src="img/impostore-telefono-tocca-a-te.png" width="230" alt="Il telefono di chi deve dare l'indizio">

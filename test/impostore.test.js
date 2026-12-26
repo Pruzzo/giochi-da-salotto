@@ -232,6 +232,75 @@ test('due impostori da 7 in su: si conoscono, e i voti giusti valgono 1 l’uno'
   assert.equal(t.game.totals().get(honest[0].id), 1);
 });
 
+/** Dà le carte tante volte e guarda ogni turno appena servito. */
+function deal(t, times, look) {
+  for (let i = 0; i < times; i += 1) {
+    t.game.startRound(t.admin);
+    look(t.game);
+    t.game.finishRound();
+  }
+}
+const near = (n, expected, what) => assert.ok(Math.abs(n - expected) < expected * 0.2, `${what}: ${n}, attesi circa ${expected}`);
+
+test('da 4 giocatori in su l’impostore non apre mai', () => {
+  for (let n = 4; n <= 12; n += 1) {
+    deal(table(n), 300, (game) => {
+      assert.equal(game.impostors.size, 1);
+      assert.equal(game.turns.length, n);
+      assert.ok(!game.impostors.has(game.turns[0]), `in ${n}`);
+    });
+  }
+});
+
+test('con due impostori non apre nessuno dei due', () => {
+  for (let n = 7; n <= 12; n += 1) {
+    const t = table(n);
+    t.game.setSettings(t.admin, { impostors: 2 });
+    deal(t, 300, (game) => {
+      assert.equal(game.impostors.size, 2);
+      assert.ok(!game.impostors.has(game.turns[0]), `in ${n}`);
+    });
+  }
+});
+
+test('con due giri nessun impostore apre il primo o il secondo', () => {
+  for (const [n, impostors] of [[4, 1], [6, 1], [7, 2], [12, 2]]) {
+    const t = table(n);
+    t.game.setSettings(t.admin, { clueRounds: 2, impostors });
+    deal(t, 300, (game) => {
+      assert.equal(game.impostors.size, impostors);
+      assert.equal(game.turns.length, n * 2);
+      assert.ok(!game.impostors.has(game.turns[0]), `primo giro in ${n}`);
+      assert.ok(!game.impostors.has(game.turns[n]), `secondo giro in ${n}`);
+    });
+  }
+});
+
+test('l’impostore capita a tutti, e dal secondo posto in poi ogni posizione vale l’altra', () => {
+  const times = 6000;
+  for (const [n, impostors] of [[4, 1], [6, 1], [8, 2]]) {
+    const t = table(n);
+    t.game.setSettings(t.admin, { impostors });
+    const who = new Map(t.people.map((p) => [p.id, 0]));
+    const where = Array(n).fill(0);
+    deal(t, times, (game) => {
+      for (const id of game.impostors) {
+        who.set(id, who.get(id) + 1);
+        where[game.seats.indexOf(id)] += 1;
+      }
+    });
+    for (const [id, c] of who) near(c, (times * impostors) / n, `in ${n}, giocatore ${id}`);
+    assert.equal(where[0], 0);
+    where.slice(1).forEach((c, i) => near(c, (times * impostors) / (n - 1), `in ${n}, posto ${i + 2}`));
+  }
+});
+
+test('in 3 l’impostore può ancora aprire', () => {
+  const where = [0, 0, 0];
+  deal(table(3), 3000, (game) => { where[game.seats.findIndex((id) => game.impostors.has(id))] += 1; });
+  where.forEach((c, i) => near(c, 1000, `posto ${i + 1}`));
+});
+
 test('accusati: i più votati, senza parità sull’ultimo posto', () => {
   const votes = (...list) => new Map(list.map((v, i) => [i, v]));
   assert.deepEqual(accusedBy(votes(), 1), []);

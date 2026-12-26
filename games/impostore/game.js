@@ -171,8 +171,12 @@ export class Game extends Table {
     const count = this.impostorCount();
     this.round += 1;
     this.secret = this.pickWord();
-    this.impostors = new Set(this.shuffled(here).slice(0, count));
-    this.seats = this.shuffled(here); // l'ordine in cui si parla non dice niente su chi è l'impostore
+    // Prima la fila, poi gli impostori tra chi non apre: chi parla per primo non ha indizi da cui copiare.
+    // Dal secondo posto in poi sono tutti alla pari. Spostare l'impostore a cose fatte lo tradirebbe.
+    // In 3 può aprire anche lui: se no il primo sarebbe innocente di sicuro e resterebbero due sospetti.
+    this.seats = this.shuffled(here);
+    const pool = here.length > 3 ? this.seats.slice(1) : this.seats;
+    this.impostors = new Set(this.shuffled(pool).slice(0, count));
     this.turns = Array.from({ length: this.clueRounds }, () => this.seats).flat();
     this.phase = 'cards';
     this.changed();

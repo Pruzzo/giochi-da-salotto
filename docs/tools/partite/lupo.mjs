@@ -36,7 +36,7 @@ try {
 
   let s = await L.spy(P); console.log(s.roles);
   const roleOf = s.roles;
-  const all = (role) => Object.keys(roleOf).filter((n) => roleOf[n] === role);
+  const all = (role) => NAMES.filter((n) => roleOf[n] === role); // in ordine di gioco: il secondo lupo sceglie dopo il primo
   const players = NAMES.filter((n) => n !== TELLER);
   const [wolf, wolf2] = all('lupo'); const [seer] = all('veggente'); const [v1, v2, v3] = all('villico');
   await L.shot(who.get(v1), `${P}-telefono-carta-coperta`);

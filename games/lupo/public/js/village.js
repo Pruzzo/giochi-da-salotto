@@ -1,6 +1,6 @@
 // Il paese sulla TV: una casa per giocatore. La finestra accesa è di chi c'è ancora, chiusa con le assi di chi è un fantasma.
 import { h, fill } from '/js/kit/dom.js';
-import { fateText, ROLES, seated } from './common.js';
+import { ROLES, seated } from './common.js';
 
 const p = (d, cls) => h('svg:path', { d, class: cls });
 const box = (x, y, width, height, cls) => h('svg:rect', { x, y, width, height, class: cls });
@@ -38,9 +38,9 @@ export function village({ onDone = () => {}, roles = false } = {}) {
         class: ['village__home', !x.alive && 'is-out', accused.has(x.id) && 'is-accused', x.secret === 'lupo' && 'is-wolf'].filter(Boolean).join(' '),
       },
       hut(i, x.alive),
-      h('span', { class: 'written is-name village__name', style: { '--len': Math.max(6, x.name.length) } }, x.name),
+      h('span', { class: 'written is-name village__name', style: { '--len': Math.max(6, ...x.name.split(' ').map((w) => w.length)) } }, x.name),
       h('span', { class: 'village__under' },
-        roles ? [h('b', {}, ROLES[x.secret].one), x.fate && ` ${fateText(x.fate)}`]
+        roles ? h('b', {}, ROLES[x.secret].one)
           : x.done ? 'fatto' : !x.alive ? (x.gone ? 'è uscito dal gioco' : 'fantasma') : !x.online ? 'assente' : ''))));
       return { done, of: list.filter((x) => x.votes).length };
     },

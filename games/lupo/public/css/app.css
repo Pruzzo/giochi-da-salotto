@@ -53,8 +53,8 @@
 .lupo-top { display: flex; flex-direction: column; gap: calc(var(--q) * .3); min-height: calc(var(--q) * 6.5); }
 .lupo-time { display: flex; width: 82%; margin-bottom: calc(var(--q) * .4); }
 .lupo-time .timer__secs { font-size: calc(var(--q) * 2.4); min-width: 2.4em; text-align: right; }
-.lupo-title { margin: 0; font-size: min(calc(var(--q) * 2.8), calc(var(--q) * 66 / var(--len, 16))); line-height: 1.25; }
-.lupo-under { font-size: calc(var(--q) * 1.2); font-weight: 600; line-height: 1.35; text-wrap: pretty; }
+.lupo-title { margin: 0; max-width: 84%; font-size: min(calc(var(--q) * 2.8), calc(var(--q) * 66 / var(--len, 16))); line-height: 1.25; }
+.lupo-under { max-width: calc(var(--q) * 33); font-size: calc(var(--q) * 1.2); font-weight: 600; line-height: 1.35; text-wrap: pretty; }
 .lupo-count { font-size: calc(var(--q) * 1.1); }
 
 .sky { position: absolute; inset: 0; z-index: 0; }
@@ -83,7 +83,7 @@
 .lupo-scene--night .hut__plank { stroke: #8d95ad; }
 .lupo-scene--night .is-out .hut__window { fill: #1b2135; }
 :is(.is-accused, .is-wolf) .hut__roof { fill: var(--red); }
-.village__name { max-width: 100%; white-space: nowrap; line-height: 1.3; font-size: min(calc(var(--q) * 1.3), calc(var(--q) * 9.4 / var(--len, 6))); }
+.village__name { max-width: 100%; overflow-wrap: normal; line-height: 1.15; font-size: min(calc(var(--q) * 1.3), calc(var(--q) * 10 / var(--len, 6))); }
 .is-out .village__name { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: .1em; }
 .village__under { min-height: 1.35em; font-size: calc(var(--q) * .85); font-weight: 600; line-height: 1.35; color: var(--pencil); white-space: nowrap; }
 .is-wolf .village__under b { color: var(--red); }

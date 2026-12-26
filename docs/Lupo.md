@@ -29,13 +29,13 @@ Quanti sono dipende da quanti siete:
 | Giocatori, senza il narratore | Lupi | Veggente | Guardia | Villici |
 | --- | --- | --- | --- | --- |
 | 6 | 1 | 1 | nessuna | 4 |
-| 7 | 2 | 1 | nessuna | 4 |
+| 7 | 2 | 1 | 1 | 3 |
 | 8 | 2 | 1 | 1 | 4 |
 | 9 | 2 | 1 | 1 | 5 |
 | 10 | 2 | 1 | 1 | 6 |
 | 11 | 2 | 1 | 1 | 7 |
 
-In 7 gli umani hanno vita dura: se siete principianti, meglio essere in 6 o da 8 in su.
+In 7, anche con la guardia, gli umani hanno vita dura: se siete principianti, meglio essere in 6 o da 8 in su.
 
 ## Come si gioca
 

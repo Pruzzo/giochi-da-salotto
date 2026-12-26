@@ -51,9 +51,17 @@ function vote(t, picks) { for (const [id, target] of picks) t.game.vote(t.by(id)
 
 test('quanti di ogni ruolo, da 6 a 11 giocatori', () => {
   assert.deepEqual(lineup(6), { lupo: 1, veggente: 1, guardia: 0, villico: 4 });
-  assert.deepEqual(lineup(7), { lupo: 2, veggente: 1, guardia: 0, villico: 4 });
+  assert.deepEqual(lineup(7), { lupo: 2, veggente: 1, guardia: 1, villico: 3 });
   assert.deepEqual(lineup(8), { lupo: 2, veggente: 1, guardia: 1, villico: 4 });
   assert.deepEqual(lineup(11), { lupo: 2, veggente: 1, guardia: 1, villico: 7 });
+});
+
+test('la guardia c’è già in 7, più il narratore, e salva', () => {
+  const t = toNight(8);
+  assert.equal(t.game.seats.length, 7);
+  assert.equal(t.all('guardia').length, 1);
+  night(t, [[t.guard, t.folk[0]], [t.wolves[0], t.folk[0]], [t.wolves[1], t.folk[0]]]);
+  assert.equal(t.game.alive().length, 7);
 });
 
 test('si comincia almeno in 7, narratore compreso, e solo se vuole il master', () => {

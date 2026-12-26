@@ -13,7 +13,7 @@ const LIVE = ['roles', 'night', 'dawn', 'talk', 'nominate', 'defense', 'ballot',
 /** Quanti di ogni ruolo in `n` persone, narratore escluso. */
 export function lineup(n) {
   const lupo = n >= 7 ? 2 : 1;
-  const guardia = n >= 8 ? 1 : 0;
+  const guardia = n >= 7 ? 1 : 0; // con due lupi c'è sempre la guardia: senza, in 7 gli umani vincevano una volta su quattro
   return { lupo, veggente: 1, guardia, villico: n - lupo - 1 - guardia };
 }
 

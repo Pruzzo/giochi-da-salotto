@@ -1,4 +1,4 @@
-// "Chi è il lupo?": di notte i lupi scelgono una vittima, di giorno il paese prova a scoprirli.
+// Umani contro lupi: di notte i lupi scelgono una vittima, di giorno il paese prova a scoprirli.
 // lobby -> narrator -> roles -> night -> dawn -> talk -> nominate -> defense -> ballot -> dusk -> night ... -> final -> lobby
 // Il narratore porta avanti le fasi: niente parte da solo, tranne il voto quando scade il tempo per parlare.
 import { GameError, MAX_PLAYERS, Table } from '../shared/table.js';

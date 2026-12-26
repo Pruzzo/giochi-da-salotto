@@ -1,4 +1,5 @@
 import * as L from './lib.mjs';
+import { TITLE } from '../../../games/lupo/public/js/title.js';
 const P = 'lupo';
 const NAMES = (process.env.NAMES ?? 'Giulia,Marco,Sara,Luca,Elena,Paolo,Anna,Bruno,Carla').split(',');
 const TELLER = NAMES[1]; // il narratore; il master è il primo
@@ -20,7 +21,7 @@ async function say(name, target, verb) { await pick(name, target); await btn(who
 async function next(label) { await btn(who.get(TELLER), label).click(); await L.wait(1300); return L.spy(P); }
 try {
   await L.start();
-  await L.launch('Chi è il lupo?');
+  await L.launch(TITLE);
   const t = await L.device('tv', '/tv').page();
   for (const [i, n] of NAMES.entries()) { const p = await L.device('phone', '/').page(); await L.join(p, n, { admin: i === 0 }); who.set(n, p); }
   const boss = who.get(NAMES[0]);

@@ -1,8 +1,9 @@
-// Collega le regole di "Chi è il lupo?" alla console.
+// Collega le regole di lupo alla console.
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openRoom } from '../shared/room.js';
 import { Game, MIN_PLAYERS } from './game.js';
+import { TITLE } from './public/js/title.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -49,7 +50,7 @@ function start(nsp, ctx) {
 
 export default {
   id: 'lupo',
-  title: 'Chi è il lupo?',
+  title: TITLE,
   tagline: 'Di notte manca sempre qualcuno.',
   description: 'I lupi si nascondono tra voi. Di giorno se ne parla e si vota. Uno di voi fa il narratore.',
   min: MIN_PLAYERS,

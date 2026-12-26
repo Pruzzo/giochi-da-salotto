@@ -4,6 +4,7 @@ import { createTimer } from '/js/kit/timer.js';
 import { coverTv, tvPage } from '/js/kit/ui.js';
 import { sounds } from './audio.js';
 import { dayText, lineupText, nameOf, pairOf } from './common.js';
+import { TITLE } from './title.js';
 import { sky, village } from './village.js';
 
 export function tvView(state) {
@@ -15,7 +16,7 @@ export function tvView(state) {
 
 function lobby() {
   return coverTv({
-    title: 'Chi è il lupo?',
+    title: TITLE,
     subject: { label: 'In quanti', text: (s) => `Almeno in ${s.minPlayers}, narratore compreso` },
     cta: (admin) => `${admin} dà il via quando siete tutti.`,
   });

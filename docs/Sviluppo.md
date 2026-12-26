@@ -77,6 +77,14 @@ Per un gioco a squadre da due c'è già tutta la parte comune: scelta del colore
 - La carta in gioco (`you.card`) va solo a chi spiega e agli avversari. TV e compagni ricevono solo le parole già chiuse: c'è un test che cerca la parola in ogni vista.
 - Ogni tocco porta il numero della carta che si stava guardando (`n`). Se intanto la carta è cambiata non succede niente: due **Beccato!** insieme ne bruciano una sola.
 
+## I tratti di Disegna e indovina
+
+- `games/disegno/words.js` ha le parole divise per difficoltà, con gli altri modi di dirle dopo `|` (`Bicicletta|bici`). Un test controlla che siano almeno 80 per livello, senza doppioni, e che nessuna valga come risposta per un'altra. Come si perdonano gli errori di battitura è in `answers.js`.
+- Tempi, punti, giri e limiti sono costanti in cima a `game.js`. Il nome del gioco sta in tre punti: `title` in `index.js`, `TITLE` in `public/js/common.js` e `<title>` in `public/index.html`.
+- `public/js/ink.js` è il foglio, senza DOM: lo usano uguale server, TV, telefono e test. Un disegno è un elenco numerato di mosse (comincia un tratto, continua, annulla, cancella tutto), con coordinate da 0 a 1000 su un foglio quadrato.
+- I tratti non passano dallo stato. Il telefono spedisce un gruppo di mosse per volta (`ink`, al massimo uno ogni 60 ms) e aspetta la conferma; il server controlla e gira alla TV solo quelle nuove. Ogni gruppo porta il numero della prima mossa: ripeterlo dopo una caduta di rete non disegna due volte. Chi arriva a metà, o si accorge che ne manca una, chiede il disegno intero con `ink:get`.
+- La parola (`you.word`) e le proposte (`you.choices`) vanno solo a chi disegna. A metà tempo gli altri ricevono quante lettere ha (`hint`): c'è un test che cerca la parola in ogni vista.
+
 ## Le persone di Piacere!
 
 Le persone sono disegnate dal codice, non da immagini, e ogni turno ne escono di nuove.
@@ -150,7 +158,7 @@ node docs/tools/partite/gira.mjs rally bomba # solo alcuni
 ```
 
 - `docs/tools/screenshots.mjs` accende un server, apre una TV e tre telefoni e gioca una partita vera. Con `ONLY=piacere` rifà solo Piacere!.
-- `docs/tools/partite/gira.mjs` accende il server con una **spia** (`spia.mjs`): un piccolo server accanto a quello vero che dice ai giocatori automatici lo stato segreto (la parola, il codice, la strada per l'uscita) e porta avanti le partite che in Chrome senza schermo andrebbero troppo piano, come la guida o la bomba. Poi lancia uno script per gioco (`babbo-natale`, `parole` per Codice segreto, L'impiccato e Anagrammi, `impostore`, `non-dirlo`, `esci-dalla-citta`, `cronoscalata`, `labirinto`, `bomba`, `rally`), uno alla volta. Con `PAROLE=codice` (o `impiccato`, `anagrammi`) fa solo quel gioco.
+- `docs/tools/partite/gira.mjs` accende il server con una **spia** (`spia.mjs`): un piccolo server accanto a quello vero che dice ai giocatori automatici lo stato segreto (la parola, il codice, la strada per l'uscita) e porta avanti le partite che in Chrome senza schermo andrebbero troppo piano, come la guida o la bomba. Poi lancia uno script per gioco (`babbo-natale`, `parole` per Codice segreto, L'impiccato e Anagrammi, `impostore`, `non-dirlo`, `disegno`, `esci-dalla-citta`, `cronoscalata`, `labirinto`, `bomba`, `rally`), uno alla volta. Con `PORT=3400` usa altre porte (quella e la successiva), se le 3200 e 3201 sono occupate. Con `PAROLE=codice` (o `impiccato`, `anagrammi`) fa solo quel gioco.
 - I nomi seguono `docs/img/<gioco>-tv-*.png` e `docs/img/<gioco>-telefono-*.png`. `OUT=cartella` li salva altrove, per guardarli prima di sostituirli.
 - Le partite cambiano ogni volta (città, parole, percorsi): dopo averle rifatte, conviene riguardare le immagini e il testo che le descrive.
 - Sui PC con poca memoria Chrome può fallire con `ERR_INSUFFICIENT_RESOURCES` se `/tmp` è pieno: meglio un gioco alla volta.

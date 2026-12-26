@@ -3,7 +3,8 @@
 //   npm i --no-save playwright-core
 //   node docs/tools/screenshots.mjs docs/img
 // CHROME=/percorso/di/chrome se non è in /usr/bin/google-chrome.
-// ONLY=piacere per rifare solo gli screenshot di Piacere!, ONLY=scelta per quelli di Scegliete insieme
+// ONLY=piacere per rifare solo gli screenshot di Piacere!, ONLY=scelta per quelli di Scegliete insieme,
+// ONLY=console per console, ingresso e Cambia gioco
 // Il server parte con impostazioni nuove, quindi con lo stile predefinito.
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
@@ -103,7 +104,7 @@ try {
   const tv = await open(tvCtx(), '/tv');
   const consolePhone = await open(phoneCtx(), '/console');
   await wait(1200);
-  if (!ONLY) {
+  if (!ONLY || ONLY === 'console') {
   // ---------- Console e attesa ----------
   await shot(tv, 'tv-attesa', 1200);
   await shot(consolePhone, 'console', 1200);
@@ -127,13 +128,15 @@ try {
   await shot(giulia, 'ncc-telefono-sala-admin');
   await shot(marco, 'ncc-telefono-sala');
   await shot(tv, 'ncc-tv-sala');
-  // In tre: i giochi in coppia sono spenti, in console e in Cambia gioco
+  // In tre: i giochi che vogliono più gente o un numero pari sono spenti, in console e in Cambia gioco
   await consolePhone.locator('.game:disabled').first().evaluate((el) => scrollTo(0, el.getBoundingClientRect().top + scrollY - 330));
   await shot(consolePhone, 'console-spenti');
   await giulia.getByRole('button', { name: 'Cambia gioco' }).click();
   await giulia.locator('.switch').evaluate((el) => el.scrollIntoView());
   await shot(giulia, 'telefono-cambia-gioco');
   await giulia.getByRole('button', { name: 'Annulla' }).click();
+  if (ONLY) await closeGame(consolePhone);
+  else {
 
   await giulia.getByRole('button', { name: 'Fai girare la ruota' }).click();
   await shot(tv, 'ncc-tv-ruota', 1200);
@@ -189,6 +192,7 @@ try {
     await b.context().close();
   }
   await closeGame(consolePhone);
+  }
   }
 
   // ---------- Scegliete insieme ----------

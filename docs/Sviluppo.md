@@ -173,7 +173,7 @@ node docs/tools/partite/gira.mjs             # tutti gli altri giochi
 node docs/tools/partite/gira.mjs rally bomba # solo alcuni
 ```
 
-- `docs/tools/screenshots.mjs` accende un server, apre una TV e tre telefoni e gioca una partita vera. Con `ONLY=piacere` rifà solo Piacere!.
+- `docs/tools/screenshots.mjs` accende un server, apre una TV e tre telefoni e gioca una partita vera. Con `ONLY=piacere` rifà solo Piacere!, con `ONLY=scelta` solo Scegliete insieme, con `ONLY=console` solo console, ingresso e Cambia gioco: questi ultimi due vanno rifatti quando arriva un gioco nuovo.
 - `docs/tools/partite/gira.mjs` accende il server con una **spia** (`spia.mjs`): un piccolo server accanto a quello vero che dice ai giocatori automatici lo stato segreto (la parola, il codice, la strada per l'uscita) e porta avanti le partite che in Chrome senza schermo andrebbero troppo piano, come la guida o la bomba. Poi lancia uno script per gioco (`babbo-natale`, `parole` per Codice segreto, L'impiccato e Anagrammi, `impostore`, `non-dirlo`, `catena`, `disegno`, `lupo`, `esci-dalla-citta`, `cronoscalata`, `labirinto`, `bomba`, `rally`), uno alla volta. Con `PORT=3400` usa altre porte (quella e la successiva), se le 3200 e 3201 sono occupate. Con `PAROLE=codice` (o `impiccato`, `anagrammi`) fa solo quel gioco.
 - I nomi seguono `docs/img/<gioco>-tv-*.png` e `docs/img/<gioco>-telefono-*.png`. `OUT=cartella` li salva altrove, per guardarli prima di sostituirli.
 - Le partite cambiano ogni volta (città, parole, percorsi): dopo averle rifatte, conviene riguardare le immagini e il testo che le descrive.

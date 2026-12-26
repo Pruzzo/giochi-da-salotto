@@ -1,6 +1,7 @@
 import { h, fill } from '/js/kit/dom.js';
 import { createTimer } from '/js/kit/timer.js';
 import { finalPhone, page, rankOf, rosterItems, switchGame, waitingNote } from '/js/kit/ui.js';
+import { fitKeyboard } from './keyboard.js';
 import { createValue, LEVEL_NAMES, letterRow, points, rules } from './common.js';
 
 export function phoneView(state, ctx) {
@@ -58,7 +59,7 @@ function lobby(state, { act, leave }) {
  * Una pagina sola per tutta la catena: il campo resta lo stesso e la tastiera non si chiude tra una parola e l'altra.
  * Tutto sta in alto, sopra la tastiera.
  */
-function play(state, { act }) {
+function play(state, { act, socket }) {
   const timer = createTimer({ onTick: (sec) => { if (now.stage === 'guess' && sec <= 5 && sec > 0) navigator.vibrate?.(30); } });
   const value = createValue();
   const where = h('p', { class: 'chain-where' });
@@ -80,11 +81,16 @@ function play(state, { act }) {
   let drawn = '';
   let at = '';
   let sending = false;
+  // Caduta la rete la risposta del server non arriva più: si deve poter riprovare.
+  const unlock = () => { sending = false; };
+  socket.on('disconnect', unlock);
+  const unfit = fitKeyboard(el);
 
   function submit(e) {
     e.preventDefault();
     const text = field.value.trim();
-    if (!text || sending || now.stage !== 'guess' || now.you.points) return;
+    if (!text || sending || now.stage !== 'guess' || !now.you.able || now.you.points) return;
+    if (!socket.connected) { say('Manca la rete. Riprova tra poco.', 'is-net'); return; }
     const n = now.current;
     sending = true;
     act('answer', { text, n }, (res) => {
@@ -92,7 +98,7 @@ function play(state, { act }) {
       if (!res?.ok || res.late || n !== now.current) return;
       if (res.hit) { field.value = ''; navigator.vibrate?.(60); return; }
       if (now.stage !== 'guess') return;
-      say(`Non è ${text.toUpperCase()}. Riprova!`, 'is-miss');
+      say(`✗ Non è ${text.toUpperCase()}`, 'is-miss');
       field.select();
       navigator.vibrate?.([40, 60, 40]);
       field.classList.remove('is-shake');
@@ -126,20 +132,21 @@ function play(state, { act }) {
       if (key !== drawn) {
         drawn = key;
         fill(where, stage === 'intro' ? `Catena ${s.round} di ${s.count}`
-          : next ? ['Tra ', h('b', {}, prev), ' e ', h('b', {}, next)] : ['Dopo ', h('b', {}, prev)]);
+          : next ? ['Legata a ', h('b', {}, prev), ' e a ', h('b', {}, next)] : ['Legata a ', h('b', {}, prev)]);
         fill(word, stage === 'intro'
           ? h('p', { class: 'shout shout--small' }, `Da ${prev} a ${next}`)
           : letterRow(link.letters ?? [...link.word], 'letters--phone'));
       }
       send.disabled = !guessing || !you.able || you.points > 0;
-      if (guessing && fresh) field.value = '';
+      if (fresh) { field.value = ''; sending = false; }
+      field.placeholder = guessing && you.able && !you.points ? 'Che parola è?' : 'Aspetta la prossima';
       if (stage === 'intro') say('Si parte tra poco. Guarda la TV.');
-      else if (you.points) say(`Presa! ${points(you.points)}`, 'is-hit');
+      else if (you.points) say(`✓ Presa! ${points(you.points)}`, 'is-hit');
       else if (!you.able) say('Giochi dalla prossima parola.');
       else if (!guessing) say('Questa non l’hai presa.');
-      else if (fresh) say('');
+      else if (fresh || said.classList.contains('is-net')) say('');
     },
-    destroy() { timer.destroy(); value.destroy(); },
+    destroy() { timer.destroy(); value.destroy(); socket.off('disconnect', unlock); unfit(); },
   };
 }
 

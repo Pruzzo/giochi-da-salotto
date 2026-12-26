@@ -9,18 +9,37 @@
 
 /* ---------- Telefono: tutto in alto, la tastiera copre la metà di sotto ---------- */
 .chain-sheet { gap: var(--s3); padding-bottom: var(--s4); }
+.chain-sheet > * { flex: none; } /* se manca posto si scorre: niente si accavalla */
 .chain-sheet .worth { font-size: 1.2rem; }
 .chain-where { font-size: 1.35rem; line-height: 1.3; text-align: center; overflow-wrap: anywhere; }
 .chain-where b { font-weight: 800; }
 .chain-word { min-height: 3.6rem; display: grid; place-items: center; text-align: center; }
-.letters--phone { font-size: min(2.6rem, calc((100vw - 80px) / var(--len) / 1.2)); }
+.chain-word .shout--small { font-size: 1.4rem; line-height: 1.3; } /* anche su due righe il campo non si sposta */
+.letters--phone { gap: .06em; font-size: min(2.6rem, calc((100vw - 80px) / var(--len) / 1.02)); }
+.letters--phone .letter { width: .95em; }
 .chain-form { display: flex; flex-direction: column; gap: var(--s3); }
 .chain-field.field { min-height: 60px; font-size: 1.7rem; font-weight: 700; text-align: center; text-transform: uppercase; }
 .chain-field.field::placeholder { text-transform: none; font-weight: 400; font-size: 1.25rem; }
 .chain-field.is-shake { animation: chain-shake .35s var(--out); border-bottom-color: var(--red); }
 @keyframes chain-shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
-.chain-said { min-height: 2.1rem; font-size: 1.25rem; font-weight: 700; line-height: 1.35; text-align: center; overflow-wrap: anywhere; }
+.chain-said { min-height: 2.1rem; font-size: 1.25rem; font-weight: 700; line-height: 1.35; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chain-said.is-hit { font-family: var(--school); font-size: 1.5rem; font-weight: 400; color: var(--red); }
+/* Tastiera aperta su uno schermo piccolo */
+.chain-sheet.is-tight { gap: var(--s1); padding-top: 0; padding-bottom: var(--s1); }
+.is-tight .sheet-head { top: 0; min-height: 44px; padding-block: 0; }
+.is-tight .chain-where { font-size: 1.15rem; line-height: 1.25; }
+.is-tight .chain-word { min-height: 2.6rem; }
+.is-tight .chain-word .shout--small { font-size: 1.05rem; line-height: 1.2; }
+.is-tight .letters--phone { font-size: min(2rem, calc((100vw - 80px) / var(--len) / 1.02)); }
+.is-tight .chain-said, .is-tight .chain-said.is-hit { min-height: 1.6rem; font-size: 1.15rem; line-height: 1.6rem; }
+.is-tight .chain-form { gap: var(--s1); }
+.is-tight .chain-field.field { min-height: 48px; padding-block: 2px; }
+.is-tight .chain-form .btn { min-height: 48px; padding-block: 6px; }
+/* Pochissimo posto: il tasto accanto al campo */
+.is-tiny .chain-form { flex-direction: row; }
+.is-tiny .chain-field.field { flex: 1; min-width: 0; font-size: 1.25rem; padding-inline: 4px; }
+.is-tiny .chain-field.field::placeholder { font-size: 1rem; }
+.is-tiny .chain-form .btn { flex: none; width: auto; padding-inline: 10px; font-size: .95rem; letter-spacing: 0; }
 
 /* ---------- TV ---------- */
 .chain-play { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--q) * 15); grid-template-rows: calc(var(--q) * 3) minmax(0, 1fr); column-gap: calc(var(--q) * 1.5); padding: 0 calc(var(--q) * 1.5) var(--q) var(--margin); }
@@ -45,9 +64,9 @@
 .chain-side { display: flex; flex-direction: column; gap: calc(var(--q) * .6); min-height: 0; padding-top: calc(var(--q) * .3); }
 .chain-side .worth { font-size: calc(var(--q) * 1.8); }
 .chain-now { flex: none; height: calc(var(--q) * 5.5); } /* sempre alto uguale: la fila dei nomi non salta */
-.chain-say { font-size: calc(var(--q) * 1.3); }
+.chain-say { font-size: calc(var(--q) * 1.3); line-height: 1.35; }
 .takers { flex: 1; min-height: 0; --row: min(calc(var(--q) * 2.1), calc((100vh - var(--q) * 11.5) / var(--n, 1))); }
-.taker { display: grid; grid-template-columns: minmax(0, 1fr) auto calc(var(--q) * 2.6); align-items: center; column-gap: calc(var(--q) * .5); height: var(--row); font-size: min(calc(var(--q) * 1.15), calc(var(--row) * .66)); border-bottom: 1px solid var(--grid); }
+.taker { display: grid; grid-template-columns: minmax(0, 1fr) auto calc(var(--q) * 2.6); align-items: center; column-gap: calc(var(--q) * .5); height: var(--row); font-size: min(calc(var(--q) * 1.15), calc(var(--row) * .7)); line-height: 1.2; border-bottom: 1px solid var(--grid); }
 .taker__name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .taker__pts { font-size: 1.15em; }
 .taker__note { color: var(--pencil); font-size: .85em; font-weight: 600; white-space: nowrap; }

@@ -61,10 +61,11 @@ function play(state) {
       else if (guessing && before.stage === 'guess' && open > before.open) sounds.letter();
       before = { stage: s.stage, taken, open };
 
-      say.textContent = s.stage === 'intro' ? 'Trovate le parole in mezzo, dall’alto in basso.'
+      say.textContent = s.stage === 'intro' ? 'Trovatele: ognuna è legata a quella sopra e a quella sotto.'
         : guessing ? ''
           : taken === 0 ? 'Non l’ha presa nessuno.'
-            : taken === 1 ? 'L’ha presa uno solo!' : `L’avete presa in ${taken}.`;
+            : s.players.length === 1 ? 'Presa!'
+              : taken === 1 ? 'L’ha presa uno solo!' : `L’avete presa in ${taken}.`;
       say.hidden = !say.textContent;
 
       list.style.setProperty('--n', Math.max(s.players.length, 1));

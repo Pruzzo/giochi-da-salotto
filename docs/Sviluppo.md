@@ -75,7 +75,7 @@ Per un gioco a squadre da due c'è già tutta la parte comune: scelta del colore
 - `games/catena/chains.js` ha una catena per riga, 7 parole, divise in facili, medie e difficili. Per aggiungerne basta una riga: un test controlla che siano sette, senza doppioni, che la stessa parola non stia in più di 6 catene e la stessa coppia in più di 2.
 - Tempi, tolleranza e ordine delle difficoltà sono in cima a `games/catena/game.js`; i punti in `games/catena/public/js/points.js`, che usano sia il server sia le pagine.
 - `chainView()` decide cosa esce dal server: della parola in gioco solo lunghezza e lettere scoperte, di quelle dopo niente. Ci sono test che cercano le parole in ogni vista e in quello che parte davvero dal socket.
-- Durante la catena la fase resta `play` e cambia solo `stage` (`intro`, `guess`, `reveal`): così la pagina del telefono non si ridisegna e la tastiera resta aperta.
+- Durante la catena la fase resta `play` e cambia solo `stage` (`intro`, `guess`, `reveal`): così la pagina del telefono non si ridisegna e la tastiera resta aperta. `public/js/keyboard.js` tiene campo e **Rispondi** nella parte di schermo che la tastiera lascia libera.
 - Il nome del gioco è in `games/catena/index.js`, `public/js/common.js` e nel `<title>` di `public/index.html`.
 
 ## Le carte di Non dirlo!

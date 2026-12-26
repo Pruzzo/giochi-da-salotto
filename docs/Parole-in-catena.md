@@ -32,7 +32,7 @@ Il legame può essere qualsiasi cosa: due cose che stanno insieme (**pioggia**, 
      <img src="img/catena-telefono-inizio.png" width="230" alt="Il telefono all'inizio della catena">
    </p>
 
-3. Parte la prima parola coperta. Avete 25 secondi: scrivetela sul telefono e toccate **Rispondi**. Il telefono dice subito se è giusta; se non lo è, si riprova.
+3. Parte la prima parola coperta. Avete 25 secondi: scrivetela sul telefono e toccate **Rispondi**. Il telefono dice subito se è giusta: **✓ Presa!** coi punti, oppure **✗ Non è…** e si riprova.
 
    <p align="center">
      <img src="img/catena-telefono-sbagliata.png" width="230" alt="Il telefono dopo una risposta sbagliata: si può riprovare">
@@ -76,12 +76,12 @@ Il legame può essere qualsiasi cosa: due cose che stanno insieme (**pioggia**, 
 
 | Momento | TV | Telefono |
 | --- | --- | --- |
-| Inizio catena (5 secondi) | La prima e l'ultima parola, le altre coperte. | Da quale parola a quale si va. |
-| Si indovina (25 secondi) | Le lettere scoperte, il tempo, quanto vale la parola, chi l'ha presa e chi ci sta provando. Mai cosa ha scritto. | La parola di prima, le lettere scoperte, il campo e **Rispondi**. |
+| Inizio catena (5 secondi) | La prima e l'ultima parola, le altre coperte. Ognuna è legata a quella sopra e a quella sotto. | Da quale parola a quale si va. |
+| Si indovina (25 secondi) | Le lettere scoperte, il tempo, quanto vale la parola, chi l'ha presa e chi ci sta provando. Mai cosa ha scritto. | A quale parola è legata, le lettere scoperte, il campo e **Rispondi**. Con la tastiera aperta la pagina si stringe e resta tutto in vista. |
 | Soluzione (5 secondi) | La parola, e i punti di chi l'ha presa. | La parola, e se l'avete presa. |
 | Fine catena | Le sette parole e la classifica. | I vostri punti e il posto in classifica. |
 
 - Le lettere non si scoprono mai tutte: ne restano coperte almeno due. Le parole di 2 o 3 lettere partono tutte coperte e la prima lettera arriva più tardi.
 - Chi entra a partita iniziata gioca dalla parola dopo.
-- Chi perde la connessione rientra e ritrova i suoi punti.
+- Chi perde la connessione rientra e ritrova i suoi punti. Se tocca **Rispondi** senza rete il telefono lo avvisa, e la parola scritta resta lì.
 - Le catene sono 300, cento per difficoltà. Nella stessa partita non se ne ripete nessuna; nella serata tornano solo quando quelle nuove sono finite.

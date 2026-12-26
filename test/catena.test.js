@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { CHAINS } from '../games/catena/chains.js';
 import { COUNTS, Game, GameError, hintsFor, INTRO_MS, LENGTH, matches, MAX_PLAYERS, oneTypo, plain, REVEAL_MS, TYPO_FROM, WORD_MS } from '../games/catena/game.js';
+import { fitKeyboard, TIGHT } from '../games/catena/public/js/keyboard.js';
 import { MAX_POINTS, MIN_POINTS, valueAt } from '../games/catena/public/js/points.js';
 import { openRoom } from '../games/shared/room.js';
 
@@ -260,4 +261,23 @@ test('quello che parte davvero dal server non contiene la parola', async () => {
   assert.ok(sent.length >= 2);
   for (const w of game.chain.slice(1, -1)) assert.ok(!sent.join().includes(w), w);
   assert.ok(!sent.join().includes('zzz'));
+});
+
+test('con la tastiera aperta la pagina prende solo la parte che si vede', () => {
+  const vv = Object.assign(new EventTarget(), { height: 700, offsetTop: 0, scale: 1 });
+  const el = { style: {}, tight: null, classList: { toggle: (c, on) => { if (c === 'is-tight') el.tight = on; } } };
+  const unfit = fitKeyboard(el, vv);
+  assert.deepEqual([el.style.height, el.tight], ['700px', false]);
+  Object.assign(vv, { height: TIGHT - 1, offsetTop: 60 });
+  vv.dispatchEvent(new Event('resize'));
+  assert.deepEqual([el.style.top, el.style.height, el.tight], ['60px', `${TIGHT - 1}px`, true]);
+  // Chi ingrandisce con due dita non è una tastiera.
+  Object.assign(vv, { height: 200, scale: 2 });
+  vv.dispatchEvent(new Event('resize'));
+  assert.equal(el.style.height, `${TIGHT - 1}px`);
+  unfit();
+  Object.assign(vv, { height: 300, scale: 1 });
+  vv.dispatchEvent(new Event('resize'));
+  assert.equal(el.style.height, `${TIGHT - 1}px`);
+  assert.doesNotThrow(fitKeyboard(el, null)); // browser vecchi
 });

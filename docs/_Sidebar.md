@@ -9,6 +9,7 @@
   - [Non dirlo!](Non-dirlo.md)
   - [L'impiccato](L-impiccato.md)
   - [Anagrammi](Anagrammi.md)
+  - [Le Sette Sfide](Le-sette-sfide.md)
   - [Piacere!](Piacere.md)
   - [Babbo Natale si è perso](Babbo-Natale-si-e-perso.md)
   - [Codice segreto](Codice-segreto.md)

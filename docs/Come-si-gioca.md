@@ -93,6 +93,7 @@ Parole:
 
 Occhio e memoria:
 
+- [Le Sette Sfide](Le-sette-sfide.md): a ogni manche una sfida diversa, dal canticchiare alle bandiere. *Al volo.*
 - [Piacere!](Piacere.md): chi è tornato con altri vestiti? Ogni errore costa 5 secondi. *Al volo.*
 - [Babbo Natale si è perso](Babbo-Natale-si-e-perso.md): compra e rivendi tra le città, poi cerca Babbo Natale dietro le finestre. *Teste fumanti.*
 - [Codice segreto](Codice-segreto.md): 4 pastelli nascosti da indovinare con l'aiuto dei pallini. *Teste fumanti.*

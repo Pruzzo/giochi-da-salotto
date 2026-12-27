@@ -77,6 +77,28 @@ Per un gioco a squadre da due c'è già tutta la parte comune: scelta del colore
 - La carta in gioco (`you.card`) va solo a chi spiega e agli avversari. TV e compagni ricevono solo le parole già chiuse: c'è un test che cerca la parola in ogni vista.
 - Ogni tocco porta il numero della carta che si stava guardando (`n`). Se intanto la carta è cambiata non succede niente: due **Beccato!** insieme ne bruciano una sola.
 
+## Le Sette Sfide
+
+- `games/sfide/game.js` conosce le manche e i loro tempi; ogni sfida sta in `sfide.js`, con la stessa forma: `prepara` (il segreto), `ms` (i passi e quanto durano), `controlla` (la risposta è valida?), `punti` (da 0 a 10), `vista` e `svelata` (cosa si può sapere prima e dopo). Per cambiare tempi e punti basta toccare lì.
+- `view()` non manda mai la risposta giusta prima della rivelazione. Foto e bandiere stanno in `data/`, che non è pubblica: la TV le chiede a `/games/sfide/foto/<codice a caso>`, valido per quella manche. Per questo un gioco può esportare `serve(req, res, next)`, che il server mette davanti ai suoi file pubblici.
+- `mazzi.js` tiene i mazzi della serata: quello che è uscito non torna finché c'è altro, anche cambiando gioco e tornando.
+- `memoria.js` inventa le scene di Memoria flash e la domanda; un test ne prova migliaia e controlla che la risposta giusta sia una sola.
+- I dati si rifanno con gli script in `games/sfide/tools/` (Python 3, Pillow; non finiscono nell'APK). Gli elenchi si scrivono a mano nei `.txt`, gli script li confrontano con Wikipedia e scrivono `data/`. Serve `LAVORO=cartella` per i file di passaggio.
+
+```bash
+cd games/sfide/tools
+export LAVORO=/tmp/sfide && mkdir -p $LAVORO
+python3 canzoni.py                    # canzoni.txt: titolo e interprete stanno nella stessa voce
+python3 testi.py anni stime --intere  # anni.txt e stime.txt: il numero sta nella voce; leggete anche prove-*.txt
+python3 bandiere.py scarica           # paesi.txt e bandiere.txt
+python3 immagini.py cerca             # soggetti.txt: le foto candidate, solo con licenza libera
+python3 immagini.py provini           # fogli da guardare; poi si scrive scelte.json
+python3 immagini.py scarica && python3 immagini.py controlla
+```
+
+- Gli script chiedono una cosa alla volta e aspettano 6 secondi tra una domanda e l'altra all'API: Wikimedia, se si va più in fretta, risponde 429.
+- Le risposte che si confondono (due foto o due bandiere quasi uguali) stanno negli elenchi `simili` e non capitano mai nella stessa domanda.
+
 ## Le persone di Piacere!
 
 Le persone sono disegnate dal codice, non da immagini, e ogni turno ne escono di nuove.
@@ -150,7 +172,8 @@ node docs/tools/partite/gira.mjs rally bomba # solo alcuni
 ```
 
 - `docs/tools/screenshots.mjs` accende un server, apre una TV e tre telefoni e gioca una partita vera. Con `ONLY=piacere` rifà solo Piacere!.
-- `docs/tools/partite/gira.mjs` accende il server con una **spia** (`spia.mjs`): un piccolo server accanto a quello vero che dice ai giocatori automatici lo stato segreto (la parola, il codice, la strada per l'uscita) e porta avanti le partite che in Chrome senza schermo andrebbero troppo piano, come la guida o la bomba. Poi lancia uno script per gioco (`babbo-natale`, `parole` per Codice segreto, L'impiccato e Anagrammi, `impostore`, `non-dirlo`, `esci-dalla-citta`, `cronoscalata`, `labirinto`, `bomba`, `rally`), uno alla volta. Con `PAROLE=codice` (o `impiccato`, `anagrammi`) fa solo quel gioco.
+- `docs/tools/partite/gira.mjs` accende il server con una **spia** (`spia.mjs`): un piccolo server accanto a quello vero che dice ai giocatori automatici lo stato segreto (la parola, il codice, la strada per l'uscita) e porta avanti le partite che in Chrome senza schermo andrebbero troppo piano, come la guida o la bomba. Poi lancia uno script per gioco (`sfide`, `babbo-natale`, `parole` per Codice segreto, L'impiccato e Anagrammi, `impostore`, `non-dirlo`, `esci-dalla-citta`, `cronoscalata`, `labirinto`, `bomba`, `rally`), uno alla volta. Con `PAROLE=codice` (o `impiccato`, `anagrammi`) fa solo quel gioco.
+- Con `PORT=3260` usa un'altra porta, se la 3200 è occupata (la spia sta sempre su quella dopo).
 - I nomi seguono `docs/img/<gioco>-tv-*.png` e `docs/img/<gioco>-telefono-*.png`. `OUT=cartella` li salva altrove, per guardarli prima di sostituirli.
 - Le partite cambiano ogni volta (città, parole, percorsi): dopo averle rifatte, conviene riguardare le immagini e il testo che le descrive.
 - Sui PC con poca memoria Chrome può fallire con `ERR_INSUFFICIENT_RESOURCES` se `/tmp` è pieno: meglio un gioco alla volta.

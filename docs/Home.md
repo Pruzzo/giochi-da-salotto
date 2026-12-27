@@ -31,6 +31,7 @@ Parole:
 
 Occhio e memoria:
 
+- **[Le Sette Sfide](Le-sette-sfide.md)**: a ogni manche una sfida diversa, tutti contro tutti: canzoni da canticchiare, foto che si scoprono, bandiere, anni, scommesse. Chi non sa tira a indovinare. *Al volo.*
 - **[Piacere!](Piacere.md)**: una fila di persone si presenta sulla TV, poi tornano sul telefono con altri vestiti: chi è? Ogni errore costa 5 secondi. *Al volo.*
 - **[Babbo Natale si è perso](Babbo-Natale-si-e-perso.md)**: stessa lista di regali per tutti. Si compra e si rivende tra le città, poi si cerca Babbo Natale dietro le finestre. Vince chi lo trova presto e con più monete in tasca. *Teste fumanti.*
 - **[Codice segreto](Codice-segreto.md)**: lo schermo nasconde 4 pastelli e ognuno prova a indovinarli dal telefono, con l'aiuto dei pallini. *Teste fumanti.*

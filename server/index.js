@@ -78,6 +78,8 @@ for (const game of [...games, vote]) {
   io.of(`/${game.id}`).use((_socket, next) => {
     next(platform.activeId === game.id ? undefined : new Error('Gioco non acceso'));
   });
+  // Le pagine che un gioco prepara da sé (es. la foto in gioco, che non può stare tra i file pubblici).
+  if (game.serve) app.use(`/games/${game.id}`, game.serve);
   app.use(`/games/${game.id}`, express.static(game.publicDir, { index: false }));
 }
 

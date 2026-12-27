@@ -36,6 +36,11 @@ const ART = {
     dot(32, 36, 24, 'w'), [0, 1, 2, 3, 4, 5, 6, 7].map((n) => p(wedge(n * 45), n % 2 ? 't' : 'd')), dot(32, 36, 6, 'w'),
     cut(p('M24 3h16a2 2 0 0 1 1.7 3L33.7 19a2 2 0 0 1-3.4 0L22.3 6A2 2 0 0 1 24 3z', 'y'), 2.5),
   ],
+  // la medaglia numero sette
+  sfide: () => [
+    p('M13 3h13l9 22-11 6z', 'w'), p('M51 3H38l-9 22 11 6z', 't'),
+    cut(dot(32, 41, 20, 'y')), word(32, 51.5, 30, '7', 'd'),
+  ],
   // tre persone: quella in mezzo ha la mascherina
   impostore: () => [
     bystander(12), bystander(52),

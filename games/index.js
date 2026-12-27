@@ -17,8 +17,9 @@ import esciDallaCitta from './esci-dalla-citta/index.js';
 import cronoscalata from './cronoscalata/index.js';
 import rally from './rally/index.js';
 import babboNatale from './babbo-natale/index.js';
+import sfide from './sfide/index.js';
 
-const games = [babboNatale, nomiCoseCitta, impostore, nonDirlo, codiceSegreto, impiccato, anagrammi, piacere, esciDallaCitta, cronoscalata, rally, labirinto, bomba];
+const games = [sfide, babboNatale, nomiCoseCitta, impostore, nonDirlo, codiceSegreto, impiccato, anagrammi, piacere, esciDallaCitta, cronoscalata, rally, labirinto, bomba];
 
 // Scaffale per scaffale; dentro ognuno dal più leggero al più impegnativo, con le alpha in fondo.
 // Console, "Cambia gioco" e guida seguono quest'ordine.

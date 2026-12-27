@@ -1,0 +1,695 @@
+# fatto|anno|voce di it.wikipedia
+# storia antica e moderna
+Carlo Magno è incoronato imperatore|800|Carlo Magno
+Guglielmo il Conquistatore vince la battaglia di Hastings|1066|Battaglia di Hastings
+Comincia la prima crociata|1096|Prima crociata
+Nasce l’Università di Bologna, secondo la tradizione|1088|Università di Bologna
+La Lega Lombarda batte Barbarossa a Legnano|1176|Battaglia di Legnano
+Viene firmata la Magna Carta|1215|Magna Carta
+Battaglia di Montaperti|1260|Battaglia di Montaperti
+Bonifacio VIII indice il primo Giubileo|1300|Giubileo del 1300
+Muore Dante Alighieri|1321|Dante Alighieri
+Giovanna d’Arco è messa al rogo|1431|Giovanna d'Arco
+Cade Costantinopoli|1453|Caduta di Costantinopoli
+Nasce Leonardo da Vinci|1452|Leonardo da Vinci
+Congiura dei Pazzi a Firenze|1478|Congiura dei Pazzi
+Cristoforo Colombo arriva in America|1492|Cristoforo Colombo
+Vasco da Gama raggiunge l’India via mare|1498|Vasco da Gama
+Leonardo da Vinci muore ad Amboise|1519|Leonardo da Vinci
+Lutero diffonde le sue 95 tesi|1517|95 tesi di Lutero
+Sacco di Roma dei lanzichenecchi|1527|Sacco di Roma (1527)
+Michelangelo comincia a dipingere la volta della Cappella Sistina|1508|Volta della Cappella Sistina
+Enrico VIII diventa re d’Inghilterra|1509|Enrico VIII d'Inghilterra
+Si apre il Concilio di Trento|1545|Concilio di Trento
+Battaglia di Lepanto|1571|Battaglia di Lepanto
+Entra in vigore il calendario gregoriano|1582|Calendario gregoriano
+Sconfitta dell’Invincibile Armata|1588|Invincibile Armata
+Giordano Bruno è bruciato a Campo de’ Fiori|1600|Giordano Bruno
+La Mayflower arriva in America|1620|Mayflower
+Galileo è condannato e abiura|1633|Galileo Galilei
+Comincia la guerra dei trent’anni|1618|Guerra dei trent'anni
+Pace di Vestfalia|1648|Pace di Vestfalia
+Grande incendio di Londra|1666|Grande incendio di Londra
+I turchi assediano Vienna per la seconda volta|1683|Battaglia di Vienna
+Newton pubblica i «Principia»|1687|Philosophiae Naturalis Principia Mathematica
+Pietro il Grande fonda San Pietroburgo|1703|San Pietroburgo
+Terremoto di Lisbona|1755|Terremoto di Lisbona del 1755
+Dichiarazione d’indipendenza degli Stati Uniti|1776|Dichiarazione d'indipendenza degli Stati Uniti d'America
+Volo della prima mongolfiera con uomini a bordo|1783|Mongolfiera
+Presa della Bastiglia|1789|Presa della Bastiglia
+Luigi XVI è ghigliottinato|1793|Luigi XVI di Francia
+Primo tricolore italiano a Reggio Emilia|1797|Bandiera d'Italia
+Muore Mozart|1791|Wolfgang Amadeus Mozart
+Napoleone diventa imperatore|1804|Napoleone Bonaparte
+Battaglia di Trafalgar|1805|Battaglia di Trafalgar
+Battaglia di Austerlitz|1805|Battaglia di Austerlitz
+Battaglia di Waterloo|1815|Battaglia di Waterloo
+Napoleone muore a Sant’Elena|1821|Napoleone Bonaparte
+Simón Bolívar muore in Colombia|1830|Simón Bolívar
+La regina Vittoria sale al trono|1837|Vittoria del Regno Unito
+Cinque Giornate di Milano|1848|Cinque giornate di Milano
+Spedizione dei Mille|1860|Spedizione dei Mille
+Nasce il Regno d’Italia|1861|Regno d'Italia (1861-1946)
+Comincia la guerra di secessione americana|1861|Guerra di secessione americana
+Lincoln viene ucciso a teatro|1865|Assassinio di Abraham Lincoln
+Il Veneto passa all’Italia|1866|Terza guerra d'indipendenza italiana
+Gli Stati Uniti comprano l’Alaska dalla Russia|1867|Acquisto dell'Alaska
+Breccia di Porta Pia|1870|Presa di Roma
+Roma diventa capitale d’Italia|1871|Capitali d'Italia
+Muore Giuseppe Garibaldi|1882|Giuseppe Garibaldi
+Eruzione del Krakatoa|1883|Eruzione del Krakatoa del 1883
+Attentato a re Umberto I a Monza|1900|Umberto I di Savoia
+Muore Giuseppe Verdi|1901|Giuseppe Verdi
+Muore la regina Vittoria|1901|Vittoria del Regno Unito
+Terremoto di San Francisco|1906|Terremoto di San Francisco del 1906
+Terremoto di Messina e Reggio Calabria|1908|Terremoto di Messina del 1908
+Affonda il Titanic|1912|RMS Titanic
+Attentato di Sarajevo|1914|Attentato di Sarajevo
+L’Italia entra nella Grande Guerra|1915|Italia nella prima guerra mondiale
+Terremoto della Marsica|1915|Terremoto della Marsica del 1915
+Rivoluzione d’ottobre in Russia|1917|Rivoluzione d'ottobre
+Disfatta di Caporetto|1917|Battaglia di Caporetto
+Finisce la prima guerra mondiale|1918|Prima guerra mondiale
+Trattato di Versailles|1919|Trattato di Versailles (1919)
+Marcia su Roma|1922|Marcia su Roma
+Patti Lateranensi|1929|Patti Lateranensi
+Crollo di Wall Street|1929|Grande depressione
+Gandhi guida la marcia del sale|1930|Marcia del sale
+Hitler diventa cancelliere|1933|Adolf Hitler
+Comincia la guerra civile spagnola|1936|Guerra civile spagnola
+Incidente del dirigibile Hindenburg|1937|LZ 129 Hindenburg
+Comincia la seconda guerra mondiale|1939|Seconda guerra mondiale
+Attacco a Pearl Harbor|1941|Attacco di Pearl Harbor
+Armistizio tra l’Italia e gli Alleati, l’8 settembre|1943|Armistizio di Cassibile
+Sbarco in Normandia|1944|Sbarco in Normandia
+Bomba atomica su Hiroshima|1945|Bombardamenti atomici di Hiroshima e Nagasaki
+Nasce l’ONU|1945|Organizzazione delle Nazioni Unite
+Nasce la Repubblica Italiana|1946|Nascita della Repubblica Italiana
+L’India diventa indipendente|1947|India
+Entra in vigore la Costituzione italiana|1948|Costituzione della Repubblica Italiana
+Gandhi viene ucciso|1948|Mahatma Gandhi
+Nasce lo Stato d’Israele|1948|Israele
+Dichiarazione universale dei diritti umani|1948|Dichiarazione universale dei diritti umani
+Nasce la NATO|1949|Organizzazione del Trattato dell'Atlantico del Nord
+Tragedia aerea di Superga|1949|Tragedia di Superga
+Comincia la guerra di Corea|1950|Guerra di Corea
+Alluvione del Polesine|1951|Alluvione del Polesine del novembre 1951
+Elisabetta II diventa regina|1952|Elisabetta II del Regno Unito
+Muore Stalin|1953|Iosif Stalin
+Rosa Parks non cede il posto sull’autobus|1955|Rosa Parks
+Rivoluzione ungherese|1956|Rivoluzione ungherese del 1956
+Affonda l’Andrea Doria|1956|Andrea Doria (transatlantico)
+Trattati di Roma, nasce la Comunità Economica Europea|1957|Trattati di Roma
+Legge Merlin, si chiudono le case chiuse|1958|Legge Merlin
+Rivoluzione cubana, Fidel Castro al potere|1959|Rivoluzione cubana
+Terremoto di Valdivia, il più forte mai registrato|1960|Terremoto di Valdivia del 1960
+Si costruisce il muro di Berlino|1961|Muro di Berlino
+Crisi dei missili di Cuba|1962|Crisi dei missili di Cuba
+Si apre il Concilio Vaticano II|1962|Concilio Vaticano II
+John Kennedy viene ucciso a Dallas|1963|Assassinio di John F. Kennedy
+«I have a dream», discorso di Martin Luther King|1963|I have a dream
+Alluvione di Firenze|1966|Alluvione di Firenze del 4 novembre 1966
+Guerra dei sei giorni|1967|Guerra dei sei giorni
+Muore Che Guevara|1967|Che Guevara
+Martin Luther King viene ucciso|1968|Martin Luther King
+Primavera di Praga|1968|Primavera di Praga
+In Italia arriva la legge sul divorzio|1970|Divorzio
+Entra in vigore lo Statuto dei lavoratori|1970|Statuto dei lavoratori
+Nixon va in visita in Cina|1972|Visita di Richard Nixon in Cina nel 1972
+Domeniche senz’auto per la crisi del petrolio|1973|Crisi energetica del 1973
+Colpo di Stato di Pinochet in Cile|1973|Golpe cileno del 1973
+Rivoluzione dei garofani in Portogallo|1974|Rivoluzione dei garofani
+Referendum sul divorzio in Italia|1974|Referendum abrogativo in Italia del 1974
+Nixon si dimette per il Watergate|1974|Scandalo Watergate
+Finisce la guerra del Vietnam|1975|Guerra del Vietnam
+Muore Francisco Franco|1975|Francisco Franco
+Karol Wojtyła diventa papa|1978|Papa Giovanni Paolo II
+Legge Basaglia, chiudono i manicomi|1978|Legge Basaglia
+Nasce il Servizio sanitario nazionale in Italia|1978|Servizio sanitario nazionale (Italia)
+Margaret Thatcher diventa primo ministro|1979|Margaret Thatcher
+Madre Teresa riceve il Nobel per la pace|1979|Madre Teresa di Calcutta
+Attentato a papa Giovanni Paolo II|1981|Attentato a Giovanni Paolo II
+Matrimonio di Carlo e Diana|1981|Diana Spencer
+Guerra delle Falkland|1982|Guerra delle Falkland
+Disastro nucleare di Černobyl’|1986|Disastro di Černobyl'
+Esplode lo Space Shuttle Challenger|1986|Disastro dello Space Shuttle Challenger
+Cade il muro di Berlino|1989|Muro di Berlino
+Protesta di piazza Tienanmen|1989|Protesta di piazza Tienanmen
+Nelson Mandela esce di prigione|1990|Nelson Mandela
+Riunificazione tedesca|1990|Riunificazione tedesca
+Si scioglie l’Unione Sovietica|1991|Dissoluzione dell'Unione Sovietica
+Trattato di Maastricht|1992|Trattato di Maastricht
+Nelson Mandela diventa presidente del Sudafrica|1994|Nelson Mandela
+Si inaugura il tunnel della Manica|1994|Tunnel della Manica
+Terremoto di Kobe|1995|Terremoto di Kobe del 1995
+Muore Diana a Parigi|1997|Diana Spencer
+Hong Kong torna alla Cina|1997|Hong Kong
+Attentato alle Torri Gemelle|2001|Attentati dell'11 settembre 2001
+Monete e banconote in euro arrivano nelle tasche|2002|Euro
+In Italia si vieta il fumo nei locali pubblici|2005|Legge 16 gennaio 2003, n. 3
+Muore Giovanni Paolo II|2005|Papa Giovanni Paolo II
+Uragano Katrina su New Orleans|2005|Uragano Katrina
+Fallisce la banca Lehman Brothers|2008|Lehman Brothers
+Barack Obama viene eletto presidente|2008|Barack Obama
+Naufragio della Costa Concordia|2012|Naufragio della Costa Concordia
+Disastro nucleare di Fukushima|2011|Disastro di Fukushima Dai-ichi
+Matrimonio di William e Kate|2011|Matrimonio del principe William e Catherine Middleton
+Papa Benedetto XVI rinuncia al pontificato|2013|Papa Benedetto XVI
+Jorge Mario Bergoglio diventa papa Francesco|2013|Papa Francesco
+Il Regno Unito vota per la Brexit|2016|Referendum sulla permanenza del Regno Unito nell'Unione europea del 2016
+Crolla il ponte Morandi a Genova|2018|Crollo del ponte Morandi
+Incendio di Notre-Dame a Parigi|2019|Incendio della cattedrale di Notre-Dame
+Muore la regina Elisabetta II|2022|Elisabetta II del Regno Unito
+La Croazia entra nell’euro|2023|Croazia
+Carlo III è incoronato re|2023|Incoronazione di Carlo III e Camilla
+# invenzioni e scoperte
+Alessandro Volta annuncia la pila|1800|Pila di Volta
+Primo vaccino di Edward Jenner, contro il vaiolo|1796|Edward Jenner
+Louis Braille inventa la scrittura per ciechi|1829|Braille
+Primo messaggio in codice Morse tra Washington e Baltimora|1844|Codice Morse
+Primo francobollo, il Penny Black|1840|Penny Black
+Mary Shelley pubblica Frankenstein|1818|Frankenstein
+Scoperta del pianeta Nettuno|1846|Nettuno (astronomia)
+Scoperta di Urano|1781|Urano (astronomia)
+Scoperta di Plutone|1930|Plutone (astronomia)
+Darwin pubblica «L’origine delle specie»|1859|L'origine delle specie
+Fondazione della Croce Rossa Internazionale|1863|Comitato internazionale della Croce Rossa
+Alfred Nobel brevetta la dinamite|1867|Dinamite
+Mendeleev pubblica la tavola periodica|1869|Tavola periodica degli elementi
+Si apre il canale di Suez|1869|Canale di Suez
+Si apre il canale di Panama|1914|Canale di Panama
+Edison inventa il fonografo|1877|Fonografo
+Koch scopre il batterio della tubercolosi|1882|Robert Koch
+Karl Benz brevetta la sua automobile|1886|Benz Patent Motorwagen
+Inaugurazione della Statua della Libertà|1886|Statua della Libertà
+Inaugurazione della Torre Eiffel|1889|Torre Eiffel
+Nasce la pizza Margherita, secondo la tradizione|1889|Pizza Margherita
+Inaugurazione della Galleria del San Gottardo ferroviaria|1882|Galleria ferroviaria del San Gottardo
+Scoperta dei raggi X|1895|Wilhelm Conrad Röntgen
+Prima proiezione pubblica dei fratelli Lumière|1895|Auguste e Louis Lumière
+Prime Olimpiadi moderne ad Atene|1896|Giochi della I Olimpiade
+Marconi trasmette il primo segnale radio attraverso l’Atlantico|1901|Guglielmo Marconi
+Primi premi Nobel|1901|Premio Nobel
+Primo volo dei fratelli Wright|1903|Fratelli Wright
+Marie Curie vince il suo primo Nobel|1903|Marie Curie
+Einstein pubblica la relatività ristretta|1905|Relatività ristretta
+Nasce la Ford Modello T|1908|Ford Modello T
+Amundsen raggiunge il Polo Sud|1911|Roald Amundsen
+Scoperta della città di Machu Picchu da parte di Hiram Bingham|1911|Machu Picchu
+Louis Blériot sorvola la Manica|1909|Louis Blériot
+Prime parole crociate su un giornale|1913|Cruciverba
+Scoperta della tomba di Tutankhamon|1922|KV62
+Fleming scopre la penicillina|1928|Penicillina
+Lindbergh attraversa l’Atlantico in volo da solo|1927|Charles Lindbergh
+Dirigibile Norge sorvola il Polo Nord|1926|Norge (dirigibile)
+Precipita il dirigibile Italia di Nobile|1928|Italia (dirigibile)
+Inaugurazione dell’Empire State Building|1931|Empire State Building
+Primo volo di linea del Concorde|1976|Concorde
+Prima pila atomica di Enrico Fermi|1942|Chicago Pile-1
+Nasce la Vespa Piaggio|1946|Piaggio Vespa
+Primo microonde da cucina messo in vendita|1947|Forno a microonde
+Chuck Yeager supera il muro del suono|1947|Chuck Yeager
+Scoperti i rotoli del Mar Morto|1947|Manoscritti del Mar Morto
+Invenzione del transistor|1947|Transistor
+Scoperta della struttura a doppia elica del DNA|1953|DNA
+Hillary e Tenzing arrivano in cima all’Everest|1953|Everest
+Vetta del K2 raggiunta da Compagnoni e Lacedelli|1954|K2
+Primo trapianto di rene riuscito|1954|Trapianto di rene
+Annunciato il vaccino antipolio di Salk|1955|Jonas Salk
+Nasce la Fiat 600|1955|Fiat 600
+Nasce la Fiat Nuova 500|1957|Fiat Nuova 500
+Lancio dello Sputnik|1957|Sputnik 1
+La cagnetta Laika va nello spazio|1957|Laika
+Nasce la Nutella|1964|Nutella
+Jurij Gagarin è il primo uomo nello spazio|1961|Jurij Gagarin
+Valentina Tereškova è la prima donna nello spazio|1963|Valentina Tereškova
+Prima passeggiata nello spazio|1965|Aleksej Leonov
+Si inaugura il traforo del Monte Bianco|1965|Traforo del Monte Bianco
+Finisce l’Autostrada del Sole|1964|Autostrada A1 (Italia)
+Primo trapianto di cuore, di Christiaan Barnard|1967|Christiaan Barnard
+Primo uomo sulla Luna|1969|Apollo 11
+Primo volo del Concorde|1969|Concorde
+Primo volo del Boeing 747|1969|Boeing 747
+Nasce ARPANET, la nonna di Internet|1969|ARPANET
+Missione Apollo 13, «Houston, abbiamo un problema»|1970|Apollo 13
+Ultimo uomo sulla Luna|1972|Apollo 17
+Si inventa il cubo di Rubik|1974|Cubo di Rubik
+Trovato lo scheletro dell’australopiteco Lucy|1974|Lucy (ominide)
+Nasce Microsoft|1975|Microsoft
+Nasce Apple|1976|Apple
+Partono le sonde Voyager|1977|Programma Voyager
+Nasce Louise Brown, prima bambina in provetta|1978|Louise Brown
+Arriva il Walkman|1979|Walkman
+Esce il videogioco Pac-Man|1980|Pac-Man
+Primo volo dello Space Shuttle|1981|Space Shuttle
+Esce il PC IBM|1981|IBM Personal Computer
+Arriva il compact disc|1982|Compact disc
+Esce il Commodore 64|1982|Commodore 64
+Apple presenta il primo Macintosh|1984|Macintosh 128K
+Esce Windows 95|1995|Windows 95
+Esce il Game Boy|1989|Game Boy
+Esce Super Mario Bros.|1985|Super Mario Bros.
+Inventato il videogioco Tetris|1984|Tetris
+Lancio del telescopio Hubble|1990|Telescopio spaziale Hubble
+Trovata la mummia di Ötzi|1991|Mummia del Similaun
+Inviato il primo SMS|1992|SMS
+Esce la prima PlayStation|1994|PlayStation (console)
+Nasce Amazon|1994|Amazon
+Nasce la pecora Dolly|1996|Pecora Dolly
+Deep Blue batte Kasparov a scacchi|1997|Deep Blue
+Nasce Google|1998|Google
+Primo modulo della Stazione spaziale internazionale in orbita|1998|Stazione spaziale internazionale
+Nasce Wikipedia|2001|Wikipedia
+Esce il primo iPod|2001|IPod
+Arriva il primo iPhone|2007|IPhone (prima generazione)
+Nasce Facebook|2004|Facebook
+Nasce YouTube|2005|YouTube
+Nasce Twitter|2006|Twitter
+Nasce Instagram|2010|Instagram
+Nasce WhatsApp|2009|WhatsApp
+Ultimo volo di linea del Concorde|2003|Concorde
+Plutone non è più un pianeta|2006|Plutone (astronomia)
+Apre il Burj Khalifa di Dubai|2010|Burj Khalifa
+Il rover Curiosity atterra su Marte|2012|Curiosity (rover)
+Scoperto il bosone di Higgs|2012|Bosone di Higgs
+Atterra il lander Philae su una cometa|2014|Philae (lander)
+Prima immagine di un buco nero|2019|Event Horizon Telescope
+Lancio del telescopio James Webb|2021|Telescopio spaziale James Webb
+Arriva ChatGPT|2022|ChatGPT
+Mike Bongiorno conduce il primo «Lascia o raddoppia?»|1955|Lascia o raddoppia?
+# televisione, radio, giornali
+La Rai inizia le trasmissioni televisive|1954|Rai
+Va in onda il primo Carosello|1957|Carosello (programma televisivo)
+Va in onda l’ultimo Carosello|1977|Carosello (programma televisivo)
+Primo Festival di Sanremo|1951|Festival di Sanremo 1951
+Primo Zecchino d’Oro|1959|Zecchino d'Oro
+Arriva in Italia la TV a colori|1977|Televisione a colori
+Nasce Canale 5|1980|Canale 5
+Parte MTV negli Stati Uniti|1981|MTV
+Prima puntata dei Simpson|1989|I Simpson
+Prima puntata di «Friends»|1994|Friends
+Prima puntata di «Beautiful»|1987|Beautiful
+Prima edizione del Grande Fratello in Italia|2000|Grande Fratello (prima edizione)
+Prima puntata di «Un posto al sole»|1996|Un posto al sole
+Prima puntata del «Commissario Montalbano» in TV|1999|Il commissario Montalbano (serie televisiva)
+Prima puntata di «Don Matteo»|2000|Don Matteo
+Prima puntata di «Happy Days»|1974|Happy Days
+Prima puntata di «Dallas»|1978|Dallas (serie televisiva 1978)
+Prima puntata di «Star Trek»|1966|Star Trek (serie televisiva)
+Prima puntata del «Trono di Spade»|2011|Il Trono di Spade
+Prima puntata di «Breaking Bad»|2008|Breaking Bad
+Prima puntata di «Stranger Things»|2016|Stranger Things (serie televisiva)
+Prima puntata della «Casa di carta»|2017|La casa di carta
+Prima puntata di «Squid Game»|2021|Squid Game
+Prima puntata di «Peppa Pig»|2004|Peppa Pig
+Primo numero della Settimana Enigmistica|1932|La Settimana Enigmistica
+Primo numero del Corriere della Sera|1876|Corriere della Sera
+Primo numero della Gazzetta dello Sport|1896|La Gazzetta dello Sport
+Primo numero di «Topolino» in Italia|1932|Topolino (giornale)
+Primo numero di Tex|1948|Tex
+Primo numero di Diabolik|1962|Diabolik
+Primo numero di Dylan Dog|1986|Dylan Dog
+Prima striscia dei Peanuts, con Charlie Brown|1950|Peanuts
+Prima striscia di Mafalda|1964|Mafalda
+Prima striscia di Garfield|1978|Garfield
+Prima avventura di Asterix|1959|Asterix
+Prima avventura di Tintin|1929|Le avventure di Tintin
+Nasce Superman|1938|Superman
+Nasce Batman|1939|Batman
+Nasce l’Uomo Ragno|1962|Uomo Ragno
+Nascono i Puffi|1958|I Puffi
+Prima puntata di «Scherzi a parte»|1992|Scherzi a parte
+Prima puntata di «Striscia la notizia»|1988|Striscia la notizia
+Prima puntata di «Affari tuoi»|2003|Affari tuoi
+Prima puntata di «Ballando con le stelle»|2005|Ballando con le stelle
+Prima puntata della «Prova del cuoco»|2000|La prova del cuoco
+Primo «Portobello» di Enzo Tortora|1977|Portobello (programma televisivo)
+Primo «Quark» di Piero Angela|1981|Quark (programma televisivo)
+Prima puntata di «Superquark»|1995|Superquark
+# cinema
+Primo cortometraggio con Topolino, «Steamboat Willie»|1928|Steamboat Willie
+Primi premi Oscar|1929|Premi Oscar 1929
+Prima Mostra del cinema di Venezia|1932|Mostra internazionale d'arte cinematografica
+Esce «Biancaneve e i sette nani»|1937|Biancaneve e i sette nani (film 1937)
+Esce «Via col vento»|1939|Via col vento (film)
+Esce «Il mago di Oz»|1939|Il mago di Oz (film 1939)
+Esce «Il grande dittatore»|1940|Il grande dittatore
+Esce «Pinocchio» di Walt Disney|1940|Pinocchio (film 1940)
+Esce «Dumbo»|1941|Dumbo (film 1941)
+Esce «Casablanca»|1942|Casablanca (film)
+Esce «Bambi»|1942|Bambi
+Esce «Roma città aperta»|1945|Roma città aperta
+Esce «La vita è meravigliosa»|1946|La vita è meravigliosa
+Esce «Ladri di biciclette»|1948|Ladri di biciclette
+Esce «Cenerentola» di Walt Disney|1950|Cenerentola (film 1950)
+Esce «Don Camillo»|1952|Don Camillo (film 1952)
+Esce «Cantando sotto la pioggia»|1952|Cantando sotto la pioggia
+Esce «Vacanze romane»|1953|Vacanze romane
+Esce «La strada» di Fellini|1954|La strada (film)
+Esce «Lilli e il vagabondo»|1955|Lilli e il vagabondo
+Esce «I soliti ignoti»|1958|I soliti ignoti
+Esce «A qualcuno piace caldo»|1959|A qualcuno piace caldo
+Esce «La grande guerra» con Sordi e Gassman|1959|La grande guerra (film)
+Esce «Ben-Hur» con Charlton Heston|1959|Ben-Hur (film 1959)
+Esce «La dolce vita»|1960|La dolce vita
+Esce «Psyco»|1960|Psyco
+Esce «La carica dei 101»|1961|La carica dei cento e uno
+Esce «Il sorpasso»|1962|Il sorpasso
+Esce il primo film di James Bond, «Licenza di uccidere»|1962|Agente 007 - Licenza di uccidere
+Esce «Il Gattopardo»|1963|Il Gattopardo (film)
+Esce «Per un pugno di dollari»|1964|Per un pugno di dollari
+Esce «Mary Poppins»|1964|Mary Poppins (film)
+Esce «Tutti insieme appassionatamente»|1965|Tutti insieme appassionatamente
+Esce «Il buono, il brutto, il cattivo»|1966|Il buono, il brutto, il cattivo
+Esce «L’armata Brancaleone»|1966|L'armata Brancaleone
+Esce «Il libro della giungla» di Walt Disney|1967|Il libro della giungla (film 1967)
+Esce «Il laureato»|1967|Il laureato
+Esce «2001: Odissea nello spazio»|1968|2001: Odissea nello spazio
+Esce «Gli Aristogatti»|1970|Gli Aristogatti
+Esce «Lo chiamavano Trinità...»|1970|Lo chiamavano Trinità...
+Esce «Arancia meccanica»|1971|Arancia meccanica
+Esce «Il padrino»|1972|Il padrino (film)
+Esce «L’esorcista»|1973|L'esorcista (film)
+Esce «Robin Hood» di Walt Disney|1973|Robin Hood (film 1973)
+Esce «Amarcord»|1973|Amarcord
+Esce «Frankenstein Junior»|1974|Frankenstein Junior
+Esce «Altrimenti ci arrabbiamo!»|1974|Altrimenti ci arrabbiamo!
+Esce il primo «Fantozzi»|1975|Fantozzi (film)
+Esce «Lo squalo»|1975|Lo squalo
+Esce «Amici miei»|1975|Amici miei
+Esce «Rocky»|1976|Rocky
+Esce «Taxi Driver»|1976|Taxi Driver
+Esce il primo «Guerre stellari»|1977|Guerre stellari (film)
+Esce «La febbre del sabato sera»|1977|La febbre del sabato sera
+Esce «Grease»|1978|Grease (film)
+Esce «Alien»|1979|Alien
+Esce «Apocalypse Now»|1979|Apocalypse Now
+Esce «Shining»|1980|Shining (film)
+Esce «The Blues Brothers»|1980|The Blues Brothers
+Esce «I predatori dell’arca perduta»|1981|I predatori dell'arca perduta
+Esce «Ricomincio da tre»|1981|Ricomincio da tre
+Esce «Il marchese del Grillo»|1981|Il marchese del Grillo
+Esce «E.T. l’extra-terrestre»|1982|E.T. l'extra-terrestre
+Esce «Blade Runner»|1982|Blade Runner
+Esce «Flashdance»|1983|Flashdance
+Esce «Ghostbusters»|1984|Ghostbusters - Acchiappafantasmi
+Esce «Non ci resta che piangere»|1984|Non ci resta che piangere
+Esce «La storia infinita»|1984|La storia infinita (film)
+Esce «Karate Kid»|1984|Karate Kid - Per vincere domani
+Esce «Terminator»|1984|Terminator (film)
+Esce «Ritorno al futuro»|1985|Ritorno al futuro
+Esce «Top Gun»|1986|Top Gun
+Esce «Dirty Dancing»|1987|Dirty Dancing - Balli proibiti
+Esce «L’ultimo imperatore»|1987|L'ultimo imperatore
+Esce «Nuovo Cinema Paradiso»|1988|Nuovo Cinema Paradiso
+Esce «Rain Man»|1988|Rain Man - L'uomo della pioggia
+Esce «L’attimo fuggente»|1989|L'attimo fuggente
+Esce «La sirenetta» di Walt Disney|1989|La sirenetta (film 1989)
+Esce «Ghost»|1990|Ghost - Fantasma
+Esce «Pretty Woman»|1990|Pretty Woman
+Esce «Mamma, ho perso l’aereo»|1990|Mamma, ho perso l'aereo
+Esce «Balla coi lupi»|1990|Balla coi lupi
+Esce «Johnny Stecchino»|1991|Johnny Stecchino
+Esce «Mediterraneo»|1991|Mediterraneo (film)
+Esce «La bella e la bestia» di Walt Disney|1991|La bella e la bestia (film 1991)
+Esce «Il silenzio degli innocenti»|1991|Il silenzio degli innocenti (film)
+Esce «Aladdin» di Walt Disney|1992|Aladdin (film 1992)
+Esce «Sister Act»|1992|Sister Act - Una svitata in abito da suora
+Esce «Jurassic Park»|1993|Jurassic Park (film)
+Esce «Schindler’s List»|1993|Schindler's List - La lista di Schindler
+Esce «Mrs. Doubtfire»|1993|Mrs. Doubtfire - Mammo per sempre
+Esce «Il re leone»|1994|Il re leone
+Esce «Forrest Gump»|1994|Forrest Gump
+Esce «Pulp Fiction»|1994|Pulp Fiction
+Esce «Il postino» con Massimo Troisi|1994|Il postino
+Esce «Il mostro» con Roberto Benigni|1994|Il mostro
+Esce «Toy Story»|1995|Toy Story - Il mondo dei giocattoli
+Esce «Il ciclone»|1996|Il ciclone (film 1996)
+Esce «Independence Day»|1996|Independence Day (film 1996)
+Esce «Titanic»|1997|Titanic (film 1997)
+Esce «La vita è bella»|1997|La vita è bella (film 1997)
+Esce «Tre uomini e una gamba»|1997|Tre uomini e una gamba
+Esce «Salvate il soldato Ryan»|1998|Salvate il soldato Ryan
+Esce «Così è la vita» di Aldo, Giovanni e Giacomo|1998|Così è la vita (film 1998)
+Esce «Matrix»|1999|Matrix
+Esce «Il sesto senso»|1999|The Sixth Sense - Il sesto senso
+Esce «Notting Hill»|1999|Notting Hill (film)
+Esce «Il gladiatore»|2000|Il gladiatore (film 2000)
+Esce «Chiedimi se sono felice»|2000|Chiedimi se sono felice
+Esce il primo «Shrek»|2001|Shrek
+Esce «Il favoloso mondo di Amélie»|2001|Il favoloso mondo di Amélie
+Esce il primo film di Harry Potter|2001|Harry Potter e la pietra filosofale (film)
+Esce «Monsters & Co.»|2001|Monsters & Co.
+Esce «La Compagnia dell’Anello»|2001|Il Signore degli Anelli - La Compagnia dell'Anello
+Esce «L’era glaciale»|2002|L'era glaciale
+Esce «Alla ricerca di Nemo»|2003|Alla ricerca di Nemo
+Esce «La maledizione della prima luna»|2003|La maledizione della prima luna
+Esce «La meglio gioventù»|2003|La meglio gioventù (film)
+Esce «Madagascar»|2005|Madagascar (film)
+Esce «Il diavolo veste Prada»|2006|Il diavolo veste Prada (film)
+Esce «Notte prima degli esami»|2006|Notte prima degli esami (film)
+Esce «Ratatouille»|2007|Ratatouille (film)
+Esce «Mamma Mia!»|2008|Mamma Mia!
+Esce «Wall•E»|2008|WALL•E
+Esce «Avatar»|2009|Avatar (film 2009)
+Esce «Up»|2009|Up (film 2009)
+Esce «Inception»|2010|Inception
+Esce «Benvenuti al Sud»|2010|Benvenuti al Sud
+Esce «Quasi amici»|2011|Quasi amici - Intouchables
+Esce «La grande bellezza»|2013|La grande bellezza
+Esce «Frozen»|2013|Frozen - Il regno di ghiaccio
+Esce «Inside Out»|2015|Inside Out (film 2015)
+Esce «Quo vado?»|2016|Quo vado?
+Esce «Perfetti sconosciuti»|2016|Perfetti sconosciuti
+Esce «La La Land»|2016|La La Land
+Esce «Coco»|2017|Coco (film 2017)
+Esce «Bohemian Rhapsody», il film sui Queen|2018|Bohemian Rhapsody (film)
+Esce «Joker» con Joaquin Phoenix|2019|Joker (film)
+Esce «Parasite»|2019|Parasite (film 2019)
+Esce «Barbie»|2023|Barbie (film)
+Esce «Oppenheimer»|2023|Oppenheimer (film)
+Esce «C’è ancora domani»|2023|C'è ancora domani
+# musica
+Elvis Presley muore a Graceland|1977|Elvis Presley
+Festival di Woodstock|1969|Festival di Woodstock
+Si sciolgono i Beatles|1970|The Beatles
+John Lennon viene ucciso|1980|John Lennon
+Concerto Live Aid|1985|Live Aid
+Esce l’album «Thriller» di Michael Jackson|1982|Thriller (album)
+Esce «The Dark Side of the Moon»|1973|The Dark Side of the Moon
+Esce «Sgt. Pepper» dei Beatles|1967|Sgt. Pepper's Lonely Hearts Club Band
+Muore Freddie Mercury|1991|Freddie Mercury
+Muore Bob Marley|1981|Bob Marley
+Muore Michael Jackson|2009|Michael Jackson
+Muore Kurt Cobain|1994|Kurt Cobain
+Muore Fabrizio De André|1999|Fabrizio De André
+Muore Lucio Battisti|1998|Lucio Battisti
+Muore Lucio Dalla|2012|Lucio Dalla
+Muore Rino Gaetano|1981|Rino Gaetano
+Muore Luciano Pavarotti|2007|Luciano Pavarotti
+Muore Pino Daniele|2015|Pino Daniele
+Muore Raffaella Carrà|2021|Raffaella Carrà
+Muore Franco Battiato|2021|Franco Battiato
+Toto Cutugno vince l’Eurovision per l’Italia|1990|Eurovision Song Contest 1990
+I Måneskin vincono l’Eurovision|2021|Eurovision Song Contest 2021
+Primo Eurovision Song Contest|1956|Eurovision Song Contest 1956
+Gli ABBA vincono l’Eurovision con «Waterloo»|1974|Eurovision Song Contest 1974
+Inaugurazione del Teatro alla Scala|1778|Teatro alla Scala
+Prima rappresentazione della «Traviata»|1853|La traviata
+Prima rappresentazione dell’«Aida»|1871|Aida
+Prima rappresentazione del «Barbiere di Siviglia» di Rossini|1816|Il barbiere di Siviglia (Rossini)
+Prima rappresentazione della «Tosca»|1900|Tosca
+Prima rappresentazione della «Bohème» di Puccini|1896|La bohème
+Prima rappresentazione della «Turandot»|1926|Turandot
+Prima esecuzione della Nona sinfonia di Beethoven|1824|Sinfonia n. 9 (Beethoven)
+Prima rappresentazione della «Carmen»|1875|Carmen (opera)
+Prima esecuzione del «Bolero» di Ravel|1928|Boléro (Ravel)
+Prima rappresentazione del «Nabucco»|1842|Nabucco
+Prima rappresentazione del «Flauto magico»|1791|Il flauto magico
+Primo «Pavarotti & Friends»|1992|Pavarotti & Friends
+# libri e arte
+Esce la prima parte del «Don Chisciotte»|1605|Don Chisciotte della Mancia
+Esce «Orgoglio e pregiudizio»|1813|Orgoglio e pregiudizio
+Esce «I miserabili»|1862|I miserabili
+Esce «Alice nel Paese delle Meraviglie»|1865|Le avventure di Alice nel Paese delle Meraviglie
+Esce «Piccole donne»|1868|Piccole donne
+Esce «Il giro del mondo in 80 giorni»|1873|Il giro del mondo in 80 giorni
+Esce il libro «Cuore»|1886|Cuore (romanzo)
+Esce «Uno studio in rosso», il primo Sherlock Holmes|1887|Uno studio in rosso
+Esce «Dracula»|1897|Dracula
+Esce «La coscienza di Zeno»|1923|La coscienza di Zeno
+Esce «Il piccolo principe»|1943|Il piccolo principe
+Esce «Se questo è un uomo»|1947|Se questo è un uomo
+Esce «Il diario di Anna Frank»|1947|Diario (Anna Frank)
+Esce «1984» di Orwell|1949|1984 (romanzo)
+Esce «Il vecchio e il mare»|1952|Il vecchio e il mare
+Esce «Casino Royale», il primo libro di 007|1953|Casino Royale (romanzo)
+Esce il primo libro del «Signore degli Anelli»|1954|Il Signore degli Anelli
+Esce «Il barone rampante»|1957|Il barone rampante
+Esce «Il Gattopardo» in libreria|1958|Il Gattopardo
+Esce «Cent’anni di solitudine»|1967|Cent'anni di solitudine
+Esce «Il nome della rosa»|1980|Il nome della rosa
+Esce il primo libro di Harry Potter|1997|Harry Potter e la pietra filosofale
+Esce «Il codice da Vinci»|2003|Il codice da Vinci
+Esce «Gomorra» di Saviano|2006|Gomorra (romanzo)
+Pirandello vince il Nobel|1934|Luigi Pirandello
+Quasimodo vince il Nobel|1959|Salvatore Quasimodo
+Montale vince il Nobel|1975|Eugenio Montale
+Dario Fo vince il Nobel|1997|Dario Fo
+Rita Levi-Montalcini vince il Nobel|1986|Rita Levi-Montalcini
+Bob Dylan vince il Nobel per la letteratura|2016|Bob Dylan
+Picasso dipinge «Guernica»|1937|Guernica (Picasso)
+Van Gogh dipinge la «Notte stellata»|1889|Notte stellata
+Muore Vincent van Gogh|1890|Vincent van Gogh
+La Gioconda viene rubata dal Louvre|1911|Gioconda
+Klimt espone «Il bacio»|1908|Il bacio (Klimt)
+Prima mostra degli impressionisti a Parigi|1874|Impressionismo
+Prima Biennale di Venezia|1895|Biennale di Venezia
+Apre il Museo del Prado|1819|Museo del Prado
+Apre il Museo del Louvre|1793|Museo del Louvre
+Apre il parco di Disneyland in California|1955|Disneyland
+Apre Disneyland Paris|1992|Disneyland Paris
+Apre Gardaland|1975|Gardaland
+# sport
+Primo Giro d’Italia|1909|Giro d'Italia 1909
+Primo Tour de France|1903|Tour de France 1903
+Primo campionato mondiale di calcio, in Uruguay|1930|Campionato mondiale di calcio 1930
+L’Italia vince il suo primo Mondiale di calcio|1934|Campionato mondiale di calcio 1934
+L’Italia vince il Mondiale in Francia|1938|Campionato mondiale di calcio 1938
+Pelé vince il suo primo Mondiale|1958|Campionato mondiale di calcio 1958
+L’Inghilterra vince il Mondiale in casa|1966|Campionato mondiale di calcio 1966
+Italia-Germania 4-3|1970|Italia-Germania Ovest 4-3
+L’Italia vince il Mondiale in Spagna|1982|Campionato mondiale di calcio 1982
+Maradona segna la «mano de Dios»|1986|Campionato mondiale di calcio 1986
+Mondiali di calcio in Italia, le «notti magiche»|1990|Campionato mondiale di calcio 1990
+Baggio sbaglia il rigore nella finale di Pasadena|1994|Finale del campionato mondiale di calcio 1994
+La Francia di Zidane vince il Mondiale|1998|Campionato mondiale di calcio 1998
+L’Italia vince il Mondiale a Berlino|2006|Campionato mondiale di calcio 2006
+La Spagna vince il suo primo Mondiale|2010|Campionato mondiale di calcio 2010
+La Germania batte il Brasile 7-1|2014|Campionato mondiale di calcio 2014
+Messi vince il Mondiale|2022|Campionato mondiale di calcio 2022
+L’Italia vince il suo primo Europeo di calcio|1968|Campionato europeo di calcio 1968
+L’Italia vince gli Europei a Wembley|2021|Campionato europeo di calcio 2020
+La Grecia vince gli Europei di calcio|2004|Campionato europeo di calcio 2004
+La Danimarca vince gli Europei di calcio|1992|Campionato europeo di calcio 1992
+Maradona arriva al Napoli|1984|Diego Armando Maradona
+Olimpiadi di Berlino, quelle di Jesse Owens|1936|Giochi della XI Olimpiade
+Olimpiadi di Roma|1960|Giochi della XVII Olimpiade
+Olimpiadi di Città del Messico|1968|Giochi della XIX Olimpiade
+Olimpiadi di Monaco di Baviera|1972|Giochi della XX Olimpiade
+Olimpiadi di Montréal, il 10 di Nadia Comăneci|1976|Giochi della XXI Olimpiade
+Olimpiadi di Mosca|1980|Giochi della XXII Olimpiade
+Olimpiadi di Los Angeles, quelle di Carl Lewis|1984|Giochi della XXIII Olimpiade
+Olimpiadi di Seul|1988|Giochi della XXIV Olimpiade
+Olimpiadi di Barcellona|1992|Giochi della XXV Olimpiade
+Olimpiadi di Atlanta|1996|Giochi della XXVI Olimpiade
+Olimpiadi di Sydney|2000|Giochi della XXVII Olimpiade
+Olimpiadi di Pechino, quelle di Usain Bolt|2008|Giochi della XXIX Olimpiade
+Olimpiadi di Rio de Janeiro|2016|Giochi della XXXI Olimpiade
+Baldini vince la maratona alle Olimpiadi di Atene|2004|Stefano Baldini
+Jacobs e Tamberi vincono l’oro a Tokyo|2021|Giochi della XXXII Olimpiade
+Olimpiadi di Parigi, con la cerimonia sulla Senna|2024|Giochi della XXXIII Olimpiade
+Olimpiadi invernali di Cortina d’Ampezzo|1956|VII Giochi olimpici invernali
+Olimpiadi invernali di Torino|2006|XX Giochi olimpici invernali
+Prime Olimpiadi invernali, a Chamonix|1924|I Giochi olimpici invernali
+Alberto Tomba vince due ori a Calgary|1988|Alberto Tomba
+Fausto Coppi vince il suo primo Giro d’Italia|1940|Fausto Coppi
+Pantani vince Giro e Tour|1998|Marco Pantani
+Nibali vince il Tour de France|2014|Vincenzo Nibali
+Prima gara del Mondiale di Formula 1|1950|Campionato mondiale di Formula 1 1950
+Muore Ayrton Senna a Imola|1994|Ayrton Senna
+Muore Gilles Villeneuve|1982|Gilles Villeneuve
+Schumacher vince il primo Mondiale con la Ferrari|2000|Campionato mondiale di Formula 1 2000
+Valentino Rossi vince il suo ultimo Mondiale|2009|Valentino Rossi
+Prima Mille Miglia|1927|Mille Miglia
+Panatta vince il Roland Garros|1976|Adriano Panatta
+L’Italia vince la Coppa Davis in Cile|1976|Coppa Davis 1976
+Francesca Schiavone vince il Roland Garros|2010|Francesca Schiavone
+Jannik Sinner vince il suo primo Australian Open|2024|Jannik Sinner
+Muhammad Ali batte Foreman a Kinshasa|1974|The Rumble in the Jungle
+Pietro Mennea corre i 200 metri in 19″72|1979|Pietro Mennea
+Primo torneo di Wimbledon|1877|Torneo di Wimbledon
+Fondazione della Juventus|1897|Juventus Football Club
+Fondazione del Milan|1899|Associazione Calcio Milan
+Fondazione dell’Inter|1908|Football Club Internazionale Milano
+Fondazione della Roma|1927|Associazione Sportiva Roma
+Fondazione del Genoa|1893|Genoa Cricket and Football Club
+Fondazione della Lazio|1900|Società Sportiva Lazio
+Fondazione del Real Madrid|1902|Real Madrid Club de Fútbol
+Fondazione del Barcellona|1899|Futbol Club Barcelona
+Il Real Madrid vince la prima Coppa dei Campioni|1956|Coppa dei Campioni 1955-1956
+L’Azzurra debutta in Coppa America|1983|Azzurra (yacht)
+# marchi, oggetti, vita quotidiana
+Fondazione della FIAT|1899|FIAT
+Fondazione della Ferrero|1946|Ferrero (azienda)
+Fondazione della LEGO|1932|LEGO
+Nasce la Barbie|1959|Barbie
+Nasce il Monopoly come lo conosciamo|1935|Monopoly
+Nasce la Coca-Cola|1886|Coca-Cola
+Fondazione della Campari|1860|Campari
+Nasce la moka di Bialetti|1933|Moka
+Fondazione della Barilla|1877|Barilla
+Fondazione dell’IKEA|1943|IKEA
+Apre il primo ristorante McDonald’s dei fratelli McDonald|1940|McDonald's
+Fondazione della Lamborghini|1963|Lamborghini
+Fondazione dell’Alfa Romeo|1910|Alfa Romeo
+Fondazione della Olivetti|1908|Olivetti
+Mary Quant e la minigonna conquistano Londra|1963|Minigonna
+Debutta il bikini a Parigi|1946|Bikini
+Nasce il Superenalotto|1997|SuperEnalotto
+Prima schedina del Totocalcio|1946|Totocalcio
+Fondazione di Slow Food|1986|Slow Food
+Fondazione della Bayer|1863|Bayer
+Prima metropolitana d’Italia, a Roma|1955|Metropolitana di Roma
+Prima metropolitana del mondo, a Londra|1863|Metropolitana di Londra
+Apre la metropolitana di Milano|1964|Metropolitana di Milano
+Prima ferrovia d’Italia, la Napoli-Portici|1839|Ferrovia Napoli-Portici
+Il Settebello, treno di lusso, entra in servizio|1953|ETR 300
+Primo viaggio dell’Orient Express|1883|Orient Express
+Si inaugura l’Expo di Milano|2015|Expo 2015
+Si inaugura l’Expo di Siviglia|1992|Expo 1992
+La Nuova Zelanda dà il voto alle donne|1893|Suffragio femminile
+Prima patente a una donna italiana, Ernestina Prola|1907|Ernestina Prola
+Prima Festa della mamma ufficiale negli Stati Uniti|1914|Festa della mamma
+Le cinture di sicurezza diventano obbligatorie in Italia|1988|Cintura di sicurezza
+Finisce la leva obbligatoria in Italia|2005|Servizio militare di leva in Italia
+Si vota a 18 anni in Italia|1975|Maggiore età
+Prima «Giornata della Terra»|1970|Giornata della Terra
+Fondazione del WWF|1961|WWF
+Fondazione di Amnesty International|1961|Amnesty International
+Fondazione dell’UNICEF|1946|UNICEF
+Fondazione di Medici senza frontiere|1971|Medici senza frontiere
+Fondazione di Greenpeace|1971|Greenpeace
+Fondazione degli scout di Baden-Powell|1907|Scautismo
+Muore Totò|1967|Totò
+Muore Walt Disney|1966|Walt Disney
+Muore Marilyn Monroe|1962|Marilyn Monroe
+Muore Federico Fellini|1993|Federico Fellini
+Muore Massimo Troisi|1994|Massimo Troisi
+Muore Alberto Sordi|2003|Alberto Sordi
+Muore Charlie Chaplin|1977|Charlie Chaplin
+Muore Albert Einstein|1955|Albert Einstein
+Muore Pablo Picasso|1973|Pablo Picasso
+Muore Enzo Ferrari|1988|Enzo Ferrari
+Muore Steve Jobs|2011|Steve Jobs
+Muore Diego Armando Maradona|2020|Diego Armando Maradona
+Muore Pelé|2022|Pelé
+Muore Mike Bongiorno|2009|Mike Bongiorno
+Muore Margherita Hack|2013|Margherita Hack
+Muore Umberto Eco|2016|Umberto Eco
+Muore Piero Angela|2022|Piero Angela
+Muore Audrey Hepburn|1993|Audrey Hepburn
+Muore Alfred Hitchcock|1980|Alfred Hitchcock
+Muore Grace Kelly|1982|Grace Kelly
+Grace Kelly sposa Ranieri di Monaco|1956|Grace Kelly
+Muore Nelson Mandela|2013|Nelson Mandela
+Muore papa Giovanni XXIII|1963|Papa Giovanni XXIII
+Muore Gino Bartali|2000|Gino Bartali
+Muore Marco Pantani|2004|Marco Pantani
+Muore Stephen Hawking|2018|Stephen Hawking
+Nasce Garibaldi|1807|Giuseppe Garibaldi
+Nasce Napoleone|1769|Napoleone Bonaparte
+Nasce Albert Einstein|1879|Albert Einstein
+Nasce Mozart|1756|Wolfgang Amadeus Mozart
+Nasce Galileo Galilei|1564|Galileo Galilei
+Nasce Michelangelo|1475|Michelangelo Buonarroti

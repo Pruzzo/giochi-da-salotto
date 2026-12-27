@@ -1,0 +1,275 @@
+# domanda|risposta|unità|voce di it.wikipedia (en: davanti per quella inglese)|come è scritto il numero nella voce, se diverso (più modi separati da §)
+# terra
+Quanto è alto l’Everest?|8849|metri|Everest|8 848§8 849
+Quanto è alto il K2?|8611|metri|K2|8 611
+Quanto è alto il Cervino?|4478|metri|en:Matterhorn|4,478
+Quanto è alto il Kilimangiaro?|5895|metri|en:Mount Kilimanjaro|5,895
+Quanto è alto il Monte Fuji?|3776|metri|en:Mount Fuji|3,776
+Quanto è alto il Gran Sasso, alla cima del Corno Grande?|2912|metri|en:Gran Sasso d'Italia|2,912
+Quanto è alta la Marmolada?|3343|metri|en:Marmolada|3,343
+Quanto è alto l’Aconcagua, la cima più alta delle Americhe?|6961|metri|en:Aconcagua|6,961
+Quanto è alto il Vesuvio?|1281|metri|en:Mount Vesuvius|1,281
+Quanto è alto l’Olimpo, la montagna degli dèi?|2918|metri|en:Mount Olympus|2,918§2,917
+Quanto è lungo il Po?|652|chilometri|Po|652
+Quanto è lungo il Tevere?|405|chilometri|Tevere|405
+Quanto è lungo l’Adige?|410|chilometri|Adige|410
+Quanto è lungo l’Arno?|241|chilometri|Arno|241
+Quanto è lungo il Danubio?|2850|chilometri|en:Danube|2,850§2,860
+Quanto è lunga la Senna?|777|chilometri|en:Seine|777
+Quanto è lungo il Reno, il fiume tedesco?|1230|chilometri|en:Rhine|1,230§1,233
+Quanto è lungo il Tamigi?|346|chilometri|Tamigi|346
+Quanto è lungo il Volga, il fiume più lungo d’Europa?|3531|chilometri|en:Volga|3,531§3,530
+Quanto è grande il lago di Garda?|370|chilometri quadrati|Lago di Garda|369,98§370
+Quanto è profondo, al massimo, il lago di Garda?|346|metri|en:Lake Garda|346
+Quanto è profondo, al massimo, il lago Bajkal?|1642|metri|Lago Bajkal|1 642§1 637
+Quanto è alto il Salto Angel, la cascata più alta del mondo?|979|metri|en:Angel Falls|979
+Quanto è alta in tutto la cascata delle Marmore?|165|metri|Cascata delle Marmore|165
+Quanti chilometri misura l’equatore?|40075|chilometri|en:Equator|40,075
+Quanto dista in media la Luna dalla Terra?|384400|chilometri|en:Lunar distance|384,400§384,399
+Quanti giorni impiega Mercurio a girare intorno al Sole?|88|giorni|Mercurio (astronomia)|88§87,969
+Quanti giorni terrestri dura un anno di Marte?|687|giorni|Marte (astronomia)|687§686
+Quanti anni impiega Saturno a girare intorno al Sole?|29|anni|en:Saturn|29.4§29.5
+Quanti anni impiega Nettuno a girare intorno al Sole?|165|anni|en:Neptune|164.8§165
+Quanto misura il diametro della Terra all’equatore?|12756|chilometri|en:Earth's diameter|12,756
+Quanto misura il diametro della Luna?|3474|chilometri|en:Moon|3,474§3,476§3,475
+Quanti anni passano tra due passaggi della cometa di Halley?|76|anni|Cometa di Halley|76
+Quanto è lungo il Canal Grande di Venezia?|3800|metri|Canal Grande|3 800§3,8§3800
+Quante isole ha l’arcipelago delle Eolie?|7|isole|Isole Eolie|sette
+Quanto è grande San Marino?|61|chilometri quadrati|San Marino|61
+Quanto è grande la Sicilia, in chilometri quadrati?|25711|chilometri quadrati|en:Sicily|25,832§25,711§25,460§25,426
+Quanti Stati compongono gli Stati Uniti?|50|Stati|Stati Uniti d'America|cinquanta§50
+Quanti cantoni ha la Svizzera?|26|cantoni|Cantoni della Svizzera|26
+Quanti Länder ha la Germania?|16|Länder|Stati federati della Germania|16§sedici
+Quanti Stati ha l’Africa, tra quelli dell’ONU?|54|Stati|Africa|54
+Quante contrade ha Siena?|17|contrade|Contrade di Siena|17§diciassette
+# monumenti
+Quanto è alta la Torre Eiffel, antenne comprese?|330|metri|en:Eiffel Tower|330
+Quanto è alta la Torre di Pisa?|57|metri|Torre di Pisa|56§57§58
+Quanto è alto oggi il Colosseo?|48|metri|Colosseo|raggiunge 48
+Quanto è alta la Mole Antonelliana?|167|metri|Mole Antonelliana|167
+Quanto è alto l’Empire State Building fino al tetto?|381|metri|Empire State Building|381
+Quanto è alta la Statua della Libertà, basamento compreso?|93|metri|en:Statue of Liberty|93
+Quanto è alta la cupola di San Pietro, fino alla croce?|136|metri|Basilica di San Pietro in Vaticano|136§133
+Quanto è lunga la Basilica di San Pietro?|218|metri|Basilica di San Pietro in Vaticano|218§187§186
+Quanto è alto l’Obelisco Vaticano, senza croce e basamento?|25|metri|Obelisco Vaticano|25
+Quanto era alta in origine la piramide di Cheope?|147|metri|Piramide di Cheope|146
+Quanto è lungo il ponte di Brooklyn?|1834|metri|en:Brooklyn Bridge|1,825§1,833§1,834
+Quanto è larga la campata principale del Golden Gate?|1280|metri|en:Golden Gate Bridge|1,280
+Quanto è alto il campanile di Giotto?|85|metri|Campanile di Giotto|84,7§85
+Quanto è alta la Torre degli Asinelli?|97|metri|Torre degli Asinelli|97
+Quanto è alto il campanile di San Marco?|99|metri|Campanile di San Marco|98,6§99
+Quanto è alta la Lanterna di Genova, senza lo scoglio?|77|metri|Lanterna di Genova|77§76
+Quanti scalini ha la scalinata di Trinità dei Monti?|136|scalini|Scalinata di Trinità dei Monti|136§135
+Quanto è alto il Cristo Redentore di Rio, senza piedistallo?|30|metri|en:Christ the Redeemer (statue)|30
+Quanto è lungo il tunnel della Manica?|50|chilometri|en:Channel Tunnel|50.4§50
+Quanto è lungo il traforo del Monte Bianco?|11600|metri|Traforo del Monte Bianco|11,6§11 600§11 611
+Quanto è lunga la galleria di base del San Gottardo?|57|chilometri|en:Gotthard Base Tunnel|57
+Quanto è lunga l’Autostrada del Sole?|760|chilometri|Autostrada A1 (Italia)|759§760
+Quanto è lungo il canale di Suez?|193|chilometri|en:Suez Canal|193
+Quanto è lungo il canale di Panama?|82|chilometri|en:Panama Canal|82
+Quanto è alto il David di Michelangelo, basamento compreso?|517|centimetri|David (Michelangelo)|5,17§517§520
+Quanto è alta la Gioconda, il quadro?|77|centimetri|Gioconda|77
+Quanto è lunga «Guernica» di Picasso?|776|centimetri|en:Guernica (Picasso)|7.77§7.76§776
+Quante stanze ha Buckingham Palace?|775|stanze|en:Buckingham Palace|775
+Quante stanze ha la Casa Bianca?|132|stanze|en:White House|132
+Quante stanze ha la Reggia di Caserta?|1200|stanze|Reggia di Caserta|1 200§1200
+Quante colonne ha il portico del Pantheon?|16|colonne|Pantheon (Roma)|sedici§16
+Quante colonne ha il colonnato di San Pietro?|284|colonne|Piazza San Pietro|284
+# corpo e natura
+Quante ossa ha un adulto?|206|ossa|Scheletro umano|206
+Quanti denti ha un adulto, compresi quelli del giudizio?|32|denti|Dente|32
+Quanti denti da latte ha un bambino?|20|denti|Dentizione|20§venti
+Quante vertebre cervicali ha una giraffa?|7|vertebre|Giraffa camelopardalis|sette
+Quante paia di costole ha l’uomo?|12|paia|Costola|dodici§12
+Quanti cromosomi ha una cellula umana?|46|cromosomi|en:Human genome|46§23 pairs
+Quanti cuori ha un polpo?|3|cuori|Octopus vulgaris|tre cuori§3 cuori
+Quanti mesi dura la gravidanza di un’elefantessa?|22|mesi|Elephantidae|22
+Quanti giorni cova un uovo la gallina?|21|giorni|Gallus gallus domesticus|21
+Quante tonnellate può pesare una balenottera azzurra adulta?|180|tonnellate|Balaenoptera musculus|180§190§173
+Quanto può essere lunga una balenottera azzurra?|30|metri|Balaenoptera musculus|30§33
+Che velocità può raggiungere uno struzzo?|70|chilometri all’ora|Struthio|70
+Quanto pesa un uovo di struzzo, circa?|1500|grammi|en:Common ostrich|1.4 kg§1.4
+A quanti gradi fonde l’oro?|1064|gradi|en:Gold|1064§1,064
+A quanti gradi fonde il ferro?|1538|gradi|en:Iron|1538§1,538
+Quanti elementi ha la tavola periodica?|118|elementi|Tavola periodica degli elementi|118
+Quanti protoni ci sono in un atomo d’oro?|79|protoni|Oro|79
+A che velocità viaggia il suono nell’aria a 20 gradi?|343|metri al secondo|en:Speed of sound|343
+Quanti gradi sotto zero si sono misurati a Vostok, in Antartide, nel 1983?|89|gradi sotto zero|en:Vostok Station|89.2
+# storia, tempo, misure
+Quanti anni durò la guerra dei cent’anni?|116|anni|Guerra dei cent'anni|116§1453
+Quanti uomini partirono da Quarto con Garibaldi?|1089|uomini|I Mille|1 089§1089
+Quanti anni regnò Elisabetta II?|70|anni|Elisabetta II del Regno Unito|70
+Quanti anni regnò la regina Vittoria?|63|anni|Vittoria del Regno Unito|63
+Quanti anni regnò Luigi XIV, il Re Sole?|72|anni|Luigi XIV di Francia|72
+Quanti anni aveva Mozart quando morì?|35|anni|Wolfgang Amadeus Mozart|1756
+Quanti anni passò in prigione Nelson Mandela?|27|anni|Nelson Mandela|27§ventisette
+Quanti uomini hanno camminato sulla Luna?|12|uomini|Programma Apollo|12§dodici
+Quanti minuti durò il volo di Gagarin?|108|minuti|Vostok 1|108
+Quanti metri fece il primo volo dei fratelli Wright?|37|metri|en:Wright brothers|120 feet§37 m
+Quanto era lungo il Titanic?|269|metri|en:Titanic|269
+Quanti articoli ha la Costituzione italiana?|139|articoli|Costituzione della Repubblica Italiana|139
+Quanti deputati siedono alla Camera dal 2022?|400|deputati|Camera dei deputati|400
+Quanti minuti ci sono in un giorno?|1440|minuti|Giorno|1 440§1440§86 400
+Quanti secondi ci sono in un’ora?|3600|secondi|Ora|3 600§3600
+Quante settimane intere ci sono in un anno?|52|settimane|Anno|52§365
+Quanti metri ci sono in un miglio?|1609|metri|en:Mile|1,609
+Quanti metri ci sono in un miglio marino?|1852|metri|en:Nautical mile|1,852
+Quanti millimetri misura un pollice?|25|millimetri|Pollice (unità di misura)|25,4§2,54
+Quanti centimetri misura un piede inglese?|30|centimetri|Piede (unità di misura)|30,48§0,3048
+Quanti litri ci sono in un barile di petrolio?|159|litri|en:Barrel (unit)|159§158.98
+Quanti anni di matrimonio si festeggiano con le nozze d’argento?|25|anni|Anniversario di matrimonio|25
+# sport
+Quanti metri è lunga una maratona?|42195|metri|Maratona|42,195§42 195§42195
+Quanto è alta la rete della pallavolo maschile?|243|centimetri|en:Volleyball|2.43
+Quanto è alto da terra il canestro del basket?|305|centimetri|en:Basketball|3.05
+Quanto è larga una porta di calcio?|732|centimetri|en:Football pitch|7.32
+Quanto è alta una porta di calcio?|244|centimetri|en:Football pitch|2.44
+Quante caselle ha una scacchiera?|64|caselle|Scacchi|64
+Quanti pezzi ci sono in tutto all’inizio di una partita a scacchi?|32|pezzi|Scacchi|sedici§16§32
+Quanti ostacoli ci sono nei 110 metri a ostacoli?|10|ostacoli|en:110 metres hurdles|ten hurdles§10
+Quante gare ci sono nel decathlon?|10|gare|Decathlon|dieci§10
+Quante buche ha un campo da golf regolare?|18|buche|Golf|18
+Quanto è lunga una piscina olimpionica?|50|metri|Piscina olimpionica|50
+Quanto è lungo un campo da tennis?|2377|centimetri|en:Tennis court|23.77
+Quanti Mondiali di calcio ha vinto l’Italia?|4|Mondiali|Nazionale di calcio dell'Italia|quattro§4
+Quanti gol segnò Just Fontaine ai Mondiali del 1958, record mai battuto?|13|gol|Just Fontaine|13
+Quanti centimetri saltò in lungo Bob Beamon nel 1968?|890|centimetri|en:Bob Beamon|8.90
+Quanti Tour de France vinse Eddy Merckx?|5|Tour|Eddy Merckx|cinque
+Quanti ori olimpici ha vinto Michael Phelps?|23|ori|Michael Phelps|23
+Quanti Mondiali di Formula 1 ha vinto Michael Schumacher?|7|Mondiali|Michael Schumacher|sette
+Quanti Giri d’Italia vinse Fausto Coppi?|5|Giri|Fausto Coppi|cinque
+Quanti titoli mondiali vinse Giacomo Agostini nelle moto?|15|titoli|Giacomo Agostini|15§quindici
+Quanti centimetri saltò Sara Simeoni nel 1978, record del mondo?|201|centimetri|Sara Simeoni|2,01
+Quanto pesa al massimo un pallone da calcio?|450|grammi|Pallone da calcio|450
+Quanto pesa il martello lanciato dagli uomini?|7260|grammi|Lancio del martello|7,26§7,257§7 257
+# giochi
+Quante carte ha un mazzo da scopa?|40|carte|Scopa (gioco)|40§quaranta
+Quante carte ci sono in un mazzo da poker, senza jolly?|52|carte|Carte da gioco|52
+Quante carte si usano per giocare a burraco, jolly compresi?|108|carte|Burraco|108
+Quante carte ha un mazzo di tarocchi classico?|78|carte|Tarocchi|78
+Quanti punti in tutto ci sono in una partita di briscola?|120|punti|Briscola|120
+Quante tessere ha un domino classico?|28|tessere|Domino (gioco)|28
+Quanti numeri ha la tombola?|90|numeri|Tombola|90§novanta
+Quanti numeri ha la roulette francese, zero compreso?|37|numeri|Roulette|37§36
+Quante caselle ha il tabellone del Monopoly?|40|caselle|Monopoly|40§quaranta
+Quante lettere ha l’alfabeto greco?|24|lettere|Alfabeto greco|24§ventiquattro
+Quante lettere ha l’alfabeto russo?|33|lettere|Alfabeto cirillico russo|33
+Quanti pezzi ha un tangram?|7|pezzi|Tangram|sette
+# musica, libri, cinema
+Quanti tasti ha un pianoforte?|88|tasti|Pianoforte|88
+Quanti tasti neri ha un pianoforte?|36|tasti|Pianoforte|36
+Quante corde ha un’arpa da concerto?|47|corde|Arpa|47
+Quanti versi ha la Divina Commedia?|14233|versi|en:Divine Comedy|14,233
+Quanti capitoli ha «I promessi sposi»?|38|capitoli|I promessi sposi|38§trentotto
+Quanti capitoli ha «Pinocchio»?|36|capitoli|Le avventure di Pinocchio. Storia di un burattino|36§XXXVI
+Quanti Oscar vinse «Titanic»?|11|Oscar|Titanic (film 1997)|11§undici
+Quanti Oscar vinse «Ben-Hur» nel 1960?|11|Oscar|Ben-Hur (film 1959)|11§undici
+Quante stagioni ha «Friends»?|10|stagioni|Friends|dieci§10
+Quanti episodi ha «Friends»?|236|episodi|Friends|236
+Quante stelle ha la bandiera dell’Unione Europea?|12|stelle|Bandiera dell'Unione europea|dodici§12
+Quante strisce ha la bandiera degli Stati Uniti?|13|strisce|Bandiera degli Stati Uniti d'America|13§tredici
+# varie
+Quanto è lungo un campo da basket, fuori dall’America?|28|metri|en:Basketball court|28 by 15§28 m§28
+Quanti fusi orari ha la Russia?|11|fusi orari|Fusi orari della Russia|11§undici
+Quanti chilometri è lunga la Transiberiana?|9288|chilometri|en:Trans-Siberian Railway|9,289§9,288
+Quanti chilometri è lunga la Grande muraglia di epoca Ming?|8850|chilometri|en:Great Wall of China|8,850§8,851
+Quanti centimetri è alta la rete da tennis, al centro?|91|centimetri|en:Tennis court|0.914§91
+Quanto è lungo un foglio A4?|297|millimetri|en:ISO 216|297
+Quanto è largo un foglio A4?|210|millimetri|en:ISO 216|210
+Quanti millimetri è larga una carta di credito?|86|millimetri|en:ISO/IEC 7810|85.6
+Quanti millimetri passano tra una rotaia e l’altra, nei treni italiani?|1435|millimetri|en:Standard-gauge railway|1,435
+Quante facce ha un dodecaedro?|12|facce|Dodecaedro|12§dodici
+Quanti spigoli ha un cubo?|12|spigoli|Cubo|12
+Quanti mesi stagiona almeno il Parmigiano Reggiano?|12|mesi|Parmigiano Reggiano|12 mesi§dodici mesi
+Quanto è alta la Torre di Tokyo?|333|metri|Tokyo Tower|333§332
+Quante lingue ufficiali ha l’Unione Europea?|24|lingue|Lingue dell'Unione europea|24
+Quante lingue ufficiali ha l’ONU?|6|lingue|en:Official languages of the United Nations|six
+Quanto è lungo il Mississippi, senza il Missouri?|3766|chilometri|en:Mississippi River|3,766
+Quanto è lungo il Tigri?|1900|chilometri|en:Tigris|1,900§1,850
+Quanto è lungo il Rodano?|812|chilometri|en:Rhône|812§813
+Quanto è lungo l’Ebro?|930|chilometri|en:Ebro|930
+Quanto è lungo il Ticino?|248|chilometri|Ticino (fiume)|248
+Quanto è lungo il Piave?|220|chilometri|Piave|220§222
+Quanto è alto l’Elbrus, nel Caucaso?|5642|metri|en:Mount Elbrus|5,642
+Quanto è alto il Monte Rosa, alla Punta Dufour?|4634|metri|en:Monte Rosa|4,634
+Quanto è alto il Gran Paradiso?|4061|metri|en:Gran Paradiso|4,061
+Quanto è alto il Monviso?|3841|metri|en:Monte Viso|3,841
+Quanto è alto l’Ararat?|5137|metri|en:Mount Ararat|5,137§5,165
+Quanto è alto l’Ortles?|3905|metri|en:Ortler|3,905
+Quanto è alta la Presanella?|3558|metri|en:Presanella|3,558
+Quanto è alto lo Stromboli sul livello del mare?|926|metri|Stromboli (vulcano)|926§924
+Quanto è alto il Denali, la cima più alta del Nord America?|6190|metri|en:Denali|6,190
+Quanto è alto l’Uluru sulla pianura intorno?|348|metri|en:Uluru|348
+Quanto è alto il Pan di Zucchero di Rio?|396|metri|en:Sugarloaf Mountain|396
+Quanto è grande il lago Trasimeno?|128|chilometri quadrati|Lago Trasimeno|128§121§120
+Quanto è grande il lago Maggiore?|212|chilometri quadrati|Lago Maggiore|212
+Quanto è grande l’Isola d’Elba?|223|chilometri quadrati|Isola d'Elba|223§224
+Quanto è grande Malta, tutto lo Stato?|316|chilometri quadrati|en:Malta|316
+Quanto è grande l’Islanda?|103000|chilometri quadrati|en:Iceland|103,125§102,775§103,000
+Quanto è grande la Svizzera?|41291|chilometri quadrati|en:Switzerland|41,285§41,295§41,291
+Quanto è profonda la Fossa delle Marianne?|10935|metri|en:Mariana Trench|10,984§10,994§10,935
+A che altitudine sta La Paz, in Bolivia?|3650|metri|en:La Paz|3,640§3,650
+A che altitudine sta il lago Titicaca?|3812|metri|en:Lake Titicaca|3,812
+A che altitudine sta Machu Picchu?|2430|metri|en:Machu Picchu|2,430
+A che altitudine sta Livigno?|1816|metri|Livigno|1 816
+A che altitudine sta il Passo dello Stelvio?|2757|metri|en:Stelvio Pass|2,757§2,758
+A che altitudine sta il Passo del Tonale?|1883|metri|Passo del Tonale|1 883§1 884
+A che altitudine sta Cortina d’Ampezzo?|1224|metri|en:Cortina d'Ampezzo|1,224§1,211
+Quanto è alta la Tour Montparnasse di Parigi?|210|metri|en:Tour Montparnasse|210
+Quanto è alto il Pirellone di Milano?|127|metri|Grattacielo Pirelli|127
+Quanto è alto il Chrysler Building, guglia compresa?|319|metri|en:Chrysler Building|319
+Quanto è alto l’Arco di Trionfo di Parigi?|50|metri|en:Arc de Triomphe|50
+Quanto è alto il Taj Mahal?|73|metri|Taj Mahal|73§74§68
+Quanto è alta la cupola del Pantheon di Roma, da terra?|43|metri|Pantheon (Roma)|43
+Quanto è alto il Duomo di Milano fino alla Madonnina?|108|metri|Duomo di Milano|108
+Quanto è lungo il Ponte Vecchio di Firenze?|95|metri|Ponte Vecchio|95§84
+Quanto è lungo il Ponte Carlo di Praga?|515|metri|Ponte Carlo|515§516
+Quanto è lungo il ponte Øresund, tra Danimarca e Svezia?|7845|metri|en:Øresund Bridge|7,845
+Quanto è alto il viadotto di Millau, in Francia?|343|metri|en:Millau Viaduct|343§336
+Quanti gradini si salgono per arrivare in cima al campanile di Giotto?|414|gradini|Campanile di Giotto|414
+Quanti gradini ha la Torre degli Asinelli?|498|gradini|Torre degli Asinelli|498
+Quanti gradini si salgono alla cupola del Duomo di Firenze?|463|gradini|Cupola del Brunelleschi|463
+Quanti Moai ci sono sull’Isola di Pasqua, circa?|900|statue|en:Moai|900§887§1,000
+Quanti giorni impiega Venere a girare su sé stessa?|243|giorni|Venere (astronomia)|243
+Quanti anni durò la costruzione della Torre di Pisa, circa?|199|anni|Torre di Pisa|199§due secoli§1173
+Quanto pesa la Torre Eiffel, in tonnellate, tutta compresa?|10100|tonnellate|en:Eiffel Tower|10,100
+Quanto pesa la campana del Big Ben, in chili?|13760|chili|en:Big Ben|13.7§13,760
+Quanti metri è lungo un giro del circuito di Monza?|5793|metri|en:Monza Circuit|5.793
+Quanto è lungo il circuito di Monte Carlo?|3337|metri|en:Circuit de Monaco|3.337
+Quanto è lungo il circuito del Mugello?|5245|metri|en:Mugello Circuit|5.245
+Quanti gol segnò Pelé con la nazionale brasiliana?|77|gol|Pelé|77
+Quanti gol segnò Gigi Riva con la nazionale, record azzurro?|35|gol|Gigi Riva|35
+Quante partite giocò Buffon con la nazionale?|176|partite|Gianluigi Buffon|176
+Quanti anni aveva Dino Zoff quando vinse il Mondiale?|40|anni|Dino Zoff|40§quarant
+Quanti centimetri saltò Javier Sotomayor, record del mondo?|245|centimetri|en:Javier Sotomayor|2.45
+Quanti giorni impiegò Phileas Fogg a fare il giro del mondo?|80|giorni|Il giro del mondo in 80 giorni|80
+Quante notti racconta storie Shahrazād?|1001|notti|Le mille e una notte|mille e una
+Quanti sonetti scrisse Shakespeare, nella raccolta famosa?|154|sonetti|Sonetti (Shakespeare)|154
+Quanti capricci per violino scrisse Paganini?|24|capricci|Capricci (Paganini)|24
+Quante variazioni Goldberg scrisse Bach?|30|variazioni|Variazioni Goldberg|30§trenta
+Quanti notturni scrisse Chopin?|21|notturni|en:Nocturnes (Chopin)|21
+Quanti anni visse Michelangelo?|88|anni|Michelangelo Buonarroti|1475
+Quanti anni visse Rita Levi-Montalcini?|103|anni|Rita Levi-Montalcini|103§1909
+Quanti anni visse Leonardo da Vinci?|67|anni|Leonardo da Vinci|1452
+Quanti anni visse Jeanne Calment, la persona più longeva?|122|anni|Jeanne Calment|122
+Quanti anni visse Giuseppe Verdi?|87|anni|Giuseppe Verdi|1813
+Quanti anni visse Napoleone?|51|anni|Napoleone Bonaparte|1769
+Quanti anni aveva Alessandro Magno quando morì?|32|anni|Alessandro Magno|32§323
+Quanti anni aveva John Kennedy quando diventò presidente?|43|anni|John Fitzgerald Kennedy|43§1917
+Quanti anni passarono tra il primo volo dei Wright e l’uomo sulla Luna?|66|anni|Fratelli Wright|1903
+Quanti re ebbe Roma, secondo la tradizione?|7|re|Re di Roma|sette
+Quanti anni durò la costruzione del Duomo di Colonia, dalla prima all’ultima pietra?|632|anni|Duomo di Colonia|1248§632
+Quanti chilometri misura il confine tra Stati Uniti e Canada, Alaska compresa?|8891|chilometri|en:Canada–United States border|8,891
+Quante province ha la Spagna?|50|province|Province della Spagna|50
+Quanti comuni ha la Valle d’Aosta?|74|comuni|Valle d'Aosta|74
+Quanti ponti ha Venezia, circa?|435|ponti|Ponti di Venezia|435§438§417§446
+Quanti chilometri all’ora toccava la prima Vespa?|60|chilometri all’ora|Piaggio Vespa|60
+Quanto è lungo un Boeing 747-400?|71|metri|en:Boeing 747|70.66§231§71
+Quanti centimetri può essere alto un canguro rosso in piedi?|180|centimetri|en:Red kangaroo|1.8 m
+Quanti metri salta un canguro rosso in lungo?|9|metri|en:Red kangaroo|8–9§25 ft§9 m§(30 ft)
+Quanti denti ha un cane adulto?|42|denti|en:Dog|42
+Quanti denti ha un cavallo maschio adulto, di solito?|40|denti|en:Horse teeth|40
+Quanti occhi ha un’ape?|5|occhi|Apis mellifera|cinque§ocelli
+Quanti grammi pesa una pallina da tennis, circa?|58|grammi|Tennis|58§56§59
+A che altezza vola la Stazione spaziale internazionale?|400|chilometri|Stazione spaziale internazionale|400§408§430
+In quanti minuti la Stazione spaziale fa il giro della Terra?|93|minuti|en:International Space Station|93§92.9

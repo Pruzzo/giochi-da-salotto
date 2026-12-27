@@ -1,0 +1,285 @@
+# titolo|interprete|anno|voce di it.wikipedia, se diversa dal titolo
+# anni ’50 e ’60
+Nel blu dipinto di blu (Volare)|Domenico Modugno|1958|Nel blu dipinto di blu
+Piove (Ciao ciao bambina)|Domenico Modugno|1959|Piove (Ciao, ciao bambina)
+Tu vuò fà l’americano|Renato Carosone|1956|Tu vuò fà l'americano
+Guarda che luna|Fred Buscaglione|1959
+Il cielo in una stanza|Mina|1960|Il cielo in una stanza (brano musicale)
+Tintarella di luna|Mina|1959|Tintarella di luna (brano musicale)
+Le mille bolle blu|Mina|1961
+24.000 baci|Adriano Celentano|1961|24.000 baci/Aulì-ulè
+Azzurro|Adriano Celentano|1968|Azzurro (Adriano Celentano)
+Il ragazzo della via Gluck|Adriano Celentano|1966|Il ragazzo della via Gluck (brano musicale)
+Sapore di sale|Gino Paoli|1963|Sapore di sale (brano musicale)
+Abbronzatissima|Edoardo Vianello|1963
+I Watussi|Edoardo Vianello|1963
+Guarda come dondolo|Edoardo Vianello|1962
+Una lacrima sul viso|Bobby Solo|1964|Una lacrima sul viso (brano musicale)
+Non ho l’età|Gigliola Cinquetti|1964|Non ho l'età (per amarti)
+In ginocchio da te|Gianni Morandi|1964|In ginocchio da te (brano musicale)
+Andavo a cento all’ora|Gianni Morandi|1962|Andavo a cento all'ora
+Fatti mandare dalla mamma|Gianni Morandi|1962|Fatti mandare dalla mamma a prendere il latte
+Quando quando quando|Tony Renis|1962
+Il mondo|Jimmy Fontana|1965|Il mondo (brano musicale)
+Se telefonando|Mina|1966
+Nessuno mi può giudicare|Caterina Caselli|1966|Nessuno mi può giudicare (brano musicale)
+Cuore matto|Little Tony|1967|Cuore matto (brano musicale)
+Stasera mi butto|Rocky Roberts|1967|Stasera mi butto (brano musicale)
+Il ballo del mattone|Rita Pavone|1963
+La partita di pallone|Rita Pavone|1962
+Viva la pappa col pomodoro|Rita Pavone|1965
+La bambola|Patty Pravo|1968|La bambola (Patty Pravo)
+Zum zum zum|Sylvie Vartan|1968
+Zingara|Bobby Solo|1969|Zingara (brano musicale)
+Rose rosse|Massimo Ranieri|1969|Rose rosse (brano musicale)
+Mi ritorni in mente|Lucio Battisti|1969
+Acqua azzurra, acqua chiara|Lucio Battisti|1969
+Io che amo solo te|Sergio Endrigo|1962|Io che amo solo te (brano musicale)
+Una zebra a pois|Mina|1960
+Vengo anch’io. No, tu no|Enzo Jannacci|1967|Vengo anch'io. No, tu no (brano musicale)
+Nel sole|Al Bano|1967|Nel sole (brano musicale)
+Senza luce|Dik Dik|1967
+Yesterday|The Beatles|1965|Yesterday (The Beatles)
+Yellow Submarine|The Beatles|1966|Yellow Submarine (brano musicale)
+Hey Jude|The Beatles|1968
+Let It Be|The Beatles|1970|Let It Be (brano musicale)
+(I Can’t Get No) Satisfaction|The Rolling Stones|1965|(I Can't Get No) Satisfaction
+What a Wonderful World|Louis Armstrong|1967
+My Way|Frank Sinatra|1969|My Way (Frank Sinatra)
+Jailhouse Rock|Elvis Presley|1957|Jailhouse Rock (brano musicale)
+Twist and Shout|The Beatles|1963
+# anni ’70
+La canzone del sole|Lucio Battisti|1971|La canzone del sole/Anche per te
+Il mio canto libero|Lucio Battisti|1972|Il mio canto libero (brano musicale)
+I giardini di marzo|Lucio Battisti|1972
+Ancora tu|Lucio Battisti|1976|Ancora tu (brano musicale)
+Grande grande grande|Mina|1972
+Parole parole|Mina|1972
+Tuca tuca|Raffaella Carrà|1971
+A far l’amore comincia tu|Raffaella Carrà|1976|A far l'amore comincia tu
+Tanti auguri|Raffaella Carrà|1978|Tanti auguri (Raffaella Carrà)
+Chi non lavora non fa l’amore|Adriano Celentano|1970|Chi non lavora non fa l'amore
+Prisencolinensinainciusol|Adriano Celentano|1972
+Svalutation|Adriano Celentano|1976|Svalutation (singolo)
+Io vagabondo|Nomadi|1972|Io vagabondo (che non sono altro)
+Piazza Grande|Lucio Dalla|1972|Piazza grande (brano musicale)
+4 marzo 1943|Lucio Dalla|1971
+L’anno che verrà|Lucio Dalla|1979|L'anno che verrà (brano musicale)
+Rimmel|Francesco De Gregori|1975|Rimmel (brano musicale)
+Generale|Francesco De Gregori|1978|Generale (Francesco De Gregori)
+Sabato pomeriggio|Claudio Baglioni|1975|Sabato pomeriggio (brano musicale)
+Questo piccolo grande amore|Claudio Baglioni|1972|Questo piccolo grande amore (brano musicale)
+E tu|Claudio Baglioni|1974|E tu... (brano musicale)
+Il nostro caro angelo|Lucio Battisti|1973|Il nostro caro angelo (brano musicale)
+Tanta voglia di lei|Pooh|1971
+Pensiero|Pooh|1971|Pensiero (Pooh)
+Il cielo è sempre più blu|Rino Gaetano|1975|Ma il cielo è sempre più blu
+Gianna|Rino Gaetano|1978|Gianna (Rino Gaetano)
+Ti amo|Umberto Tozzi|1977|Ti amo (Umberto Tozzi)
+Gloria|Umberto Tozzi|1979|Gloria (Umberto Tozzi)
+Tu|Umberto Tozzi|1978|Tu (Umberto Tozzi)
+Figli delle stelle|Alan Sorrenti|1977|Figli delle stelle (brano musicale)
+Tu sei l’unica donna per me|Alan Sorrenti|1979|Tu sei l'unica donna per me
+Soli|Adriano Celentano|1979|Soli (brano musicale)
+Triangolo|Renato Zero|1978|Triangolo (brano musicale)
+Il cielo|Renato Zero|1977|Il cielo (Renato Zero)
+Almeno tu nell’universo|Mia Martini|1989|Almeno tu nell'universo
+Minuetto|Mia Martini|1973|Minuetto (brano musicale)
+Bella senz’anima|Riccardo Cocciante|1974|Bella senz'anima
+Margherita|Riccardo Cocciante|1976|Margherita (Riccardo Cocciante)
+Sei forte papà|Gianni Morandi|1976
+Dancing Queen|ABBA|1976
+Mamma mia|ABBA|1975|Mamma Mia (ABBA)
+Waterloo|ABBA|1974|Waterloo (ABBA)
+Bohemian Rhapsody|Queen|1975
+We Will Rock You|Queen|1977
+We Are the Champions|Queen|1977
+Don’t Stop Me Now|Queen|1979|Don't Stop Me Now
+Stayin’ Alive|Bee Gees|1977|Stayin' Alive
+I Will Survive|Gloria Gaynor|1978
+Y.M.C.A.|Village People|1978|Y.M.C.A. (Village People)
+Hotel California|Eagles|1977|Hotel California (brano musicale)
+Smoke on the Water|Deep Purple|1973
+Imagine|John Lennon|1971|Imagine (John Lennon)
+Stairway to Heaven|Led Zeppelin|1971
+No Woman, No Cry|Bob Marley|1974
+Another Brick in the Wall|Pink Floyd|1979
+# anni ’80
+L’italiano|Toto Cutugno|1983|L'italiano (brano musicale)
+Felicità|Al Bano e Romina Power|1982|Felicità (Al Bano e Romina Power)
+Ci sarà|Al Bano e Romina Power|1984
+Sarà perché ti amo|Ricchi e Poveri|1981
+Mamma Maria|Ricchi e Poveri|1982|Mamma Maria (Ricchi e Poveri)
+Gelato al cioccolato|Pupo|1979|Gelato al cioccolato (brano musicale)
+Su di noi|Pupo|1980|Su di noi (Pupo)
+Vita spericolata|Vasco Rossi|1983
+Albachiara|Vasco Rossi|1979|Albachiara (brano musicale)
+Bollicine|Vasco Rossi|1983|Bollicine (brano musicale)
+Centro di gravità permanente|Franco Battiato|1981
+Cuccurucucù|Franco Battiato|1981|Cuccurucucù (Franco Battiato)
+Voglio vederti danzare|Franco Battiato|1982
+Vamos a la playa|Righeira|1983
+L’estate sta finendo|Righeira|1985|L'estate sta finendo
+Terra promessa|Eros Ramazzotti|1984|Terra promessa (brano musicale)
+Adesso tu|Eros Ramazzotti|1986
+Gente di mare|Umberto Tozzi e Raf|1987
+Si può dare di più|Morandi, Ruggeri e Tozzi|1987
+Self Control|Raf|1984|Self Control (Raf)
+Caruso|Lucio Dalla|1986|Caruso (Lucio Dalla)
+Attenti al lupo|Lucio Dalla|1990
+La donna cannone|Francesco De Gregori|1983|La donna cannone (brano musicale)
+Napule è|Pino Daniele|1977
+Non sono una signora|Loredana Bertè|1982
+E la luna bussò|Loredana Bertè|1979
+Una donna per amico|Lucio Battisti|1978|Una donna per amico (brano musicale)
+Notte prima degli esami|Antonello Venditti|1984|Notte prima degli esami (brano musicale)
+Grazie Roma|Antonello Venditti|1983
+Ricordati di me|Antonello Venditti|1988|Ricordati di me (Antonello Venditti)
+Via con me|Paolo Conte|1981
+Kobra|Donatella Rettore|1980
+Maracaibo|Lu Colombo|1981|Maracaibo (brano musicale)
+Tropicana|Gruppo Italiano|1983|Tropicana (brano musicale)
+Cicale|Heather Parisi|1981|Cicale (brano musicale)
+Ballo ballo|Raffaella Carrà|1982|Ballo ballo (brano musicale)
+Ti lascerò|Anna Oxa e Fausto Leali|1989
+Gimme Five|Jovanotti|1988|Gimme Five (Jovanotti)
+Billie Jean|Michael Jackson|1983
+Thriller|Michael Jackson|1983|Thriller (brano musicale)
+Beat It|Michael Jackson|1983
+Like a Virgin|Madonna|1984|Like a Virgin (brano musicale)
+La isla bonita|Madonna|1987
+The Final Countdown|Europe|1986|The Final Countdown (brano musicale)
+Every Breath You Take|The Police|1983
+Last Christmas|Wham!|1984
+Girls Just Want to Have Fun|Cyndi Lauper|1983|Girls Just Want to Have Fun (brano musicale)
+Sweet Dreams (Are Made of This)|Eurythmics|1983|Sweet Dreams (Are Made of This) (singolo)
+Take On Me|a-ha|1985
+I Just Called to Say I Love You|Stevie Wonder|1984
+Radio Ga Ga|Queen|1984
+Eye of the Tiger|Survivor|1982|Eye of the Tiger (brano musicale)
+Live Is Life|Opus|1984
+Da Da Da|Trio|1982
+Lambada|Kaoma|1989|Lambada (brano musicale)
+Don’t Worry, Be Happy|Bobby McFerrin|1988|Don't Worry, Be Happy
+# anni ’90
+Con te partirò|Andrea Bocelli|1995
+La solitudine|Laura Pausini|1993
+Strani amori|Laura Pausini|1994
+Gli anni|883|1995|Gli anni (brano musicale)
+Hanno ucciso l’Uomo Ragno|883|1992|Hanno ucciso l'uomo ragno (brano musicale)
+Come mai|883|1993|Come mai (883)
+Nord sud ovest est|883|1993|Nord sud ovest est (brano musicale)
+L’ombelico del mondo|Jovanotti|1995|L'ombelico del mondo
+Ragazzo fortunato|Jovanotti|1992
+Serenata rap|Jovanotti|1994
+Certe notti|Ligabue|1995
+Balliamo sul mondo|Ligabue|1990
+50 Special|Lùnapop|1999|50 Special (Lùnapop)
+Laura non c’è|Nek|1997|Laura non c'è (brano musicale)
+Più bella cosa|Eros Ramazzotti|1996
+Cose della vita|Eros Ramazzotti|1993
+Senza una donna|Zucchero|1987
+Diavolo in me|Zucchero|1989
+Quanto è bella lei|Gianni Morandi|1998
+Banane e lampone|Gianni Morandi|1992
+La terra dei cachi|Elio e le Storie Tese|1996
+Non amarmi|Aleandro Baldi e Francesca Alotta|1992
+Mare mare|Luca Carboni|1992
+Ci vuole un fisico bestiale|Luca Carboni|1992
+Bella|Jovanotti|1997|Bella (Jovanotti)
+Un raggio di sole|Jovanotti|1999
+Quando nasce un amore|Anna Oxa|1988
+Macarena|Los del Río|1993|Macarena (brano musicale)
+Wannabe|Spice Girls|1996|Wannabe (Spice Girls)
+My Heart Will Go On|Céline Dion|1997
+Barbie Girl|Aqua|1997
+Blue (Da Ba Dee)|Eiffel 65|1998
+What Is Love|Haddaway|1993|What Is Love (Haddaway)
+The Rhythm of the Night|Corona|1993|The Rhythm of the Night (Corona)
+Zombie|The Cranberries|1994|Zombie (The Cranberries)
+Wonderwall|Oasis|1995
+Smells Like Teen Spirit|Nirvana|1991
+I Will Always Love You|Whitney Houston|1992
+...Baby One More Time|Britney Spears|1998|...Baby One More Time (singolo)
+I Want It That Way|Backstreet Boys|1999
+Livin’ la vida loca|Ricky Martin|1999|Livin' la vida loca
+Mambo No. 5|Lou Bega|1999|Mambo No. 5 (Lou Bega)
+All I Want for Christmas Is You|Mariah Carey|1994
+# anni 2000
+Vorrei cantare come Biagio|Simone Cristicchi|2005|Vorrei cantare come Biagio Antonacci
+Dedicato a te|Le Vibrazioni|2003|Dedicato a te (brano musicale)
+Xdono|Tiziano Ferro|2001|Perdono (Tiziano Ferro)
+Rosso relativo|Tiziano Ferro|2002|Rosso relativo (brano musicale)
+Sere nere|Tiziano Ferro|2003
+Salirò|Daniele Silvestri|2002
+Luce (tramonti a nord est)|Elisa|2001
+Bruci la città|Irene Grandi|2007
+Parlami d’amore|Negramaro|2007|Parlami d'amore (Negramaro)
+Mentre tutto scorre|Negramaro|2005|Mentre tutto scorre (brano musicale)
+Estate|Negramaro|2005|Estate (Negramaro)
+A te|Jovanotti|2008|A te (Jovanotti)
+Fango|Jovanotti|2007|Fango (Jovanotti)
+Meraviglioso|Negramaro|2008
+Vivimi|Laura Pausini|2004
+Ti sento parlare|Biagio Antonacci|2005|Convivendo
+Sei nell’anima|Gianna Nannini|2006|Sei nell'anima
+Dragostea din tei|O-Zone|2003
+Aserejé|Las Ketchup|2002|Aserejé (The Ketchup Song)
+Crazy in Love|Beyoncé|2003
+Hips Don’t Lie|Shakira|2006|Hips Don't Lie
+Seven Nation Army|The White Stripes|2003
+Poker Face|Lady Gaga|2008|Poker Face (Lady Gaga)
+Viva la vida|Coldplay|2008|Viva la vida (singolo)
+Umbrella|Rihanna|2007|Umbrella (Rihanna)
+I Gotta Feeling|The Black Eyed Peas|2009
+Danza Kuduro|Don Omar|2010
+Can’t Get You Out of My Head|Kylie Minogue|2001|Can't Get You Out of My Head
+# dal 2010
+Il più grande spettacolo dopo il Big Bang|Jovanotti|2011
+Musica leggerissima|Colapesce e Dimartino|2021
+Soldi|Mahmood|2019|Soldi (Mahmood)
+Occidentali’s Karma|Francesco Gabbani|2017|Occidentali's Karma
+Una vita in vacanza|Lo Stato Sociale|2018
+Zitti e buoni|Måneskin|2021
+Roma-Bangkok|Baby K|2015
+Andiamo a comandare|Fabio Rovazzi|2016
+Vorrei ma non posto|J-Ax e Fedez|2016
+Riccione|Thegiornalisti|2017
+Amore e capoeira|Takagi & Ketra|2018
+Mille|Fedez, Achille Lauro e Orietta Berti|2021|Mille (brano musicale)
+Brividi|Mahmood e Blanco|2022|Brividi (Mahmood e Blanco)
+Cenere|Lazza|2023|Cenere (Lazza)
+Due vite|Marco Mengoni|2023
+L’essenziale|Marco Mengoni|2013|L'essenziale (brano musicale)
+Guerriero|Marco Mengoni|2014|Guerriero (Marco Mengoni)
+Tuta gold|Mahmood|2024
+La noia|Angelina Mango|2024|La noia (brano musicale)
+Sinceramente|Annalisa|2024
+Bellissima|Annalisa|2022|Bellissima (Annalisa)
+Mon amour|Annalisa|2023|Mon amour (Annalisa)
+Grande amore|Il Volo|2015|Grande amore (Il Volo)
+Fai rumore|Diodato|2020
+Rolls Royce|Achille Lauro|2019|Rolls Royce (Achille Lauro)
+Chiamami per nome|Francesca Michielin e Fedez|2021
+Someone like You|Adele|2011|Someone like You (Adele)
+Rolling in the Deep|Adele|2010
+Happy|Pharrell Williams|2013|Happy (Pharrell Williams)
+Despacito|Luis Fonsi|2017
+Gangnam Style|Psy|2012
+Ai se eu te pego|Michel Teló|2011|Ai se eu te pego!
+Shape of You|Ed Sheeran|2017
+Perfect|Ed Sheeran|2017|Perfect (Ed Sheeran)
+Uptown Funk|Mark Ronson e Bruno Mars|2014
+Get Lucky|Daft Punk|2013
+Bad Romance|Lady Gaga|2009
+Waka Waka|Shakira|2010|Waka Waka (This Time for Africa)
+Wake Me Up|Avicii|2013|Wake Me Up (Avicii)
+Bailando|Enrique Iglesias|2014|Bailando (Enrique Iglesias)
+Call Me Maybe|Carly Rae Jepsen|2011
+Flowers|Miley Cyrus|2023|Flowers (Miley Cyrus)
+Blinding Lights|The Weeknd|2019
+Bad Guy|Billie Eilish|2019|Bad Guy (Billie Eilish)
+Dance Monkey|Tones and I|2019
+Shake It Off|Taylor Swift|2014
+Moves like Jagger|Maroon 5|2011
+Jerusalema|Master KG|2019|Jerusalema (Master KG)

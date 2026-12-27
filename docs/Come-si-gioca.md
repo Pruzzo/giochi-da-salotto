@@ -18,7 +18,7 @@ Per cambiare gioco tocca un altro gioco e conferma con **Passa a…**: chi è de
 Con una partita aperta la console sa quanti siete. Un gioco che non si può giocare in tanti quanti siete resta spento, e la scheda dice perché: *Siete in 3: serve un numero pari*. Si riaccende da solo appena entra o esce qualcuno.
 
 <p align="center">
-  <img src="img/console-spenti.png" width="230" alt="La console con tre giocatori dentro: i giochi in coppia sono spenti">
+  <img src="img/console-spenti.png" width="230" alt="La console con tre giocatori dentro: Non dirlo! è spento, perché bisogna essere almeno in quattro">
   <img src="img/telefono-cambia-gioco.png" width="230" alt="Cambia gioco sul telefono del master">
 </p>
 
@@ -81,14 +81,17 @@ Chi vince una partita, a qualunque gioco, prende una **stella**. Le stelle resta
 
 ## I giochi
 
-Ogni gioco ha la sua pagina, con le regole passo per passo e le schermate di TV e telefono. I giochi stanno in quattro scaffali. Accanto a ognuno c'è quanto impegna: **al volo**, **serve attenzione** o **teste fumanti**. In ogni scaffale si parte dai più leggeri, con le alpha in fondo.
+Ogni gioco ha la sua pagina, con le regole passo per passo e le schermate di TV e telefono. sono diciassette, in quattro scaffali. Accanto a ognuno c'è quanto impegna: **al volo**, **serve attenzione** o **teste fumanti**. In ogni scaffale si parte dai più leggeri, con le alpha in fondo.
 
 Parole:
 
 - [Nomi, cose e città](Nomi-cose-e-citta.md): la ruota sceglie la lettera, 5 parole a tempo, il master corregge. *Al volo.*
 - [L'impostore](L-impostore.md): una parola per tutti tranne uno, un indizio a testa e poi si vota. *Al volo.*
 - [Non dirlo!](Non-dirlo.md): due squadre, si spiega una parola senza dire le cinque vietate. *Al volo.*
+- [Parole in catena](Parole-in-catena.md): sette parole legate, si trovano quelle in mezzo. Prima rispondi, più prendi. *Al volo.*
+- [Disegna e indovina](Disegna-e-indovina.md): uno disegna col dito, il disegno nasce sulla TV, gli altri scrivono cos'è. *Al volo.*
 - [L'impiccato](L-impiccato.md): la stessa parola per tutti, ognuno col suo omino. *Al volo.*
+- [Chi è il lupo?](Lupo.md): umani contro lupi: di notte sparisce qualcuno, di giorno si vota chi mandare via. *Serve attenzione.*
 - [Anagrammi](Anagrammi.md): 8 lettere, più parole possibile; quella solo tua vale doppio. *Serve attenzione.*
 
 Occhio e memoria:

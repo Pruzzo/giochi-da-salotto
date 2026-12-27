@@ -335,6 +335,9 @@ Ogni lettera è una casella sopra una riga in Biro Blu; le caselle vuote sono so
 ### Le Tessere (Anagrammi)
 Le lettere estratte sono quadretti grandi bordati in Biro Blu, senza raggio, con la lettera in Shantell Sans 700. Sulla TV girano come un contatore e si fermano una alla volta da sinistra; sul telefono una tessera usata diventa tratteggiata color quadretto finché la parola non è scritta. Una parola trovata anche da altri prende l'evidenziatore giallo, come un doppione di Nomi, cose e città: è lo stesso significato.
 
+### La Catena (Parole in catena)
+Ogni parola è un cartellino; tra uno e l'altro due anelli a matita. Quello in gioco ha il bordo a inchiostro e una casella per lettera, tratteggiata finché è coperta; quando si scopre prende l'evidenziatore, come chi l'ha presa. Le parole dopo sono solo un punto interrogativo: nemmeno la lunghezza si vede.
+
 ## Do's and Don'ts
 
 ### Do:

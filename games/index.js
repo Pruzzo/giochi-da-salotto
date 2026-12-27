@@ -8,8 +8,11 @@ import codiceSegreto from './codice-segreto/index.js';
 import anagrammi from './anagrammi/index.js';
 import impiccato from './impiccato/index.js';
 import impostore from './impostore/index.js';
+import lupo from './lupo/index.js';
 import nomiCoseCitta from './nomi-cose-citta/index.js';
+import disegno from './disegno/index.js';
 import nonDirlo from './non-dirlo/index.js';
+import catena from './catena/index.js';
 import labirinto from './labirinto/index.js';
 import bomba from './bomba/index.js';
 import piacere from './piacere/index.js';
@@ -19,7 +22,7 @@ import rally from './rally/index.js';
 import babboNatale from './babbo-natale/index.js';
 import sfide from './sfide/index.js';
 
-const games = [sfide, babboNatale, nomiCoseCitta, impostore, nonDirlo, codiceSegreto, impiccato, anagrammi, piacere, esciDallaCitta, cronoscalata, rally, labirinto, bomba];
+const games = [sfide, babboNatale, nomiCoseCitta, impostore, nonDirlo, catena, disegno, codiceSegreto, impiccato, lupo, anagrammi, piacere, esciDallaCitta, cronoscalata, rally, labirinto, bomba];
 
 // Scaffale per scaffale; dentro ognuno dal più leggero al più impegnativo, con le alpha in fondo.
 // Console, "Cambia gioco" e guida seguono quest'ordine.

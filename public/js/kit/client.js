@@ -75,7 +75,7 @@ export function startClient({ namespace, storage, views }) {
     }
   }
 
-  const ctx = { act, leave, toast };
+  const ctx = { act, leave, toast, socket };
 
   function render() {
     if (!session) {

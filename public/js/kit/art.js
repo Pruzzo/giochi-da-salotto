@@ -23,6 +23,10 @@ const crayon = (x, fill) => [
   box(x, 25, 11, 3, 0, 'd'), box(x, 37, 11, 3, 0, 'd'),
 ];
 const bystander = (x) => [dot(x, 25, 6, 't'), p(`M${x - 10} 48v-5a10 10 0 0 1 20 0v5z`, 't')];
+/** Un anello di catena, col filo di fondo che lo stacca da quello sotto. */
+const ring = (transform, x, y, color) => group(transform,
+  fig('rect', { x: x - 14, y: y - 8, width: 28, height: 16, rx: 8 }, 'art__line--d', 11),
+  fig('rect', { x: x - 14, y: y - 8, width: 28, height: 16, rx: 8 }, `art__line--${color}`, 6));
 const windows = (xs, ys) => xs.flatMap((x) => ys.map((y) => box(x, y, 4, 5, 1, 'd')));
 
 const ART = {
@@ -48,10 +52,24 @@ const ART = {
     p('M20.5 16.5q5.5-2 11.5 1 6-3 11.5-1v5q-1.5 5-6 5-4 0-5.5-3.5-1.5 3.5-5.5 3.5-4.5 0-6-5z', 'y'),
     dot(26.5, 20.5, 2, 'd'), dot(37.5, 20.5, 2, 'd'),
   ],
+  // il lupo sul colle, davanti alla luna
+  lupo: () => [
+    dot(38, 26, 21, 'y'), p('M2 60V50q15-9 31-5t29 0v11a4 4 0 0 1-4 4z', 't'),
+    cut(p('M13 53c0-12 4-19 12-23l8-16 3 8 13-4-5 8c-1 5-4 7-7 8l2 19h-6l-3-11-7 3v8h-5l-1-6q-2 3-1 6z', 'w'), 2.5),
+  ],
   // un fumetto con la parola coperta da una croce
   'non-dirlo': () => [
     p('M10 6h44a7 7 0 0 1 7 7v26a7 7 0 0 1-7 7H34L20 59a2 2 0 0 1-3.3-1.5V46H10a7 7 0 0 1-7-7V13a7 7 0 0 1 7-7z', 'w'),
     box(11, 15, 42, 6, 3, 't'), box(11, 31, 26, 6, 3, 't'), cut(line('M22 14l20 24M42 14L22 38', 'y', 7), 7),
+  ],
+  // tre anelli di catena: quello in mezzo è la parola da trovare
+  catena: () => [
+    ring('rotate(45 17 17)', 17, 17, 'w'), ring('rotate(45 47 47)', 47, 47, 'w'), ring('rotate(45 32 32)', 32, 32, 'y'),
+  ],
+  // un foglio con un sole scarabocchiato, e la matita che lo sta finendo
+  disegno: () => [
+    box(6, 8, 46, 50, 4, 'w'), dot(24, 28, 7.5, 't'), line('M24 14v3M24 39v3M10 28h3M35 28h3M14 18l2 2M34 18l-2 2M14 38l2-2', 't', 3), line('M13 50q5-5 10 0t9-1', 'd', 3.5),
+    cut(p('M55 12l7 7-24 24-10 3 3-10z', 'y'), 3), p('M31 36l7 7-10 3z', 'd'),
   ],
   // la forca, e l'omino in giallo
   impiccato: () => [

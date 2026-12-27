@@ -70,6 +70,14 @@ Per un gioco a squadre da due c'è già tutta la parte comune: scelta del colore
 - `view()` manda a ogni telefono solo la sua carta (`you.card`) e alla TV nessuna. Parola, impostore e voti escono a turno finito; l'impostore scoperto esce nella fase `guess`. Un campo nuovo nello stato deve rispettare questa regola: c'è un test che cerca la parola in ogni vista.
 - Chi si disconnette tiene il posto, perché mentre si parla i telefoni si bloccano. Il posto lo perde solo chi esce con `leave` (oggi il telefono lo offre solo in sala d'attesa e a fine partita): se era l'impostore, il turno si annulla. Il master può andare avanti senza aspettare (`advance`).
 
+## Le catene di Parole in catena
+
+- `games/catena/chains.js` ha una catena per riga, 7 parole, divise in facili, medie e difficili. Per aggiungerne basta una riga: un test controlla che siano sette, senza doppioni, che la stessa parola non stia in più di 6 catene e la stessa coppia in più di 2.
+- Tempi, tolleranza e ordine delle difficoltà sono in cima a `games/catena/game.js`; i punti in `games/catena/public/js/points.js`, che usano sia il server sia le pagine.
+- `chainView()` decide cosa esce dal server: della parola in gioco solo lunghezza e lettere scoperte, di quelle dopo niente. Ci sono test che cercano le parole in ogni vista e in quello che parte davvero dal socket.
+- Durante la catena la fase resta `play` e cambia solo `stage` (`intro`, `guess`, `reveal`): così la pagina del telefono non si ridisegna e la tastiera resta aperta. `public/js/keyboard.js` tiene campo e **Rispondi** nella parte di schermo che la tastiera lascia libera.
+- Il nome del gioco è in `games/catena/index.js`, `public/js/common.js` e nel `<title>` di `public/index.html`.
+
 ## Le carte di Non dirlo!
 
 - `games/non-dirlo/cards.js` ha una carta per riga: `Pizza: mozzarella, pomodoro, Napoli, forno, margherita`. Le vietate sono sempre cinque, e devono essere quelle che vengono in bocca per prime. Un test controlla che siano cinque, diverse, e che nessuna parola si ripeta.
@@ -98,6 +106,22 @@ python3 immagini.py scarica && python3 immagini.py controlla
 
 - Gli script chiedono una cosa alla volta e aspettano 6 secondi tra una domanda e l'altra all'API: Wikimedia, se si va più in fretta, risponde 429.
 - Le risposte che si confondono (due foto o due bandiere quasi uguali) stanno negli elenchi `simili` e non capitano mai nella stessa domanda.
+
+## I segreti di `lupo`
+
+- `games/lupo/game.js` non fa partire niente da solo: ogni fase la chiude `advance`, che accetta il narratore o, se non è collegato, il master. L'unico timer è quello della discussione.
+- `view()` manda a ogni telefono solo la sua carta (`you.card`) e alla TV nessuna. I ruoli di tutti e chi manca stanno in `you.desk`, solo per il narratore. Le carte si aprono nella fase `final`. Un campo nuovo nello stato deve rispettare questa regola: un test cerca i nomi dei ruoli in ogni vista e in ogni fase.
+- Di notte lo stato pubblico non cambia quando qualcuno sceglie, e la schermata è la stessa per tutti: le differenze stanno scritte sulla carta. Un'indicazione visibile che vale per un ruolo solo lo tradirebbe.
+- Il nome del gioco è scritto solo in `games/lupo/public/js/title.js`. Fuori dal codice sta in `docs/Lupo.md` e negli elenchi dei giochi.
+- `lineup(n)` dice quanti lupi, veggenti, guardie e villici ci sono.
+
+## I tratti di Disegna e indovina
+
+- `games/disegno/words.js` ha le parole divise per difficoltà, con gli altri modi di dirle dopo `|` (`Bicicletta|bici`). Un test controlla che siano almeno 80 per livello, senza doppioni, e che nessuna valga come risposta per un'altra. Come si perdonano gli errori di battitura è in `answers.js`.
+- Tempi, punti, giri e limiti sono costanti in cima a `game.js`. Il nome del gioco sta in tre punti: `title` in `index.js`, `TITLE` in `public/js/common.js` e `<title>` in `public/index.html`.
+- `public/js/ink.js` è il foglio, senza DOM: lo usano uguale server, TV, telefono e test. Un disegno è un elenco numerato di mosse (comincia un tratto, continua, annulla, cancella tutto), con coordinate da 0 a 1000 su un foglio quadrato.
+- I tratti non passano dallo stato. Il telefono spedisce un gruppo di mosse per volta (`ink`, al massimo uno ogni 60 ms) e aspetta la conferma; il server controlla e gira alla TV solo quelle nuove. Ogni gruppo porta il numero della prima mossa: ripeterlo dopo una caduta di rete non disegna due volte. Chi arriva a metà, o si accorge che ne manca una, chiede il disegno intero con `ink:get`.
+- La parola (`you.word`) e le proposte (`you.choices`) vanno solo a chi disegna. A metà tempo gli altri ricevono quante lettere ha (`hint`): c'è un test che cerca la parola in ogni vista.
 
 ## Le persone di Piacere!
 
@@ -171,9 +195,8 @@ node docs/tools/partite/gira.mjs             # tutti gli altri giochi
 node docs/tools/partite/gira.mjs rally bomba # solo alcuni
 ```
 
-- `docs/tools/screenshots.mjs` accende un server, apre una TV e tre telefoni e gioca una partita vera. Con `ONLY=piacere` rifà solo Piacere!.
-- `docs/tools/partite/gira.mjs` accende il server con una **spia** (`spia.mjs`): un piccolo server accanto a quello vero che dice ai giocatori automatici lo stato segreto (la parola, il codice, la strada per l'uscita) e porta avanti le partite che in Chrome senza schermo andrebbero troppo piano, come la guida o la bomba. Poi lancia uno script per gioco (`sfide`, `babbo-natale`, `parole` per Codice segreto, L'impiccato e Anagrammi, `impostore`, `non-dirlo`, `esci-dalla-citta`, `cronoscalata`, `labirinto`, `bomba`, `rally`), uno alla volta. Con `PAROLE=codice` (o `impiccato`, `anagrammi`) fa solo quel gioco.
-- Con `PORT=3260` usa un'altra porta, se la 3200 è occupata (la spia sta sempre su quella dopo).
+- `docs/tools/screenshots.mjs` accende un server, apre una TV e tre telefoni e gioca una partita vera. Con `ONLY=piacere` rifà solo Piacere!, con `ONLY=scelta` solo Scegliete insieme, con `ONLY=console` solo console, ingresso e Cambia gioco: questi ultimi due vanno rifatti quando arriva un gioco nuovo.
+- `docs/tools/partite/gira.mjs` accende il server con una **spia** (`spia.mjs`): un piccolo server accanto a quello vero che dice ai giocatori automatici lo stato segreto (la parola, il codice, la strada per l'uscita) e porta avanti le partite che in Chrome senza schermo andrebbero troppo piano, come la guida o la bomba. Poi lancia uno script per gioco (`sfide`, `babbo-natale`, `parole` per Codice segreto, L'impiccato e Anagrammi, `impostore`, `non-dirlo`, `catena`, `disegno`, `lupo`, `esci-dalla-citta`, `cronoscalata`, `labirinto`, `bomba`, `rally`), uno alla volta. Con `PORT=3400` usa altre porte (quella e la successiva), se le 3200 e 3201 sono occupate. Con `PAROLE=codice` (o `impiccato`, `anagrammi`) fa solo quel gioco.
 - I nomi seguono `docs/img/<gioco>-tv-*.png` e `docs/img/<gioco>-telefono-*.png`. `OUT=cartella` li salva altrove, per guardarli prima di sostituirli.
 - Le partite cambiano ogni volta (città, parole, percorsi): dopo averle rifatte, conviene riguardare le immagini e il testo che le descrive.
 - Sui PC con poca memoria Chrome può fallire con `ERR_INSUFFICIENT_RESOURCES` se `/tmp` è pieno: meglio un gioco alla volta.

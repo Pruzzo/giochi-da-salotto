@@ -11,6 +11,12 @@ export function tvView(state) {
 const SHOWN = 2; // i nomi scritti per intero su una tessera; gli altri si contano
 const names = (voters) => voters.slice(0, SHOWN).join(', ') + (voters.length > SHOWN ? ` +${voters.length - SHOWN}` : '');
 
+/** Sulla tessera il motivo sta in due parole: «Da 7 in su», «Serve un numero pari». Per esteso si legge sul telefono. */
+function why(blocked) {
+  const min = blocked.match(/almeno (\d+)/)?.[1];
+  return min ? `Da ${min} in su` : blocked.replace(/^[^:]*: (.)/, (_, c) => c.toUpperCase()).replace(/\.$/, '');
+}
+
 /** Tutti i giochi sempre in vista e sempre allo stesso posto: si muovono solo i voti. */
 function choosing(state) {
   const tiles = shelves(state.options).flatMap((s) => s.games).map((game) => {
@@ -43,7 +49,7 @@ function choosing(state) {
         t.el.classList.toggle('is-top', n === top);
         t.count.hidden = !n;
         if (t.count.textContent !== String(n)) fill(t.count, h('span', { class: 'tile-vote__n' }, String(n)));
-        t.who.textContent = g.blocked ?? names(g.voters);
+        t.who.textContent = g.blocked ? why(g.blocked) : names(g.voters);
       }
       url.textContent = s.joinUrl.replace(/^https?:\/\//, '');
       say.textContent = s.notice ?? (!s.players.length ? 'Inquadra il codice, scrivi il tuo nome e scegli.'

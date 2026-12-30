@@ -1,0 +1,51 @@
+/* Correzioni solo per la modalità compatibilità: quello che il motore non può tradurre da sé. */
+
+/* Una transizione in corso, anche di un attimo, fa leggere al motore la misura di prima. */
+*, *::before, *::after { transition: none !important; }
+
+/* Le animazioni partono tutte da invisibile: se una si inceppa, il voto o il nome non compare più. Qui niente animazioni. */
+*, *::before, *::after { animation: none !important; }
+
+/* L'omino: pathLength non vale per i tratteggi, quindi ogni tratto compare invece di disegnarsi. */
+.gallows__part { stroke-dasharray: none; stroke-dashoffset: 0; opacity: 0; }
+.gallows__part.is-on { opacity: 1; }
+
+/* Le lettere barrate: la riga del browser vecchio è un filo nero, da lontano non si vede. */
+.is-struck, .is-out .village__name { text-decoration: none; background: linear-gradient(transparent 46%, var(--red) 46%, var(--red) 57%, transparent 57%); }
+
+/* Votazione, gioco che adesso non si può scegliere: filtro e trasparenza insieme vengono neri. */
+.tile-vote.is-off .art { --art-spot: #e2e2e2; background: #a9a9a9; filter: none; opacity: 1; }
+
+/* Enigmistica: font-size-adjust non c'è, e i nomi scritti a biro resterebbero piccoli. */
+[data-style="enigmistica"] .hangs .hang__name { font-size: calc(var(--q) * 1.6); line-height: 1.1; }
+[data-style="enigmistica"] .hangs[data-cols="3"] .hang__name { font-size: calc(var(--q) * 1.4); }
+[data-style="enigmistica"] .pagella__row .is-name { font-size: 1.4em; line-height: 1; }
+
+/* Piacere!: un disegno largo «auto» qui prende tutto il posto e rimpicciolisce. La misura viene dal suo viewBox, 240 per 440. */
+.lineup__spot .person { aspect-ratio: 240 / 440; }
+
+/* Labirinto, fine turno: un'altezza in percento dentro un posto elastico non si calcola, e la mappa esce dal riquadro. */
+.zone__body .reveal { position: relative; }
+.zone__body .reveal .maze { position: absolute; top: 0; left: 0; }
+
+/* Rally, durante la gara: stesso motivo, il riquadro si schiacciava. Prende tutta l'altezza crescendo, non in percento. */
+.rally-zone { height: auto; -webkit-flex: 1 1 auto; }
+.rally-zone > * { -webkit-flex-shrink: 0; }
+
+/* Chi è il lupo?: un browser vecchio stringe anche le scritte, che finiscono una sull'altra. Si stringe solo la casa. */
+.village__name, .village__under { -webkit-flex-shrink: 0; }
+
+/* Esci dalla città: qui il bordo bianco si disegna sopra la lettera e la copre. Senza bordo si legge. */
+.city-map__exit-text { stroke: none; }
+
+/* Chi è il lupo?, alla fine: il paese sta nello spazio che resta, invece di allungare la pagina. */
+.lupo-end { grid-template-rows: minmax(0, 1fr); }
+
+/* Codice segreto e i cerchi della correzione: anche qui pathLength non vale. Lo scarabocchio c'è o non c'è, il cerchio è intero. */
+.scribble-cover path { stroke-dasharray: none; stroke-dashoffset: 0; opacity: 0; }
+.vault.is-covered .scribble-cover path { opacity: 1; }
+.mark--pencil .mark__ring { stroke-dasharray: 5.5 4; }
+.mark--draw .mark__ring { stroke-dasharray: none; }
+
+/* Le Sette Sfide: senza object-fit la foto si allarga fino ai bordi. Qui resta delle sue proporzioni, in mezzo al riquadro. */
+.sf-foto:not(.sf-foto--bandiera) img { position: absolute; top: 0; right: 0; bottom: 0; left: 0; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 100%; }

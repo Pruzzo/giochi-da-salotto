@@ -20,8 +20,8 @@ android {
         applicationId 'it.nomicosecitta.console'
         minSdk 24
         targetSdk 35
-        versionCode 35
-        versionName '1.22.0'
+        versionCode 36
+        versionName '1.23.0-alfa.1'
 
         externalNativeBuild {
             cmake {
@@ -98,6 +98,7 @@ def prepareNodeProject = tasks.register('prepareNodeProject', Exec) {
     inputs.dir(new File(root, 'server'))
     inputs.dir(new File(root, 'public'))
     inputs.dir(new File(root, 'games'))
+    inputs.dir(new File(root, 'tv-compat/public'))
     inputs.file(new File(root, 'package.json'))
     inputs.file(new File(root, 'package-lock.json'))
     inputs.file(rootProject.file('scripts/boot.mjs'))

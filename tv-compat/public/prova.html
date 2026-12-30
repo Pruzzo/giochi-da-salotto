@@ -1,0 +1,128 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Prova TV</title>
+<style type="text/css">
+body { margin: 0; padding: 16px 32px; background: #ffffff; color: #111111; font-family: Arial, Helvetica, sans-serif; font-size: 22px; line-height: 27px; }
+h1 { margin: 0 0 4px 0; font-size: 34px; line-height: 40px; }
+p { margin: 0 0 4px 0; }
+table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+td { width: 25%; padding: 1px 8px; border: 1px solid #cccccc; vertical-align: top; }
+.si { background: #d9f2d9; }
+.no { background: #ffd6d6; font-weight: bold; }
+.agente { font-size: 20px; word-wrap: break-word; }
+.box { position: absolute; left: -2000px; top: 0; width: 200px; }
+</style>
+</head>
+<body>
+<!-- Pagina scritta apposta con HTML e JavaScript elementari: deve funzionare anche dove il gioco non parte. -->
+<h1>Prova TV <span id="ora">(JavaScript fermo)</span></h1>
+<p class="agente" id="agente">Se leggi questa riga, JavaScript non funziona.</p>
+<p id="misure">&nbsp;</p>
+<div id="esiti"></div>
+<p id="rete">Collegamento col server: provo&hellip;</p>
+<script type="text/javascript">
+var esiti = [], corti = [], porta = document.createElement('div');
+porta.className = 'box';
+document.body.appendChild(porta);
+
+function segna(nome, ok) { esiti[esiti.length] = [nome, ok]; corti[corti.length] = (ok ? '+' : '-') + nome; }
+function prova(nome, fn) { var ok = false; try { ok = !!fn(); } catch (e) { ok = false; } segna(nome, ok); }
+function sintassi(nome, codice) { prova(nome, function () { new Function(codice); return true; }); }
+function stile(prop, valore) { var d = document.createElement('div'); d.style.cssText = prop + ':' + valore; return d.style.length > 0; }
+/* Non basta che il browser accetti la parola: si misura se mette davvero le cose al loro posto. */
+function misura(html, fn) { porta.innerHTML = html; var ok = fn(porta.firstChild); porta.innerHTML = ''; return ok; }
+
+prova('moduli JavaScript', function () { return 'noModule' in document.createElement('script'); });
+sintassi('const e let', '"use strict"; const a = 1; let b = a;');
+sintassi('funzioni freccia', 'var f = (a) => a;');
+sintassi('?. e ??', 'var a = {}; a?.b ?? 1;');
+prova('Promise', function () { return typeof Promise !== 'undefined'; });
+prova('fetch', function () { return typeof fetch !== 'undefined'; });
+prova('Map e Set', function () { return new Map([[1, 2]]).get(1) === 2 && new Set([1]).has(1); });
+prova('ES5', function () { return [1].map(function (x) { return x; }).length === 1 && Object.defineProperty({}, 'a', { get: function () { return 1; } }).a === 1; });
+prova('MutationObserver *', function () { return window.MutationObserver || window.WebKitMutationObserver; });
+prova('insertRule *', function () {
+  var s = document.createElement('style'); document.getElementsByTagName('head')[0].appendChild(s);
+  s.sheet.insertRule('.a:not(._)[data-v~="1-2"]::before { color: red }', 0); return s.sheet.cssRules.length === 1;
+});
+prova('localStorage', function () { localStorage.setItem('prova', '1'); localStorage.removeItem('prova'); return true; });
+prova('var() nel CSS', function () { return misura('<div style="--a: 40px; width: 10px; width: var(--a)"></div>', function (d) { return d.offsetWidth === 40; }); });
+prova('calc con vh', function () { return stile('width', 'calc(100vh / 27)'); });
+prova('min() e clamp()', function () { return stile('width', 'min(1px, 2px)'); });
+prova('flex', function () { return misura('<div style="display: flex"><i style="flex: 1; display: block">a</i><i style="flex: 1; display: block">a</i></div>', function (d) { return d.firstChild.offsetWidth === 100; }); });
+prova('-webkit-flex *', function () { return misura('<div style="display: -webkit-flex"><i style="-webkit-flex: 1; display: block">a</i><i style="-webkit-flex: 1; display: block">a</i></div>', function (d) { return d.firstChild.offsetWidth === 100; }); });
+prova('flex gap', function () { return misura('<div style="display: -webkit-flex; display: flex; gap: 20px"><i style="display: block; width: 10px"></i><i style="display: block; width: 10px"></i></div>', function (d) { return d.lastChild.offsetLeft - d.firstChild.offsetLeft === 30; }); });
+prova('grid', function () { return misura('<div style="display: grid; grid-template-columns: 50px 50px"><i>a</i><i>b</i></div>', function (d) { return d.lastChild.offsetLeft - d.firstChild.offsetLeft === 50; }); });
+prova('gradienti *', function () { return stile('background-image', 'linear-gradient(90deg, red 0px, blue 10px)'); });
+prova('-webkit-transform *', function () { return stile('-webkit-transform', 'rotate(1deg)'); });
+prova('disegni SVG *', function () { var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); return s.createSVGRect && s.classList; });
+prova('canvas', function () { return document.createElement('canvas').getContext('2d'); });
+prova('WebGL', function () { var c = document.createElement('canvas'); return c.getContext('webgl') || c.getContext('experimental-webgl'); });
+prova('Web Audio', function () { var A = window.AudioContext || window.webkitAudioContext; return new A().createOscillator; });
+prova('audio MP3', function () { return document.createElement('audio').canPlayType('audio/mpeg'); });
+/* Le foto WebP si scoprono solo provando a caricarne una: la risposta arriva subito dopo e la tabella si riscrive. */
+prova('foto WebP', function () { return false; });
+(function () {
+  var i = esiti.length - 1, foto = new Image();
+  foto.onload = function () { if (foto.width === 1) { esiti[i][1] = true; corti[i] = '+foto WebP'; scrivi(); } };
+  foto.src = 'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA';
+})();
+prova('WebSocket', function () { return window.WebSocket; });
+
+function scrivi() {
+  var html = '<table>', i;
+  for (i = 0; i < esiti.length; i++) {
+    if (i % 4 === 0) html += '<tr>';
+    html += '<td class="' + (esiti[i][1] ? 'si' : 'no') + '">' + (esiti[i][1] ? 'S&igrave; ' : 'NO ') + esiti[i][0].replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</td>';
+    if (i % 4 === 3) html += '</tr>';
+  }
+  document.getElementById('esiti').innerHTML = html + '</table>';
+}
+scrivi();
+
+function misure() {
+  var t = 'Finestra ' + window.innerWidth + ' x ' + window.innerHeight + ', schermo ' + screen.width + ' x ' + screen.height + ', densita ' + (window.devicePixelRatio || '?') + '. Con * serve alla modalita compatibilita.';
+  document.getElementById('misure').innerHTML = t.replace('densita', 'densit&agrave;').replace('modalita compatibilita', 'modalit&agrave; compatibilit&agrave;');
+}
+misure();
+window.onresize = misure;
+document.getElementById('agente').innerHTML = '';
+document.getElementById('agente').appendChild(document.createTextNode(navigator.userAgent));
+
+/* Il secondo che gira dice che la pagina è viva. */
+var secondi = 0;
+setInterval(function () { secondi++; document.getElementById('ora').innerHTML = '(' + secondi + ' s)'; }, 1000);
+
+/* Le due strade per parlare col server: quella diretta e quella di riserva, a richieste ripetute. */
+var strade = { polling: '...', websocket: '...' };
+function strada(nome, ok) {
+  strade[nome] = ok ? 'S&Igrave;' : 'NO';
+  document.getElementById('rete').innerHTML = 'Collegamento col server: a richieste * <b>' + strade.polling + '<\/b>, diretto (WebSocket) <b>' + strade.websocket + '<\/b>';
+  if (strade.polling !== '...' && strade.websocket !== '...') manda();
+}
+var inviato = false;
+function manda() {
+  if (inviato) return;
+  inviato = true;
+  var x = new XMLHttpRequest();
+  x.open('GET', '/tv-prova/esito?f=' + window.innerWidth + 'x' + window.innerHeight + '&p=' + strade.polling.charAt(0) + '&w=' + strade.websocket.charAt(0) + '&e=' + encodeURIComponent(corti.join(' ')), true);
+  x.send(null);
+}
+(function () {
+  var x = new XMLHttpRequest(), fatto = false;
+  x.open('GET', '/socket.io/?EIO=4&transport=polling&t=' + new Date().getTime(), true);
+  x.onreadystatechange = function () { if (x.readyState === 4) strada('polling', x.status === 200 && x.responseText.indexOf('"sid"') > 0); };
+  x.send(null);
+  function chiudi(ok) { if (!fatto) { fatto = true; strada('websocket', ok); } }
+  setTimeout(function () { chiudi(false); }, 6000);
+  try {
+    var w = new WebSocket('ws://' + location.host + '/socket.io/?EIO=4&transport=websocket');
+    w.onmessage = function () { chiudi(true); w.close(); };
+    w.onerror = function () { chiudi(false); };
+  } catch (e) { chiudi(false); }
+})();
+</script>
+</body>
+</html>

@@ -95,8 +95,16 @@ final class Updater {
         return name.endsWith("-universal.apk") ? abis.length : Integer.MAX_VALUE;
     }
 
-    /** Confronta due versioni a numeri (1.9.5 < 1.16.0). */
+    /** Confronta due versioni a numeri (1.9.5 < 1.16.0). Una di prova viene prima di quella definitiva (1.23.0-alfa.1 < 1.23.0). */
     static int compare(String a, String b) {
+        String[] x = a.split("-", 2), y = b.split("-", 2);
+        int c = compareNumbers(x[0], y[0]);
+        if (c != 0) return c;
+        if (x.length != y.length) return x.length > y.length ? -1 : 1;
+        return x.length == 1 ? 0 : compareNumbers(x[1], y[1]);
+    }
+
+    private static int compareNumbers(String a, String b) {
         String[] x = a.split("[.-]"), y = b.split("[.-]");
         for (int i = 0; i < Math.max(x.length, y.length); i++) {
             int p = i < x.length ? number(x[i]) : 0, q = i < y.length ? number(y[i]) : 0;

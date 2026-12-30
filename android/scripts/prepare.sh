@@ -25,6 +25,9 @@ mkdir -p "$STAGE" "$OUT/assets"
 
 cp -R "$ROOT/server" "$ROOT/public" "$ROOT/games" "$ROOT/package.json" "$ROOT/package-lock.json" "$STAGE/"
 rm -rf "$STAGE"/games/*/tools
+# Della TV in modalità compatibilità servono solo i file già pronti, non i sorgenti.
+mkdir -p "$STAGE/tv-compat"
+cp -R "$ROOT/tv-compat/public" "$STAGE/tv-compat/public"
 cp "$ANDROID_DIR/scripts/boot.mjs" "$STAGE/boot.mjs"
 
 (cd "$STAGE" && npm ci --omit=dev --omit=optional --ignore-scripts --no-audit --no-fund --loglevel=error)

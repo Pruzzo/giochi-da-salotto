@@ -67,6 +67,8 @@ L'app si aggiorna da sola dall'ultima release del repo, quindi ogni release deve
 
 Una release segnata come *pre-release* o *bozza* non arriva alle app: GitHub non la considera l'ultima.
 
+Le versioni di prova si chiamano `1.23.0-alfa.1`, `1.23.0-alfa.2` e così via, si pubblicano come *pre-release* e si installano a mano. Chi ne ha una riceve poi la 1.23.0 definitiva dall'app, purché abbia un `versionCode` più alto.
+
 ## Com'è fatta
 
 - `MainActivity`: accende e spegne il server, mostra l'indirizzo e la console in una WebView.

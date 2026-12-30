@@ -66,6 +66,15 @@ Durante la partita sulla barra compare **Console**, per tornare alla scelta dei 
 | **Cerca aggiornamenti** | Controlla subito se è uscita una versione nuova. Se l'app l'ha già trovata, al suo posto c'è **Aggiorna alla …**, in cima al menu. |
 | **Versione …** | L'ultima riga dice quale versione dell'app hai. |
 
+### Se la TV è vecchia
+
+Se sul televisore la pagina resta vuota, spegni il server dal menu **⋮**. Sotto **Server spento** c'è **La TV**, con due caselle:
+
+- **Normale**: va bene quasi sempre.
+- **Compatibilità TV**: per i televisori di una decina d'anni fa. Ci sono tutti i giochi, senza animazioni.
+
+Barra quella che ti serve e tocca **Accendi**. L'app se la ricorda anche le volte dopo. Telefoni e console non cambiano.
+
 ## 4. Collega TV e giocatori
 
 1. Nella console dell'app tocca il gioco che vuoi e conferma con **Gioca a…** in basso.

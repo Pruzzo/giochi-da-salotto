@@ -8,6 +8,9 @@ Node.js + Express + Socket.IO sul server, HTML, CSS e JavaScript senza build ste
 npm install
 npm run dev   # riavvia il server a ogni modifica
 npm test      # test della logica di gioco (node --test)
+
+npm run start:tv   # il server in compatibilità TV
+npm run build:tv   # rifà i file della TV vecchia, dopo aver toccato qualcosa che li riguarda
 ```
 
 ## Com'è fatto
@@ -27,6 +30,7 @@ games/
     game.js         regole (nessuna dipendenza di rete, testate in test/)
     index.js        collegamento alla console
     public/         client del gioco: viste del telefono e della TV
+tv-compat/          la TV per i browser vecchi (vedi sotto)
 android/            l'app Android che fa da server (vedi sotto)
 docs/               questa guida, con gli screenshot e gli script che li generano
 test/               test di regole e piattaforma
@@ -169,6 +173,13 @@ Mancano ancora:
   - che il manuale e il pannello dicano la stessa cosa;
   - che dopo un errore il modulo riparta bene;
   - che i moduli che ricordano le mosse fatte prima (Barista, Ascensore) funzionino in tutti i casi.
+
+## La TV in compatibilità
+
+- La scelta si fa all'accensione (`--compatibilita-tv` o `TV_COMPAT=1`): in modalità normale `server/compat.js` non aggiunge niente.
+- `npm run build:tv` parte dalle stesse pagine e dagli stessi CSS dei giochi e scrive `tv-compat/public/`, che sta nel repository: né il PC né l'app compilano qualcosa all'avvio.
+- Se tocchi un file usato da quelle pagine e non rifai la build, `npm test` lo dice. Un altro test controlla che gli script siano ES5.
+- Un gioco nuovo va aggiunto a `PAGES` in `tv-compat/build.mjs`, poi si rifà la build e lo si guarda su un browser vecchio. Finché non c'è, un test lo segnala e la TV mostra un avviso. Come funziona: `tv-compat/README.md`.
 
 ## L'app Android
 

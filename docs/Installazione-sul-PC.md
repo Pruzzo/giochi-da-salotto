@@ -86,6 +86,8 @@ Si passano come variabili d'ambiente prima di `npm start`:
 | --- | --- | --- |
 | `PORT` | `3000` | La porta del server |
 | `PUBLIC_URL` | rilevato dalla rete | L'indirizzo scritto nel QR code, se quello rilevato è sbagliato |
+| `TV_COMPAT` | `0` | Con `1` accende la [compatibilità TV](#se-la-tv-è-vecchia) |
+| `MDNS` | `1` | Con `0` il server non annuncia `game.local`: sullo schermo si legge il numero. Serve se nella rete c'è già un altro server acceso |
 
 Esempi:
 
@@ -101,6 +103,23 @@ $env:PUBLIC_URL="http://INDIRIZZO-DEL-PC:3000"; npm start
 ```
 
 Il server sceglie da solo l'indirizzo del Wi-Fi di casa e scarta Docker e VPN. Serve `PUBLIC_URL` solo quando il PC ha più reti e il QR code porta a quella sbagliata: per trovare l'indirizzo da mettere al posto di `INDIRIZZO-DEL-PC` vedi [Risoluzione dei problemi](Risoluzione-dei-problemi.md#il-qr-code-porta-a-un-indirizzo-sbagliato).
+
+## Se la TV è vecchia
+
+Sui televisori di una decina d'anni fa la pagina può restare vuota. Per quelli c'è un'altra accensione:
+
+```bash
+npm run start:tv
+```
+
+Il terminale scrive **Modalità compatibilità TV**. Da lì in poi:
+
+- `/tv` è fatta per i browser vecchi: stessi colori e stessi caratteri, senza animazioni;
+- telefoni e console non cambiano;
+- ci sono tutti i giochi;
+- `/tv-prova` è una pagina che prova il browser della TV pezzo per pezzo. Se qualcosa non va, una foto di quella pagina dice perché.
+
+Con `npm start` si torna alla modalità normale.
 
 ## Aggiornare
 

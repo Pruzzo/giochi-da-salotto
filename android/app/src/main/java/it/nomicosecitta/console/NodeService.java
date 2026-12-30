@@ -32,6 +32,7 @@ import java.util.zip.ZipInputStream;
  */
 public class NodeService extends Service {
     static final String EXTRA_URL = "url";
+    static final String EXTRA_TV_COMPAT = "tv_compat";
     static final String ACTION_STOP = "it.nomicosecitta.console.STOP";
     private static final String CHANNEL = "server";
     private static final int NOTIFICATION_ID = 1;
@@ -83,13 +84,14 @@ public class NodeService extends Service {
             acquireLocks();
             publicUrl = url;
             final String nodeUrl = url;
+            final boolean tvCompat = intent != null && intent.getBooleanExtra(EXTRA_TV_COMPAT, false);
             // Stack ampio: quello predefinito dei thread Java (~1 MB) è al limite per V8.
-            new Thread(null, () -> runNode(nodeUrl), "node", 8L * 1024 * 1024).start();
+            new Thread(null, () -> runNode(nodeUrl, tvCompat), "node", 8L * 1024 * 1024).start();
         }
         return START_REDELIVER_INTENT;
     }
 
-    private void runNode(String publicUrl) {
+    private void runNode(String publicUrl, boolean tvCompat) {
         try {
             String libDir = getApplicationInfo().nativeLibraryDir;
             String[] libs = new File(libDir).list();
@@ -103,6 +105,7 @@ public class NodeService extends Service {
             ServerLog.add(this, "Server pronto in " + project + " (" + (System.currentTimeMillis() - t0) + " ms)");
             Os.setenv("PUBLIC_URL", publicUrl, true);
             Os.setenv("PORT", String.valueOf(Net.PORT), true);
+            Os.setenv("TV_COMPAT", tvCompat ? "1" : "0", true);
             Os.setenv("HOME", getFilesDir().getAbsolutePath(), true);
             Os.setenv("TMPDIR", getCacheDir().getAbsolutePath(), true);
             Os.setenv("NODE_ENV", "production", true);

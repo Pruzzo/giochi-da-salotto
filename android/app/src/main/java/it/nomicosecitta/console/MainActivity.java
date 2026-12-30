@@ -49,6 +49,8 @@ public class MainActivity extends Activity {
     private static final long START_TIMEOUT_MS = 30_000;
     private static final String SHELL = "file:///android_asset/shell/index.html";
     private static final String ADDRESSES = "file:///android_asset/shell/indirizzi.html";
+    /** La TV scelta per il server: vale per la prossima accensione e resta scritta per le volte dopo. */
+    private static final String PREFS = "server", PREF_TV_COMPAT = "tv_compat";
     private static final int MENU_SHARE = 1, MENU_LOG = 2, MENU_TOGGLE = 3, MENU_QR = 4, MENU_UPDATE = 5;
 
     private final Handler main = new Handler(Looper.getMainLooper());
@@ -173,6 +175,8 @@ public class MainActivity extends Activity {
         ServerLog.add(this, "Giochi da salotto " + BuildConfig.VERSION_NAME + " su Android " + Build.VERSION.RELEASE
                 + " (API " + Build.VERSION.SDK_INT + "), " + Build.MANUFACTURER + " " + Build.MODEL
                 + ", ABI " + String.join("/", Build.SUPPORTED_ABIS) + (isTv ? ", TV" : ""));
+        boolean tvCompat = tvCompat();
+        ServerLog.add(this, "TV: " + (tvCompat ? "compatibilità" : "normale"));
         ServerLog.add(this, "Interfacce di rete:" + Net.describeInterfaces());
         String ip = Net.lanAddress();
         ServerLog.add(this, ip == null ? "Nessuna rete locale" : "Rete locale trovata");
@@ -182,12 +186,21 @@ public class MainActivity extends Activity {
             return;
         }
         error = null;
-        Intent intent = new Intent(this, NodeService.class).putExtra(NodeService.EXTRA_URL, Net.joinUrl(ip));
+        Intent intent = new Intent(this, NodeService.class).putExtra(NodeService.EXTRA_URL, Net.joinUrl(ip))
+                .putExtra(NodeService.EXTRA_TV_COMPAT, tvCompat);
         if (Build.VERSION.SDK_INT >= 26) startForegroundService(intent);
         else startService(intent);
         state = State.STARTING;
         startDeadline = SystemClock.elapsedRealtime() + START_TIMEOUT_MS;
         render();
+    }
+
+    private boolean tvCompat() {
+        return getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean(PREF_TV_COMPAT, false);
+    }
+
+    private void setTvCompat(boolean on) {
+        getSharedPreferences(PREFS, MODE_PRIVATE).edit().putBoolean(PREF_TV_COMPAT, on).apply();
     }
 
     private void stop() {
@@ -255,7 +268,7 @@ public class MainActivity extends Activity {
         boolean loaded = shellState != null;
         shellState = next;
         if (loaded) web.evaluateJavascript("window.setState && setState('" + next + "')", null);
-        else web.loadUrl(SHELL + "#" + next + "," + BuildConfig.VERSION_NAME + (isTv ? ",tv" : ""));
+        else web.loadUrl(SHELL + "#" + next + "," + BuildConfig.VERSION_NAME + "," + (isTv ? "tv" : "") + "," + (tvCompat() ? "compat" : ""));
     }
 
     /** Il menu della barra: quello che serve di rado sta qui, non in fila sullo schermo. */
@@ -472,13 +485,14 @@ public class MainActivity extends Activity {
                 if (page.startsWith(SHELL) && shellState != null) view.evaluateJavascript("setState('" + shellState + "')", null);
             }
 
-            /** I bottoni delle pagine dell'app: salotto://start, salotto://log e salotto://console. */
+            /** I bottoni delle pagine dell'app: salotto://start, salotto://log, salotto://console e salotto://tv/normale o /compat. */
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 if (!"salotto".equals(uri.getScheme())) return false;
                 if ("log".equals(uri.getHost())) showLog(true);
                 else if ("console".equals(uri.getHost())) { if (state == State.UP) view.loadUrl(Net.LOCAL + (isTv ? "/tv" : "/console")); }
+                else if ("tv".equals(uri.getHost())) setTvCompat("/compat".equals(uri.getPath()));
                 else if (state == State.STOPPED) start();
                 return true;
             }

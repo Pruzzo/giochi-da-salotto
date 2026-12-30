@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="it" data-style="kraft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="platform-game" content="{{id}}">
+<title>{{titolo}}</title>
+<style>html, body { background: #c29a6b; margin: 0; }</style>
+</head>
+<body class="standby-body standby-body--tv">
+<div id="avvio" style="position:absolute;top:35%;left:10%;right:10%;font:bold 40px Arial,sans-serif;color:#17181b;text-align:center">Preparo lo schermo&hellip;</div>
+<script>
+/* Se qualcosa non va, sulla TV si deve leggere cosa: mai una pagina vuota. */
+window.onerror = function (message, file, line) {
+  var box = document.getElementById('avvio') || document.body.appendChild(document.createElement('div'));
+  box.setAttribute('style', 'position:absolute;z-index:99;top:20%;left:10%;right:10%;padding:30px;background:#fbfaf5;color:#17181b;border:6px solid #c62c33;font:bold 34px Arial,sans-serif');
+  box.innerHTML = 'Questa TV non riesce a mostrare la pagina.<br>Apri /tv-prova e fai una foto allo schermo.<br><br><small id="motivo"></small>';
+  document.getElementById('motivo').appendChild(document.createTextNode(message + ' (' + String(file).replace(/^.*\//, '') + ':' + line + ')'));
+};
+</script>
+<main class="standby">
+  <div class="standby__label">
+    <h1 class="standby__title">{{titolo}}</h1>
+    <p class="standby__say">Su questa TV il gioco non si vede ancora. In modalità compatibilità per ora ci sono: {{pronti}}.</p>
+    <p class="standby__where">Dal telefono, il master può scegliere un altro gioco.</p>
+  </div>
+  <aside class="standby__qr">
+    <img src="/qr.svg" alt="QR code per entrare">
+    <p>Inquadra per entrare</p>
+  </aside>
+</main>
+<script src="/compat/base.js"></script>
+<script src="/compat/non-pronto.js"></script>
+</body>
+</html>

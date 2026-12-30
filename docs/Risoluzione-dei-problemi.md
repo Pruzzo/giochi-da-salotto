@@ -47,6 +47,7 @@ Nell'app Android il QR code si prepara da solo sulla rete giusta tra Wi-Fi, cavo
 
 ## La TV non mostra bene il gioco
 
+- **Pagina vuota su un televisore vecchio**: accendi il server in **compatibilità TV**, [dal PC](Installazione-sul-PC.md#se-la-tv-è-vecchia) o [dall'app](App-Android.md#se-la-tv-è-vecchia). Se non basta, apri `/tv-prova` sulla TV e fai una foto allo schermo: dice cosa manca a quel browser.
 - I browser delle smart TV più vecchie a volte non reggono le animazioni o i caratteri. Alternative che funzionano sempre: un PC o portatile collegato alla TV in HDMI, un box Android TV con l'[app](App-Android.md#su-android-tv) o con Chrome.
 - La TV può entrare anche come "telefono": apri l'indirizzo principale e scegli il ruolo **TV**.
 - Per lo schermo intero usa l'icona in basso a sinistra sulla TV.

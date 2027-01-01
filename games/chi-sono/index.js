@@ -35,7 +35,7 @@ export default {
   id: 'chi-sono',
   title: 'Chi sono?',
   tagline: 'Tutti sanno chi sei. Tranne te.',
-  description: 'Ognuno scrive un personaggio e lo passa al vicino. Poi a turno si fanno domande a voce, finché si scopre chi si è.',
+  description: 'Ognuno scrive un personaggio e lo passa al vicino. Poi si gira: una domanda a testa per turno, a voce, finché si scopre chi si è.',
   min: MIN_PLAYERS,
   shelf: 'parole',
   testa: 1,

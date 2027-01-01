@@ -10,7 +10,8 @@ Il gioco del bigliettino in fronte, con il telefono al posto del bigliettino. Og
 ## In breve
 
 - Si gioca da 2 a 12, ognuno con il suo telefono.
-- Le domande si fanno ad alta voce, quante ne volete. Non c'è tempo che scade.
+- **Una domanda a testa per turno**, ad alta voce. Poi tocca al prossimo.
+- Non c'è tempo che scade, e i giri sono quanti ne servono.
 - Che hai indovinato lo segnano gli altri, non tu.
 - Vince chi indovina per primo.
 
@@ -35,7 +36,7 @@ Il gioco del bigliettino in fronte, con il telefono al posto del bigliettino. Og
 
 3. Quando avete finito tutti, ogni personaggio passa al giocatore dopo, in senso orario. Quello dell'ultimo va al primo. Chi lo riceve non lo vede.
 
-4. Si gioca a turno, nello stesso giro. Gli altri leggono sul telefono chi sei; tu vedi un punto interrogativo. Fai domande a voce, loro rispondono sì o no. Quando hai finito le idee tocca **Passa il turno**.
+4. Si gioca a turno, nello stesso giro. Gli altri leggono sul telefono chi sei; tu vedi un punto interrogativo. Fai **una domanda** a voce, loro rispondono sì o no, poi tocca **Passa il turno**. Le domande le contate voi: il gioco non le conta e non passa il turno al posto vostro.
 
    <p align="center">
      <img src="img/chi-sono-tv-turno.png" width="560" alt="La TV dice a chi tocca e mostra il giro dei giocatori">

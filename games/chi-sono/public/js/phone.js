@@ -27,6 +27,7 @@ function lobby(state, { act, leave }) {
     status, claim,
     h('section', { class: 'block' }, h('h2', { class: 'heading' }, 'Giocatori'), list),
     h('p', { class: 'note' }, 'Il personaggio che scrivi va a chi ti segue in quest’elenco. L’ultimo lo passa al primo.'),
+    h('p', { class: 'note' }, 'Poi si fanno domande a voce: una domanda a testa per turno.'),
     switchGame(state, act),
     state.you.isAdmin && h('div', { class: 'dock' },
       h('button', { class: 'btn btn--red btn--wide', onClick: () => act('start') }, 'Via ai bigliettini')));
@@ -118,11 +119,11 @@ function play(state, { act }) {
       // Il proprio personaggio qui non c'è proprio: il server non lo manda.
       label.textContent = mine ? 'Tu sei' : `${now.name} è`;
       who.textContent = now.character ?? '?';
-      say.textContent = mine ? 'Fai domande a voce: gli altri rispondono sì o no. Se indovini, lo segnano loro.'
+      say.textContent = mine ? `${s.left > 1 ? 'Una domanda a voce, poi passa il turno.' : 'Manchi solo tu: una domanda alla volta.'} Gli altri rispondono sì o no. Se indovini, lo segnano loro.`
         : !playing ? WATCHING
         : !now.online ? `${now.name} non è collegato. Se non torna, passa il turno.`
-        : me.place ? `Tu eri ${me.character}. Adesso rispondi agli altri, sì o no.`
-        : 'Rispondi sì o no, senza farti scappare il nome.';
+        : me.place ? `Tu eri ${me.character}. Adesso rispondi agli altri, sì o no: una domanda a testa per turno.`
+        : 'Una domanda a testa per turno. Rispondi sì o no, senza farti scappare il nome.';
       const arrived = standings(s).filter((p) => p.place);
       done.hidden = !arrived.length;
       fill(list, arrived.map(row));

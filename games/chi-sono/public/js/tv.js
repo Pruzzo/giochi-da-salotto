@@ -11,7 +11,7 @@ export function tvView(state) {
 function lobby() {
   return coverTv({
     title: 'Chi sono?',
-    subject: { label: 'Regole', text: () => 'Ognuno scrive un personaggio per chi gli siede dopo' },
+    subject: { label: 'Regole', text: () => 'Un personaggio per chi vi siede dopo, poi una domanda a testa per turno' },
     cta: (admin) => `${admin} dà il via quando siete tutti.`,
   });
 }
@@ -52,7 +52,7 @@ function play(state) {
   const last = h('p', { class: 'cs-last' });
   const list = h('ol', { class: 'cs-table' });
   const el = tvPage('play cs-play cs-play--ask',
-    h('div', { class: 'play-top' }, h('h1', { class: 'say cs-top' }, 'Domande a voce, si risponde sì o no')),
+    h('div', { class: 'play-top' }, h('h1', { class: 'say cs-top' }, 'Una domanda a testa per turno')),
     h('section', { class: 'cs-now' }, h('p', { class: 'cs-lap' }, 'Tocca a'), who, last),
     h('section', { class: 'cs-board' }, list));
   let turn = null;
@@ -68,7 +68,7 @@ function play(state) {
       who.textContent = name;
       who.style.setProperty('--len', Math.max(6, name.length));
       const latest = s.players.find((p) => p.place === arrived);
-      last.textContent = latest ? `${latest.name} era ${latest.character}.` : 'Se indovina, lo segna uno degli altri dal telefono.';
+      last.textContent = latest ? `${latest.name} era ${latest.character}.` : 'Si risponde sì o no. Se indovina, lo segna uno degli altri dal telefono.';
       // In ordine di posto: chi viene dopo è la riga sotto.
       const seats = seated(s);
       list.style.setProperty('--n', Math.max(6, seats.length));

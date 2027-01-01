@@ -326,6 +326,9 @@ La risposta a un tentativo è un quadrato di quattro segni in Penna Rossa: palli
 ### La Forca (L'impiccato)
 La forca è a matita (`pencil`, tratto 3), l'omino a Penna Rossa (tratto 4): ogni errore è un giudizio e aggiunge un tratto, nell'ordine testa, corpo, braccia, gambe, disegnato con `stroke-dashoffset` in .5s. I tratti già presenti compaiono senza animazione quando la pagina si ridisegna.
 
+### Il Bigliettino (Chi sono?)
+Un foglietto giallo con il personaggio a pennarello, appena storto in Kraft. Chi deve indovinare vede lo stesso foglietto con un punto interrogativo. Sulla TV i foglietti in piccolo restano gialli finché non si indovina, poi diventano pieni d'inchiostro con il posto d'arrivo; la riga di chi gioca è gialla.
+
 ### La Carta Segreta (L'impostore)
 Una carta grande bordata a inchiostro. Coperta mostra un retro a righe diagonali color quadretto, con un punto interrogativo; tenendo il dito premuto mostra categoria (a matita) e parola. La carta dell'impostore ha gli stessi colori, corpi e righe delle altre: niente rosso, niente vibrazione, perché chi sbircia non deve distinguerla. Sulla TV le carte in piccolo diventano piene d'inchiostro quando il giocatore ha fatto la sua parte.
 

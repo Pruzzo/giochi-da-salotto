@@ -6,6 +6,7 @@
 - [Come si gioca](Come-si-gioca.md)
   - [Nomi, cose e città](Nomi-cose-e-citta.md)
   - [L'impostore](L-impostore.md)
+  - [Chi sono?](Chi-sono.md)
   - [Non dirlo!](Non-dirlo.md)
   - [Parole in catena](Parole-in-catena.md)
   - [Disegna e indovina](Disegna-e-indovina.md)

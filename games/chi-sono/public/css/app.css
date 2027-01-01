@@ -1,0 +1,58 @@
+/* Solo "Chi sono?": il bigliettino, chi gioca, chi ha indovinato. Il resto è in /css/kit.css. */
+
+/* ---------- Telefono ---------- */
+.cs { gap: var(--s4); padding-top: var(--s4); }
+.cs .shout--small { overflow-wrap: anywhere; line-height: 1.3; }
+.cs-form { display: flex; flex-direction: column; gap: var(--s4); }
+.cs-form[hidden] { display: none; }
+
+/* Il bigliettino: quello che gli altri leggono sulla fronte di chi gioca. */
+.cs-card { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s2); min-height: 200px; padding: var(--s5) var(--s4); border: 2px solid var(--ink); border-radius: 10px; background: #fff3a8; color: var(--ink); text-align: center; }
+.cs-card[hidden] { display: none; }
+.cs-card__label { color: var(--pencil); font-size: var(--t-body); }
+.cs-card__name, .cs-card--mine { font-family: var(--word, var(--school)); font-weight: 700; font-size: clamp(1.8rem, 9vw, 2.6rem); line-height: 1.2; overflow-wrap: anywhere; }
+.cs-card--mine { min-height: 120px; }
+
+.cs-list { width: 100%; }
+.cs-row { display: flex; align-items: center; gap: var(--s3); padding-block: var(--s2); border-bottom: 1px solid var(--grid); }
+.cs-row__place { flex: none; width: 2em; color: var(--red); font-weight: 700; }
+.cs-row__who { display: flex; flex-direction: column; min-width: 0; font-size: 1.15rem; }
+.cs-row__under { color: var(--pencil); font-size: var(--t-body); overflow-wrap: anywhere; }
+.cs .cs-end { align-self: flex-start; margin-left: 0; min-height: 48px; text-align: left; }
+.cs-final { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s3); }
+.cs-final .final-tally { width: 100%; }
+
+/* ---------- TV ---------- */
+.cs-top { font-size: calc(var(--q) * 1.7); }
+.cs-play .side-note { font-size: calc(var(--q) * 1.05); font-weight: 600; line-height: 1.35; }
+.cs-count { margin-top: auto; font-size: calc(var(--q) * 1.1); }
+.cs-mini { flex: none; display: grid; place-items: center; width: calc(var(--q) * 1.7); height: calc(var(--q) * 1.7); border: 2px solid var(--ink); border-radius: calc(var(--q) * .2); background: #fff3a8; color: var(--ink); font-size: calc(var(--q) * 1); line-height: 1; }
+.cs-mini.is-done { background: var(--ink); color: var(--paper); }
+.is-away { opacity: .5; }
+
+.cs-seats { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: min(calc(var(--q) * 3.2), calc((100vh - var(--q) * 6.5) / var(--rows, 1))); column-gap: calc(var(--q) * 1.5); }
+.cs-seat { display: flex; align-items: center; gap: calc(var(--q) * .8); min-width: 0; border-bottom: 2px solid var(--grid); font-size: calc(var(--q) * 1.2); }
+.cs-seat .written { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+.cs-play--ask { grid-template-columns: minmax(0, 1fr) calc(var(--q) * 22.5); }
+.cs-now { display: flex; flex-direction: column; justify-content: center; gap: var(--q); min-width: 0; padding: var(--q) var(--q) calc(var(--q) * 3); }
+.cs-lap { font-size: calc(var(--q) * 1.5); }
+.cs-speaker { margin: 0; font-family: var(--word, var(--school)); font-weight: 400; color: var(--red); line-height: 1.3; white-space: nowrap; font-size: min(calc(var(--q) * 4.4), calc(var(--q) * 24 / var(--len, 8))); }
+.cs-last { font-size: calc(var(--q) * 1.2); line-height: 1.35; overflow-wrap: anywhere; }
+.cs-board { padding: var(--q) 0 var(--q) var(--q); border-left: 2px solid var(--grid); min-width: 0; overflow: hidden; }
+.cs-table { display: grid; grid-auto-rows: min(calc(var(--q) * 2.4), calc((100vh - var(--q) * 6) / var(--n, 6))); }
+.cs-line { display: grid; grid-template-columns: calc(var(--q) * 1.9) calc(var(--q) * 7.5) minmax(0, 1fr); align-items: center; column-gap: calc(var(--q) * .5); min-width: 0; padding-left: calc(var(--q) * .4); border-bottom: 2px solid var(--grid); font-size: calc(var(--q) * .95); line-height: 1.15; }
+.cs-line .cs-mini { width: calc(var(--q) * 1.5); height: calc(var(--q) * 1.3); font-size: calc(var(--q) * .8); }
+.cs-line .written { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cs-line.is-now { background: #fff3a8; }
+.cs-line.is-now .written { color: var(--red); }
+.cs-line__who { color: var(--pencil); font-size: min(calc(var(--q) * .9), calc(var(--q) * 20 / var(--len, 8))); font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cs-pagella .pagella__row { grid-template-columns: 2.4em minmax(0, 2fr) minmax(0, 3fr); column-gap: .5em; }
+.cs-pagella__who { font-size: .8em; text-align: right; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* Il titolo resta su una riga: sotto devono starci 12 nomi. */
+.cs-winner { white-space: nowrap; font-size: min(calc(var(--q) * 2.8), calc(var(--q) * 46 / var(--len, 16))); }
+
+/* ---------- Kraft ---------- */
+[data-style="kraft"] .cs-card { border: 0; border-radius: 2px; box-shadow: 0 2px 6px rgb(60 35 10 / .3); transform: rotate(-.6deg); }
+[data-style="kraft"] :is(.cs-card__name, .cs-card--mine) { font-weight: 400; color: var(--felt); }
+[data-style="kraft"] .cs-play .side-note { font-weight: 700; }

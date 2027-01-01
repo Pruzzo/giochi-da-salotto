@@ -19,7 +19,7 @@ const require = createRequire(import.meta.url);
 /** I giochi già pronti per la TV vecchia. Per aggiungerne uno: qui, poi `npm run build:tv` e una prova vera. */
 const PAGES = [
   { id: 'scelta', html: 'games/scelta/public/index.html' },
-  ...['nomi-cose-citta', 'impostore', 'non-dirlo', 'catena', 'disegno', 'impiccato', 'lupo', 'anagrammi', 'sfide', 'piacere', 'babbo-natale',
+  ...['nomi-cose-citta', 'impostore', 'chi-sono', 'non-dirlo', 'catena', 'disegno', 'impiccato', 'lupo', 'anagrammi', 'sfide', 'piacere', 'babbo-natale',
     'codice-segreto', 'esci-dalla-citta', 'cronoscalata', 'labirinto', 'bomba', 'rally'].map((id) => ({ id, html: `games/${id}/public/index.html` })),
 ];
 /** Le pagine del telefono: main.js le nomina, ma sulla TV non si aprono mai. */

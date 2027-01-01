@@ -81,12 +81,13 @@ Chi vince una partita, a qualunque gioco, prende una **stella**. Le stelle resta
 
 ## I giochi
 
-Ogni gioco ha la sua pagina, con le regole passo per passo e le schermate di TV e telefono. sono diciassette, in quattro scaffali. Accanto a ognuno c'è quanto impegna: **al volo**, **serve attenzione** o **teste fumanti**. In ogni scaffale si parte dai più leggeri, con le alpha in fondo.
+Ogni gioco ha la sua pagina, con le regole passo per passo e le schermate di TV e telefono. Sono diciotto, in quattro scaffali. Accanto a ognuno c'è quanto impegna: **al volo**, **serve attenzione** o **teste fumanti**. In ogni scaffale si parte dai più leggeri, con le alpha in fondo.
 
 Parole:
 
 - [Nomi, cose e città](Nomi-cose-e-citta.md): la ruota sceglie la lettera, 5 parole a tempo, il master corregge. *Al volo.*
 - [L'impostore](L-impostore.md): una parola per tutti tranne uno, un indizio a testa e poi si vota. *Al volo.*
+- [Chi sono?](Chi-sono.md): il bigliettino in fronte. Tutti leggono chi sei, tu lo scopri con una domanda per turno. *Al volo.*
 - [Non dirlo!](Non-dirlo.md): due squadre, si spiega una parola senza dire le cinque vietate. *Al volo.*
 - [Parole in catena](Parole-in-catena.md): sette parole legate, si trovano quelle in mezzo. Prima rispondi, più prendi. *Al volo.*
 - [Disegna e indovina](Disegna-e-indovina.md): uno disegna col dito, il disegno nasce sulla TV, gli altri scrivono cos'è. *Al volo.*

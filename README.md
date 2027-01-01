@@ -21,12 +21,13 @@ Si può usare in **due modi**: con l'**app Android** oppure con un **server su P
 
 ## I giochi
 
-I giochi sono diciassette, in quattro scaffali. Accanto a ognuno c'è quanto impegna: **al volo**, **serve attenzione** o **teste fumanti**. In ogni scaffale si parte dai più leggeri, con le alpha in fondo. Se non sapete decidere, [scegliete insieme](docs/Come-si-gioca.md#oppure-scegliete-insieme): ognuno vota dal suo telefono.
+I giochi sono diciotto, in quattro scaffali. Accanto a ognuno c'è quanto impegna: **al volo**, **serve attenzione** o **teste fumanti**. In ogni scaffale si parte dai più leggeri, con le alpha in fondo. Se non sapete decidere, [scegliete insieme](docs/Come-si-gioca.md#oppure-scegliete-insieme): ognuno vota dal suo telefono.
 
 Parole:
 
 - **[Nomi, cose e città](docs/Nomi-cose-e-citta.md)**: la ruota sceglie la lettera, tutti scrivono 5 parole a tempo, il master corregge sulla TV. *Al volo.*
 - **[L'impostore](docs/L-impostore.md)**: tutti hanno la stessa parola, tranne uno. Un indizio a testa, a voce, poi si vota chi stava fingendo. *Al volo.*
+- **[Chi sono?](docs/Chi-sono.md)**: il gioco del bigliettino in fronte. Scrivi un personaggio per chi ti siede dopo, poi una domanda a testa per turno, a voce, per scoprire chi si è. *Al volo.*
 - **[Non dirlo!](docs/Non-dirlo.md)**: due squadre, una parola da spiegare e cinque che non si possono dire. Gli avversari controllano, col dito sul tasto **Beccato!** *Al volo.*
 - **[Parole in catena](docs/Parole-in-catena.md)**: sette parole legate una all'altra, si vedono la prima e l'ultima. Tutti scrivono insieme quelle in mezzo: prima si risponde, più si prende. *Al volo.*
 - **[Disegna e indovina](docs/Disegna-e-indovina.md)**: a turno uno disegna col dito e il disegno nasce sulla TV; gli altri scrivono cos'è, e chi fa prima prende di più. *Al volo.*

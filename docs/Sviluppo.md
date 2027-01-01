@@ -74,6 +74,13 @@ Per un gioco a squadre da due c'è già tutta la parte comune: scelta del colore
 - `view()` manda a ogni telefono solo la sua carta (`you.card`) e alla TV nessuna. Parola, impostore e voti escono a turno finito; l'impostore scoperto esce nella fase `guess`. Un campo nuovo nello stato deve rispettare questa regola: c'è un test che cerca la parola in ogni vista.
 - Chi si disconnette tiene il posto, perché mentre si parla i telefoni si bloccano. Il posto lo perde solo chi esce con `leave` (oggi il telefono lo offre solo in sala d'attesa e a fine partita): se era l'impostore, il turno si annulla. Il master può andare avanti senza aspettare (`advance`).
 
+## Il bigliettino di Chi sono?
+
+- `games/chi-sono/game.js`: `seats` è il giro in senso orario, cioè l'ordine in cui si è entrati nella stanza. `dealIfReady()` passa ogni personaggio al posto dopo quando tutti hanno consegnato.
+- Chi può leggere un personaggio lo decide solo `canRead()`. Finché non è indovinato non parte mai verso il diretto interessato, verso la TV (la guarda anche lui) e verso chi è entrato a partita iniziata, che potrebbe essere lui con un altro telefono. Un campo nuovo nello stato deve passare da lì: i test cercano il nome in ogni vista e in quello che parte davvero dal socket, anche dopo una riconnessione.
+- **Ha indovinato** e **Passa il turno** portano il numero del turno che si stava guardando: se intanto è cambiato non succede niente.
+- I punti di `totals()` non si vedono: servono a dare la stella della serata a chi ha indovinato per primo.
+
 ## Le catene di Parole in catena
 
 - `games/catena/chains.js` ha una catena per riga, 7 parole, divise in facili, medie e difficili. Per aggiungerne basta una riga: un test controlla che siano sette, senza doppioni, che la stessa parola non stia in più di 6 catene e la stessa coppia in più di 2.
@@ -207,7 +214,7 @@ node docs/tools/partite/gira.mjs rally bomba # solo alcuni
 ```
 
 - `docs/tools/screenshots.mjs` accende un server, apre una TV e tre telefoni e gioca una partita vera. Con `ONLY=piacere` rifà solo Piacere!, con `ONLY=scelta` solo Scegliete insieme, con `ONLY=console` solo console, ingresso e Cambia gioco: questi ultimi due vanno rifatti quando arriva un gioco nuovo.
-- `docs/tools/partite/gira.mjs` accende il server con una **spia** (`spia.mjs`): un piccolo server accanto a quello vero che dice ai giocatori automatici lo stato segreto (la parola, il codice, la strada per l'uscita) e porta avanti le partite che in Chrome senza schermo andrebbero troppo piano, come la guida o la bomba. Poi lancia uno script per gioco (`sfide`, `babbo-natale`, `parole` per Codice segreto, L'impiccato e Anagrammi, `impostore`, `non-dirlo`, `catena`, `disegno`, `lupo`, `esci-dalla-citta`, `cronoscalata`, `labirinto`, `bomba`, `rally`), uno alla volta. Con `PORT=3400` usa altre porte (quella e la successiva), se le 3200 e 3201 sono occupate. Con `PAROLE=codice` (o `impiccato`, `anagrammi`) fa solo quel gioco.
+- `docs/tools/partite/gira.mjs` accende il server con una **spia** (`spia.mjs`): un piccolo server accanto a quello vero che dice ai giocatori automatici lo stato segreto (la parola, il codice, la strada per l'uscita) e porta avanti le partite che in Chrome senza schermo andrebbero troppo piano, come la guida o la bomba. Poi lancia uno script per gioco (`sfide`, `babbo-natale`, `parole` per Codice segreto, L'impiccato e Anagrammi, `impostore`, `chi-sono`, `non-dirlo`, `catena`, `disegno`, `lupo`, `esci-dalla-citta`, `cronoscalata`, `labirinto`, `bomba`, `rally`), uno alla volta. Con `PORT=3400` usa altre porte (quella e la successiva), se le 3200 e 3201 sono occupate. Con `PAROLE=codice` (o `impiccato`, `anagrammi`) fa solo quel gioco.
 - I nomi seguono `docs/img/<gioco>-tv-*.png` e `docs/img/<gioco>-telefono-*.png`. `OUT=cartella` li salva altrove, per guardarli prima di sostituirli.
 - Le partite cambiano ogni volta (città, parole, percorsi): dopo averle rifatte, conviene riguardare le immagini e il testo che le descrive.
 - Sui PC con poca memoria Chrome può fallire con `ERR_INSUFFICIENT_RESOURCES` se `/tmp` è pieno: meglio un gioco alla volta.

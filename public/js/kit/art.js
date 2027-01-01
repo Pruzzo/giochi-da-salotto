@@ -52,6 +52,11 @@ const ART = {
     p('M20.5 16.5q5.5-2 11.5 1 6-3 11.5-1v5q-1.5 5-6 5-4 0-5.5-3.5-1.5 3.5-5.5 3.5-4.5 0-6-5z', 'y'),
     dot(26.5, 20.5, 2, 'd'), dot(37.5, 20.5, 2, 'd'),
   ],
+  // una testa col bigliettino in fronte
+  'chi-sono': () => [
+    p('M11 60v-3a21 15 0 0 1 42 0v3z', 't'), cut(dot(32, 33, 18, 'w')), dot(25.5, 37, 2.3, 'd'), dot(38.5, 37, 2.3, 'd'), line('M27 44q5 4 10 0', 'd', 3),
+    group('rotate(-6 32 17)', cut(box(18, 5, 28, 23, 2.5, 'y')), word(32, 24, 21, '?', 'd')),
+  ],
   // il lupo sul colle, davanti alla luna
   lupo: () => [
     dot(38, 26, 21, 'y'), p('M2 60V50q15-9 31-5t29 0v11a4 4 0 0 1-4 4z', 't'),
